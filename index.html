@@ -2,55 +2,108 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AutoSpotter</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #101827;
-      color: white;
-      margin: 0;
-      padding: 20px;
-      text-align: center;
-    }
-    h1 { color: #55d6be; }
-    .fotos {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 20px;
-    }
-    .fotos img {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 12px;
-    }
-    button {
-      background: #55d6be;
-      color: #101827;
-      border: 0;
-      border-radius: 10px;
-      padding: 14px 22px;
-      font-size: 17px;
-      margin-top: 20px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoSpotter</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 18px;
+}
+h1 { color: #55d6be; }
+button {
+  background: #55d6be;
+  color: #101827;
+  border: 0;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 8px;
+  font-size: 16px;
+}
+video, canvas, #foto {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+#melding { color: #55d6be; }
+</style>
 </head>
 <body>
-  <h1>🚗 AutoSpotter</h1>
-  <p>Herken jouw auto!</p>
 
-  <div class="fotos">
-    <img src="IMG_0953.jpeg" alt="Auto voorbeeld 1">
-    <img src="IMG_0955.jpeg" alt="Auto voorbeeld 2">
-    <img src="IMG_0956.jpeg" alt="Auto voorbeeld 3">
-    <img src="IMG_0957.jpeg" alt="Auto voorbeeld 4">
-  </div>
+<h1>🚗 AutoSpotter</h1>
+<p>Richt je camera op een auto!</p>
 
-  <button onclick="alert('De autoscan wordt binnenkort toegevoegd!')">
-    Start scan
-  </button>
+<video id="camera" autoplay playsinline muted></video>
+
+<div>
+  <button onclick="startCamera()">Start camera</button>
+  <button onclick="maakFoto()">Maak foto</button>
+  <button onclick="stopCamera()">Stop camera</button>
+</div>
+
+<p id="melding">Camera staat uit.</p>
+<canvas id="canvas" hidden></canvas>
+<img id="foto" alt="Gemaakte autofoto" hidden>
+
+<script>
+let stream = null;
+
+async function startCamera() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "environment" },
+      audio: false
+    });
+
+    document.getElementById("camera").srcObject = stream;
+    document.getElementById("melding").textContent =
+      "Camera is actief!";
+  } catch (error) {
+    document.getElementById("melding").textContent =
+      "Camera niet beschikbaar. Controleer je toestemming.";
+  }
+}
+
+function maakFoto() {
+  const video = document.getElementById("camera");
+  const canvas = document.getElementById("canvas");
+  const foto = document.getElementById("foto");
+
+  if (!stream || video.videoWidth === 0) {
+    document.getElementById("melding").textContent =
+      "Start eerst de camera.";
+    return;
+  }
+
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+
+  canvas.getContext("2d").drawImage(
+    video, 0, 0, canvas.width, canvas.height
+  );
+
+  foto.src = canvas.toDataURL("image/jpeg", 0.85);
+  foto.hidden = false;
+
+  document.getElementById("melding").textContent =
+    "Foto gemaakt!";
+}
+
+function stopCamera() {
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+    stream = null;
+  }
+
+  document.getElementById("camera").srcObject = null;
+  document.getElementById("melding").textContent =
+    "Camera staat uit.";
+}
+</script>
+
 </body>
 </html>
