@@ -1,1 +1,69 @@
 
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoSpotter</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  color: #43d9ff;
+}
+
+.card {
+  background: #1d2b40;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+
+button {
+  background: #16a085;
+  color: white;
+  border: none;
+  padding: 16px 28px;
+  border-radius: 12px;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚗 AutoSpotter</h1>
+<p>Welkom bij jouw autoherkenner!</p>
+
+<div class="card">
+<h2>Te herkennen auto's</h2>
+<p>🚘 Audi A3</p>
+<p>⚡ Renault Zoe</p>
+</div>
+
+<div class="card">
+<h2>Scansessie</h2>
+<p>Maximaal 10 minuten scannen</p>
+
+<button onclick="startScan()">Start scan</button>
+
+<p id="status">Klaar om te starten</p>
+</div>
+
+<script>
+function startScan() {
+  document.getElementById("status").textContent =
+    "Scan gestart! Camera-herkenning wordt nog toegevoegd.";
+}
+</script>
+
+</body>
+</html>
+
