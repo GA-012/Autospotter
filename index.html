@@ -14,7 +14,7 @@ body {
   padding:16px;
 }
 h1 {color:#55d6be}
-button, select, input {
+button,input,select {
   background:#55d6be;
   color:#101827;
   border:0;
@@ -24,7 +24,7 @@ button, select, input {
   font-size:15px;
 }
 button {font-weight:bold}
-video, #foto {
+video,#foto {
   width:100%;
   max-width:500px;
   border-radius:12px;
@@ -60,26 +60,25 @@ small {color:#bdc8d8}
 <h1>🚗 AutoSpotter</h1>
 <p>AI-autoherkenning</p>
 
-<p id="melding">AI-model wordt geladen...</p>
+<p id="melding">AutoSpotter wordt gestart...</p>
 
 <video id="camera" autoplay playsinline muted></video>
 
 <div>
-<button onclick="startCamera()">Start camera</button>
-<button onclick="maakFoto()">Maak foto en herken</button>
-<button onclick="stopCamera()">Stop camera</button>
+  <button onclick="startCamera()">Start camera</button>
+  <button onclick="maakFoto()">Maak foto en herken</button>
+  <button onclick="stopCamera()">Stop camera</button>
 </div>
 
-<img id="foto" hidden alt="Gemaakte foto">
+<img id="foto" hidden alt="Gemaakte autofoto">
 
 <h2>📸 Mijn voorbeeldfoto's</h2>
-<p>Selecteer zelf de juiste foto's en automodellen.</p>
+<p>Je foto's en automodellen worden automatisch opgeslagen.</p>
 
 <div class="grid" id="voorbeelden"></div>
 
-<input type="file" id="upload"
-accept="image/*" multiple>
-<p><small>Kies maximaal vier foto's tegelijk.</small></p>
+<input type="file" id="upload" accept="image/*" multiple>
+<p><small>Kies maximaal vier foto's. Ze worden op deze iPhone bewaard.</small></p>
 
 <script type="module">
 import { pipeline }
@@ -88,15 +87,54 @@ from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2";
 let ai = null;
 let stream = null;
 let bezig = false;
+let db = null;
 
 const melding = document.getElementById("melding");
 
 const voorbeelden = [
-  {foto:null, naam:"Audi A3"},
-  {foto:null, naam:"Audi A3"},
-  {foto:null, naam:"Renault Zoe scanauto"},
-  {foto:null, naam:"Renault Zoe scanauto"}
+  {foto:null, naam:"Audi A3", url:null},
+  {foto:null, naam:"Audi A3", url:null},
+  {foto:null, naam:"Renault Zoe scanauto", url:null},
+  {foto:null, naam:"Renault Zoe scanauto", url:null}
 ];
+
+// Database openen
+function openDatabase() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open("AutoSpotterDatabase", 1);
+
+    request.onupgradeneeded = () => {
+      const database = request.result;
+      if (!database.objectStoreNames.contains("fotos")) {
+        database.createObjectStore("fotos", {keyPath:"id"});
+      }
+    };
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+// Foto opslaan
+function bewaarFoto(id, blob, naam) {
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction("fotos", "readwrite");
+    transaction.objectStore("fotos").put({id, blob, naam});
+    transaction.oncomplete = resolve;
+    transaction.onerror = () => reject(transaction.error);
+  });
+}
+
+// Alle foto's ophalen
+function haalFotosOp() {
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction("fotos", "readonly");
+    const request = transaction.objectStore("fotos").getAll();
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
 
 function toonVoorbeelden() {
   const vak = document.getElementById("voorbeelden");
@@ -109,8 +147,8 @@ function toonVoorbeelden() {
     const afbeelding = document.createElement("img");
     afbeelding.alt = "Voorbeeldfoto " + (index + 1);
 
-    if (item.foto) {
-      afbeelding.src = item.foto;
+    if (item.url) {
+      afbeelding.src = item.url;
     } else {
       afbeelding.alt = "Nog geen foto gekozen";
       afbeelding.style.height = "100px";
@@ -133,8 +171,18 @@ function toonVoorbeelden() {
     });
 
     keuze.value = item.naam;
-    keuze.addEventListener("change", () => {
+
+    keuze.addEventListener("change", async () => {
       item.naam = keuze.value;
+
+      if (item.foto) {
+        try {
+          await bewaarFoto(index, item.foto, item.naam);
+          melding.textContent = "Automodel automatisch opgeslagen!";
+        } catch(error) {
+          melding.textContent = "Opslaan van de naam is mislukt.";
+        }
+      }
     });
 
     blok.appendChild(afbeelding);
@@ -144,37 +192,72 @@ function toonVoorbeelden() {
   });
 }
 
+// Foto's laden die eerder zijn opgeslagen
+async function laadOpgeslagenFotos() {
+  const opgeslagen = await haalFotosOp();
+
+  opgeslagen.forEach(item => {
+    if (item.id >= 0 && item.id < 4) {
+      const slot = voorbeelden[item.id];
+      slot.foto = item.blob;
+      slot.naam = item.naam;
+
+      if (slot.url) URL.revokeObjectURL(slot.url);
+      slot.url = URL.createObjectURL(item.blob);
+    }
+  });
+
+  toonVoorbeelden();
+}
+
+// Nieuwe foto's uploaden en opslaan
 document.getElementById("upload").addEventListener(
-  "change", event => {
-    const bestanden = Array.from(event.target.files).slice(0,4);
+  "change", async event => {
+    const bestanden = Array.from(event.target.files)
+      .filter(file => file.type.startsWith("image/"))
+      .slice(0,4);
 
-    bestanden.forEach((bestand, index) => {
-      if (!bestand.type.startsWith("image/")) return;
+    if (!bestanden.length) return;
 
-      if (voorbeelden[index].foto) {
-        URL.revokeObjectURL(voorbeelden[index].foto);
+    melding.textContent = "Foto's worden opgeslagen...";
+
+    try {
+      for (let index = 0; index < bestanden.length; index++) {
+        const bestand = bestanden[index];
+        const slot = voorbeelden[index];
+
+        if (slot.url) URL.revokeObjectURL(slot.url);
+
+        slot.foto = bestand;
+        slot.url = URL.createObjectURL(bestand);
+
+        await bewaarFoto(index, bestand, slot.naam);
       }
 
-      voorbeelden[index].foto = URL.createObjectURL(bestand);
-    });
+      toonVoorbeelden();
+      melding.textContent =
+        bestanden.length + " foto's opgeslagen op deze iPhone!";
+    } catch(error) {
+      console.error(error);
+      melding.textContent = "Foto's opslaan is mislukt.";
+    }
 
-    toonVoorbeelden();
-    melding.textContent =
-      bestanden.length + " foto's toegevoegd. Controleer de namen!";
     event.target.value = "";
   }
 );
 
+// AI laden
 async function laadAI() {
   try {
-    melding.textContent = "AI wordt geladen. Dit kan even duren...";
+    melding.textContent = "AI-model wordt geladen...";
 
     ai = await pipeline(
       "zero-shot-image-classification",
       "Xenova/clip-vit-base-patch32"
     );
 
-    melding.textContent = "AI klaar! Start de camera.";
+    melding.textContent =
+      "AI is klaar! Je opgeslagen foto's zijn beschikbaar.";
   } catch(error) {
     console.error(error);
     melding.textContent =
@@ -182,6 +265,7 @@ async function laadAI() {
   }
 }
 
+// Camera starten
 window.startCamera = async function() {
   try {
     stream = await navigator.mediaDevices.getUserMedia({
@@ -190,13 +274,14 @@ window.startCamera = async function() {
     });
 
     document.getElementById("camera").srcObject = stream;
-    melding.textContent = "Camera actief!";
+    melding.textContent = "Camera is actief!";
   } catch(error) {
     melding.textContent =
       "Camera niet beschikbaar. Controleer de toestemming.";
   }
 };
 
+// Camera stoppen
 window.stopCamera = function() {
   if(stream) {
     stream.getTracks().forEach(track => track.stop());
@@ -207,6 +292,7 @@ window.stopCamera = function() {
   melding.textContent = "Camera staat uit.";
 };
 
+// Foto maken en herkennen
 window.maakFoto = async function() {
   if(bezig) return;
 
@@ -263,7 +349,6 @@ window.maakFoto = async function() {
     ];
 
     const resultaten = await ai(url, labels);
-
     const beste = resultaten[0];
     const score = Math.round(beste.score * 100);
 
@@ -288,8 +373,22 @@ window.maakFoto = async function() {
   }
 };
 
+// Alles opstarten
+async function startAutoSpotter() {
+  try {
+    db = await openDatabase();
+    await laadOpgeslagenFotos();
+    melding.textContent = "Foto's geladen. AI wordt gestart...";
+  } catch(error) {
+    console.error(error);
+    melding.textContent = "Lokale opslag kon niet worden geopend.";
+  }
+
+  laadAI();
+}
+
 toonVoorbeelden();
-laadAI();
+startAutoSpotter();
 </script>
 
 </body>
