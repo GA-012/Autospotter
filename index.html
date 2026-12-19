@@ -12,7 +12,8 @@ body {
   color: white;
   font-family: Arial, sans-serif;
   text-align: center;
-  padding: 18px;
+  padding: 16px;
+  margin: 0;
 }
 h1 { color: #55d6be; }
 button {
@@ -21,10 +22,11 @@ button {
   border: 0;
   border-radius: 10px;
   padding: 14px;
-  margin: 8px;
+  margin: 7px;
   font-size: 16px;
+  font-weight: bold;
 }
-video, canvas, #foto {
+video, #foto {
   width: 100%;
   max-width: 500px;
   border-radius: 12px;
@@ -32,36 +34,31 @@ video, canvas, #foto {
 }
 #melding {
   color: #55d6be;
-  font-size: 18px;
+  white-space: pre-line;
+  line-height: 1.5;
   font-weight: bold;
 }
-#resultaat {
-  background: #1d2b40;
-  border-radius: 12px;
-  padding: 15px;
-  margin-top: 15px;
-}
-.voorbeelden {
+.grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  margin-top: 20px;
+  max-width: 500px;
+  margin: 20px auto;
 }
-.voorbeelden img {
+.grid img {
   width: 100%;
   border-radius: 10px;
 }
-.klein {
-  color: #b8c5d6;
-  font-size: 13px;
-}
+small { color: #bdc8d8; }
 </style>
 </head>
 
 <body>
 
 <h1>🚗 AutoSpotter</h1>
-<p>Richt je camera op een auto en maak een foto.</p>
+<p>Maak een foto en laat AI de auto herkennen.</p>
+
+<p id="melding">AI-model wordt geladen. Even geduld...</p>
 
 <video id="camera" autoplay playsinline muted></video>
 
@@ -71,223 +68,178 @@ video, canvas, #foto {
   <button onclick="stopCamera()">Stop camera</button>
 </div>
 
-<p id="melding">Camera staat uit.</p>
-
-<div id="resultaat">
-  Nog geen auto herkend.
-</div>
-
-<canvas id="canvas" hidden></canvas>
 <img id="foto" alt="Gemaakte autofoto" hidden>
 
-<h3>Onze voorbeeldfoto's</h3>
+<h3>Voorbeeldfoto's</h3>
 
-<div class="voorbeelden">
+<div class="grid">
   <div>
-    <img src="IMG_0953.jpeg" alt="Audi voorbeeld 1">
-    <p>Audi A3</p>
+    <img src="IMG_0953.jpeg" alt="Audi A3">
+    <small>Audi A3</small>
   </div>
   <div>
-    <img src="IMG_0955.jpeg" alt="Audi voorbeeld 2">
-    <p>Audi A3</p>
+    <img src="IMG_0955.jpeg" alt="Audi A3">
+    <small>Audi A3</small>
   </div>
   <div>
-    <img src="IMG_0956.jpeg" alt="Scanauto voorbeeld 1">
-    <p>Renault Zoe scanauto</p>
+    <img src="IMG_0956.jpeg" alt="Renault Zoe">
+    <small>Renault Zoe scanauto</small>
   </div>
   <div>
-    <img src="IMG_0957.jpeg" alt="Scanauto voorbeeld 2">
-    <p>Renault Zoe scanauto</p>
+    <img src="IMG_0957.jpeg" alt="Renault Zoe">
+    <small>Renault Zoe scanauto</small>
   </div>
 </div>
 
-<p class="klein">
-Eerste proef: vergelijking van beeldpatronen.
-Dit is nog geen getrainde AI-herkenning.
-</p>
+<p><small>AutoSpotter gebruikt AI-beeldherkenning in de browser.</small></p>
 
-<script>
+<script type="module">
+import { pipeline }
+from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2";
+
 let stream = null;
+let ai = null;
+let bezig = false;
 
-const voorbeelden = [
-  { bestand: "IMG_0953.jpeg", naam: "Audi A3" },
-  { bestand: "IMG_0955.jpeg", naam: "Audi A3" },
-  { bestand: "IMG_0956.jpeg", naam: "Renault Zoe scanauto" },
-  { bestand: "IMG_0957.jpeg", naam: "Renault Zoe scanauto" }
-];
+const melding = document.getElementById("melding");
 
-async function startCamera() {
+async function laadAI() {
   try {
+    melding.textContent =
+      "AI wordt geladen. De eerste keer kan dit even duren...";
+
+    ai = await pipeline(
+      "zero-shot-image-classification",
+      "Xenova/clip-vit-base-patch32"
+    );
+
+    melding.textContent =
+      "AI is klaar! Druk op Start camera.";
+  } catch (error) {
+    console.error(error);
+    melding.textContent =
+      "AI kon niet laden. Controleer je internet en vernieuw de pagina.";
+  }
+}
+
+window.startCamera = async function() {
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      throw new Error("Camera wordt niet ondersteund.");
+    }
+
     stream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: "environment" },
       audio: false
     });
 
     document.getElementById("camera").srcObject = stream;
-    document.getElementById("melding").textContent =
-      "Camera is actief!";
-  } catch (error) {
-    document.getElementById("melding").textContent =
-      "Camera niet beschikbaar. Controleer je toestemming.";
-  }
-}
 
-function stopCamera() {
+    melding.textContent = ai
+      ? "Camera is actief. Richt op een auto."
+      : "Camera is actief. AI wordt nog geladen.";
+  } catch (error) {
+    melding.textContent =
+      "Camera niet beschikbaar. Geef toestemming en probeer opnieuw.";
+  }
+};
+
+window.stopCamera = function() {
   if (stream) {
     stream.getTracks().forEach(track => track.stop());
     stream = null;
   }
 
   document.getElementById("camera").srcObject = null;
-  document.getElementById("melding").textContent =
-    "Camera staat uit.";
-}
+  melding.textContent = "Camera staat uit.";
+};
 
-function maakHash(image) {
-  const canvas = document.createElement("canvas");
-  canvas.width = 9;
-  canvas.height = 8;
+window.maakFoto = async function() {
+  if (bezig) return;
 
-  const ctx = canvas.getContext("2d");
-  ctx.drawImage(image, 0, 0, 9, 8);
-
-  const pixels = ctx.getImageData(0, 0, 9, 8).data;
-  let hash = "";
-
-  for (let y = 0; y < 8; y++) {
-    for (let x = 0; x < 8; x++) {
-      const i1 = (y * 9 + x) * 4;
-      const i2 = (y * 9 + x + 1) * 4;
-
-      const a =
-        pixels[i1] * 0.299 +
-        pixels[i1 + 1] * 0.587 +
-        pixels[i1 + 2] * 0.114;
-
-      const b =
-        pixels[i2] * 0.299 +
-        pixels[i2 + 1] * 0.587 +
-        pixels[i2 + 2] * 0.114;
-
-      hash += a > b ? "1" : "0";
-    }
-  }
-
-  return hash;
-}
-
-function overeenkomst(hash1, hash2) {
-  let gelijk = 0;
-
-  for (let i = 0; i < hash1.length; i++) {
-    if (hash1[i] === hash2[i]) gelijk++;
-  }
-
-  return gelijk / hash1.length;
-}
-
-function laadAfbeelding(bestand) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(
-      new Error("Kan voorbeeldfoto niet laden: " + bestand)
-    );
-
-    img.src = bestand;
-  });
-}
-
-async function herkenAuto(foto) {
-  const hashFoto = maakHash(foto);
-  let beste = null;
-
-  for (const voorbeeld of voorbeelden) {
-    const afbeelding = await laadAfbeelding(voorbeeld.bestand);
-    const hashVoorbeeld = maakHash(afbeelding);
-    const score = overeenkomst(hashFoto, hashVoorbeeld);
-
-    if (!beste || score > beste.score) {
-      beste = {
-        naam: voorbeeld.naam,
-        bestand: voorbeeld.bestand,
-        score: score
-      };
-    }
-  }
-
-  return beste;
-}
-
-async function maakFoto() {
   const video = document.getElementById("camera");
-  const canvas = document.getElementById("canvas");
   const foto = document.getElementById("foto");
-  const melding = document.getElementById("melding");
-  const resultaat = document.getElementById("resultaat");
 
   if (!stream || video.videoWidth === 0) {
     melding.textContent = "Start eerst de camera.";
     return;
   }
 
-  canvas.width = video.videoWidth;
-  canvas.height = video.videoHeight;
+  if (!ai) {
+    melding.textContent = "Wacht tot de AI klaar is met laden.";
+    return;
+  }
 
-  canvas.getContext("2d").drawImage(
-    video, 0, 0, canvas.width, canvas.height
-  );
+  bezig = true;
 
-  foto.src = canvas.toDataURL("image/jpeg", 0.85);
-  foto.hidden = false;
-
-  melding.textContent = "Foto gemaakt. Bezig met vergelijken...";
+  let imageURL = null;
 
   try {
-    const beste = await herkenAuto(foto);
+    melding.textContent = "AI bekijkt de auto...";
 
-    const percentage = Math.round(beste.score * 100);
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
 
-    if (beste.score >= 0.75) {
-      melding.textContent = "Mogelijke overeenkomst gevonden!";
+    canvas.getContext("2d").drawImage(
+      video, 0, 0, canvas.width, canvas.height
+    );
 
-      resultaat.innerHTML =
-        "<h2>🚗 Mogelijke herkenning</h2>" +
-        "<h3>" + beste.naam + "</h3>" +
-        "<p>Beeldvergelijking: " + percentage + "%</p>" +
-        "<p class='klein'>Vergelijking met " +
-        beste.bestand + ".</p>";
+    const blob = await new Promise(resolve =>
+      canvas.toBlob(resolve, "image/jpeg", 0.9)
+    );
 
-      meldingMaken(beste.naam);
+    if (!blob) throw new Error("Foto maken is mislukt.");
+
+    imageURL = URL.createObjectURL(blob);
+    foto.src = imageURL;
+    foto.hidden = false;
+
+    const labels = [
+      "an Audi A3 car",
+      "a Renault Zoe electric car",
+      "a Renault Zoe parking enforcement scan car",
+      "a Volkswagen car",
+      "a BMW car",
+      "a Mercedes-Benz car",
+      "a Tesla electric car",
+      "a Peugeot car",
+      "a Toyota car",
+      "a Ford car",
+      "a different passenger car"
+    ];
+
+    const resultaten = await ai(imageURL, labels);
+
+    if (!resultaten || resultaten.length === 0) {
+      throw new Error("Geen herkenningsresultaat ontvangen.");
+    }
+
+    const beste = resultaten[0];
+    const score = Math.round(beste.score * 100);
+
+    if (beste.score < 0.30) {
+      melding.textContent =
+        "Geen duidelijke herkenning.\nProbeer een nieuwe foto.";
     } else {
-      melding.textContent = "Nog geen betrouwbare overeenkomst.";
-
-      resultaat.innerHTML =
-        "<h3>Geen duidelijke herkenning</h3>" +
-        "<p>Beste overeenkomst: " + beste.naam + "</p>" +
-        "<p>Beeldvergelijking: " + percentage + "%</p>" +
-        "<p class='klein'>Probeer een foto vanuit een andere hoek.</p>";
+      melding.textContent =
+        "Mogelijke autoherkenning!\n\n" +
+        "Beste overeenkomst: " + beste.label +
+        "\nAI-score: " + score + "%\n\n" +
+        "Dit is een schatting en geen gegarandeerde herkenning.";
     }
 
   } catch (error) {
-    melding.textContent = "Fout bij het laden van voorbeeldfoto's.";
-
-    resultaat.textContent =
-      error.message +
-      ". Controleer of alle vier foto's in GitHub staan.";
+    console.error(error);
+    melding.textContent =
+      "Herkenning mislukt. Probeer opnieuw.\n" + error.message;
+  } finally {
+    if (imageURL) URL.revokeObjectURL(imageURL);
+    bezig = false;
   }
-}
+};
 
-function meldingMaken(naam) {
-  if ("Notification" in window &&
-      Notification.permission === "granted") {
-    new Notification("AutoSpotter", {
-      body: "Mogelijke herkenning: " + naam
-    });
-  }
-}
-
+laadAI();
 </script>
 
 </body>
