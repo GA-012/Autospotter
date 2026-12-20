@@ -2,790 +2,836 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101827">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AutoSpotter</title>
 <style>
-:root{
- --bg:#0b1220;--panel:#151f30;--panel2:#202e42;
- --accent:#55d6be;--blue:#579bff;--text:#f3f6fb;
- --muted:#9aa9bd;--danger:#ff6577;--border:#2b3a50;
+:root {
+  color-scheme: dark;
+  --bg:#101827;
+  --panel:#1b293b;
+  --teal:#55d6be;
+  --muted:#aab8ca;
+  --green:#35c77b;
+  --orange:#e5a83b;
+  --red:#ef6262;
 }
-*{box-sizing:border-box}
-body{
- margin:0;
- padding:calc(18px + env(safe-area-inset-top)) calc(13px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(13px + env(safe-area-inset-left));
- background:var(--bg);color:var(--text);
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- -webkit-tap-highlight-color:transparent;
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  padding:18px;
+  background:var(--bg);
+  color:#f4f7fb;
+  font-family:Arial,sans-serif;
 }
-main{max-width:760px;margin:auto}
-header{text-align:center;padding:12px 0 22px}
-.logo{display:inline-flex;width:55px;height:55px;align-items:center;justify-content:center;border-radius:17px;background:#193b43;color:var(--accent);font-size:28px}
-h1{font-size:29px;margin:10px 0 4px;letter-spacing:-.8px}
-header p{color:var(--muted);font-size:14px;margin:0}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:17px;margin-bottom:15px}
-h2{font-size:17px;margin:0 0 14px}
-.alert-banner{
- display:none;position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:30;
- background:#123836;border:1px solid var(--accent);color:var(--text);
- border-radius:14px;padding:12px 14px;margin-bottom:14px;
- box-shadow:0 10px 25px rgba(0,0,0,.45);font-size:14px;font-weight:700;
+main { max-width:760px; margin:auto; }
+header { text-align:center; margin:12px 0 22px; }
+h1 { color:var(--teal); margin:0 0 7px; font-size:30px; }
+.subtitle { color:var(--muted); font-size:14px; }
+.panel {
+  background:var(--panel);
+  border:1px solid #304158;
+  border-radius:15px;
+  padding:16px;
+  margin:14px 0;
 }
-.alert-banner.show{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.alert-banner small{display:block;color:var(--accent);font-weight:600;margin-top:2px}
-.camera{position:relative;aspect-ratio:4/3;background:#050a12;border-radius:13px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-video{width:100%;height:100%;object-fit:cover;display:none}
-.plate-guide{position:absolute;left:12%;right:12%;bottom:12%;height:20%;border:2px dashed rgba(85,214,190,.85);border-radius:8px;pointer-events:none;display:none}
-.plate-guide.active{display:block}
-.placeholder{text-align:center;color:var(--muted)}
-.placeholder span{display:block;font-size:38px;margin-bottom:8px}
-.zoom-bar{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--muted)}
-.zoom-bar input[type=range]{flex:1}
-.zoom-bar strong{min-width:44px;text-align:right;color:var(--accent)}
-.zoom-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-.zoom-presets button{padding:8px;font-size:12px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
-button{border:0;border-radius:11px;padding:13px 10px;font-size:14px;font-weight:700;cursor:pointer;background:var(--panel2);color:var(--text);touch-action:manipulation}
-button:disabled{opacity:.4;cursor:not-allowed}
-.primary{background:var(--accent);color:#09201e}
-.blue{background:var(--blue);color:#071629}
-.danger{background:#49232d;color:#ff9aa6}
-.secondary{background:#26354a}
-.full{width:100%;margin-top:9px}
-.status{text-align:center;color:var(--muted);font-size:13px;margin-top:12px;min-height:19px}
-.timer{text-align:center;color:var(--accent);font-size:14px;margin-top:8px;font-weight:700}
-.score{text-align:center;font-size:53px;font-weight:800;color:var(--accent);letter-spacing:-2px}
-.score-label{text-align:center;color:var(--muted);font-size:13px}
-.progress{height:9px;background:#29374a;border-radius:9px;overflow:hidden;margin:15px 0}
-.progress-fill{height:100%;width:0;background:var(--accent);transition:width .2s}
-.result-name{text-align:center;font-size:21px;font-weight:750}
-.result-detail{text-align:center;color:var(--muted);font-size:12px;margin-top:5px}
-.matches-box{margin-top:14px;background:#101929;border:1px solid var(--border);border-radius:12px;padding:11px}
-.matches-box h3{margin:0 0 8px;font-size:13px;color:var(--accent)}
-.match-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;background:var(--panel2);margin:6px 0;font-size:13px}
-.match-pill{background:#183a38;color:var(--accent);padding:3px 8px;border-radius:999px;font-weight:700;font-size:12px}
-.recent-scans{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.scan-chip{background:#1b293d;border:1px solid var(--border);border-radius:999px;padding:5px 10px;font-size:12px}
-.feedback{border:1px solid #3b665f;background:#142b2b;padding:13px;border-radius:13px;margin-top:15px}
-.feedback-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-select,input[type=text],input[type=search]{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:#0d1726;color:var(--text);font-size:16px}
-.setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
-.setting-row strong{color:var(--accent)}
-input[type=range]{width:100%;accent-color:var(--accent)}
-input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.item{background:var(--panel2);border-radius:12px;overflow:hidden;min-width:0}
-.item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.item-info{padding:9px;font-size:13px}
-.empty{text-align:center;color:var(--muted);font-size:13px;padding:15px}
-.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
-.photo-preview{display:none;width:100%;max-height:240px;object-fit:contain;background:#070d17;border-radius:12px;margin-top:12px}
-.badge{display:inline-block;background:#29374a;padding:4px 8px;border-radius:20px;font-size:11px;color:var(--muted)}
-.ref-summary{padding:12px;background:var(--panel2);border-radius:11px;margin:8px 0;font-size:14px;display:flex;justify-content:space-between;gap:10px}
-.category-choice{display:flex;align-items:center;gap:10px;padding:9px;background:#182638;border-radius:9px;margin:5px 0}
-.category-choice label{flex:1;cursor:pointer}
-.brand-group{background:var(--panel2);border-radius:11px;margin:8px 0;overflow:hidden}
-.brand-group summary{padding:13px;cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between}
-.brand-models{padding:0 10px 8px}
-.favorite-box{background:#182b36;border:1px solid #31574f;border-radius:13px;padding:12px;margin:12px 0}
-.favorite-row{display:flex;align-items:center;gap:8px;margin:5px 0;padding:8px;background:#203744;border-radius:9px}
-.favorite-row label{flex:1;cursor:pointer}
-.star-btn{width:38px;min-width:38px;padding:7px;background:#34475a;color:#ffd76a;font-size:18px}
-.star-btn.active{background:#4b4125;color:#ffdc65}
-.search-wrap{margin:13px 0}
-.brand-accordion{margin-top:14px;background:#182638;border:1px solid var(--border);border-radius:12px;overflow:hidden}
-.brand-accordion>summary{padding:15px;cursor:pointer;font-weight:800;font-size:16px;list-style:none}
-.brand-accordion-content{padding:0 10px 10px}
-.plate-card{background:#101929;border:1px solid var(--border);border-radius:13px;padding:13px;margin-top:12px}
-.plate-badge{display:inline-block;background:#f4c430;color:#111;font-weight:900;letter-spacing:1.5px;padding:6px 12px;border-radius:7px;border:2px solid #163b8c;font-size:18px}
-.plate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;font-size:13px}
-.plate-kv{background:var(--panel2);padding:8px 10px;border-radius:9px}
-.plate-kv span{display:block;color:var(--muted);font-size:11px}
-.inline-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
-footer{text-align:center;color:#718198;font-size:11px;padding:10px}
+h2 { font-size:19px; margin:0 0 13px; }
+button {
+  border:0;
+  border-radius:10px;
+  padding:13px 16px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  background:var(--teal);
+  color:#10202a;
+}
+button:disabled { opacity:.45; cursor:not-allowed; }
+button.secondary { background:#34465d; color:white; }
+button.stop { background:#d94d58; color:white; }
+button.small { padding:8px 11px; font-size:13px; }
+.actions { display:flex; flex-wrap:wrap; gap:9px; }
+.cam-wrap {
+  position:relative;
+  background:#080d14;
+  border-radius:12px;
+  overflow:hidden;
+  margin-top:12px;
+}
+video, .photo-preview {
+  width:100%;
+  max-height:430px;
+  object-fit:contain;
+  background:#080d14;
+  border-radius:12px;
+  display:block;
+}
+.photo-preview { margin-top:12px; }
+.plate-guide {
+  position:absolute;
+  left:12%;
+  right:12%;
+  bottom:12%;
+  height:20%;
+  border:2px dashed rgba(85,214,190,.85);
+  border-radius:8px;
+  pointer-events:none;
+}
+.zoom-bar {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:10px;
+}
+.zoom-bar strong { min-width:46px; text-align:right; color:var(--teal); }
+.hidden { display:none !important; }
+.status {
+  padding:12px;
+  background:#111e2e;
+  border-radius:10px;
+  color:var(--muted);
+  margin-top:12px;
+  line-height:1.5;
+}
+.banner {
+  position:sticky;
+  top:10px;
+  z-index:20;
+  padding:12px 14px;
+  background:#123836;
+  border:1px solid var(--teal);
+  border-radius:12px;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.result {
+  margin-top:12px;
+  padding:14px;
+  background:#111e2e;
+  border-radius:10px;
+}
+.result-title { font-size:19px; font-weight:bold; }
+.score { font-size:30px; font-weight:bold; color:var(--teal); }
+.bar {
+  height:10px;
+  background:#34465d;
+  border-radius:10px;
+  overflow:hidden;
+  margin:10px 0;
+}
+.bar-fill { height:100%; width:0; background:var(--teal); }
+.muted { color:var(--muted); font-size:13px; line-height:1.5; }
+label { display:inline-flex; gap:7px; align-items:center; margin:7px 15px 7px 0; }
+input[type=checkbox] { width:18px; height:18px; }
+input[type=range] { width:100%; }
+input[type=text] {
+  flex:1;
+  min-width:170px;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #34465d;
+  background:#111e2e;
+  color:#f4f7fb;
+  font-size:15px;
+}
+.reference-grid, .album-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.reference-grid img, .album-grid img {
+  width:100%;
+  height:125px;
+  object-fit:cover;
+  border-radius:9px;
+  background:#080d14;
+}
+.ref-card, .album-card {
+  background:#111e2e;
+  padding:9px;
+  border-radius:10px;
+  min-width:0;
+}
+.album-card p { margin:6px 0; font-size:13px; }
+.album-card .muted { font-size:12px; }
+.tabs { display:flex; gap:8px; margin-bottom:12px; }
+.tabs button { flex:1; }
+.tabs button.active { background:var(--teal); color:#10202a; }
+.tabs button:not(.active) { background:#34465d; color:white; }
+.plate-box {
+  margin-top:12px;
+  padding:12px;
+  background:#111e2e;
+  border-radius:10px;
+}
+.plate-badge {
+  display:inline-block;
+  background:#f4c430;
+  color:#111;
+  font-weight:bold;
+  letter-spacing:1.5px;
+  padding:5px 10px;
+  border-radius:6px;
+  border:2px solid #163b8c;
+}
+footer { text-align:center; color:var(--muted); font-size:12px; padding:15px; }
 </style>
 </head>
 <body>
 <main>
 <header>
-<div class="logo">🚘</div>
-<h1>AutoSpotter</h1>
-<p>Voertuigherkenning · KentisPot RDW · Meldingen</p>
+  <h1>🚘 AutoSpotter</h1>
+  <div class="subtitle">Voertuigherkenning · Zoom · KentisPot RDW</div>
 </header>
 
-<div class="alert-banner" id="alertBanner" role="status" aria-live="polite">
-<div>
- <span id="alertTitle">Voertuig herkend</span>
- <small id="alertSub"></small>
-</div>
-<button type="button" class="secondary" id="alertCloseBtn" style="padding:8px 10px">OK</button>
+<div id="banner" class="banner hidden">
+  <div id="bannerTekst">Voertuig herkend</div>
+  <button id="bannerSluit" class="secondary small">OK</button>
 </div>
 
 <section class="panel">
-<h2>📷 Camera</h2>
-<div class="camera">
-<video id="video" autoplay muted playsinline></video>
-<div class="plate-guide" id="plateGuide"></div>
-<div class="placeholder" id="placeholder"><span>📸</span>Camera staat uit</div>
-</div>
-<div class="zoom-bar">
-<label for="zoomRange">Zoom</label>
-<input type="range" id="zoomRange" min="1" max="5" step="0.1" value="1" disabled>
-<strong id="zoomValue">1.0x</strong>
-</div>
-<div class="zoom-presets">
-<button type="button" class="secondary zoom-btn" data-zoom="1" disabled>1x</button>
-<button type="button" class="secondary zoom-btn" data-zoom="2" disabled>2x</button>
-<button type="button" class="secondary zoom-btn" data-zoom="3" disabled>3x</button>
-</div>
-<div class="actions">
-<button class="primary" id="startBtn">Camera starten</button>
-<button class="danger" id="stopBtn" disabled>Camera stoppen</button>
-<button class="blue" id="liveBtn" disabled>▶ Live scannen</button>
-<button class="secondary" id="photoBtn" disabled>Foto maken</button>
-</div>
-<button class="secondary full" id="saveBtn" disabled>Foto bewaren in album</button>
-<div class="status" id="status">AI-model wordt voorbereid...</div>
-<div class="timer" id="timer"></div>
-<img id="preview" class="photo-preview" alt="Laatste camerafoto">
+  <h2>1. Kies voertuigen</h2>
+  <label><input type="checkbox" id="zoekAudi" checked> Audi A3</label>
+  <label><input type="checkbox" id="zoekRenault" checked> Renault Zoe scanauto</label>
+  <p class="muted">Je kunt één voertuig of beide tegelijk selecteren.</p>
 </section>
 
 <section class="panel">
-<h2>🪪 KentisPot · Kentekenherkenning &amp; RDW</h2>
-<div class="actions">
-<button class="blue" id="scanPlateBtn" disabled>Kenteken uit camera lezen</button>
-<button class="secondary" id="uploadPlateBtn">Foto kiezen voor OCR</button>
-</div>
-<input type="file" id="plateFile" accept="image/*" hidden>
-<div class="inline-row">
-<input type="text" id="plateInput" placeholder="Bijv. AB-123-C of XX999X" autocomplete="off" autocapitalize="characters">
-<button class="primary" id="lookupPlateBtn">RDW opzoeken</button>
-</div>
-<div class="status" id="plateStatus">Klaar voor kentekenherkenning.</div>
-<div class="plate-card" id="plateResult" hidden></div>
+  <h2>2. Camera en herkenning</h2>
+  <div class="actions">
+    <button id="startCamera">Camera starten</button>
+    <button id="maakFoto" class="secondary" disabled>Maak foto</button>
+    <button id="play" disabled>▶ Play – 10 minuten</button>
+    <button id="stop" class="stop">■ Stop</button>
+  </div>
+
+  <div id="camWrap" class="cam-wrap hidden">
+    <video id="camera" autoplay playsinline muted></video>
+    <div class="plate-guide" id="plateGuide"></div>
+  </div>
+
+  <div class="zoom-bar">
+    <label for="zoomRange" style="margin:0">Zoom</label>
+    <input id="zoomRange" type="range" min="1" max="4" step="0.1" value="1" disabled>
+    <strong id="zoomLabel">1.0x</strong>
+    <button class="secondary small zoom-btn" data-zoom="1" disabled>1x</button>
+    <button class="secondary small zoom-btn" data-zoom="2" disabled>2x</button>
+    <button class="secondary small zoom-btn" data-zoom="3" disabled>3x</button>
+  </div>
+
+  <canvas id="canvas" class="hidden"></canvas>
+  <canvas id="ocrCanvas" class="hidden"></canvas>
+  <img id="fotoPreview" class="photo-preview hidden" alt="Gemaakte foto">
+
+  <div id="status" class="status">AutoSpotter staat klaar. Start de camera om te beginnen.</div>
+
+  <div id="resultaat" class="result hidden">
+    <div class="result-title" id="resultaatNaam">Nog geen herkenning</div>
+    <div class="score" id="resultaatScore">—</div>
+    <div class="bar"><div class="bar-fill" id="scoreBalk"></div></div>
+    <div id="resultaatUitleg" class="muted"></div>
+  </div>
+
+  <div class="actions" style="margin-top:12px">
+    <button id="bewaarFoto" class="secondary hidden">Bewaar deze foto</button>
+    <button id="verwijderFoto" class="secondary hidden">Verwijder foto</button>
+  </div>
 </section>
 
 <section class="panel">
-<h2>Herkenningsresultaat</h2>
-<div class="search-wrap" style="margin-top:0">
-<input type="search" id="recognitionSearch" placeholder="🔎 Zoek binnen geselecteerde merken/modellen..." autocomplete="off">
-</div>
-<div class="score" id="score">—</div>
-<div class="progress"><div class="progress-fill" id="bar"></div></div>
-<div class="result-name" id="resultName">Model wordt geladen</div>
-<div class="result-detail" id="resultDetail">Even geduld...</div>
-<div class="matches-box">
-<h3>🎯 Matches (alleen geselecteerde auto's)</h3>
-<div id="selectedMatchesList"><div class="empty">Nog geen scan uitgevoerd.</div></div>
-<div class="recent-scans" id="recentScansList"></div>
-</div>
-<div class="feedback" id="feedback" hidden>
-<h3>Klopt deze herkenning?</h3>
-<div class="feedback-buttons">
-<button class="primary" id="yesBtn">Ja, klopt!</button>
-<button class="danger" id="noBtn">Nee, andere auto</button>
-</div>
-<div id="correctBox" hidden>
-<select id="correctModel" style="margin-top:10px"></select>
-<input id="newCategoryName" type="text" placeholder="Nieuwe categorie (optioneel)" style="margin-top:8px">
-<button class="blue full" id="correctBtn">Correctie indienen</button>
-</div>
-<button class="secondary full" id="dismissBtn">Niet beoordelen</button>
-<div class="status" id="feedbackStatus"></div>
-</div>
+  <h2>3. KentisPot · Kenteken &amp; RDW-training</h2>
+  <div class="actions">
+    <button id="scanKenteken" class="secondary" disabled>Lees kenteken uit camera</button>
+    <button id="kiesKentekenFoto" class="secondary">Foto kiezen voor OCR</button>
+    <input id="kentekenBestand" type="file" accept="image/*" class="hidden">
+  </div>
+  <div class="actions" style="margin-top:10px">
+    <input id="kentekenInvoer" type="text" placeholder="Bijv. AB-123-C" autocapitalize="characters">
+    <button id="zoekRdw">RDW opzoeken</button>
+  </div>
+  <div id="kentekenStatus" class="status">Richt het kenteken in het gestippelde vakje of vul het in.</div>
+  <div id="kentekenResultaat" class="plate-box hidden"></div>
 </section>
 
 <section class="panel">
-<h2>🚗 Welke auto's wil je volgen?</h2>
-<div class="favorite-box">
-<h3>⭐ Mijn 6 favoriete auto's</h3>
-<div id="favoriteCategories"></div>
-</div>
-<div class="search-wrap">
-<input type="search" id="categorySearch" placeholder="🔎 Zoek een merk of model..." autocomplete="off">
-</div>
-<details class="brand-accordion" id="brandsAccordion">
-<summary>🚗 Auto merken</summary>
-<div class="brand-accordion-content"><div id="watchCategories"></div></div>
-</details>
+  <h2>4. Herkenningsinstellingen</h2>
+  <label for="drempel">Minimale overeenkomst voor automatisch opslaan</label>
+  <div><strong id="drempelLabel">30%</strong></div>
+  <input type="range" id="drempel" min="10" max="70" value="30" step="1">
+  <p class="muted">
+    Dit is een instelbare overeenkomstgrens, geen bewezen kans op een juiste herkenning.
+  </p>
+  <div class="actions">
+    <button id="meldingen" class="secondary">Meldingen inschakelen</button>
+  </div>
 </section>
 
 <section class="panel">
-<h2>⚙️ Instellingen &amp; Meldingen</h2>
-<div class="setting-row">
-<label for="threshold">Minimale overeenkomst</label>
-<strong id="thresholdValue">65%</strong>
-</div>
-<input type="range" id="threshold" min="0" max="100" value="65">
-<div class="setting-row">
-<label for="soundAlerts">Geluidssignaal bij detectie</label>
-<input type="checkbox" id="soundAlerts" checked>
-</div>
-<div class="setting-row">
-<label for="notifications">Meldingen actief</label>
-<input type="checkbox" id="notifications" checked>
-</div>
-<button class="primary full" id="notificationBtn">Meldingen: AAN (tik voor UIT)</button>
-<button class="secondary full" id="testAlertBtn">Testmelding versturen</button>
+  <h2>5. Vaste referentiefoto's</h2>
+  <div class="reference-grid">
+    <div class="ref-card">
+      <img src="IMG_0953.jpeg" alt="Audi A3 referentie 1">
+      <p>Audi A3 – foto 1</p>
+    </div>
+    <div class="ref-card">
+      <img src="IMG_0955.jpeg" alt="Renault Zoe referentie 1">
+      <p>Renault Zoe – foto 1</p>
+    </div>
+    <div class="ref-card">
+      <img src="IMG_0956.jpeg" alt="Renault Zoe referentie 2">
+      <p>Renault Zoe – foto 2</p>
+    </div>
+    <div class="ref-card">
+      <img src="IMG_0957.jpeg" alt="Audi A3 referentie 2">
+      <p>Audi A3 – foto 2</p>
+    </div>
+  </div>
 </section>
 
 <section class="panel">
-<h2>🧠 Referentiedatabase</h2>
-<div id="referenceCounts"></div>
-<select id="newModel" style="margin-top:10px"></select>
-<input type="file" id="referenceFile" accept="image/*" multiple style="margin-top:10px;width:100%">
-<button class="blue full" id="addReferenceBtn">Foto's toevoegen</button>
-<div class="status" id="refUploadStatus"></div>
+  <h2>6. Fotoalbum &amp; Wachtrij</h2>
+  <div class="tabs">
+    <button class="active" data-filter="Alle">Alle</button>
+    <button data-filter="Audi A3">Audi</button>
+    <button data-filter="Renault Zoe scanauto">Renault</button>
+  </div>
+  <div class="actions" style="margin-bottom:12px">
+    <button id="verwijderAlles" class="stop small">Verwijder heel album</button>
+  </div>
+  <div id="album" class="album-grid"></div>
+  <p id="albumLeeg" class="muted">Er zijn nog geen foto's opgeslagen.</p>
+
+  <h3 style="margin-top:18px;font-size:16px">Wachtrij voor referentietraining (RDW)</h3>
+  <div id="wachtrij" class="album-grid"></div>
+  <p id="wachtrijLeeg" class="muted">Geen RDW-voorbeelden in de wachtrij.</p>
 </section>
 
-<section class="panel">
-<h2>🛡️ Controle hoofdgebruiker <span class="badge" id="queueCount">0 te beoordelen</span></h2>
-<div id="reviewQueue"></div>
-<div class="empty" id="queueEmpty">Geen voorbeelden die wachten op controle.</div>
-</section>
-
-<section class="panel">
-<h2>💾 Back-up &amp; 🖼️ Album <span id="albumCount" style="color:#55d6be">(0)</span></h2>
-<button class="blue full" id="backupBtn">Back-up downloaden</button>
-<input id="restoreFile" type="file" accept=".json,application/json" style="margin-top:10px;width:100%">
-<button class="secondary full" id="restoreBtn">Back-up terugzetten</button>
-<div class="status" id="backupStatus"></div>
-<div class="grid" id="album" style="margin-top:12px"></div>
-<div class="empty" id="albumEmpty">Nog geen foto's opgeslagen.</div>
-<button class="danger full" id="deleteAlbumBtn">Hele album verwijderen</button>
-</section>
-<footer>AutoSpotter · Lokale herkenning · KentisPot RDW</footer>
+<footer>
+  AutoSpotter – foto's worden lokaal in deze browser bewaard.
+</footer>
 </main>
-<canvas id="canvas" hidden></canvas>
-<canvas id="ocrCanvas" hidden></canvas>
 
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
-<script>
-"use strict";
+<script type="module">
+import { pipeline, env } from
+  "https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2";
 
-const CATALOG={
-"Audi":["A1","A3","A4","A5","A6","A7","A8","Q2","Q3","Q4 e-tron","Q5","Q7","Q8","e-tron","TT","R8"],
-"BMW":["1 Serie","2 Serie","3 Serie","4 Serie","5 Serie","6 Serie","7 Serie","8 Serie","X1","X2","X3","X4","X5","X6","X7","i3","i4","i5","i7","iX","iX1","iX3","Z4"],
-"Mercedes-Benz":["A-Klasse","B-Klasse","C-Klasse","CLA","CLS","E-Klasse","EQS","EQE","EQA","EQB","S-Klasse","GLA","GLB","GLC","GLE","GLS","G-Klasse","SL","AMG GT"],
-"Volkswagen":["Up!","Polo","Golf","Jetta","Passat","Arteon","T-Cross","T-Roc","Tiguan","Touareg","Touran","ID.3","ID.4","ID.5","ID.7","Caddy","Transporter"],
-"Tesla":["Model 3","Model S","Model X","Model Y","Cybertruck"],
-"Scania":["Scane auto"],
-"Anders":["Onbekend / ander model"]
-};
-const INITIAL_REFERENCES=[
- {file:"IMG_0953.jpeg",name:"Audi A3"},
- {file:"IMG_0955.jpeg",name:"Scane auto"},
- {file:"IMG_0956.jpeg",name:"Scane auto"},
- {file:"IMG_0957.jpeg",name:"Audi A3"}
+env.allowLocalModels = false;
+
+const $ = id => document.getElementById(id);
+
+const camera = $("camera");
+const canvas = $("canvas");
+const context = canvas.getContext("2d", { willReadFrequently:true });
+const ocrCanvas = $("ocrCanvas");
+const ocrCtx = ocrCanvas.getContext("2d", { willReadFrequently:true });
+
+const referenties = [
+  { bestand:"IMG_0953.jpeg", naam:"Audi A3" },
+  { bestand:"IMG_0955.jpeg", naam:"Renault Zoe scanauto" },
+  { bestand:"IMG_0956.jpeg", naam:"Renault Zoe scanauto" },
+  { bestand:"IMG_0957.jpeg", naam:"Audi A3" }
 ];
-const DEFAULT_FAVORITES=["Audi A3","BMW 3 Serie","Volkswagen Golf","Mercedes-Benz C-Klasse","Tesla Model 3","Scane auto"];
-const $=id=>document.getElementById(id);
-const video=$("video"),canvas=$("canvas"),ocrCanvas=$("ocrCanvas");
-const ctx=canvas.getContext("2d",{willReadFrequently:true});
-const ocrCtx=ocrCanvas.getContext("2d",{willReadFrequently:true});
 
-let db=null,stream=null,videoTrack=null,zoomCaps=null,currentZoom=1;
-let model=null,modelReady=false,references=[],liveInterval=null,clockInterval=null;
-let scanning=false,busy=false,deadline=0,lastScan=0,threshold=65;
-let currentPhoto=null,currentMatch=null,pendingPhoto=null,pendingMatch=null;
-let reviewPaused=false,lastPromptSig="",lastPromptTime=0;
-let selectedCategories=new Set(["Audi A3","Scane auto"]);
-let favoriteCategories=[...DEFAULT_FAVORITES];
-let alertsEnabled=true,soundEnabled=true,recentScans=[],tesseractWorker=null,alertTimer=null;
-const MIN_MARGIN=8,NOTIF_KEY="autospotter_alerts_enabled",SOUND_KEY="autospotter_sound_enabled",RDW_CACHE_KEY="autospotter_rdw_cache_v1";
+let ai = null;
+let referentieKenmerken = [];
+let aiKlaar = false;
+let aiLaden = null;
+let stream = null;
+let videoTrack = null;
+let zoomCaps = null;
+let currentZoom = 1;
+let bewaking = false;
+let sessie = 0;
+let timer = null;
+let scanBezig = false;
+let laatsteFoto = null;
+let laatsteHerkenning = null;
+let laatsteRdwVoertuig = null;
+let huidigFilter = "Alle";
+let autoOpgeslagenInDezeEpisode = false;
+let framesZonderHerkenning = 0;
+let databasePromise = null;
+let tesseractWorker = null;
 
-function status(msg){$("status").textContent=msg;}
-function uid(){return Date.now()+"_"+Math.random().toString(36).slice(2,9);}
+const MINIMALE_MARGE = 0.015;
+const WACHTTIJD_TUSSEN_SCANS = 1800;
 
-window.addEventListener("error",e=>{if($("status"))status("Fout: "+(e.message||"onbekend"));});
-window.addEventListener("unhandledrejection",e=>{if($("status"))status("Async fout: "+(e.reason?.message||e.reason||"onbekend"));});
+function status(tekst) { $("status").textContent = tekst; }
 
-function playBeep(){
- if(!soundEnabled)return;
- try{
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC)return;
-  const ac=new AC(),osc=ac.createOscillator(),gain=ac.createGain();
-  osc.type="triangle";osc.frequency.value=880;gain.gain.value=.08;
-  osc.connect(gain);gain.connect(ac.destination);osc.start();
-  setTimeout(()=>{osc.stop();ac.close().catch(()=>{});},160);
- }catch(_e){}
-}
-
-function showInAppAlert(title,sub){
- const banner=$("alertBanner");
- $("alertTitle").textContent=title;
- $("alertSub").textContent=sub||"";
- banner.classList.add("show");
- clearTimeout(alertTimer);
- alertTimer=setTimeout(()=>banner.classList.remove("show"),5500);
-}
-
-function notifyDetection(match){
- if(!alertsEnabled)return;
- const title="AutoSpotter: "+match.name;
- const sub=match.score+"% overeenkomst (geselecteerd)";
- showInAppAlert(title,sub);
- playBeep();
- if("Notification"in window&&Notification.permission==="granted"){
-  try{new Notification(title,{body:sub});}catch(_e){}
- }
-}
-
-function syncAlertUI(){
- $("notifications").checked=alertsEnabled;
- $("soundAlerts").checked=soundEnabled;
- $("notificationBtn").textContent=alertsEnabled?"Meldingen: AAN (tik voor UIT)":"Meldingen: UIT (tik voor AAN)";
- $("notificationBtn").className=alertsEnabled?"primary full":"secondary full";
-}
-
-function loadAlertPrefs(){
- try{
-  const a=localStorage.getItem(NOTIF_KEY);
-  const s=localStorage.getItem(SOUND_KEY);
-  if(a!==null)alertsEnabled=a==="1";
-  if(s!==null)soundEnabled=s!=="0";
- }catch(_e){}
- syncAlertUI();
-}
-
-async function toggleAlerts(){
- alertsEnabled=!alertsEnabled;
- try{localStorage.setItem(NOTIF_KEY,alertsEnabled?"1":"0");}catch(_e){}
- if(alertsEnabled&&"Notification"in window&&Notification.permission==="default"){
-  try{await Notification.requestPermission();}catch(_e){}
- }
- syncAlertUI();
- status(alertsEnabled?"Meldingen ingeschakeld.":"Meldingen uitgeschakeld.");
-}
-
-function openDB(){
- return new Promise((resolve,reject)=>{
-  const req=indexedDB.open("AutoSpotterDB",2);
-  req.onupgradeneeded=()=>{
-   const d=req.result;
-   for(const s of ["references","album","queue"])if(!d.objectStoreNames.contains(s))d.createObjectStore(s,{keyPath:"id"});
-  };
-  req.onsuccess=()=>{db=req.result;resolve(db);};
-  req.onerror=()=>reject(req.error);
- });
-}
-const storeAll=name=>new Promise((res,rej)=>{const tx=db.transaction(name,"readonly");const r=tx.objectStore(name).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error);});
-const putItem=(name,item)=>new Promise((res,rej)=>{const tx=db.transaction(name,"readwrite");tx.objectStore(name).put(item);tx.oncomplete=()=>res(true);tx.onerror=()=>rej(tx.error);});
-const deleteItem=(name,id)=>new Promise((res,rej)=>{const tx=db.transaction(name,"readwrite");tx.objectStore(name).delete(id);tx.oncomplete=()=>res(true);tx.onerror=()=>rej(tx.error);});
-const clearStore=name=>new Promise((res,rej)=>{const tx=db.transaction(name,"readwrite");tx.objectStore(name).clear();tx.oncomplete=()=>res(true);tx.onerror=()=>rej(tx.error);});
-
-const loadImage=src=>new Promise((res,rej)=>{const img=new Image();img.onload=()=>res(img);img.onerror=()=>rej(new Error("Afbeelding niet geladen"));img.src=src;});
-const fileToData=file=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(file);});
-
-async function normalizeImageFile(file,maxSide=1024,quality=.85){
- const raw=await fileToData(file);
- const img=await loadImage(raw);
- const scale=Math.min(1,maxSide/Math.max(img.width||1,img.height||1));
- const tmp=document.createElement("canvas");
- tmp.width=Math.max(1,Math.round(img.width*scale));
- tmp.height=Math.max(1,Math.round(img.height*scale));
- tmp.getContext("2d").drawImage(img,0,0,tmp.width,tmp.height);
- const out=tmp.toDataURL("image/jpeg",quality);
- tmp.width=0;tmp.height=0;
- return out;
-}
-
-async function extractFeatures(source){
- if(!modelReady)throw new Error("AI-model laadt nog.");
- const t=model.infer(source,true);
- try{
-  const vals=await t.data();
-  let norm=0;for(let i=0;i<vals.length;i++)norm+=vals[i]*vals[i];
-  norm=Math.sqrt(norm)||1;
-  return Array.from(vals,v=>v/norm);
- }finally{t.dispose();}
-}
-
-function cosineSimilarity(a,b){
- if(!a||!b||a.length!==b.length)return 0;
- let dot=0;for(let i=0;i<a.length;i++)dot+=a[i]*b[i];
- return Math.max(0,Math.min(1,dot));
-}
-
-function catalogNames(){
- const names=["Audi A3","Scane auto"];
- for(const [brand,models] of Object.entries(CATALOG)){
-  for(const m of models)if(m!=="Scane auto")names.push(brand+" "+m);
- }
- return [...new Set(names)].sort((a,b)=>a.localeCompare(b,"nl"));
-}
-function getCategories(){
- const s=new Set(catalogNames());
- references.forEach(r=>{if(r.name)s.add(r.name);});
- return [...s].sort((a,b)=>a.localeCompare(b,"nl"));
-}
-
-function savePrefs(){
- try{
-  localStorage.setItem("autospotter_favorites",JSON.stringify(favoriteCategories));
-  localStorage.setItem("autospotter_selected",JSON.stringify([...selectedCategories]));
- }catch(_e){}
-}
-function loadPrefs(){
- try{
-  const f=JSON.parse(localStorage.getItem("autospotter_favorites"));
-  if(Array.isArray(f))favoriteCategories=f.slice(0,6);
-  const s=JSON.parse(localStorage.getItem("autospotter_selected"));
-  if(Array.isArray(s))selectedCategories=new Set(s);
- }catch(_e){}
-}
-
-function renderCategoryControls(){
- const q=$("categorySearch").value.trim().toLocaleLowerCase("nl");
- const favBox=$("favoriteCategories"),catBox=$("watchCategories");
- favBox.innerHTML="";catBox.innerHTML="";
- favoriteCategories.forEach(name=>{
-  const row=document.createElement("div");row.className="favorite-row";
-  const cb=document.createElement("input");cb.type="checkbox";cb.checked=selectedCategories.has(name);
-  cb.onchange=()=>{cb.checked?selectedCategories.add(name):selectedCategories.delete(name);savePrefs();renderSelectedMatches(currentMatch?.selectedRanked||[]);};
-  const lbl=document.createElement("label");lbl.textContent=name;
-  row.append(cb,lbl);favBox.append(row);
- });
- for(const [brand,models] of Object.entries(CATALOG)){
-  const matches=models.map(m=>m==="Scane auto"?"Scane auto":brand+" "+m).filter(n=>!q||n.toLocaleLowerCase("nl").includes(q)||brand.toLocaleLowerCase("nl").includes(q));
-  if(!matches.length)continue;
-  const det=document.createElement("details");det.className="brand-group";det.open=q.length>0;
-  const sum=document.createElement("summary");sum.textContent=brand;det.append(sum);
-  const wrap=document.createElement("div");wrap.className="brand-models";
-  matches.forEach(name=>{
-   const row=document.createElement("div");row.className="category-choice";
-   const cb=document.createElement("input");cb.type="checkbox";cb.checked=selectedCategories.has(name);
-   cb.onchange=()=>{cb.checked?selectedCategories.add(name):selectedCategories.delete(name);savePrefs();renderSelectedMatches(currentMatch?.selectedRanked||[]);};
-   const lbl=document.createElement("label");lbl.textContent=name;
-   row.append(cb,lbl);wrap.append(row);
-  });
-  det.append(wrap);catBox.append(det);
- }
- const cats=getCategories();
- $("newModel").innerHTML=$("correctModel").innerHTML=cats.map(c=>'<option value="'+c+'">'+c+'</option>').join("");
-}
-
-function rankSelected(features){
- const map={};
- for(const ref of references){
-  if(!ref.name||!selectedCategories.has(ref.name))continue;
-  (map[ref.name]||(map[ref.name]=[])).push(cosineSimilarity(features,ref.features));
- }
- return Object.entries(map).map(([name,vals])=>{
-  vals.sort((a,b)=>b-a);
-  const top=vals.slice(0,3);
-  return {name,score:Math.round(top.reduce((a,b)=>a+b,0)/top.length*100),samples:vals.length};
- }).sort((a,b)=>b.score-a.score);
-}
-
-function renderSelectedMatches(ranked){
- const q=$("recognitionSearch").value.trim().toLocaleLowerCase("nl");
- const list=(ranked||[]).filter(r=>!q||r.name.toLocaleLowerCase("nl").includes(q));
- $("selectedMatchesList").innerHTML=list.length
-  ?list.slice(0,5).map((r,i)=>'<div class="match-row"><strong>'+(i+1)+'. '+r.name+' ('+r.samples+' ref.)</strong><span class="match-pill">'+r.score+'%</span></div>').join("")
-  :'<div class="empty">Geen geselecteerde matches.</div>';
-}
-
-function showMatch(match){
- currentMatch=match;
- $("score").textContent=match.score+"%";
- $("bar").style.width=match.score+"%";
- $("resultName").textContent=match.accepted?match.name:"Geen zekere match";
- $("resultDetail").textContent="Beste: "+match.bestName+" · marge: "+match.margin+" · drempel: "+threshold+"%";
- renderSelectedMatches(match.selectedRanked||[]);
- if(match.accepted){
-  recentScans=[{name:match.name,score:match.score,t:new Date().toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"})},...recentScans].slice(0,8);
-  $("recentScansList").innerHTML=recentScans.map(s=>'<span class="scan-chip">'+s.name+' · '+s.score+'% ('+s.t+')</span>').join("");
- }
-}
-
-function setZoomUI(enabled){
- $("zoomRange").disabled=!enabled;
- document.querySelectorAll(".zoom-btn").forEach(b=>b.disabled=!enabled);
-}
-async function setCameraZoom(val){
- const v=Math.max(1,Math.min(5,Number(val)||1));
- currentZoom=v;$("zoomRange").value=String(v);$("zoomValue").textContent=v.toFixed(1)+"x";
- if(videoTrack&&zoomCaps&&typeof videoTrack.applyConstraints==="function"){
-  try{await videoTrack.applyConstraints({advanced:[{zoom:v}]});video.style.transform="";return;}catch(_e){}
- }
- video.style.transformOrigin="center center";
- video.style.transform=v>1?"scale("+v+")":"";
-}
-
-async function startCamera(){
- if(!navigator.mediaDevices?.getUserMedia){status("Camera vereist HTTPS.");return;}
- stopCamera();
- try{
-  stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}});
-  videoTrack=stream.getVideoTracks()[0]||null;
-  zoomCaps=videoTrack?.getCapabilities?.().zoom||null;
-  video.srcObject=stream;video.style.display="block";
-  $("plateGuide").classList.add("active");$("placeholder").style.display="none";
-  await video.play();
-  setZoomUI(true);setCameraZoom(1);
-  $("startBtn").disabled=true;
-  for(const id of ["stopBtn","liveBtn","photoBtn","scanPlateBtn"])$(id).disabled=false;
-  status(modelReady?"Camera actief.":"Camera actief (AI-model laadt nog).");
- }catch(e){status("Camera fout: "+e.message);stopCamera();}
-}
-
-function stopLive(){
- scanning=false;clearInterval(liveInterval);clearInterval(clockInterval);
- liveInterval=clockInterval=null;$("timer").textContent="";$("liveBtn").disabled=!stream;
-}
-function stopCamera(){
- stopLive();
- if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
- videoTrack=null;zoomCaps=null;currentZoom=1;video.style.transform="";setZoomUI(false);
- video.pause();video.srcObject=null;video.style.display="none";
- $("plateGuide").classList.remove("active");$("placeholder").style.display="block";
- $("startBtn").disabled=false;
- for(const id of ["stopBtn","liveBtn","photoBtn","scanPlateBtn"])$(id).disabled=true;
- status("Camera staat uit.");
-}
-
-function captureFrame(){
- if(!stream||video.readyState<2)throw new Error("Camera niet klaar.");
- const scale=Math.min(1,960/(video.videoWidth||960));
- canvas.width=Math.max(1,Math.round(video.videoWidth*scale));
- canvas.height=Math.max(1,Math.round(video.videoHeight*scale));
- const z=(!zoomCaps&&currentZoom>1)?currentZoom:1;
- if(z>1){
-  const sw=video.videoWidth/z,sh=video.videoHeight/z;
-  ctx.drawImage(video,(video.videoWidth-sw)/2,(video.videoHeight-sh)/2,sw,sh,0,0,canvas.width,canvas.height);
- }else{
-  ctx.drawImage(video,0,0,canvas.width,canvas.height);
- }
- return canvas.toDataURL("image/jpeg",.84);
-}
-
-async function recognisePhoto(photo,ask){
- const img=await loadImage(photo);
- const features=await extractFeatures(img);
- const ranked=rankSelected(features);
- const best=ranked[0],second=ranked[1];
- const margin=best?(second?best.score-second.score:100):0;
- const accepted=Boolean(best&&best.score>=threshold&&margin>=MIN_MARGIN);
- const match={name:accepted?best.name:"Geen zekere match",bestName:best?.name||"Geen",score:best?.score||0,margin,accepted,selectedRanked:ranked,features};
- showMatch(match);
- if(accepted&&selectedCategories.has(match.name)){
-  notifyDetection(match);
-  if(ask&&!pendingPhoto){
-   pendingPhoto=photo;pendingMatch=match;$("feedback").hidden=false;$("correctBox").hidden=true;
-  }
- }
- return match;
-}
-
-async function takePhoto(){
- try{
-  const photo=captureFrame();currentPhoto=photo;
-  $("preview").src=photo;$("preview").style.display="block";$("saveBtn").disabled=false;
-  if(!modelReady){status("Foto gemaakt (AI-model laadt nog).");return;}
-  await recognisePhoto(photo,true);
- }catch(e){status("Foto mislukt: "+e.message);}
-}
-
-async function startLive(){
- if(!stream||scanning||!modelReady)return;
- scanning=true;reviewPaused=false;deadline=Date.now()+10*60*1000;$("liveBtn").disabled=true;
- liveInterval=setInterval(async()=>{
-  if(!scanning||busy||reviewPaused||!stream||video.readyState<2||Date.now()-lastScan<1400)return;
-  busy=true;lastScan=Date.now();
-  try{
-   const photo=captureFrame();
-   const match=await recognisePhoto(photo,false);
-   if(match.accepted&&selectedCategories.has(match.name)){
-    const sig=match.name+"_"+Math.floor(match.score/6);
-    if(sig!==lastPromptSig||Date.now()-lastPromptTime>9000){
-     lastPromptSig=sig;lastPromptTime=Date.now();
-     currentPhoto=photo;$("preview").src=photo;$("preview").style.display="block";$("saveBtn").disabled=false;
-     if(!pendingPhoto){pendingPhoto=photo;pendingMatch=match;$("feedback").hidden=false;reviewPaused=true;}
+function toonBanner(tekst) {
+  $("bannerTekst").textContent = tekst;
+  $("banner").classList.remove("hidden");
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) {
+      const ac = new AC(), osc = ac.createOscillator(), g = ac.createGain();
+      osc.frequency.value = 840; g.gain.value = 0.06;
+      osc.connect(g); g.connect(ac.destination); osc.start();
+      setTimeout(() => { osc.stop(); ac.close().catch(() => {}); }, 150);
     }
-   }
-  }catch(e){status("Scanfout: "+e.message);}
-  finally{busy=false;}
- },550);
- clockInterval=setInterval(()=>{
-  const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
-  $("timer").textContent="Live scan · "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
-  if(left<=0)stopLive();
- },400);
+  } catch (_) {}
 }
 
-/* KentisPot */
-const normPlate=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
-function fmtPlate(c){
- if(c.length!==6)return c;
- for(const p of [/^([A-Z]{2})([0-9]{2})([A-Z]{2})$/,/^([0-9]{2})([A-Z]{2})([0-9]{2})$/,/^([0-9]{2})([A-Z]{3})([0-9]{1})$/,/^([A-Z]{2})([0-9]{3})([A-Z]{1})$/,/^([0-9]{3})([A-Z]{2})([0-9]{1})$/]){
-  const m=c.match(p);if(m)return m[1]+"-"+m[2]+"-"+m[3];
- }
- return c;
+function gekozenVoertuigen() {
+  const lijst = [];
+  if ($("zoekAudi").checked) lijst.push("Audi A3");
+  if ($("zoekRenault").checked) lijst.push("Renault Zoe scanauto");
+  return lijst;
 }
-async function runOCRCanvas(){
- if(!window.Tesseract)throw new Error("OCR niet geladen.");
- if(!tesseractWorker){tesseractWorker=await Tesseract.createWorker("eng");await tesseractWorker.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-"});}
- const {data}=await tesseractWorker.recognize(ocrCanvas);
- const tok=(String(data?.text||"").toUpperCase().match(/[A-Z0-9-]{6,9}/g)||[]).map(normPlate).find(t=>t.length===6&&/[A-Z]/.test(t)&&/[0-9]/.test(t));
- if(!tok)throw new Error("Geen kenteken herkend.");
- $("plateInput").value=fmtPlate(tok);
- await lookupRDW(tok);
+
+function blobVanDataUrl(dataUrl) {
+  const delen = dataUrl.split(",");
+  const mime = delen[0].match(/:(.*?);/)[1];
+  const bytes = atob(delen[1]);
+  const array = new Uint8Array(bytes.length);
+  for (let i = 0; i < bytes.length; i++) array[i] = bytes.charCodeAt(i);
+  return new Blob([array], { type:mime });
 }
-async function scanPlateFromCamera(){
- $("scanPlateBtn").disabled=true;$("plateStatus").textContent="KentisPot leest kenteken...";
- try{
-  if(stream&&video.readyState>=2){
-   const crops=[{x:.12,y:.68,w:.76,h:.20},{x:.08,y:.52,w:.84,h:.38}];
-   for(const c of crops){
-    ocrCanvas.width=Math.max(480,Math.round(video.videoWidth*c.w));
-    ocrCanvas.height=Math.max(140,Math.round(video.videoHeight*c.h));
-    ocrCtx.save();ocrCtx.filter="grayscale(1) contrast(1.9) brightness(1.08)";
-    ocrCtx.drawImage(video,video.videoWidth*c.x,video.videoHeight*c.y,video.videoWidth*c.w,video.videoHeight*c.h,0,0,ocrCanvas.width,ocrCanvas.height);
-    ocrCtx.restore();
-    try{await runOCRCanvas();return;}catch(_e){}
-   }
+
+function openDatabase() {
+  if (databasePromise) return databasePromise;
+  databasePromise = new Promise((resolve, reject) => {
+    const request = indexedDB.open("AutoSpotterDatabase", 2);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains("fotos")) db.createObjectStore("fotos", { keyPath:"id", autoIncrement:true });
+      if (!db.objectStoreNames.contains("wachtrij")) db.createObjectStore("wachtrij", { keyPath:"id", autoIncrement:true });
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+  return databasePromise;
+}
+
+async function bewaarInDatabase(blob, naam, score) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("fotos", "readwrite");
+    tx.objectStore("fotos").add({ blob, naam, score, datum:new Date().toISOString() });
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function haalStoreOp(storeNaam) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const req = db.transaction(storeNaam, "readonly").objectStore(storeNaam).getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function verwijderUitStore(storeNaam, id) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const req = db.transaction(storeNaam, "readwrite").objectStore(storeNaam).delete(id);
+    req.onsuccess = resolve;
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function wisDatabase() {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const req = db.transaction("fotos", "readwrite").objectStore("fotos").clear();
+    req.onsuccess = resolve;
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function datumTekst(iso) { return new Date(iso).toLocaleString("nl-NL"); }
+
+async function toonAlbum() {
+  try {
+    const fotos = await haalStoreOp("fotos");
+    const album = $("album");
+    album.innerHTML = "";
+    const zichtbaar = fotos
+      .filter(f => huidigFilter === "Alle" || f.naam === huidigFilter)
+      .sort((a, b) => new Date(b.datum) - new Date(a.datum));
+    $("albumLeeg").classList.toggle("hidden", zichtbaar.length !== 0);
+
+    for (const item of zichtbaar) {
+      const kaart = document.createElement("div");
+      kaart.className = "album-card";
+      const img = document.createElement("img");
+      const url = URL.createObjectURL(item.blob);
+      img.src = url;
+      img.onload = () => URL.revokeObjectURL(url);
+      const naam = document.createElement("p"); naam.textContent = item.naam;
+      const info = document.createElement("p"); info.className = "muted";
+      info.textContent = datumTekst(item.datum) + " · " + Math.round(item.score * 100) + "%";
+      const knop = document.createElement("button"); knop.className = "secondary small"; knop.textContent = "Verwijder";
+      knop.onclick = async () => { await verwijderUitStore("fotos", item.id); await toonAlbum(); };
+      kaart.append(img, naam, info, knop);
+      album.appendChild(kaart);
+    }
+  } catch (fout) {
+    status("Album kon niet laden: " + fout.message);
   }
-  if(currentPhoto){
-   const img=await loadImage(currentPhoto);
-   ocrCanvas.width=img.width;ocrCanvas.height=img.height;
-   ocrCtx.save();ocrCtx.filter="grayscale(1) contrast(1.9)";ocrCtx.drawImage(img,0,0);ocrCtx.restore();
-   await runOCRCanvas();return;
+}
+
+async function toonWachtrij() {
+  const items = await haalStoreOp("wachtrij");
+  const box = $("wachtrij");
+  box.innerHTML = "";
+  $("wachtrijLeeg").classList.toggle("hidden", items.length !== 0);
+
+  for (const item of items) {
+    const kaart = document.createElement("div");
+    kaart.className = "album-card";
+    if (item.blob) {
+      const img = document.createElement("img");
+      const url = URL.createObjectURL(item.blob);
+      img.src = url;
+      img.onload = () => URL.revokeObjectURL(url);
+      kaart.appendChild(img);
+    }
+    const naam = document.createElement("p"); naam.textContent = item.naam + " (" + (item.kenteken || "") + ")";
+    const goed = document.createElement("button"); goed.className = "small"; goed.textContent = "Goedkeuren naar album";
+    goed.onclick = async () => {
+      await bewaarInDatabase(item.blob, item.naam, 1);
+      await verwijderUitStore("wachtrij", item.id);
+      await toonAlbum(); await toonWachtrij();
+    };
+    const weg = document.createElement("button"); weg.className = "stop small"; weg.textContent = "Verwijder";
+    weg.style.marginLeft = "6px";
+    weg.onclick = async () => { await verwijderUitStore("wachtrij", item.id); await toonWachtrij(); };
+    kaart.append(naam, goed, weg);
+    box.appendChild(kaart);
   }
-  $("plateStatus").textContent="Geen kenteken gevonden; vul handmatig in.";
- }catch(e){$("plateStatus").textContent=e.message;}
- finally{$("scanPlateBtn").disabled=!stream;}
 }
-async function scanPlateFromFile(file){
- const data=await normalizeImageFile(file,1200,.9);
- const img=await loadImage(data);
- ocrCanvas.width=img.width;ocrCanvas.height=img.height;
- ocrCtx.save();ocrCtx.filter="grayscale(1) contrast(1.9)";ocrCtx.drawImage(img,0,0);ocrCtx.restore();
- try{await runOCRCanvas();}catch(e){$("plateStatus").textContent=e.message;}
+
+function normaliseer(vector) {
+  let som = 0;
+  for (const waarde of vector) som += waarde * waarde;
+  const lengte = Math.sqrt(som) || 1;
+  return vector.map(waarde => waarde / lengte);
 }
-async function lookupRDW(raw){
- const plate=normPlate(raw||$("plateInput").value);
- if(plate.length<4){$("plateStatus").textContent="Ongeldig kenteken.";return;}
- $("plateInput").value=fmtPlate(plate);
- try{
-  const cache=JSON.parse(localStorage.getItem(RDW_CACHE_KEY)||"{}");
-  let v=cache[plate]&&Date.now()-cache[plate].ts<864e5?cache[plate].data:null;
-  if(!v){
-   const r=await fetch("https://opendata.rdw.nl/resource/m9d7-ebf2.json?kenteken="+encodeURIComponent(plate));
-   const rows=await r.json();
-   if(!rows.length){$("plateResult").hidden=true;$("plateStatus").textContent="Niet gevonden bij RDW.";return;}
-   v={...rows[0]};
-   if(!v.brandstof_omschrijving){
-    const fr=await fetch("https://opendata.rdw.nl/resource/8k7u-e4dc.json?kenteken="+encodeURIComponent(plate)).catch(()=>null);
-    const frows=fr?.ok?await fr.json():[];
-    if(frows[0]?.brandstof_omschrijving)v.brandstof_omschrijving=frows[0].brandstof_omschrijving;
-   }
-   cache[plate]={ts:Date.now(),data:v};
-   localStorage.setItem(RDW_CACHE_KEY,JSON.stringify(cache));
+
+async function haalKenmerkenOp(bron) {
+  const resultaat = await ai(bron);
+  return normaliseer(Array.from(resultaat.data));
+}
+
+function overeenkomst(a, b) {
+  let som = 0;
+  for (let i = 0; i < a.length; i++) som += a[i] * b[i];
+  return som;
+}
+
+async function laadAI() {
+  if (aiKlaar) return;
+  if (aiLaden) return aiLaden;
+  aiLaden = (async () => {
+    status("AI-model wordt eenmalig geladen...");
+    ai = await pipeline("image-feature-extraction", "Xenova/clip-vit-base-patch32");
+    status("Referentiefoto's worden geanalyseerd...");
+    const resultaten = [];
+    for (const foto of referenties) {
+      const img = new Image();
+      img.src = foto.bestand;
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = () => reject(new Error("Referentiefoto ontbreekt: " + foto.bestand));
+      });
+      resultaten.push({ naam:foto.naam, kenmerken:await haalKenmerkenOp(img) });
+    }
+    referentieKenmerken = resultaten;
+    aiKlaar = true;
+    status("Herkenning is klaar.");
+  })();
+  try { await aiLaden; } catch (e) { aiLaden = null; throw e; }
+}
+
+function setZoomUI(enabled) {
+  $("zoomRange").disabled = !enabled;
+  document.querySelectorAll(".zoom-btn").forEach(b => { b.disabled = !enabled; });
+}
+
+async function setCameraZoom(val) {
+  const v = Math.max(1, Math.min(4, Number(val) || 1));
+  currentZoom = v;
+  $("zoomRange").value = String(v);
+  $("zoomLabel").textContent = v.toFixed(1) + "x";
+  if (videoTrack && zoomCaps && typeof videoTrack.applyConstraints === "function") {
+    try {
+      await videoTrack.applyConstraints({ advanced:[{ zoom:v }] });
+      camera.style.transform = "";
+      return;
+    } catch (_) {}
   }
-  $("plateResult").hidden=false;
-  $("plateResult").innerHTML='<div class="plate-badge">'+fmtPlate(plate)+'</div><div class="plate-grid">'
-   +'<div class="plate-kv"><span>Merk</span><strong>'+(v.merk||"Onbekend")+'</strong></div>'
-   +'<div class="plate-kv"><span>Model</span><strong>'+(v.handelsbenaming||"Onbekend")+'</strong></div>'
-   +'<div class="plate-kv"><span>Kleur</span><strong>'+(v.eerste_kleur||"Onbekend")+'</strong></div>'
-   +'<div class="plate-kv"><span>Brandstof</span><strong>'+(v.brandstof_omschrijving||"Onbekend")+'</strong></div>'
-   +'<div class="plate-kv"><span>Toelating</span><strong>'+(v.datum_eerste_toelating||"Onbekend")+'</strong></div>'
-   +'<div class="plate-kv"><span>APK</span><strong>'+(v.vervaldatum_apk||"Onbekend")+'</strong></div></div>';
-  $("plateStatus").textContent="RDW-gegevens geladen.";
- }catch(e){$("plateStatus").textContent="RDW-fout: "+e.message;}
+  camera.style.transformOrigin = "center center";
+  camera.style.transform = v > 1 ? "scale(" + v + ")" : "";
 }
 
-async function renderAlbum(){
- const items=await storeAll("album");
- $("albumCount").textContent="("+items.length+")";
- $("albumEmpty").style.display=items.length?"none":"block";
- $("album").innerHTML=items.map(it=>'<div class="item"><img src="'+it.data+'" alt=""><div class="item-info"><strong>'+it.name+'</strong><small>'+it.score+'% · '+it.date+'</small></div><button class="danger" onclick="delAlbum(\''+it.id+'\')">Verwijderen</button></div>').join("");
-}
-window.delAlbum=async id=>{await deleteItem("album",id);await renderAlbum();};
-
-async function renderQueue(){
- const pending=(await storeAll("queue")).filter(x=>x.state==="pending");
- $("queueCount").textContent=pending.length+" te beoordelen";
- $("queueEmpty").style.display=pending.length?"none":"block";
- $("reviewQueue").innerHTML=pending.map(it=>'<div class="item" style="margin-bottom:10px"><img src="'+it.data+'" alt=""><div class="item-info"><strong>'+it.name+'</strong><small>'+it.score+'% · '+it.date+'</small></div><button class="primary" onclick="approveQ(\''+it.id+'\')">Goedkeuren</button><button class="danger" onclick="rejectQ(\''+it.id+'\')">Afwijzen</button></div>').join("");
-}
-window.approveQ=async id=>{
- const it=(await storeAll("queue")).find(x=>x.id===id);if(!it)return;
- const ref={id:"learned_"+it.id,name:it.name,features:it.features,source:"learned"};
- await putItem("references",ref);references.push(ref);
- it.state="approved";await putItem("queue",it);await renderQueue();await renderRefs();
-};
-window.rejectQ=async id=>{
- const it=(await storeAll("queue")).find(x=>x.id===id);if(!it)return;
- it.state="rejected";await putItem("queue",it);await renderQueue();
-};
-
-async function renderRefs(){
- const counts={};references.forEach(r=>{counts[r.name]=(counts[r.name]||0)+1;});
- $("referenceCounts").innerHTML=Object.entries(counts).map(([k,v])=>'<div class="ref-summary"><strong>'+k+'</strong><span>'+v+' voorbeelden</span></div>').join("")||'<div class="empty">Nog geen voorbeelden.</div>';
+async function startCamera() {
+  if (stream) return true;
+  try {
+    status("Camera wordt gestart...");
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio:false,
+      video:{ facingMode:{ ideal:"environment" }, width:{ ideal:1280 }, height:{ ideal:720 } }
+    });
+    videoTrack = stream.getVideoTracks()[0] || null;
+    zoomCaps = videoTrack?.getCapabilities?.().zoom || null;
+    camera.srcObject = stream;
+    $("camWrap").classList.remove("hidden");
+    await camera.play();
+    setZoomUI(true);
+    await setCameraZoom(1);
+    $("maakFoto").disabled = false;
+    $("play").disabled = false;
+    $("scanKenteken").disabled = false;
+    status("Camera is actief.");
+    return true;
+  } catch (fout) {
+    stream = null;
+    status("Camera kon niet starten: " + fout.message);
+    return false;
+  }
 }
 
-$("alertCloseBtn").onclick=()=>$("alertBanner").classList.remove("show");
-$("startBtn").onclick=startCamera;$("stopBtn").onclick=stopCamera;$("liveBtn").onclick=startLive;$("photoBtn").onclick=takePhoto;
-$("zoomRange").oninput=e=>setCameraZoom(e.target.value);
-document.querySelectorAll(".zoom-btn").forEach(b=>b.onclick=()=>setCameraZoom(b.dataset.zoom));
-$("notificationBtn").onclick=toggleAlerts;$("notifications").onchange=toggleAlerts;
-$("soundAlerts").onchange=e=>{soundEnabled=e.target.checked;try{localStorage.setItem(SOUND_KEY,soundEnabled?"1":"0");}catch(_e){}};
-$("testAlertBtn").onclick=()=>notifyDetection({name:"Testvoertuig (Audi A3)",score:98});
-$("threshold").oninput=e=>{threshold=Number(e.target.value);$("thresholdValue").textContent=threshold+"%";};
-$("categorySearch").oninput=()=>{if($("categorySearch").value.trim())$("brandsAccordion").open=true;renderCategoryControls();};
-$("recognitionSearch").oninput=()=>renderSelectedMatches(currentMatch?.selectedRanked||[]);
-$("scanPlateBtn").onclick=scanPlateFromCamera;$("uploadPlateBtn").onclick=()=>$("plateFile").click();
-$("plateFile").onchange=e=>{if(e.target.files?.[0])scanPlateFromFile(e.target.files[0]);};
-$("lookupPlateBtn").onclick=()=>lookupRDW($("plateInput").value);
-$("plateInput").addEventListener("keydown",e=>{if(e.key==="Enter")lookupRDW($("plateInput").value);});
-$("saveBtn").onclick=async()=>{if(!currentPhoto)return;await putItem("album",{id:uid(),data:currentPhoto,name:currentMatch?.name||"Onbekend",score:currentMatch?.score||0,date:new Date().toLocaleString("nl-NL")});await renderAlbum();status("Bewaard in album.");};
-$("deleteAlbumBtn").onclick=async()=>{if(!confirm("Album legen?"))return;await clearStore("album");await renderAlbum();};
-$("yesBtn").onclick=async()=>{if(!pendingPhoto||!pendingMatch)return;await putItem("queue",{id:uid(),data:pendingPhoto,name:pendingMatch.name,features:pendingMatch.features,answer:"yes",score:pendingMatch.score,date:new Date().toLocaleString("nl-NL"),state:"pending"});await putItem("album",{id:uid(),data:pendingPhoto,name:pendingMatch.name,score:pendingMatch.score,date:new Date().toLocaleString("nl-NL")});pendingPhoto=pendingMatch=null;reviewPaused=false;$("feedback").hidden=true;await renderQueue();await renderAlbum();};
-$("noBtn").onclick=()=>{$("correctBox").hidden=false;};
-$("correctBtn").onclick=async()=>{if(!pendingPhoto||!pendingMatch)return;const name=$("newCategoryName").value.trim()||$("correctModel").value;await putItem("queue",{id:uid(),data:pendingPhoto,name,features:pendingMatch.features,answer:"corrected",score:pendingMatch.score,date:new Date().toLocaleString("nl-NL"),state:"pending"});pendingPhoto=pendingMatch=null;reviewPaused=false;$("feedback").hidden=true;$("newCategoryName").value="";await renderQueue();};
-$("dismissBtn").onclick=()=>{pendingPhoto=pendingMatch=null;reviewPaused=false;$("feedback").hidden=true;};
-$("addReferenceBtn").onclick=async()=>{
- const files=[...($("referenceFile").files||[])].filter(f=>f.type.startsWith("image/"));if(!files.length)return;
- const name=$("newModel").value;
- for(let i=0;i<files.length;i++){
-  $("refUploadStatus").textContent="Verwerken "+(i+1)+"/"+files.length+"...";
-  const data=await normalizeImageFile(files[i],1024,.85);
-  const img=await loadImage(data);const features=await extractFeatures(img);
-  const ref={id:uid(),name,features,source:"manual"};await putItem("references",ref);references.push(ref);
- }
- $("referenceFile").value="";$("refUploadStatus").textContent=files.length+" toegevoegd.";await renderRefs();
-};
-$("backupBtn").onclick=async()=>{
- const blob=new Blob([JSON.stringify({app:"AutoSpotter",formatVersion:1,references:await storeAll("references"),album:await storeAll("album"),queue:await storeAll("queue")})],{type:"application/json"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="autospotter-backup.json";a.click();
-};
-$("restoreBtn").onclick=async()=>{
- const f=$("restoreFile").files[0];if(!f)return;
- const p=JSON.parse(await f.text());if(p.app!=="AutoSpotter")return;
- for(const s of ["references","album","queue"])for(const r of (p[s]||[]))if(r?.id)await putItem(s,r);
- references=(await storeAll("references")).filter(x=>x.features);
- await renderRefs();await renderAlbum();await renderQueue();$("backupStatus").textContent="Teruggezet.";
-};
+function stopCamera() {
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  videoTrack = null; zoomCaps = null; currentZoom = 1;
+  camera.style.transform = "";
+  setZoomUI(false);
+  $("zoomRange").value = "1";
+  $("zoomLabel").textContent = "1.0x";
+  camera.pause(); camera.srcObject = null;
+  $("camWrap").classList.add("hidden");
+  $("maakFoto").disabled = true;
+  $("play").disabled = true;
+  $("scanKenteken").disabled = true;
+}
 
-loadPrefs();loadAlertPrefs();renderCategoryControls();
-(async()=>{
- await openDB();await renderAlbum();await renderQueue();
- references=(await storeAll("references")).filter(x=>x.features);
- for(const it of INITIAL_REFERENCES){
-  const id="original_"+it.file;if(references.some(r=>r.id===id))continue;
-  try{await tf.ready();if(!model)model=await mobilenet.load({version:2,alpha:1.0});modelReady=true;const img=await loadImage(it.file);const ref={id,name:it.name,features:await extractFeatures(img),source:"original"};await putItem("references",ref);references.push(ref);}catch(_e){}
- }
- try{await tf.ready();if(!model)model=await mobilenet.load({version:2,alpha:1.0});modelReady=true;status("AutoSpotter is klaar.");}catch(_e){status("AI-model kon niet laden.");}
- await renderRefs();
-})();
-window.addEventListener("pagehide",stopCamera);
+function maakBeeld() {
+  if (!camera.videoWidth || !camera.videoHeight) throw new Error("Camera nog niet klaar.");
+  const schaal = Math.min(1, 640 / camera.videoWidth);
+  canvas.width = Math.round(camera.videoWidth * schaal);
+  canvas.height = Math.round(camera.videoHeight * schaal);
+  const z = (!zoomCaps && currentZoom > 1) ? currentZoom : 1;
+  if (z > 1) {
+    const sw = camera.videoWidth / z, sh = camera.videoHeight / z;
+    context.drawImage(camera, (camera.videoWidth - sw) / 2, (camera.videoHeight - sh) / 2, sw, sh, 0, 0, canvas.width, canvas.height);
+  } else {
+    context.drawImage(camera, 0, 0, canvas.width, canvas.height);
+  }
+  return canvas.toDataURL("image/jpeg", 0.85);
+}
+
+async function herkenAfbeelding(beeld) {
+  await laadAI();
+  const kenmerken = await haalKenmerkenOp(beeld);
+  return ["Audi A3", "Renault Zoe scanauto"].map(naam => {
+    const scores = referentieKenmerken.filter(r => r.naam === naam).map(r => overeenkomst(kenmerken, r.kenmerken));
+    return { naam, score:scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : -1 };
+  }).sort((a, b) => b.score - a.score);
+}
+
+function toonResultaat(resultaten) {
+  const selectie = gekozenVoertuigen();
+  const geschikt = resultaten.filter(r => selectie.includes(r.naam));
+  $("resultaat").classList.remove("hidden");
+  if (!geschikt.length) {
+    $("resultaatNaam").textContent = "Geen voertuig geselecteerd";
+    $("resultaatScore").textContent = "—";
+    $("scoreBalk").style.width = "0%";
+    return null;
+  }
+  const beste = geschikt[0], tweede = geschikt[1];
+  const percentage = Math.max(0, Math.min(100, Math.round(beste.score * 100)));
+  const marge = tweede ? beste.score - tweede.score : 1;
+  const grens = Number($("drempel").value) / 100;
+  const voldoende = beste.score >= grens && marge >= MINIMALE_MARGE;
+  $("resultaatNaam").textContent = beste.naam;
+  $("resultaatScore").textContent = percentage + "%";
+  $("scoreBalk").style.width = percentage + "%";
+  $("scoreBalk").style.background = voldoende ? "var(--green)" : (beste.score >= grens ? "var(--orange)" : "var(--red)");
+  $("resultaatUitleg").textContent = voldoende ? "Sterke overeenkomst." : "Onder grens of te weinig marge.";
+  return { naam:beste.naam, score:beste.score, voldoende };
+}
+
+async function automatischeOpslag(beeld, herkenning) {
+  if (!herkenning || !herkenning.voldoende || autoOpgeslagenInDezeEpisode) return;
+  await bewaarInDatabase(blobVanDataUrl(beeld), herkenning.naam, herkenning.score);
+  autoOpgeslagenInDezeEpisode = true;
+  toonBanner(herkenning.naam + " herkend en opgeslagen!");
+  await toonAlbum();
+  if ("Notification" in window && Notification.permission === "granted") {
+    try { new Notification("AutoSpotter", { body:herkenning.naam + " herkend en opgeslagen." }); } catch (_) {}
+  }
+}
+
+async function maakFoto() {
+  if (!stream) return;
+  $("maakFoto").disabled = true;
+  try {
+    const beeld = maakBeeld();
+    laatsteFoto = beeld;
+    $("fotoPreview").src = beeld;
+    $("fotoPreview").classList.remove("hidden");
+    $("bewaarFoto").classList.remove("hidden");
+    $("verwijderFoto").classList.remove("hidden");
+    const herkenning = toonResultaat(await herkenAfbeelding(beeld));
+    laatsteHerkenning = herkenning;
+    if (herkenning?.voldoende) toonBanner(herkenning.naam + " herkend (" + Math.round(herkenning.score * 100) + "%).");
+    status("Foto geanalyseerd.");
+  } catch (e) { status("Herkenning mislukt: " + e.message); }
+  finally { $("maakFoto").disabled = !stream; }
+}
+
+async function scanLoop(mijnSessie) {
+  if (!bewaking || mijnSessie !== sessie || !stream) return;
+  if (scanBezig) { timer = setTimeout(() => scanLoop(mijnSessie), 500); return; }
+  scanBezig = true;
+  try {
+    const beeld = maakBeeld();
+    const herkenning = toonResultaat(await herkenAfbeelding(beeld));
+    laatsteHerkenning = herkenning;
+    if (herkenning?.voldoende) {
+      framesZonderHerkenning = 0;
+      await automatischeOpslag(beeld, herkenning);
+    } else if (++framesZonderHerkenning >= 3) {
+      autoOpgeslagenInDezeEpisode = false;
+    }
+  } catch (e) { status("Scanfout: " + e.message); }
+  finally { scanBezig = false; }
+  if (bewaking && mijnSessie === sessie) timer = setTimeout(() => scanLoop(mijnSessie), WACHTTIJD_TUSSEN_SCANS);
+}
+
+async function startBewaking() {
+  if (bewaking) return;
+  if (!stream && !(await startCamera())) return;
+  await laadAI();
+  sessie++; const mijnSessie = sessie; bewaking = true;
+  autoOpgeslagenInDezeEpisode = false; framesZonderHerkenning = 0;
+  $("play").disabled = true; $("stop").disabled = false;
+  status("Livebewaking gestart (max. 10 minuten).");
+  timer = setTimeout(() => stopBewaking("Maximale scantijd van 10 minuten bereikt."), 600000);
+  scanLoop(mijnSessie);
+}
+
+function stopBewaking(bericht = "Bewaking gestopt.") {
+  bewaking = false; sessie++;
+  if (timer) { clearTimeout(timer); timer = null; }
+  stopCamera();
+  $("play").disabled = false;
+  status(bericht);
+}
+
+/* KentisPot OCR + RDW + training in wachtrij */
+const normPlate = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+async function runPlateOCR(imgOrVideo, crop) {
+  if (!window.Tesseract) throw new Error("OCR niet geladen.");
+  if (!tesseractWorker) {
+    tesseractWorker = await Tesseract.createWorker("eng");
+    await tesseractWorker.setParameters({ tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-" });
+  }
+  const w = imgOrVideo.videoWidth || imgOrVideo.width;
+  const h = imgOrVideo.videoHeight || imgOrVideo.height;
+  ocrCanvas.width = Math.max(480, Math.round(w * crop.w));
+  ocrCanvas.height = Math.max(140, Math.round(h * crop.h));
+  ocrCtx.save();
+  ocrCtx.filter = "grayscale(1) contrast(1.9) brightness(1.08)";
+  ocrCtx.drawImage(imgOrVideo, w * crop.x, h * crop.y, w * crop.w, h * crop.h, 0, 0, ocrCanvas.width, ocrCanvas.height);
+  ocrCtx.restore();
+  const { data } = await tesseractWorker.recognize(ocrCanvas);
+  const tok = (String(data?.text || "").toUpperCase().match(/[A-Z0-9-]{6,9}/g) || [])
+    .map(normPlate).find(t => t.length === 6 && /[A-Z]/.test(t) && /[0-9]/.test(t));
+  if (!tok) throw new Error("Geen kenteken herkend.");
+  $("kentekenInvoer").value = tok;
+  await zoekRdw(tok);
+}
+
+async function zoekRdw(raw) {
+  const plate = normPlate(raw || $("kentekenInvoer").value);
+  if (plate.length < 4) { $("kentekenStatus").textContent = "Vul een geldig kenteken in."; return; }
+  $("kentekenStatus").textContent = "RDW wordt geraadpleegd...";
+  const res = await fetch("https://opendata.rdw.nl/resource/m9d7-ebf2.json?kenteken=" + encodeURIComponent(plate));
+  const rows = await res.json();
+  if (!rows.length) { $("kentekenStatus").textContent = "Geen voertuig gevonden bij RDW."; return; }
+  const v = rows[0];
+  laatsteRdwVoertuig = { plate, merk:v.merk || "", model:v.handelsbenaming || "", kleur:v.eerste_kleur || "" };
+  $("kentekenResultaat").classList.remove("hidden");
+  $("kentekenResultaat").innerHTML =
+    '<div class="plate-badge">' + plate + '</div>' +
+    '<p style="margin:8px 0"><strong>' + (v.merk || "") + ' ' + (v.handelsbenaming || "") + '</strong> · ' + (v.eerste_kleur || "") + '</p>' +
+    '<button id="voegToeWachtrij" class="small">Gebruik als trainingsvoorbeeld (wachtrij)</button>';
+  $("voegToeWachtrij").onclick = async () => {
+    const bron = laatsteFoto || (stream ? maakBeeld() : null);
+    if (!bron) { $("kentekenStatus").textContent = "Maak eerst een foto van de auto."; return; }
+    const db = await openDatabase();
+    const label = (laatsteRdwVoertuig.merk + " " + laatsteRdwVoertuig.model).trim();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction("wachtrij", "readwrite");
+      tx.objectStore("wachtrij").add({ blob:blobVanDataUrl(bron), naam:label, kenteken:plate, datum:new Date().toISOString() });
+      tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
+    });
+    await toonWachtrij();
+    $("kentekenStatus").textContent = "Toegevoegd aan wachtrij als: " + label;
+  };
+  $("kentekenStatus").textContent = "RDW-gegevens opgehaald.";
+}
+
+$("bannerSluit").onclick = () => $("banner").classList.add("hidden");
+$("startCamera").onclick = async () => { if (await startCamera()) laadAI().catch(e => status("AI fout: " + e.message)); };
+$("maakFoto").onclick = maakFoto;
+$("play").onclick = startBewaking;
+$("stop").onclick = () => stopBewaking();
+$("zoomRange").oninput = e => setCameraZoom(e.target.value);
+document.querySelectorAll(".zoom-btn").forEach(b => { b.onclick = () => setCameraZoom(b.dataset.zoom); });
+$("bewaarFoto").onclick = async () => {
+  if (!laatsteFoto) return;
+  await bewaarInDatabase(blobVanDataUrl(laatsteFoto), laatsteHerkenning?.voldoende ? laatsteHerkenning.naam : "Handmatige foto", laatsteHerkenning?.score || 0);
+  await toonAlbum();
+  $("bewaarFoto").classList.add("hidden"); $("verwijderFoto").classList.add("hidden");
+};
+$("verwijderFoto").onclick = () => {
+  laatsteFoto = laatsteHerkenning = null;
+  $("fotoPreview").classList.add("hidden"); $("bewaarFoto").classList.add("hidden"); $("verwijderFoto").classList.add("hidden");
+};
+$("drempel").oninput = () => { $("drempelLabel").textContent = $("drempel").value + "%"; };
+document.querySelectorAll("[data-filter]").forEach(k => {
+  k.onclick = () => {
+    document.querySelectorAll("[data-filter]").forEach(x => x.classList.remove("active"));
+    k.classList.add("active"); huidigFilter = k.dataset.filter; toonAlbum();
+  };
+});
+$("verwijderAlles").onclick = async () => {
+  if (!confirm("Weet je zeker dat je alle foto's uit het album wilt verwijderen?")) return;
+  await wisDatabase(); await toonAlbum(); status("Album leeggemaakt.");
+};
+$("meldingen").onclick = async () => {
+  toonBanner("Meldingen getest!");
+  if (!("Notification" in window)) { status("Deze browser ondersteunt geen meldingen."); return; }
+  const toestemming = await Notification.requestPermission();
+  status(toestemming === "granted" ? "Meldingen zijn ingeschakeld." : "Browsermeldingen niet toegestaan op dit toestel; banner blijft werken.");
+};
+$("scanKenteken").onclick = async () => {
+  try {
+    $("kentekenStatus").textContent = "Kenteken wordt gelezen...";
+    await runPlateOCR(camera, { x:0.1, y:0.55, w:0.8, h:0.38 });
+  } catch (e) { $("kentekenStatus").textContent = e.message; }
+};
+$("kiesKentekenFoto").onclick = () => $("kentekenBestand").click();
+$("kentekenBestand").onchange = async e => {
+  const f = e.target.files?.[0]; if (!f) return;
+  const img = new Image();
+  img.src = URL.createObjectURL(f);
+  await new Promise(r => { img.onload = r; });
+  try { await runPlateOCR(img, { x:0, y:0, w:1, h:1 }); }
+  catch (err) { $("kentekenStatus").textContent = err.message; }
+};
+$("zoekRdw").onclick = () => zoekRdw($("kentekenInvoer").value);
+
+toonAlbum().catch(() => {});
+toonWachtrij().catch(() => {});
 </script>
 </body>
 </html>
