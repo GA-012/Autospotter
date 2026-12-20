@@ -628,17 +628,6 @@ function plateFrameForOCR(){
  plateCtx.putImageData(image,0,0);
  return plateCanvas;
 }
-
- if(!plateStream||plateVideo.readyState<2)throw new Error("De kentekencamera is nog niet klaar.");
- const w=plateVideo.videoWidth,h=plateVideo.videoHeight;
- const cropW=Math.round(w*.84),cropH=Math.round(h*.38),sx=Math.round((w-cropW)/2),sy=Math.round((h-cropH)/2);
- const outW=Math.max(1000,cropW*2),outH=Math.round(outW*cropH/cropW);
- plateCanvas.width=outW;plateCanvas.height=outH;
- plateCtx.drawImage(plateVideo,sx,sy,cropW,cropH,0,0,outW,outH);
- const image=plateCtx.getImageData(0,0,outW,outH),data=image.data;
- for(let i=0;i<data.length;i+=4){const gray=data[i]*.299+data[i+1]*.587+data[i+2]*.114;const value=Math.max(0,Math.min(255,(gray-112)*1.45+128));data[i]=data[i+1]=data[i+2]=value;}
- plateCtx.putImageData(image,0,0);return plateCanvas;
-}
 function extractPlateCandidate(text){
  const cleaned=String(text||"").toUpperCase().replace(/[|]/g,"I"),candidates=[];
  for(const raw of cleaned.split(/[\n\r]+/)){const value=raw.replace(/[^A-Z0-9]/g,"");if(value.length>=6&&value.length<=8)candidates.push(value);}
