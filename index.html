@@ -96,6 +96,19 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 .upload-progress>div{height:100%;width:0;background:var(--accent);transition:width .2s}
 .plate-frame{position:relative;aspect-ratio:16/9;background:#050a12;border-radius:13px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:10px 0}
 .plate-frame video{width:100%;height:100%;object-fit:cover}
+ 
+.plate-guide{
+ position:absolute;
+ left:11%;
+ top:41%;
+ width:78%;
+ height:18%;
+ border:2px solid rgba(255,255,255,.95);
+ border-radius:7px;
+ box-sizing:border-box;
+ pointer-events:none;
+ box-shadow:0 0 0 999px rgba(0,0,0,.12);
+}
 .plate-result{padding:12px;background:var(--panel2);border-radius:11px;margin-top:12px}
 .plate-result strong{color:var(--accent)}
 @media(max-width:380px){.actions{grid-template-columns:1fr}h1{font-size:25px}}
@@ -196,6 +209,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <input type="search" id="referenceModelSearch" placeholder="Bijvoorbeeld BMW, Golf, Model 3..." autocomplete="off" style="margin:8px 0">
 <label for="newModel">Gekozen merk en model</label>
 <select id="newModel"></select>
+<div class="plate-guide"></div>
 <label for="referenceFile" style="display:block;margin-top:12px">Referentiefoto's uploaden (meerdere tegelijk)</label>
 <input type="file" id="referenceFile" accept="image/*" multiple style="margin-top:8px;width:100%">
 <div class="upload-progress" id="referenceProgress" hidden><div id="referenceProgressFill"></div></div>
@@ -575,7 +589,46 @@ async function getOCRWorker(){
  await ocrWorker.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789- ",preserve_interword_spaces:"1",tessedit_pageseg_mode:Tesseract.PSM.SINGLE_LINE});
  return ocrWorker;
 }
+
 function plateFrameForOCR(){
+ if(!plateStream||plateVideo.readyState<2)
+  throw new Error("De kentekencamera is nog niet klaar.");
+
+ const w=plateVideo.videoWidth;
+ const h=plateVideo.videoHeight;
+
+ const sx=Math.round(w*.11);
+ const sy=Math.round(h*.41);
+ const cropW=Math.round(w*.78);
+ const cropH=Math.round(h*.18);
+
+ const outW=1600;
+ const outH=Math.round(outW*cropH/cropW);
+
+ plateCanvas.width=outW;
+ plateCanvas.height=outH;
+
+ plateCtx.drawImage(
+  plateVideo,
+  sx,sy,cropW,cropH,
+  0,0,outW,outH
+ );
+
+ const image=plateCtx.getImageData(0,0,outW,outH);
+ const data=image.data;
+
+ for(let i=0;i<data.length;i+=4){
+  const gray=data[i]*.299+
+             data[i+1]*.587+
+             data[i+2]*.114;
+  const value=Math.max(0,Math.min(255,(gray-112)*1.45+128));
+  data[i]=data[i+1]=data[i+2]=value;
+ }
+
+ plateCtx.putImageData(image,0,0);
+ return plateCanvas;
+}
+
  if(!plateStream||plateVideo.readyState<2)throw new Error("De kentekencamera is nog niet klaar.");
  const w=plateVideo.videoWidth,h=plateVideo.videoHeight;
  const cropW=Math.round(w*.84),cropH=Math.round(h*.38),sx=Math.round((w-cropW)/2),sy=Math.round((h-cropH)/2);
