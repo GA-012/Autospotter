@@ -30,7 +30,7 @@ header p{color:var(--muted);font-size:14px;margin:0}
 h2{font-size:17px;margin:0 0 14px}
 .camera{position:relative;aspect-ratio:4/3;background:#050a12;border-radius:13px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 video{width:100%;height:100%;object-fit:cover;display:none}
-.plate-guide{position:absolute;left:12%;right:12%;bottom:12%;height:20%;border:2px dashed rgba(85,214,190,.65);border-radius:8px;pointer-events:none;display:none;box-shadow:0 0 0 9999px rgba(5,10,18,.28)}
+.plate-guide{position:absolute;left:12%;right:12%;bottom:12%;height:20%;border:2px dashed rgba(85,214,190,.85);border-radius:8px;pointer-events:none;display:none}
 .plate-guide.active{display:block}
 .placeholder{text-align:center;color:var(--muted)}
 .placeholder span{display:block;font-size:38px;margin-bottom:8px}
@@ -103,8 +103,8 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 .brand-accordion{margin-top:14px;background:#182638;border:1px solid var(--border);border-radius:12px;overflow:hidden}
 .brand-accordion>summary{padding:15px;cursor:pointer;font-weight:800;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center}
 .brand-accordion>summary::-webkit-details-marker{display:none}
-.brand-accordion>summary::after{content:"＋";color:var(--accent);font-size:20px}
 .brand-accordion[open]>summary::after{content:"−"}
+.brand-accordion>summary::after{content:"＋";color:var(--accent);font-size:20px}
 .brand-accordion-content{padding:0 10px 10px}
 .brand-accordion>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .plate-card{background:#101929;border:1px solid var(--border);border-radius:13px;padding:13px;margin-top:12px}
@@ -146,6 +146,22 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 </section>
 
 <section class="panel">
+<h2>🪪 KentisPot · Kentekenherkenning &amp; RDW</h2>
+<p class="note">Richt het kenteken in het gestippelde vakje hierboven en tik op <strong>Kenteken uit camera lezen</strong>, kies een foto of vul handmatig een kenteken in.</p>
+<div class="actions">
+<button class="blue" id="scanPlateBtn" disabled>Kenteken uit camera lezen</button>
+<button class="secondary" id="uploadPlateBtn">Foto kiezen voor OCR</button>
+</div>
+<input type="file" id="plateFile" accept="image/*" hidden>
+<div class="inline-row">
+<input type="text" id="plateInput" placeholder="Bijv. AB-123-C of XX999X" autocomplete="off" autocapitalize="characters">
+<button class="primary" id="lookupPlateBtn">RDW opzoeken</button>
+</div>
+<div class="status" id="plateStatus">Klaar voor kentekenherkenning.</div>
+<div class="plate-card" id="plateResult" hidden></div>
+</section>
+
+<section class="panel">
 <h2>Herkenningsresultaat</h2>
 <div class="search-wrap" style="margin-top:0">
 <input type="search" id="recognitionSearch" placeholder="🔎 Zoek binnen geselecteerde merken/modellen..." autocomplete="off">
@@ -180,22 +196,6 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <button class="secondary full" id="dismissBtn">Niet beoordelen</button>
 <div class="status" id="feedbackStatus"></div>
 </div>
-</section>
-
-<section class="panel">
-<h2>🪪 KentisPot · Kentekenherkenning &amp; RDW</h2>
-<p class="note">Scan een Nederlands kenteken via camera-OCR, kies een foto of vul handmatig een kenteken in om voertuiggegevens op te halen via de RDW Open Data API.</p>
-<div class="actions">
-<button class="blue" id="scanPlateBtn" disabled>Kenteken uit camera lezen</button>
-<button class="secondary" id="uploadPlateBtn">Foto kiezen voor OCR</button>
-</div>
-<input type="file" id="plateFile" accept="image/*" hidden>
-<div class="inline-row">
-<input type="text" id="plateInput" placeholder="Bijv. AB-123-C of XX999X" autocomplete="off" autocapitalize="characters">
-<button class="primary" id="lookupPlateBtn">RDW opzoeken</button>
-</div>
-<div class="status" id="plateStatus">Klaar voor kentekenherkenning.</div>
-<div class="plate-card" id="plateResult" hidden></div>
 </section>
 
 <section class="panel">
@@ -852,7 +852,9 @@ async function recognisePhoto(photo,ask=true){
  return match;
 }
 async function startCamera(){
- if(!modelReady){status("Het AI-model wordt nog geladen.");return;}
+ if(!modelReady){
+  status("AI-model laadt nog op de achtergrond; camera wordt toch gestart.");
+ }
  if(!navigator.mediaDevices?.getUserMedia){
   status("Camera vereist HTTPS en cameratoegang.");return;
  }
@@ -901,9 +903,14 @@ function stopCamera(){
 }
 async function takePhoto(){
  try{
+  $("plateStatus").textContent="Klaar voor kentekenherkenning.";
   const photo=captureFrame();
   currentPhoto=photo;showPreview(photo);
   $("saveBtn").disabled=false;
+  if(!modelReady){
+   status("Foto opgeslagen als preview. AI-model laadt nog; je kunt wel KentisPot gebruiken.");
+   return;
+  }
   const match=await recognisePhoto(photo,true);
   status(match.accepted&&selectedCategories.has(match.name)
    ?"Geselecteerde auto gevonden. Beoordeel deze."
@@ -1139,6 +1146,7 @@ function extractPlateCandidate(text){
 async function ensureOCR(){
  if(!window.Tesseract)throw new Error("OCR-bibliotheek niet beschikbaar.");
  if(!tesseractWorker){
+  $("plateStatus").textContent="OCR-engine wordt voorbereid...";
   tesseractWorker=await Tesseract.createWorker("eng");
   await tesseractWorker.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-"});
  }
@@ -1153,31 +1161,71 @@ async function runPlateOCRFromCanvas(sourceCanvas){
  $("plateInput").value=formatPlate(plate);
  await lookupRDW(plate);
 }
+async function scanPlateFromDataUrl(dataUrl){
+ const img=await loadImage(dataUrl);
+ const crops=[
+  {x:img.width*.08,y:img.height*.52,w:img.width*.84,h:img.height*.40},
+  {x:0,y:0,w:img.width,h:img.height}
+ ];
+ for(const c of crops){
+  ocrCanvas.width=Math.max(480,Math.round(c.w));
+  ocrCanvas.height=Math.max(140,Math.round(c.h));
+  ocrCtx.save();
+  ocrCtx.filter="grayscale(1) contrast(1.9) brightness(1.08)";
+  ocrCtx.drawImage(img,c.x,c.y,c.w,c.h,0,0,ocrCanvas.width,ocrCanvas.height);
+  ocrCtx.restore();
+  try{
+   await runPlateOCRFromCanvas(ocrCanvas);
+   return;
+  }catch(err){
+   console.warn("Foto-OCR poging mislukt:",err);
+  }
+ }
+ $("plateStatus").textContent="Geen geldig kenteken herkend in foto. Vul het kenteken handmatig in.";
+}
 async function scanPlateFromCamera(){
- if(!stream||video.readyState<2){$("plateStatus").textContent="Start eerst de camera.";return;}
- const vw=video.videoWidth,vh=video.videoHeight;
- const cropX=Math.round(vw*.12),cropY=Math.round(vh*.68);
- const cropW=Math.round(vw*.76),cropH=Math.round(vh*.20);
- ocrCanvas.width=Math.max(300,cropW);
- ocrCanvas.height=Math.max(90,cropH);
- ocrCtx.drawImage(video,cropX,cropY,cropW,cropH,0,0,ocrCanvas.width,ocrCanvas.height);
+ const statusEl=$("plateStatus");
+ $("scanPlateBtn").disabled=true;
+ statusEl.textContent="KentisPot start OCR...";
  try{
-  await runPlateOCRFromCanvas(ocrCanvas);
+  if(stream&&video.readyState>=2&&video.videoWidth>0){
+   const vw=video.videoWidth,vh=video.videoHeight;
+   const crops=[
+    {x:vw*.12,y:vh*.68,w:vw*.76,h:vh*.20},
+    {x:vw*.08,y:vh*.52,w:vw*.84,h:vh*.38}
+   ];
+   for(const c of crops){
+    ocrCanvas.width=Math.max(480,Math.round(c.w));
+    ocrCanvas.height=Math.max(140,Math.round(c.h));
+    ocrCtx.save();
+    ocrCtx.filter="grayscale(1) contrast(1.9) brightness(1.08)";
+    ocrCtx.drawImage(video,c.x,c.y,c.w,c.h,0,0,ocrCanvas.width,ocrCanvas.height);
+    ocrCtx.restore();
+    try{
+     await runPlateOCRFromCanvas(ocrCanvas);
+     return;
+    }catch(err){
+     console.warn("Live-OCR poging mislukt:",err);
+    }
+   }
+  }
+  if(currentPhoto){
+   statusEl.textContent="Live frame leverde geen kenteken — gemaakte foto wordt geprobeerd...";
+   await scanPlateFromDataUrl(currentPhoto);
+   return;
+  }
+  statusEl.textContent="Geen geldig kenteken herkend in beeld. Gebruik 'Foto kiezen voor OCR' of vul het kenteken handmatig in.";
  }catch(err){
-  $("plateStatus").textContent=err.message;
+  console.error("KentisPot OCR-fout:",err);
+  statusEl.textContent="OCR-fout: "+(err?.message||"onbekend");
+ }finally{
+  $("scanPlateBtn").disabled=!stream;
  }
 }
 async function scanPlateFromFile(file){
  if(!file)return;
  const dataUrl=await normalizeImageFile(file,1200,.9);
- const img=await loadImage(dataUrl);
- ocrCanvas.width=img.width;ocrCanvas.height=img.height;
- ocrCtx.drawImage(img,0,0);
- try{
-  await runPlateOCRFromCanvas(ocrCanvas);
- }catch(err){
-  $("plateStatus").textContent=err.message;
- }
+ await scanPlateFromDataUrl(dataUrl);
 }
 function readRdwCache(plate){
  try{
@@ -1235,7 +1283,18 @@ async function lookupRDW(rawPlate){
    $("plateStatus").textContent="Geen voertuig gevonden bij de RDW voor "+formatPlate(plate)+".";
    return;
   }
-  const vehicle=rows[0];
+  const vehicle={...rows[0]};
+  if(!vehicle.brandstof_omschrijving){
+   try{
+    const fuelRes=await fetch("https://opendata.rdw.nl/resource/8k7u-e4dc.json?kenteken="+encodeURIComponent(plate));
+    if(fuelRes.ok){
+     const fuelRows=await fuelRes.json();
+     if(Array.isArray(fuelRows)&&fuelRows[0]?.brandstof_omschrijving){
+      vehicle.brandstof_omschrijving=fuelRows[0].brandstof_omschrijving;
+     }
+    }
+   }catch(e){}
+  }
   writeRdwCache(plate,vehicle);
   renderRdwCard(plate,vehicle);
   $("plateStatus").textContent="RDW-gegevens opgehaald voor "+formatPlate(plate)+".";
