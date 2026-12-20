@@ -65,10 +65,16 @@ hr{border:0;border-top:1px solid var(--border);margin:17px 0}
 footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 .badge{display:inline-block;background:#29374a;padding:4px 8px;border-radius:20px;font-size:11px;color:var(--muted)}
 .ref-summary{padding:12px;background:var(--panel2);border-radius:11px;margin:8px 0;font-size:14px;display:flex;justify-content:space-between;gap:10px}
-.category-choice{display:flex;align-items:center;gap:10px;padding:11px;background:var(--panel2);border-radius:10px;margin:8px 0}
+.category-choice{display:flex;align-items:center;gap:10px;padding:9px;background:#182638;border-radius:9px;margin:5px 0}
 .category-choice label{flex:1;color:var(--text)}
 .category-choice input{margin:0}
-.small-note{font-size:11px;color:var(--muted);padding:0 9px 9px}
+.brand-group{background:var(--panel2);border-radius:11px;margin:8px 0;overflow:hidden}
+.brand-group summary{padding:13px;cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.brand-group summary::-webkit-details-marker{display:none}
+.brand-group summary::after{content:"＋";color:var(--accent);font-size:18px}
+.brand-group[open] summary::after{content:"−"}
+.brand-models{padding:0 10px 8px}
+.brand-group summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 @media(max-width:380px){.actions{grid-template-columns:1fr}h1{font-size:25px}}
 </style>
 </head>
@@ -100,7 +106,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 
 <section class="panel">
 <h2>🚗 Welke auto's wil je volgen?</h2>
-<p class="note">Alleen aangevinkte modellen kunnen een bevestigingsvraag geven. Andere modellen worden wel vergeleken. Onbekende auto's geven geen melding.</p>
+<p class="note">Tik op een automerk om de modellen te openen. Alleen aangevinkte modellen kunnen een bevestigingsvraag geven. Andere modellen worden wel vergeleken. Onbekende auto's geven geen melding.</p>
 <div id="watchCategories"></div>
 </section>
 
@@ -137,8 +143,8 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <label for="threshold">Minimale overeenkomst voor bevestiging</label>
 <strong id="thresholdValue">65%</strong>
 </div>
-<input type="range" id="threshold" min="40" max="95" value="65">
-<div class="note">Een herkenning moet ook voldoende verschillen van de tweede beste categorie. De standaard marge is 8 procentpunten. Deze instellingen zijn geen garantie op correcte herkenning.</div>
+<input type="range" id="threshold" min="0" max="100" value="65">
+<div class="note">Je kunt de grens instellen tussen 0 en 100%. Een herkenning moet ook voldoende verschillen van de tweede beste categorie. De standaard marge is 8 procentpunten. Deze instellingen zijn geen garantie op correcte herkenning.</div>
 <div class="setting-row">
 <label for="notifications">Browsermeldingen gebruiken</label>
 <input type="checkbox" id="notifications">
@@ -191,8 +197,6 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <script>
 "use strict";
 
-/* Uitgebreide catalogus. Een categorie is beschikbaar voor selectie,
-   maar wordt pas herkenbaar nadat er referentiefoto's voor bestaan. */
 const CATALOG={
 "Audi":["A1","A3","A4","A5","A6","A7","A8","Q2","Q3","Q4 e-tron","Q5","Q7","Q8","e-tron","TT","R8"],
 "BMW":["1 Serie","2 Serie","3 Serie","4 Serie","5 Serie","6 Serie","7 Serie","8 Serie","X1","X2","X3","X4","X5","X6","X7","i3","i4","i5","i7","iX","iX1","iX3","Z4"],
@@ -289,8 +293,7 @@ function openDB(){
   };
   request.onerror=()=>reject(request.error);
   request.onblocked=()=>reject(new Error("Database is nog geopend in een ander venster."));
- }
- );
+ });
 }
 function storeAll(name){
  return new Promise((resolve,reject)=>{
@@ -339,11 +342,9 @@ function fileToData(file){
   reader.onload=()=>resolve(reader.result);
   reader.onerror=()=>reject(reader.error);
   reader.readAsDataURL(file);
- }
- );
+ });
 }
 
-/* MobileNet levert algemene beeldkenmerken. Dit is geen specifiek automodel. */
 async function extractFeatures(source){
  if(!modelReady)throw new Error("AI-model is nog niet klaar.");
  const tensor=model.infer(source,true);
@@ -362,38 +363,92 @@ function cosineSimilarity(a,b){
  return Math.max(0,Math.min(1,dot));
 }
 
+/* Automerken en modellen worden per merk inklapbaar weergegeven. */
 function renderCategoryControls(){
  const categories=getCategories();
- $("watchCategories").innerHTML="";
- for(const name of categories){
+ const container=$("watchCategories");
+ container.innerHTML="";
+
+ const addChoice=(name,parent)=>{
   const row=document.createElement("div");
   row.className="category-choice";
+
   const check=document.createElement("input");
   check.type="checkbox";
   check.checked=selectedCategories.has(name);
   check.id="watch_"+name.replace(/[^a-z0-9]/gi,"_");
+
   check.onchange=()=>{
    if(check.checked)selectedCategories.add(name);
    else selectedCategories.delete(name);
   };
+
   const label=document.createElement("label");
   label.htmlFor=check.id;
   label.textContent=name;
+
   row.append(check,label);
-  $("watchCategories").append(row);
+  parent.append(row);
+ };
+
+ for(const [brand,models] of Object.entries(CATALOG)){
+  const group=document.createElement("details");
+  group.className="brand-group";
+
+  const summary=document.createElement("summary");
+  summary.textContent=brand;
+  group.append(summary);
+
+  const modelContainer=document.createElement("div");
+  modelContainer.className="brand-models";
+
+  for(const modelName of models){
+   if(modelName==="Scane auto")continue;
+   addChoice(brand+" "+modelName,modelContainer);
+  }
+
+  if(brand==="Scania"){
+   addChoice("Scane auto",modelContainer);
+  }
+
+  group.append(modelContainer);
+  container.append(group);
  }
+
+ const extra=categories.filter(name=>!catalogNames().includes(name));
+
+ if(extra.length){
+  const group=document.createElement("details");
+  group.className="brand-group";
+
+  const summary=document.createElement("summary");
+  summary.textContent="Overige categorieën";
+  group.append(summary);
+
+  const modelContainer=document.createElement("div");
+  modelContainer.className="brand-models";
+  extra.forEach(name=>addChoice(name,modelContainer));
+
+  group.append(modelContainer);
+  container.append(group);
+ }
+
  const modelSelect=$("newModel");
  const correctionSelect=$("correctModel");
  const oldModel=modelSelect.value;
  const oldCorrection=correctionSelect.value;
+
  modelSelect.innerHTML="";
  correctionSelect.innerHTML="";
+
  categories.forEach(name=>{
   const a=document.createElement("option");
   a.value=name;a.textContent=name;modelSelect.append(a);
+
   const b=document.createElement("option");
   b.value=name;b.textContent=name;correctionSelect.append(b);
  });
+
  if(categories.includes(oldModel))modelSelect.value=oldModel;
  if(categories.includes(oldCorrection))correctionSelect.value=oldCorrection;
 }
@@ -413,8 +468,6 @@ async function loadModel(){
   status("AI-model kon niet laden. Controleer internet en vernieuw de pagina.");
  }
 }
-
-/* Behoudt bestaande voorbeelden. Alleen ontbrekende originele foto's worden toegevoegd. */
 async function loadReferences(){
  let saved=await storeAll("references");
  references=saved.filter(item=>item.features);
@@ -435,9 +488,6 @@ async function loadReferences(){
  await renderReferences();
  renderCategoryControls();
 }
-
-/* Vergelijk alle categorieën. Een match moet boven de grens zitten én
-   voldoende afstand houden tot de tweede beste categorie. */
 async function findBestMatch(source){
  const features=await extractFeatures(source);
  const scores={};
@@ -585,8 +635,6 @@ async function saveAlbum(photo,match){
  await putItem("album",item);
  await renderAlbum();
 }
-
-/* Wachtrijrecord wordt eerst opgeslagen; pas daarna wordt de melding gesloten. */
 async function addToQueue(photo,match,name,answer){
  const img=await loadImage(photo);
  const features=match?.features||await extractFeatures(img);
@@ -803,15 +851,11 @@ async function rejectQueued(id){
   status("Voorbeeld afgewezen. Het wordt niet gebruikt voor herkenning.");
  }catch(error){status("Afwijzen mislukt: "+error.message);}
 }
-
-/* Back-up bevat alle stores, dus ook wachtende foto's en de originele beelden. */
 async function downloadBackup(){
  try{
   $("backupStatus").textContent="Back-up wordt samengesteld...";
   const backup={
-   app:"AutoSpotter",
-   formatVersion:1,
-   createdAt:new Date().toISOString(),
+   app:"AutoSpotter",formatVersion:1,createdAt:new Date().toISOString(),
    references:await storeAll("references"),
    album:await storeAll("album"),
    queue:await storeAll("queue")
@@ -836,21 +880,15 @@ async function restoreBackup(){
  try{
   $("backupStatus").textContent="Back-up wordt gelezen...";
   const parsed=JSON.parse(await file.text());
-  if(parsed.app!=="AutoSpotter"||!parsed.formatVersion){
-   throw new Error("Dit is geen geldige AutoSpotter-back-up.");
-  }
+  if(parsed.app!=="AutoSpotter"||!parsed.formatVersion)throw new Error("Dit is geen geldige AutoSpotter-back-up.");
   for(const storeName of ["references","album","queue"]){
    const records=parsed[storeName];
    if(!Array.isArray(records))continue;
-   for(const record of records){
-    if(record&&record.id)await putItem(storeName,record);
-   }
+   for(const record of records)if(record&&record.id)await putItem(storeName,record);
   }
   references=(await storeAll("references")).filter(x=>x.features);
-  await renderReferences();
-  await renderCategoryControls();
-  await renderAlbum();
-  await renderQueue();
+  await renderReferences();renderCategoryControls();
+  await renderAlbum();await renderQueue();
   $("restoreFile").value="";
   $("backupStatus").textContent="Back-up teruggezet. Gegevens zijn toegevoegd.";
  }catch(error){
