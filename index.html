@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -63,10 +64,11 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 hr{border:0;border-top:1px solid var(--border);margin:17px 0}
 footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 .badge{display:inline-block;background:#29374a;padding:4px 8px;border-radius:20px;font-size:11px;color:var(--muted)}
-.ref-summary{padding:12px;background:var(--panel2);border-radius:11px;margin:8px 0;font-size:14px;display:flex;justify-content:space-between}
+.ref-summary{padding:12px;background:var(--panel2);border-radius:11px;margin:8px 0;font-size:14px;display:flex;justify-content:space-between;gap:10px}
 .category-choice{display:flex;align-items:center;gap:10px;padding:11px;background:var(--panel2);border-radius:10px;margin:8px 0}
 .category-choice label{flex:1;color:var(--text)}
 .category-choice input{margin:0}
+.small-note{font-size:11px;color:var(--muted);padding:0 9px 9px}
 @media(max-width:380px){.actions{grid-template-columns:1fr}h1{font-size:25px}}
 </style>
 </head>
@@ -98,7 +100,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 
 <section class="panel">
 <h2>🚗 Welke auto's wil je volgen?</h2>
-<p class="note">Alleen aangevinkte categorieën kunnen een bevestigingsvraag geven. Andere auto's worden wel vergeleken, maar veroorzaken geen melding.</p>
+<p class="note">Alleen aangevinkte modellen kunnen een bevestigingsvraag geven. Andere modellen worden wel vergeleken. Onbekende auto's geven geen melding.</p>
 <div id="watchCategories"></div>
 </section>
 
@@ -112,7 +114,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 
 <div class="feedback" id="feedback" hidden>
 <h3>Klopt deze herkenning?</h3>
-<p>Je beoordeling wordt eerst ter controle aangeboden. Het voorbeeld wordt pas na goedkeuring door de hoofdgebruiker gebruikt.</p>
+<p>Je beoordeling wordt eerst opgeslagen en ter controle aangeboden. Het voorbeeld wordt pas na goedkeuring door de hoofdgebruiker gebruikt.</p>
 <div class="feedback-buttons">
 <button class="primary" id="yesBtn">Ja, klopt!</button>
 <button class="danger" id="noBtn">Nee, andere auto</button>
@@ -133,20 +135,20 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <h2>⚙️ Instellingen</h2>
 <div class="setting-row">
 <label for="threshold">Minimale overeenkomst voor bevestiging</label>
-<strong id="thresholdValue">40%</strong>
+<strong id="thresholdValue">65%</strong>
 </div>
-<input type="range" id="threshold" min="40" max="95" value="40">
+<input type="range" id="threshold" min="40" max="95" value="65">
+<div class="note">Een herkenning moet ook voldoende verschillen van de tweede beste categorie. De standaard marge is 8 procentpunten. Deze instellingen zijn geen garantie op correcte herkenning.</div>
 <div class="setting-row">
 <label for="notifications">Browsermeldingen gebruiken</label>
 <input type="checkbox" id="notifications">
 </div>
 <button class="secondary full" id="notificationBtn">Meldingen toestaan</button>
-<div class="note">De overeenkomstscore is geen kans dat de herkenning juist is. De app vergelijkt beeldkenmerken met opgeslagen voorbeelden.</div>
 </section>
 
 <section class="panel">
 <h2>🧠 Referentiedatabase</h2>
-<p class="note">Oorspronkelijke foto's en goedgekeurde voorbeelden worden intern gebruikt en niet als voorbeeldfoto's getoond.</p>
+<p class="note">Oorspronkelijke foto's en goedgekeurde voorbeelden worden intern gebruikt. De foto's worden niet als decoratieve referentiefoto's getoond.</p>
 <div id="referenceCounts"></div>
 <hr>
 <label for="newModel">Categorie van nieuwe referentiefoto</label>
@@ -154,14 +156,24 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <label for="referenceFile" style="display:block;margin-top:12px">Foto toevoegen</label>
 <input type="file" id="referenceFile" accept="image/*" style="margin-top:8px;width:100%">
 <button class="blue full" id="addReferenceBtn">Foto toevoegen als goedgekeurd voorbeeld</button>
-<div class="note">Handmatig toegevoegde foto's worden direct als referentie gebruikt. Feedback van gebruikers moet eerst worden goedgekeurd.</div>
+<div class="note">Handmatig toegevoegde foto's worden direct als referentie gebruikt. Foto's uit gebruikersbeoordelingen moeten eerst door de hoofdgebruiker worden goedgekeurd.</div>
 </section>
 
 <section class="panel">
 <h2>🛡️ Controle hoofdgebruiker <span class="badge" id="queueCount">0 te beoordelen</span></h2>
-<p class="note">Nieuwe beoordelingen en voorgestelde categorieën komen eerst in deze lokale wachtrij. Alleen na goedkeuring worden voorbeelden actief. Deze controle is nog niet beveiligd met een account of wachtwoord.</p>
+<p class="note">Wachtende beoordelingen worden lokaal bewaard en opnieuw geladen wanneer je de app opent. Alleen na goedkeuring worden voorbeelden actief. Deze controle is nog niet beveiligd met een account of wachtwoord.</p>
 <div id="reviewQueue"></div>
 <div class="empty" id="queueEmpty">Geen voorbeelden die wachten op controle.</div>
+</section>
+
+<section class="panel">
+<h2>💾 Back-up van gegevens</h2>
+<p class="note">Maak regelmatig een back-up van je referentiefoto's, wachtrij en album. Bewaar het bestand op een veilige plek. Terugzetten voegt de gegevens uit de back-up toe aan de lokale database.</p>
+<button class="blue full" id="backupBtn">Back-up downloaden</button>
+<label for="restoreFile" style="display:block;margin-top:12px">Back-up terugzetten</label>
+<input id="restoreFile" type="file" accept=".json,application/json" style="margin-top:8px;width:100%">
+<button class="secondary full" id="restoreBtn">Back-up terugzetten</button>
+<div class="status" id="backupStatus"></div>
 </section>
 
 <section class="panel">
@@ -179,6 +191,49 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <script>
 "use strict";
 
+/* Uitgebreide catalogus. Een categorie is beschikbaar voor selectie,
+   maar wordt pas herkenbaar nadat er referentiefoto's voor bestaan. */
+const CATALOG={
+"Audi":["A1","A3","A4","A5","A6","A7","A8","Q2","Q3","Q4 e-tron","Q5","Q7","Q8","e-tron","TT","R8"],
+"BMW":["1 Serie","2 Serie","3 Serie","4 Serie","5 Serie","6 Serie","7 Serie","8 Serie","X1","X2","X3","X4","X5","X6","X7","i3","i4","i5","i7","iX","iX1","iX3","Z4"],
+"Mercedes-Benz":["A-Klasse","B-Klasse","C-Klasse","CLA","CLS","E-Klasse","EQS","EQE","EQA","EQB","S-Klasse","GLA","GLB","GLC","GLE","GLS","G-Klasse","SL","AMG GT"],
+"Volkswagen":["Up!","Polo","Golf","Jetta","Passat","Arteon","T-Cross","T-Roc","Tiguan","Touareg","Touran","ID.3","ID.4","ID.5","ID.7","Caddy","Transporter"],
+"Toyota":["Aygo","Yaris","Corolla","Camry","C-HR","RAV4","Prius","Auris","Land Cruiser","Hilux","bZ4X"],
+"Peugeot":["108","208","2008","308","3008","408","508","5008","Partner","Rifter"],
+"Renault":["Twingo","Clio","Captur","Mégane","Austral","Arkana","Scenic","Espace","Kangoo","Zoe","5 E-Tech"],
+"Opel":["Corsa","Astra","Mokka","Crossland","Grandland","Insignia","Combo","Zafira"],
+"Ford":["Fiesta","Focus","Mondeo","Puma","Kuga","EcoSport","Explorer","Mustang","Mustang Mach-E","Ranger","Transit"],
+"Tesla":["Model 3","Model S","Model X","Model Y","Cybertruck"],
+"Volvo":["EX30","EX40","EC40","XC40","XC60","XC90","V40","V60","V90","S60","S90"],
+"Kia":["Picanto","Rio","Ceed","XCeed","Niro","Sportage","Sorento","EV3","EV6","EV9"],
+"Hyundai":["i10","i20","i30","Kona","Tucson","Santa Fe","IONIQ 5","IONIQ 6","IONIQ 9"],
+"Nissan":["Micra","Juke","Qashqai","X-Trail","Leaf","Ariya","Navara"],
+"Škoda":["Citigo","Fabia","Scala","Octavia","Superb","Kamiq","Karoq","Kodiaq","Enyaq"],
+"SEAT":["Mii","Ibiza","Leon","Arona","Ateca","Tarraco"],
+"Cupra":["Born","Formentor","Leon","Ateca","Tavascan"],
+"Mazda":["2","3","6","CX-3","CX-30","CX-5","CX-60","MX-5"],
+"Honda":["Jazz","Civic","HR-V","CR-V","ZR-V","e:Ny1"],
+"Fiat":["500","500e","Panda","Tipo","600","Doblo"],
+"Citroën":["C1","C3","C3 Aircross","C4","C4 X","C5 Aircross","Berlingo"],
+"MINI":["Cooper","Clubman","Countryman","Aceman"],
+"Porsche":["911","718 Cayman","718 Boxster","Taycan","Macan","Cayenne","Panamera"],
+"Jaguar":["E-Pace","F-Pace","I-Pace","XE","XF","F-Type"],
+"Land Rover":["Defender","Discovery","Discovery Sport","Range Rover","Range Rover Sport","Range Rover Evoque","Velar"],
+"Jeep":["Renegade","Compass","Avenger","Wrangler","Grand Cherokee"],
+"DS":["DS 3","DS 4","DS 7","DS 9"],
+"Alfa Romeo":["Giulia","Stelvio","Tonale","Junior"],
+"Subaru":["Impreza","XV","Crosstrek","Forester","Outback","Solterra"],
+"Mitsubishi":["Space Star","ASX","Eclipse Cross","Outlander","L200"],
+"Suzuki":["Swift","Ignis","Vitara","S-Cross","Across"],
+"Smart":["Fortwo","Forfour","#1","#3"],
+"Lexus":["LBX","UX","NX","RX","ES","LS","RZ"],
+"BYD":["Dolphin","Atto 3","Seal","Seal U","Tang"],
+"MG":["MG3","MG4","ZS","HS","Marvel R"],
+"Polestar":["Polestar 2","Polestar 3","Polestar 4"],
+"Scania":["Scane auto"],
+"Anders":["Onbekend / ander model"]
+};
+
 const INITIAL_REFERENCES=[
  {file:"IMG_0953.jpeg",name:"Audi A3"},
  {file:"IMG_0955.jpeg",name:"Scane auto"},
@@ -193,29 +248,49 @@ const ctx=canvas.getContext("2d",{willReadFrequently:true});
 let stream=null,model=null,modelReady=false;
 let references=[],liveInterval=null,clockInterval=null;
 let scanning=false,busy=false,deadline=0,lastScan=0;
-let threshold=40,currentPhoto=null,currentMatch=null;
+let threshold=65,currentPhoto=null,currentMatch=null;
 let pendingPhoto=null,pendingMatch=null;
-let reviewPaused=false;
-let lastPromptSignature="",lastPromptTime=0;
+let reviewPaused=false,lastPromptSignature="",lastPromptTime=0;
 let db=null;
 let selectedCategories=new Set(["Audi A3","Scane auto"]);
+const MIN_MARGIN=8;
 
 function status(message){$("status").textContent=message;}
 function uid(){return Date.now()+"_"+Math.random().toString(36).slice(2,9);}
-function safeText(value){return String(value??"");}
 
+function catalogNames(){
+ const names=["Audi A3","Scane auto"];
+ for(const [brand,models] of Object.entries(CATALOG)){
+  for(const modelName of models){
+   if(modelName==="Scane auto")continue;
+   names.push(brand+" "+modelName);
+  }
+ }
+ return [...new Set(names)].sort((a,b)=>a.localeCompare(b,"nl"));
+}
+function getCategories(){
+ const names=new Set(catalogNames());
+ references.forEach(r=>{if(r.name)names.add(r.name);});
+ return [...names].sort((a,b)=>a.localeCompare(b,"nl"));
+}
 function openDB(){
  return new Promise((resolve,reject)=>{
-  const request=indexedDB.open("AutoSpotterDB",1);
+  const request=indexedDB.open("AutoSpotterDB",2);
   request.onupgradeneeded=()=>{
    const d=request.result;
    if(!d.objectStoreNames.contains("references"))d.createObjectStore("references",{keyPath:"id"});
    if(!d.objectStoreNames.contains("album"))d.createObjectStore("album",{keyPath:"id"});
    if(!d.objectStoreNames.contains("queue"))d.createObjectStore("queue",{keyPath:"id"});
   };
-  request.onsuccess=()=>{db=request.result;resolve(db);};
+  request.onsuccess=()=>{
+   db=request.result;
+   db.onversionchange=()=>db.close();
+   resolve(db);
+  };
   request.onerror=()=>reject(request.error);
- });
+  request.onblocked=()=>reject(new Error("Database is nog geopend in een ander venster."));
+ }
+ );
 }
 function storeAll(name){
  return new Promise((resolve,reject)=>{
@@ -231,6 +306,7 @@ function putItem(name,item){
   tx.objectStore(name).put(item);
   tx.oncomplete=()=>resolve(true);
   tx.onerror=()=>reject(tx.error);
+  tx.onabort=()=>reject(tx.error||new Error("Opslaan afgebroken."));
  });
 }
 function deleteItem(name,id){
@@ -263,10 +339,11 @@ function fileToData(file){
   reader.onload=()=>resolve(reader.result);
   reader.onerror=()=>reject(reader.error);
   reader.readAsDataURL(file);
- });
+ }
+ );
 }
 
-/* MobileNet maakt beeldkenmerken. Het model wordt niet opnieuw getraind. */
+/* MobileNet levert algemene beeldkenmerken. Dit is geen specifiek automodel. */
 async function extractFeatures(source){
  if(!modelReady)throw new Error("AI-model is nog niet klaar.");
  const tensor=model.infer(source,true);
@@ -276,9 +353,7 @@ async function extractFeatures(source){
   for(let i=0;i<values.length;i++)norm+=values[i]*values[i];
   norm=Math.sqrt(norm)||1;
   return Array.from(values,v=>v/norm);
- }finally{
-  tensor.dispose();
- }
+ }finally{tensor.dispose();}
 }
 function cosineSimilarity(a,b){
  if(!a||!b||a.length!==b.length)return 0;
@@ -286,11 +361,7 @@ function cosineSimilarity(a,b){
  for(let i=0;i<a.length;i++)dot+=a[i]*b[i];
  return Math.max(0,Math.min(1,dot));
 }
-function getCategories(){
- const names=new Set(["Audi A3","Scane auto"]);
- references.forEach(r=>{if(r.name)names.add(r.name);});
- return [...names].sort((a,b)=>a.localeCompare(b,"nl"));
-}
+
 function renderCategoryControls(){
  const categories=getCategories();
  $("watchCategories").innerHTML="";
@@ -326,6 +397,7 @@ function renderCategoryControls(){
  if(categories.includes(oldModel))modelSelect.value=oldModel;
  if(categories.includes(oldCorrection))correctionSelect.value=oldCorrection;
 }
+
 async function loadModel(){
  try{
   status("TensorFlow wordt geladen...");
@@ -333,7 +405,7 @@ async function loadModel(){
   status("AI-beeldmodel wordt geladen...");
   model=await mobilenet.load({version:2,alpha:1.0});
   modelReady=true;
-  status("AI-model klaar. Referentiefoto's worden verwerkt...");
+  status("AI-model klaar. Referentiefoto's worden geladen...");
   await loadReferences();
   status("AutoSpotter is klaar voor gebruik.");
  }catch(error){
@@ -341,23 +413,19 @@ async function loadModel(){
   status("AI-model kon niet laden. Controleer internet en vernieuw de pagina.");
  }
 }
+
+/* Behoudt bestaande voorbeelden. Alleen ontbrekende originele foto's worden toegevoegd. */
 async function loadReferences(){
- const saved=await storeAll("references");
- for(const item of saved){
-  if(item.source==="original"||String(item.id).startsWith("original_")){
-   await deleteItem("references",item.id);
-  }
-  /* Verwijder oude Renault Zoe-referenties uit de vorige categorie-indeling. */
-  else if(item.name==="Renault Zoe"){
-   await deleteItem("references",item.id);
-  }
- }
- references=(await storeAll("references")).filter(item=>item.features);
+ let saved=await storeAll("references");
+ references=saved.filter(item=>item.features);
+
  for(const item of INITIAL_REFERENCES){
+  const id="original_"+item.file;
+  if(references.some(r=>r.id===id))continue;
   try{
    const img=await loadImage(item.file);
    const features=await extractFeatures(img);
-   const ref={id:"original_"+item.file,name:item.name,features,source:"original"};
+   const ref={id,name:item.name,features,source:"original"};
    await putItem("references",ref);
    references.push(ref);
   }catch(error){
@@ -368,8 +436,8 @@ async function loadReferences(){
  renderCategoryControls();
 }
 
-/* Vergelijk met alle referenties en bereken per categorie een score.
-   Per categorie wordt het gemiddelde van maximaal de drie beste voorbeelden gebruikt. */
+/* Vergelijk alle categorieën. Een match moet boven de grens zitten én
+   voldoende afstand houden tot de tweede beste categorie. */
 async function findBestMatch(source){
  const features=await extractFeatures(source);
  const scores={};
@@ -378,22 +446,40 @@ async function findBestMatch(source){
   if(!scores[ref.name])scores[ref.name]=[];
   scores[ref.name].push(similarity);
  }
- let best=null;
+ const ranked=[];
  for(const [name,values] of Object.entries(scores)){
   values.sort((a,b)=>b-a);
   const top=values.slice(0,3);
   const average=top.reduce((sum,v)=>sum+v,0)/top.length;
-  const score=Math.round(average*100);
-  if(!best||score>best.score)best={name,score,features};
+  ranked.push({name,score:Math.round(average*100)});
  }
- return best;
+ ranked.sort((a,b)=>b.score-a.score);
+ if(!ranked.length)return {name:"Onbekende auto",score:0,accepted:false,features};
+ const best=ranked[0];
+ const second=ranked[1]||null;
+ const margin=second?best.score-second.score:100;
+ const accepted=best.score>=threshold&&margin>=MIN_MARGIN;
+ return {
+  name:accepted?best.name:"Onbekende auto",
+  bestName:best.name,
+  score:best.score,
+  secondName:second?.name||"",
+  secondScore:second?.score||0,
+  margin,
+  accepted,
+  features
+ };
 }
 function showMatch(match){
  currentMatch=match;
  $("score").textContent=match.score+"%";
  $("bar").style.width=match.score+"%";
- $("resultName").textContent=match.name;
- $("resultDetail").textContent="Beste categorie-overeenkomst · "+match.score+"%";
+ $("resultName").textContent=match.accepted?match.name:"Onbekende auto";
+ if(match.accepted){
+  $("resultDetail").textContent="Beste overeenkomst: "+match.bestName+" · verschil met tweede match: "+match.margin+" punten";
+ }else{
+  $("resultDetail").textContent="Beste kandidaat: "+match.bestName+" ("+match.score+"%) · geen betrouwbare match";
+ }
 }
 function captureFrame(){
  if(!stream||video.readyState<2)throw new Error("Camera is nog niet klaar.");
@@ -430,14 +516,8 @@ function setPending(photo,match){
 async function recognisePhoto(photo,ask=true){
  const img=await loadImage(photo);
  const match=await findBestMatch(img);
- if(!match){
-  $("score").textContent="—";
-  $("resultName").textContent="Nog geen referenties beschikbaar";
-  $("resultDetail").textContent="Voeg eerst referentiefoto's toe.";
-  return null;
- }
  showMatch(match);
- if(ask&&match.score>=threshold&&selectedCategories.has(match.name)){
+ if(ask&&match.accepted&&selectedCategories.has(match.name)){
   setPending(photo,match);
  }
  return match;
@@ -474,7 +554,6 @@ function stopLive(){
  liveInterval=null;clockInterval=null;
  $("timer").textContent="";
  $("liveBtn").disabled=!stream;
- busy=false;
 }
 function stopCamera(){
  stopLive();
@@ -493,44 +572,54 @@ async function takePhoto(){
   currentPhoto=photo;showPreview(photo);
   $("saveBtn").disabled=false;
   const match=await recognisePhoto(photo,true);
-  if(match)status(match.score>=threshold&&selectedCategories.has(match.name)
+  status(match.accepted&&selectedCategories.has(match.name)
    ?"Geselecteerde auto gevonden. Beoordeel deze."
-   :"Foto geanalyseerd. Geen bevestigingsvraag nodig.");
+   :"Geen voldoende zekere geselecteerde match. Foto is wel geanalyseerd.");
  }catch(error){status("Foto maken mislukt: "+error.message);}
 }
 async function saveAlbum(photo,match){
  const item={
-  id:uid(),data:photo,name:match?.name||"Onbekende auto",
+  id:uid(),data:photo,name:match?.accepted?match.name:(match?.bestName||"Onbekende auto"),
   score:match?.score||0,date:new Date().toLocaleString("nl-NL")
  };
- await putItem("album",item);await renderAlbum();
+ await putItem("album",item);
+ await renderAlbum();
 }
+
+/* Wachtrijrecord wordt eerst opgeslagen; pas daarna wordt de melding gesloten. */
 async function addToQueue(photo,match,name,answer){
  const img=await loadImage(photo);
- const features=await extractFeatures(img);
+ const features=match?.features||await extractFeatures(img);
  const item={
   id:uid(),data:photo,name,features,answer,
-  originalGuess:match?.name||"Onbekend",
+  originalGuess:match?.bestName||match?.name||"Onbekend",
   score:match?.score||0,
+  margin:match?.margin??null,
   date:new Date().toLocaleString("nl-NL"),
+  createdAt:Date.now(),
   state:"pending"
  };
- await putItem("queue",item);await renderQueue();
+ await putItem("queue",item);
+ await renderQueue();
+ return item;
 }
 async function answerYes(){
  if(!pendingPhoto||!pendingMatch)return;
  const photo=pendingPhoto,match=pendingMatch;
- hideFeedback();
  try{
   await addToQueue(photo,match,match.name,"yes");
   await saveAlbum(photo,match);
-  status("Bevestiging ingestuurd. Wacht op goedkeuring van de hoofdgebruiker.");
- }catch(error){status("Opslaan mislukt: "+error.message);}
+  hideFeedback();
+  status("Bevestiging veilig opgeslagen. Wacht op goedkeuring van de hoofdgebruiker.");
+ }catch(error){
+  $("feedbackStatus").textContent="Opslaan mislukt: "+error.message;
+  status("Opslaan mislukt. Je beoordeling is nog niet gesloten.");
+ }
 }
 function answerNo(){
  if(!pendingPhoto)return;
  $("correctBox").hidden=false;
- $("feedbackStatus").textContent="Kies een bestaande categorie of stel een nieuwe voor.";
+ $("feedbackStatus").textContent="Kies de juiste categorie of stel een nieuwe voor.";
 }
 async function confirmCorrection(){
  if(!pendingPhoto||!pendingMatch)return;
@@ -538,13 +627,16 @@ async function confirmCorrection(){
  const newName=$("newCategoryName").value.trim();
  const name=newName||$("correctModel").value;
  if(!name){$("feedbackStatus").textContent="Vul een categorienaam in.";return;}
- if(name.length>50){$("feedbackStatus").textContent="De categorienaam mag maximaal 50 tekens bevatten.";return;}
- hideFeedback();
+ if(name.length>60){$("feedbackStatus").textContent="De categorienaam mag maximaal 60 tekens bevatten.";return;}
  try{
   await addToQueue(photo,match,name,newName?"new-category":"corrected");
-  await saveAlbum(photo,{name,score:match.score});
-  status("Correctie ingestuurd. Wacht op goedkeuring van de hoofdgebruiker.");
- }catch(error){status("Opslaan mislukt: "+error.message);}
+  await saveAlbum(photo,{...match,name,accepted:true});
+  hideFeedback();
+  renderCategoryControls();
+  status("Correctie veilig opgeslagen. Wacht op goedkeuring van de hoofdgebruiker.");
+ }catch(error){
+  $("feedbackStatus").textContent="Opslaan mislukt: "+error.message;
+ }
 }
 function dismissReview(){
  hideFeedback();
@@ -563,13 +655,11 @@ async function startLive(){
   try{
    const photo=captureFrame();
    const match=await recognisePhoto(photo,false);
-   if(match){
-    /* Score wordt ook bij lage overeenkomst bijgewerkt. */
-    const isSelected=selectedCategories.has(match.name);
+   if(match.accepted&&selectedCategories.has(match.name)){
     const signature=match.name+"_"+Math.floor(match.score/5);
     const now=Date.now();
     const isRepeat=signature===lastPromptSignature&&now-lastPromptTime<20000;
-    if(isSelected&&match.score>=threshold&&!isRepeat&&!pendingPhoto){
+    if(!isRepeat&&!pendingPhoto){
      currentPhoto=photo;showPreview(photo);
      $("saveBtn").disabled=false;
      setPending(photo,match);
@@ -590,9 +680,7 @@ async function startLive(){
 function notifyMatch(match){
  if(!$("notifications").checked||!("Notification"in window)||Notification.permission!=="granted")return;
  try{
-  new Notification("AutoSpotter · "+match.name,{
-   body:match.score+"% overeenkomst"
-  });
+  new Notification("AutoSpotter · "+match.name,{body:match.score+"% overeenkomst"});
  }catch(e){console.warn(e);}
 }
 async function enableNotifications(){
@@ -602,21 +690,26 @@ async function enableNotifications(){
  status(permission==="granted"?"Meldingen ingeschakeld.":"Geen toestemming voor meldingen.");
 }
 function updateThreshold(){
- threshold=Math.max(40,Number($("threshold").value));
+ threshold=Number($("threshold").value);
  $("thresholdValue").textContent=threshold+"%";
 }
 async function renderReferences(){
  const categories=getCategories();
  $("referenceCounts").innerHTML="";
  for(const name of categories){
+  const countValue=references.filter(r=>r.name===name).length;
+  if(countValue===0)continue;
   const row=document.createElement("div");
   row.className="ref-summary";
   const title=document.createElement("strong");
   title.textContent=name;
   const count=document.createElement("span");
-  count.textContent=references.filter(r=>r.name===name).length+" voorbeelden";
+  count.textContent=countValue+" voorbeelden";
   row.append(title,count);
   $("referenceCounts").append(row);
+ }
+ if(!$("referenceCounts").children.length){
+  $("referenceCounts").innerHTML='<div class="empty">Nog geen referentievoorbeelden.</div>';
  }
 }
 async function addReference(){
@@ -629,7 +722,7 @@ async function addReference(){
   const img=await loadImage(data);
   const features=await extractFeatures(img);
   const name=$("newModel").value;
-  const ref={id:uid(),name,features,source:"manual"};
+  const ref={id:uid(),name,features,source:"manual",createdAt:Date.now()};
   await putItem("references",ref);
   references.push(ref);
   $("referenceFile").value="";
@@ -689,22 +782,81 @@ async function approveQueued(id){
  const item=queue.find(x=>x.id===id&&x.state==="pending");
  if(!item)return;
  if(!confirm("Dit voorbeeld goedkeuren voor "+item.name+"?"))return;
- const ref={id:"learned_"+item.id,name:item.name,features:item.features,source:"learned"};
- await putItem("references",ref);
- item.state="approved";item.reviewedAt=new Date().toLocaleString("nl-NL");
- await putItem("queue",item);
- references.push(ref);
- await renderReferences();renderCategoryControls();await renderQueue();
- status("Voorbeeld goedgekeurd en toegevoegd aan de herkenningsdatabase.");
+ try{
+  const ref={id:"learned_"+item.id,name:item.name,features:item.features,source:"learned",createdAt:Date.now()};
+  await putItem("references",ref);
+  item.state="approved";item.reviewedAt=new Date().toLocaleString("nl-NL");
+  await putItem("queue",item);
+  references.push(ref);
+  await renderReferences();renderCategoryControls();await renderQueue();
+  status("Voorbeeld goedgekeurd en toegevoegd aan de herkenningsdatabase.");
+ }catch(error){status("Goedkeuren mislukt: "+error.message);}
 }
 async function rejectQueued(id){
  const queue=await storeAll("queue");
  const item=queue.find(x=>x.id===id&&x.state==="pending");
  if(!item)return;
  if(!confirm("Weet je zeker dat je dit voorbeeld wilt afwijzen?"))return;
- item.state="rejected";item.reviewedAt=new Date().toLocaleString("nl-NL");
- await putItem("queue",item);await renderQueue();
- status("Voorbeeld afgewezen. Het wordt niet gebruikt voor herkenning.");
+ try{
+  item.state="rejected";item.reviewedAt=new Date().toLocaleString("nl-NL");
+  await putItem("queue",item);await renderQueue();
+  status("Voorbeeld afgewezen. Het wordt niet gebruikt voor herkenning.");
+ }catch(error){status("Afwijzen mislukt: "+error.message);}
+}
+
+/* Back-up bevat alle stores, dus ook wachtende foto's en de originele beelden. */
+async function downloadBackup(){
+ try{
+  $("backupStatus").textContent="Back-up wordt samengesteld...";
+  const backup={
+   app:"AutoSpotter",
+   formatVersion:1,
+   createdAt:new Date().toISOString(),
+   references:await storeAll("references"),
+   album:await storeAll("album"),
+   queue:await storeAll("queue")
+  };
+  const blob=new Blob([JSON.stringify(backup)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="autospotter-backup-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  $("backupStatus").textContent="Back-up aangemaakt. Bewaar het bestand veilig.";
+ }catch(error){
+  console.error(error);
+  $("backupStatus").textContent="Back-up maken mislukt: "+error.message;
+ }
+}
+async function restoreBackup(){
+ const file=$("restoreFile").files[0];
+ if(!file){$("backupStatus").textContent="Kies eerst een back-upbestand.";return;}
+ if(!confirm("Back-upgegevens toevoegen aan deze AutoSpotter? Bestaande gegevens worden niet verwijderd."))return;
+ try{
+  $("backupStatus").textContent="Back-up wordt gelezen...";
+  const parsed=JSON.parse(await file.text());
+  if(parsed.app!=="AutoSpotter"||!parsed.formatVersion){
+   throw new Error("Dit is geen geldige AutoSpotter-back-up.");
+  }
+  for(const storeName of ["references","album","queue"]){
+   const records=parsed[storeName];
+   if(!Array.isArray(records))continue;
+   for(const record of records){
+    if(record&&record.id)await putItem(storeName,record);
+   }
+  }
+  references=(await storeAll("references")).filter(x=>x.features);
+  await renderReferences();
+  await renderCategoryControls();
+  await renderAlbum();
+  await renderQueue();
+  $("restoreFile").value="";
+  $("backupStatus").textContent="Back-up teruggezet. Gegevens zijn toegevoegd.";
+ }catch(error){
+  console.error(error);
+  $("backupStatus").textContent="Terugzetten mislukt: "+error.message;
+ }
 }
 
 $("startBtn").onclick=startCamera;
@@ -723,11 +875,19 @@ $("correctBtn").onclick=confirmCorrection;
 $("dismissBtn").onclick=dismissReview;
 $("addReferenceBtn").onclick=addReference;
 $("deleteAlbumBtn").onclick=deleteAllAlbum;
+$("backupBtn").onclick=downloadBackup;
+$("restoreBtn").onclick=restoreBackup;
 
 updateThreshold();
 (async()=>{
  try{
   await openDB();
+  try{
+   if(navigator.storage?.persist){
+    const persistent=await navigator.storage.persist();
+    console.log("Persistente opslag aangevraagd:",persistent);
+   }
+  }catch(e){console.warn("Persistente opslag niet beschikbaar:",e);}
   await renderAlbum();
   await renderQueue();
   await loadModel();
