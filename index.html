@@ -84,6 +84,13 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 .search-wrap{margin:13px 0}
 .search-wrap input{width:100%}
 .search-hint{font-size:11px;color:var(--muted);margin-top:6px}
+.brand-accordion{margin-top:14px;background:#182638;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.brand-accordion>summary{padding:15px;cursor:pointer;font-weight:800;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.brand-accordion>summary::-webkit-details-marker{display:none}
+.brand-accordion>summary::after{content:"＋";color:var(--accent);font-size:20px}
+.brand-accordion[open]>summary::after{content:"−"}
+.brand-accordion-content{padding:0 10px 10px}
+.brand-accordion>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 @media(max-width:380px){.actions{grid-template-columns:1fr}h1{font-size:25px}}
 </style>
 </head>
@@ -113,21 +120,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <img id="preview" class="photo-preview" alt="Laatste camerafoto">
 </section>
 
-<section class="panel">
-<h2>🚗 Welke auto's wil je volgen?</h2>
-<p class="note">Vink de modellen aan die je wilt volgen. Alleen aangevinkte modellen kunnen een bevestigingsvraag geven. Andere modellen worden wel vergeleken. Onbekende auto's geven geen melding.</p>
-<div class="favorite-box">
-<h3>⭐ Mijn 6 favoriete auto's</h3>
-<div id="favoriteCategories"></div>
-<div class="search-hint">Gebruik de sterren in de merkenlijst om favorieten toe te voegen of te verwijderen.</div>
-</div>
-<div class="search-wrap">
-<input type="search" id="categorySearch" placeholder="🔎 Zoek een merk of model..." autocomplete="off">
-<div class="search-hint">Zoek bijvoorbeeld op Audi, Golf, Jeep of Model 3.</div>
-</div>
-<div id="watchCategories"></div>
-</section>
-
+<!-- Herkenningsresultaat staat nu direct onder de camera -->
 <section class="panel">
 <h2>Herkenningsresultaat</h2>
 <div class="score" id="score">—</div>
@@ -152,6 +145,30 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <button class="secondary full" id="dismissBtn">Niet beoordelen</button>
 <div class="status" id="feedbackStatus"></div>
 </div>
+</section>
+
+<section class="panel">
+<h2>🚗 Welke auto's wil je volgen?</h2>
+<p class="note">Vink de modellen aan die je wilt volgen. Alleen aangevinkte modellen kunnen een bevestigingsvraag geven. Andere modellen worden wel vergeleken. Onbekende auto's geven geen melding.</p>
+
+<div class="favorite-box">
+<h3>⭐ Mijn 6 favoriete auto's</h3>
+<div id="favoriteCategories"></div>
+<div class="search-hint">Gebruik de sterren in de merkenlijst om favorieten toe te voegen of te verwijderen.</div>
+</div>
+
+<div class="search-wrap">
+<input type="search" id="categorySearch" placeholder="🔎 Zoek een merk of model..." autocomplete="off">
+<div class="search-hint">Zoek bijvoorbeeld op Audi, Golf, Jeep of Model 3.</div>
+</div>
+
+<!-- Eerst deze knop openen, daarna een merk en vervolgens een model -->
+<details class="brand-accordion" id="brandsAccordion">
+<summary>🚗 Auto merken</summary>
+<div class="brand-accordion-content">
+<div id="watchCategories"></div>
+</div>
+</details>
 </section>
 
 <section class="panel">
@@ -401,8 +418,7 @@ function fileToData(file){
   reader.onload=()=>resolve(reader.result);
   reader.onerror=()=>reject(reader.error);
   reader.readAsDataURL(file);
- }
- );
+ });
 }
 
 async function extractFeatures(source){
@@ -459,6 +475,11 @@ function renderCategoryControls(){
  const container=$("watchCategories");
  const favoritesBox=$("favoriteCategories");
 
+ // Bewaar welke merken al geopend waren bij opnieuw tekenen.
+ const previouslyOpen=new Set(
+  [...container.querySelectorAll("details.brand-group[open]")].map(group=>group.dataset.brand)
+ );
+
  container.innerHTML="";
  favoritesBox.innerHTML="";
 
@@ -511,7 +532,10 @@ function renderCategoryControls(){
 
   const group=document.createElement("details");
   group.className="brand-group";
-  if(search)group.open=true;
+  group.dataset.brand=brand;
+
+  // Alleen bij zoeken worden passende merken automatisch geopend.
+  group.open=search.length>0||previouslyOpen.has(brand);
 
   const summary=document.createElement("summary");
   summary.textContent=brand;
@@ -536,7 +560,8 @@ function renderCategoryControls(){
  if(matchingExtra.length){
   const group=document.createElement("details");
   group.className="brand-group";
-  group.open=true;
+  group.dataset.brand="Overige categorieën";
+  group.open=search.length>0||previouslyOpen.has("Overige categorieën");
 
   const summary=document.createElement("summary");
   summary.textContent="Overige categorieën";
@@ -1016,7 +1041,12 @@ async function restoreBackup(){
  }
 }
 
-$("categorySearch").addEventListener("input",renderCategoryControls);
+// Zoeken opent automatisch het merkenpaneel zodat zoekresultaten zichtbaar zijn.
+$("categorySearch").addEventListener("input",()=>{
+ if($("categorySearch").value.trim())$("brandsAccordion").open=true;
+ renderCategoryControls();
+});
+
 $("startBtn").onclick=startCamera;
 $("stopBtn").onclick=stopCamera;
 $("liveBtn").onclick=startLive;
