@@ -79,6 +79,7 @@ video, .photo-preview {
 .zoom-bar {
   display:flex;
   align-items:center;
+  flex-wrap:wrap;
   gap:10px;
   margin-top:10px;
 }
@@ -214,7 +215,7 @@ footer { text-align:center; color:var(--muted); font-size:12px; padding:15px; }
 
   <div class="zoom-bar">
     <label for="zoomRange" style="margin:0">Zoom</label>
-    <input id="zoomRange" type="range" min="1" max="4" step="0.1" value="1" disabled>
+    <input id="zoomRange" type="range" min="1" max="4" step="0.1" value="1" disabled style="flex:1;min-width:120px">
     <strong id="zoomLabel">1.0x</strong>
     <button class="secondary small zoom-btn" data-zoom="1" disabled>1x</button>
     <button class="secondary small zoom-btn" data-zoom="2" disabled>2x</button>
@@ -313,7 +314,7 @@ footer { text-align:center; color:var(--muted); font-size:12px; padding:15px; }
 </footer>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script type="module">
 import { pipeline, env } from
   "https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2";
@@ -358,6 +359,22 @@ let tesseractWorker = null;
 
 const MINIMALE_MARGE = 0.015;
 const WACHTTIJD_TUSSEN_SCANS = 1800;
+
+/* Nederlandse kentekenpatronen (zonder streepjes) */
+const NL_PLATE_PATTERNS = [
+  /^[A-Z]{2}\d{2}\d{2}$/,
+  /^\d{2}\d{2}[A-Z]{2}$/,
+  /^\d{2}[A-Z]{2}\d{2}$/,
+  /^[A-Z]{2}\d{2}[A-Z]{2}$/,
+  /^[A-Z]{2}\d{3}[A-Z]$/,
+  /^[A-Z]\d{3}[A-Z]{2}$/,
+  /^\d[A-Z]{3}\d{2}$/,
+  /^\d{2}[A-Z]{3}\d$/,
+  /^[A-Z]{3}\d{2}[A-Z]$/,
+  /^[A-Z]\d{2}[A-Z]{3}$/,
+  /^\d{3}[A-Z]{2}\d$/,
+  /^\d[A-Z]{2}\d{3}$/
+];
 
 function status(tekst) { $("status").textContent = tekst; }
 
@@ -725,42 +742,107 @@ function stopBewaking(bericht = "Bewaking gestopt.") {
   status(bericht);
 }
 
-/* KentisPot OCR + RDW + training in wachtrij */
+/* KentisPot OCR + NL-patroonfilter + RDW */
 const normPlate = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-async function runPlateOCR(imgOrVideo, crop) {
-  if (!window.Tesseract) throw new Error("OCR niet geladen.");
-  if (!tesseractWorker) {
-    tesseractWorker = await Tesseract.createWorker("eng");
-    await tesseractWorker.setParameters({ tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-" });
+
+function formatPlate(clean) {
+  if (clean.length !== 6) return clean;
+  const parts = clean.match(/^([A-Z0-9]{2})([A-Z0-9]{2})([A-Z0-9]{2})$/);
+  return parts ? parts[1] + "-" + parts[2] + "-" + parts[3] : clean;
+}
+
+function extractBestNlPlate(text) {
+  const rawTokens = String(text || "").toUpperCase().match(/[A-Z0-9-]{6,9}/g) || [];
+  let best = null;
+
+  for (const tok of rawTokens) {
+    const clean = normPlate(tok);
+    if (clean.length !== 6) continue;
+    const matchesPattern = NL_PLATE_PATTERNS.some(rx => rx.test(clean));
+    if (!matchesPattern) continue;
+
+    let score = 10;
+    if (tok.includes("-")) score += 4;
+    if (/[A-Z]/.test(clean) && /\d/.test(clean)) score += 3;
+    if (!best || score > best.score) best = { clean, score };
   }
-  const w = imgOrVideo.videoWidth || imgOrVideo.width;
-  const h = imgOrVideo.videoHeight || imgOrVideo.height;
-  ocrCanvas.width = Math.max(480, Math.round(w * crop.w));
-  ocrCanvas.height = Math.max(140, Math.round(h * crop.h));
+  return best ? best.clean : "";
+}
+
+async function getTesseract() {
+  if (!window.Tesseract) throw new Error("OCR-script niet geladen.");
+  if (!tesseractWorker) {
+    $("kentekenStatus").textContent = "OCR-engine starten...";
+    tesseractWorker = await Tesseract.createWorker("eng");
+    await tesseractWorker.setParameters({
+      tessedit_char_whitelist: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-"
+    });
+  }
+  return tesseractWorker;
+}
+
+function tekenNaarOcrCanvas(bron, crop, filterCss) {
+  const w = bron.videoWidth || bron.naturalWidth || bron.width;
+  const h = bron.videoHeight || bron.naturalHeight || bron.height;
+  if (!w || !h) throw new Error("Beeld heeft nog geen formaat.");
+
+  const z = (!zoomCaps && currentZoom > 1) ? currentZoom : 1;
+  const viewW = w / z, viewH = h / z;
+  const viewX = (w - viewW) / 2, viewY = (h - viewH) / 2;
+
+  const sx = viewX + viewW * crop.x;
+  const sy = viewY + viewH * crop.y;
+  const sw = viewW * crop.w;
+  const sh = viewH * crop.h;
+
+  ocrCanvas.width = Math.max(640, Math.round(sw));
+  ocrCanvas.height = Math.max(190, Math.round(sh));
   ocrCtx.save();
-  ocrCtx.filter = "grayscale(1) contrast(1.9) brightness(1.08)";
-  ocrCtx.drawImage(imgOrVideo, w * crop.x, h * crop.y, w * crop.w, h * crop.h, 0, 0, ocrCanvas.width, ocrCanvas.height);
+  ocrCtx.filter = filterCss;
+  ocrCtx.drawImage(bron, sx, sy, sw, sh, 0, 0, ocrCanvas.width, ocrCanvas.height);
   ocrCtx.restore();
-  const { data } = await tesseractWorker.recognize(ocrCanvas);
-  const tok = (String(data?.text || "").toUpperCase().match(/[A-Z0-9-]{6,9}/g) || [])
-    .map(normPlate).find(t => t.length === 6 && /[A-Z]/.test(t) && /[0-9]/.test(t));
-  if (!tok) throw new Error("Geen kenteken herkend.");
-  $("kentekenInvoer").value = tok;
-  await zoekRdw(tok);
+}
+
+async function leesKentekenVanBron(bron, crops) {
+  const worker = await getTesseract();
+  const filters = [
+    "grayscale(1) contrast(1.8) brightness(1.05)",
+    "grayscale(1) contrast(2.3) brightness(1.12)"
+  ];
+
+  for (const crop of crops) {
+    for (const filterCss of filters) {
+      tekenNaarOcrCanvas(bron, crop, filterCss);
+      const { data } = await worker.recognize(ocrCanvas);
+      const clean = extractBestNlPlate(data?.text || "");
+      if (clean) {
+        $("kentekenInvoer").value = formatPlate(clean);
+        $("kentekenStatus").textContent = "Kenteken gelezen: " + formatPlate(clean) + " (controleer en zoek op RDW).";
+        await zoekRdw(clean);
+        return clean;
+      }
+    }
+  }
+  throw new Error("Geen geldig Nederlands kenteken herkend. Vul het kenteken handmatig in of kies een strakke foto.");
 }
 
 async function zoekRdw(raw) {
   const plate = normPlate(raw || $("kentekenInvoer").value);
   if (plate.length < 4) { $("kentekenStatus").textContent = "Vul een geldig kenteken in."; return; }
+  $("kentekenInvoer").value = formatPlate(plate);
   $("kentekenStatus").textContent = "RDW wordt geraadpleegd...";
   const res = await fetch("https://opendata.rdw.nl/resource/m9d7-ebf2.json?kenteken=" + encodeURIComponent(plate));
   const rows = await res.json();
-  if (!rows.length) { $("kentekenStatus").textContent = "Geen voertuig gevonden bij RDW."; return; }
+  if (!rows.length) {
+    $("kentekenResultaat").classList.add("hidden");
+    $("kentekenStatus").textContent = "Geen voertuig gevonden bij RDW voor " + formatPlate(plate) + ".";
+    return;
+  }
   const v = rows[0];
   laatsteRdwVoertuig = { plate, merk:v.merk || "", model:v.handelsbenaming || "", kleur:v.eerste_kleur || "" };
   $("kentekenResultaat").classList.remove("hidden");
   $("kentekenResultaat").innerHTML =
-    '<div class="plate-badge">' + plate + '</div>' +
+    '<div class="plate-badge">' + formatPlate(plate) + '</div>' +
     '<p style="margin:8px 0"><strong>' + (v.merk || "") + ' ' + (v.handelsbenaming || "") + '</strong> · ' + (v.eerste_kleur || "") + '</p>' +
     '<button id="voegToeWachtrij" class="small">Gebruik als trainingsvoorbeeld (wachtrij)</button>';
   $("voegToeWachtrij").onclick = async () => {
@@ -770,7 +852,7 @@ async function zoekRdw(raw) {
     const label = (laatsteRdwVoertuig.merk + " " + laatsteRdwVoertuig.model).trim();
     await new Promise((resolve, reject) => {
       const tx = db.transaction("wachtrij", "readwrite");
-      tx.objectStore("wachtrij").add({ blob:blobVanDataUrl(bron), naam:label, kenteken:plate, datum:new Date().toISOString() });
+      tx.objectStore("wachtrij").add({ blob:blobVanDataUrl(bron), naam:label, kenteken:formatPlate(plate), datum:new Date().toISOString() });
       tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
     });
     await toonWachtrij();
@@ -814,19 +896,40 @@ $("meldingen").onclick = async () => {
   status(toestemming === "granted" ? "Meldingen zijn ingeschakeld." : "Browsermeldingen niet toegestaan op dit toestel; banner blijft werken.");
 };
 $("scanKenteken").onclick = async () => {
+  const btn = $("scanKenteken");
+  btn.disabled = true;
   try {
-    $("kentekenStatus").textContent = "Kenteken wordt gelezen...";
-    await runPlateOCR(camera, { x:0.1, y:0.55, w:0.8, h:0.38 });
-  } catch (e) { $("kentekenStatus").textContent = e.message; }
+    if (!stream || camera.readyState < 2) throw new Error("Camera is nog niet klaar.");
+    $("kentekenStatus").textContent = "Kenteken uit camera lezen...";
+    await leesKentekenVanBron(camera, [
+      { x:0.12, y:0.65, w:0.76, h:0.25 },
+      { x:0.06, y:0.45, w:0.88, h:0.48 },
+      { x:0.0,  y:0.0,  w:1.0,  h:1.0 }
+    ]);
+  } catch (e) {
+    $("kentekenStatus").textContent = e.message;
+  } finally {
+    btn.disabled = !stream;
+  }
 };
 $("kiesKentekenFoto").onclick = () => $("kentekenBestand").click();
 $("kentekenBestand").onchange = async e => {
   const f = e.target.files?.[0]; if (!f) return;
   const img = new Image();
-  img.src = URL.createObjectURL(f);
+  const url = URL.createObjectURL(f);
+  img.src = url;
   await new Promise(r => { img.onload = r; });
-  try { await runPlateOCR(img, { x:0, y:0, w:1, h:1 }); }
-  catch (err) { $("kentekenStatus").textContent = err.message; }
+  try {
+    $("kentekenStatus").textContent = "Kenteken uit foto lezen...";
+    await leesKentekenVanBron(img, [
+      { x:0.0,  y:0.45, w:1.0,  h:0.55 },
+      { x:0.0,  y:0.0,  w:1.0,  h:1.0 }
+    ]);
+  } catch (err) {
+    $("kentekenStatus").textContent = err.message;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
 };
 $("zoekRdw").onclick = () => zoekRdw($("kentekenInvoer").value);
 
