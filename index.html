@@ -258,7 +258,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <script>
 "use strict";
 
-const CATALOG={
+let CATALOG={
  "Audi":["A1","A3","A4","A5","A6","A7","A8","Q2","Q3","Q4 e-tron","Q5","Q7","Q8","e-tron","TT","R8"],
 "BMW":["1 Serie","2 Serie","3 Serie","4 Serie","5 Serie","6 Serie","7 Serie","8 Serie","X1","X2","X3","X4","X5","X6","X7","i3","i4","i5","i7","iX","iX1","iX3","Z4"],
 "Mercedes-Benz":["A-Klasse","B-Klasse","C-Klasse","CLA","CLS","E-Klasse","EQS","EQE","EQA","EQB","S-Klasse","GLA","GLB","GLC","GLE","GLS","G-Klasse","SL","AMG GT"],
@@ -297,7 +297,36 @@ const CATALOG={
 "Polestar":["Polestar 2","Polestar 3","Polestar 4"],
 "Scania":["Scane auto"],
 "Anders":["Onbekend / ander model"]
-};const INITIAL_REFERENCES=[
+};
+ let AUTO_DATABASE_CONFIG=null;
+
+async function loadAutoDatabase(){
+ try{
+  const response=await fetch("./autodatabase.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("Database niet gevonden");
+
+  const database=await response.json();
+
+  if(
+   database.schemaVersion!==1||
+   database.app!=="AutoSpotter"||
+   !database.categories||
+   typeof database.categories!=="object"||
+   Array.isArray(database.categories)
+  ){
+   throw new Error("Ongeldig databaseformaat");
+  }
+
+  AUTO_DATABASE_CONFIG=database;
+  console.info("AutoSpotter JSON-database geladen.");
+  return true;
+
+ }catch(error){
+  AUTO_DATABASE_CONFIG=null;
+  console.warn("JSON-database niet geladen. Bestaande herkenning blijft actief.",error);
+  return false;
+ }
+} const INITIAL_REFERENCES=[
  {file:"IMG_0953.jpeg",name:"Audi A3"},
  {file:"IMG_0955.jpeg",name:"Scane auto"},
  {file:"IMG_0956.jpeg",name:"Scane auto"},
