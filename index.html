@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>AutoSpotter</title>
 <style>
 :root{
@@ -13,7 +14,13 @@
  --muted:#9aa9bd;--danger:#ff6577;--border:#2b3a50;
 }
 *{box-sizing:border-box}
-body{margin:0;padding:18px 13px 40px;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{
+ margin:0;
+ padding:calc(18px + env(safe-area-inset-top)) calc(13px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(13px + env(safe-area-inset-left));
+ background:var(--bg);color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ -webkit-tap-highlight-color:transparent;
+}
 main{max-width:760px;margin:auto}
 header{text-align:center;padding:12px 0 22px}
 .logo{display:inline-flex;width:55px;height:55px;align-items:center;justify-content:center;border-radius:17px;background:#193b43;color:var(--accent);font-size:28px}
@@ -23,10 +30,12 @@ header p{color:var(--muted);font-size:14px;margin:0}
 h2{font-size:17px;margin:0 0 14px}
 .camera{position:relative;aspect-ratio:4/3;background:#050a12;border-radius:13px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 video{width:100%;height:100%;object-fit:cover;display:none}
+.plate-guide{position:absolute;left:12%;right:12%;bottom:12%;height:20%;border:2px dashed rgba(85,214,190,.65);border-radius:8px;pointer-events:none;display:none;box-shadow:0 0 0 9999px rgba(5,10,18,.28)}
+.plate-guide.active{display:block}
 .placeholder{text-align:center;color:var(--muted)}
 .placeholder span{display:block;font-size:38px;margin-bottom:8px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
-button{border:0;border-radius:11px;padding:13px 10px;font-size:14px;font-weight:700;cursor:pointer;background:var(--panel2);color:var(--text)}
+button{border:0;border-radius:11px;padding:13px 10px;font-size:14px;font-weight:700;cursor:pointer;background:var(--panel2);color:var(--text);touch-action:manipulation}
 button:disabled{opacity:.4;cursor:not-allowed}
 .primary{background:var(--accent);color:#09201e}
 .blue{background:var(--blue);color:#071629}
@@ -41,16 +50,23 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .progress-fill{height:100%;width:0;background:var(--accent);transition:width .2s}
 .result-name{text-align:center;font-size:21px;font-weight:750}
 .result-detail{text-align:center;color:var(--muted);font-size:12px;margin-top:5px}
+.matches-box{margin-top:14px;background:#101929;border:1px solid var(--border);border-radius:12px;padding:11px}
+.matches-box h3{margin:0 0 8px;font-size:13px;color:var(--accent)}
+.match-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;background:var(--panel2);margin:6px 0;font-size:13px}
+.match-row strong{color:var(--text)}
+.match-pill{background:#183a38;color:var(--accent);padding:3px 8px;border-radius:999px;font-weight:700;font-size:12px;white-space:nowrap}
+.recent-scans{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.scan-chip{background:#1b293d;border:1px solid var(--border);border-radius:999px;padding:5px 10px;font-size:12px;color:var(--text)}
 .feedback{border:1px solid #3b665f;background:#142b2b;padding:13px;border-radius:13px;margin-top:15px}
 .feedback h3{margin:0 0 7px;font-size:16px}
 .feedback p{font-size:13px;color:var(--muted);margin:0 0 10px}
 .feedback-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-select,input[type=text],input[type=search]{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:#0d1726;color:var(--text);font-size:14px}
+select,input[type=text],input[type=search]{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:#0d1726;color:var(--text);font-size:16px}
 label{font-size:13px;color:var(--muted)}
 .setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
 .setting-row strong{color:var(--accent)}
 input[type=range]{width:100%;accent-color:var(--accent)}
-input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .item{background:var(--panel2);border-radius:12px;overflow:hidden;min-width:0}
 .item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
@@ -91,6 +107,14 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 .brand-accordion[open]>summary::after{content:"−"}
 .brand-accordion-content{padding:0 10px 10px}
 .brand-accordion>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.plate-card{background:#101929;border:1px solid var(--border);border-radius:13px;padding:13px;margin-top:12px}
+.plate-badge{display:inline-block;background:#f4c430;color:#111;font-weight:900;letter-spacing:1.5px;padding:6px 12px;border-radius:7px;border:2px solid #163b8c;font-size:18px}
+.plate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;font-size:13px}
+.plate-kv{background:var(--panel2);padding:8px 10px;border-radius:9px}
+.plate-kv span{display:block;color:var(--muted);font-size:11px}
+.plate-kv strong{color:var(--text)}
+.inline-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+@media(max-width:480px){.plate-grid{grid-template-columns:1fr}}
 @media(max-width:380px){.actions{grid-template-columns:1fr}h1{font-size:25px}}
 </style>
 </head>
@@ -106,6 +130,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <h2>📷 Camera</h2>
 <div class="camera">
 <video id="video" autoplay muted playsinline></video>
+<div class="plate-guide" id="plateGuide"></div>
 <div class="placeholder" id="placeholder"><span>📸</span>Camera staat uit</div>
 </div>
 <div class="actions">
@@ -120,14 +145,24 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <img id="preview" class="photo-preview" alt="Laatste camerafoto">
 </section>
 
-<!-- Herkenningsresultaat staat nu direct onder de camera -->
 <section class="panel">
 <h2>Herkenningsresultaat</h2>
+<div class="search-wrap" style="margin-top:0">
+<input type="search" id="recognitionSearch" placeholder="🔎 Zoek binnen geselecteerde merken/modellen..." autocomplete="off">
+<div class="search-hint">Matches en bevestigingen worden uitsluitend getoond voor de aangevinkte merken en modellen.</div>
+</div>
 <div class="score" id="score">—</div>
-<div class="score-label">Overeenkomst met goedgekeurde beeldkenmerken</div>
+<div class="score-label">Overeenkomst met goedgekeurde beeldkenmerken (geselecteerde selectie)</div>
 <div class="progress"><div class="progress-fill" id="bar"></div></div>
 <div class="result-name" id="resultName">Model wordt geladen</div>
 <div class="result-detail" id="resultDetail">Even geduld...</div>
+
+<div class="matches-box">
+<h3>🎯 Herkenningsmatches (alleen geselecteerde auto's)</h3>
+<div id="selectedMatchesList"><div class="empty">Nog geen scan uitgevoerd.</div></div>
+<div class="recent-scans" id="recentScansList"></div>
+</div>
+
 <div class="feedback" id="feedback" hidden>
 <h3>Klopt deze herkenning?</h3>
 <p>Je beoordeling wordt eerst opgeslagen en ter controle aangeboden. Het voorbeeld wordt pas na goedkeuring door de hoofdgebruiker gebruikt.</p>
@@ -148,8 +183,24 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 </section>
 
 <section class="panel">
+<h2>🪪 KentisPot · Kentekenherkenning &amp; RDW</h2>
+<p class="note">Scan een Nederlands kenteken via camera-OCR, kies een foto of vul handmatig een kenteken in om voertuiggegevens op te halen via de RDW Open Data API.</p>
+<div class="actions">
+<button class="blue" id="scanPlateBtn" disabled>Kenteken uit camera lezen</button>
+<button class="secondary" id="uploadPlateBtn">Foto kiezen voor OCR</button>
+</div>
+<input type="file" id="plateFile" accept="image/*" hidden>
+<div class="inline-row">
+<input type="text" id="plateInput" placeholder="Bijv. AB-123-C of XX999X" autocomplete="off" autocapitalize="characters">
+<button class="primary" id="lookupPlateBtn">RDW opzoeken</button>
+</div>
+<div class="status" id="plateStatus">Klaar voor kentekenherkenning.</div>
+<div class="plate-card" id="plateResult" hidden></div>
+</section>
+
+<section class="panel">
 <h2>🚗 Welke auto's wil je volgen?</h2>
-<p class="note">Vink de modellen aan die je wilt volgen. Alleen aangevinkte modellen kunnen een bevestigingsvraag geven. Andere modellen worden wel vergeleken. Onbekende auto's geven geen melding.</p>
+<p class="note">Vink de modellen aan die je wilt volgen. Alleen aangevinkte modellen kunnen een bevestigingsvraag geven en in de herkenningsmatches verschijnen. Onbekende auto's geven geen melding.</p>
 
 <div class="favorite-box">
 <h3>⭐ Mijn 6 favoriete auto's</h3>
@@ -162,7 +213,6 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <div class="search-hint">Zoek bijvoorbeeld op Audi, Golf, Jeep of Model 3.</div>
 </div>
 
-<!-- Eerst deze knop openen, daarna een merk en vervolgens een model -->
 <details class="brand-accordion" id="brandsAccordion">
 <summary>🚗 Auto merken</summary>
 <div class="brand-accordion-content">
@@ -183,19 +233,20 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <label for="notifications">Browsermeldingen gebruiken</label>
 <input type="checkbox" id="notifications">
 </div>
-<button class="secondary full" id="notificationBtn">Meldingen toestaan</button>
+<button class="secondary full" id="notificationBtn">Meldingen: UIT (tik om aan te zetten)</button>
 </section>
 
 <section class="panel">
 <h2>🧠 Referentiedatabase</h2>
-<p class="note">Oorspronkelijke foto's en goedgekeurde voorbeelden worden intern gebruikt. De foto's worden niet als decoratieve referentiefoto's getoond.</p>
+<p class="note">Oorspronkelijke foto's en goedgekeurde voorbeelden worden intern gebruikt. Je kunt meerdere referentiefoto's tegelijk uploaden.</p>
 <div id="referenceCounts"></div>
 <hr>
-<label for="newModel">Categorie van nieuwe referentiefoto</label>
+<label for="newModel">Categorie van nieuwe referentiefoto's</label>
 <select id="newModel"></select>
-<label for="referenceFile" style="display:block;margin-top:12px">Foto toevoegen</label>
-<input type="file" id="referenceFile" accept="image/*" style="margin-top:8px;width:100%">
-<button class="blue full" id="addReferenceBtn">Foto toevoegen als goedgekeurd voorbeeld</button>
+<label for="referenceFile" style="display:block;margin-top:12px">Foto's toevoegen (meerdere mogelijk)</label>
+<input type="file" id="referenceFile" accept="image/*" multiple style="margin-top:8px;width:100%">
+<button class="blue full" id="addReferenceBtn">Foto's toevoegen als goedgekeurde voorbeelden</button>
+<div class="status" id="refUploadStatus"></div>
 <div class="note">Handmatig toegevoegde foto's worden direct als referentie gebruikt. Foto's uit gebruikersbeoordelingen moeten eerst door de hoofdgebruiker worden goedgekeurd.</div>
 </section>
 
@@ -222,12 +273,14 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <div class="empty" id="albumEmpty">Nog geen foto's opgeslagen.</div>
 <button class="danger full" id="deleteAlbumBtn">Hele album verwijderen</button>
 </section>
-<footer>AutoSpotter · Lokale herkenningsdatabase</footer>
+<footer>AutoSpotter · Lokale herkenningsdatabase · KentisPot RDW</footer>
 </main>
 <canvas id="canvas" hidden></canvas>
+<canvas id="ocrCanvas" hidden></canvas>
 
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
 "use strict";
 
@@ -285,8 +338,9 @@ const DEFAULT_FAVORITES=[
 ];
 
 const $=id=>document.getElementById(id);
-const video=$("video"),canvas=$("canvas");
+const video=$("video"),canvas=$("canvas"),ocrCanvas=$("ocrCanvas");
 const ctx=canvas.getContext("2d",{willReadFrequently:true});
+const ocrCtx=ocrCanvas.getContext("2d",{willReadFrequently:true});
 
 let stream=null,model=null,modelReady=false;
 let references=[],liveInterval=null,clockInterval=null;
@@ -297,7 +351,12 @@ let reviewPaused=false,lastPromptSignature="",lastPromptTime=0;
 let db=null;
 let selectedCategories=new Set(["Audi A3","Scane auto"]);
 let favoriteCategories=[];
+let notificationsEnabled=false,notifBusy=false;
+let recentScans=[];
+let tesseractWorker=null;
 const MIN_MARGIN=8;
+const RDW_CACHE_KEY="autospotter_rdw_cache_v1";
+const NOTIF_KEY="autospotter_notifications_enabled";
 
 function status(message){$("status").textContent=message;}
 function uid(){return Date.now()+"_"+Math.random().toString(36).slice(2,9);}
@@ -420,6 +479,20 @@ function fileToData(file){
   reader.readAsDataURL(file);
  });
 }
+async function normalizeImageFile(file,maxSide=1024,quality=.85){
+ const rawData=await fileToData(file);
+ const img=await loadImage(rawData);
+ const scale=Math.min(1,maxSide/Math.max(img.width||1,img.height||1));
+ const w=Math.max(1,Math.round((img.width||1)*scale));
+ const h=Math.max(1,Math.round((img.height||1)*scale));
+ const tmp=document.createElement("canvas");
+ tmp.width=w;tmp.height=h;
+ const tctx=tmp.getContext("2d");
+ tctx.drawImage(img,0,0,w,h);
+ const dataUrl=tmp.toDataURL("image/jpeg",quality);
+ tmp.width=0;tmp.height=0;
+ return dataUrl;
+}
 
 async function extractFeatures(source){
  if(!modelReady)throw new Error("AI-model is nog niet klaar.");
@@ -451,6 +524,7 @@ function addChoice(name,parent){
   if(check.checked)selectedCategories.add(name);
   else selectedCategories.delete(name);
   saveSelectedCategories();
+  renderSelectedMatches(currentMatch?.selectedRanked||[]);
  };
 
  const label=document.createElement("label");
@@ -475,7 +549,6 @@ function renderCategoryControls(){
  const container=$("watchCategories");
  const favoritesBox=$("favoriteCategories");
 
- // Bewaar welke merken al geopend waren bij opnieuw tekenen.
  const previouslyOpen=new Set(
   [...container.querySelectorAll("details.brand-group[open]")].map(group=>group.dataset.brand)
  );
@@ -502,6 +575,7 @@ function renderCategoryControls(){
     else selectedCategories.delete(name);
     saveSelectedCategories();
     renderCategoryControls();
+    renderSelectedMatches(currentMatch?.selectedRanked||[]);
    };
 
    const label=document.createElement("label");
@@ -533,8 +607,6 @@ function renderCategoryControls(){
   const group=document.createElement("details");
   group.className="brand-group";
   group.dataset.brand=brand;
-
-  // Alleen bij zoeken worden passende merken automatisch geopend.
   group.open=search.length>0||previouslyOpen.has(brand);
 
   const summary=document.createElement("summary");
@@ -616,7 +688,7 @@ async function loadModel(){
  }
 }
 async function loadReferences(){
- let saved=await storeAll("references");
+ const saved=await storeAll("references");
  references=saved.filter(item=>item.features);
 
  for(const item of INITIAL_REFERENCES){
@@ -635,10 +707,11 @@ async function loadReferences(){
  await renderReferences();
  renderCategoryControls();
 }
-async function findBestMatch(source){
- const features=await extractFeatures(source);
+
+function rankSelectedReferences(features){
  const scores={};
  for(const ref of references){
+  if(!ref.name||!selectedCategories.has(ref.name))continue;
   const similarity=cosineSimilarity(features,ref.features);
   if(!scores[ref.name])scores[ref.name]=[];
   scores[ref.name].push(similarity);
@@ -648,40 +721,103 @@ async function findBestMatch(source){
   values.sort((a,b)=>b-a);
   const top=values.slice(0,3);
   const average=top.reduce((sum,v)=>sum+v,0)/top.length;
-  ranked.push({name,score:Math.round(average*100)});
+  ranked.push({name,score:Math.round(average*100),samples:values.length});
  }
  ranked.sort((a,b)=>b.score-a.score);
- if(!ranked.length)return {name:"Onbekende auto",score:0,accepted:false,features};
- const best=ranked[0];
- const second=ranked[1]||null;
+ return ranked;
+}
+
+async function findBestMatch(source){
+ const features=await extractFeatures(source);
+ const selectedRanked=rankSelectedReferences(features);
+ if(!selectedRanked.length){
+  return {
+   name:"Geen geselecteerde auto's",
+   bestName:"Geen geselecteerde auto's",
+   score:0,
+   margin:0,
+   accepted:false,
+   selectedRanked:[],
+   features
+  };
+ }
+ const best=selectedRanked[0];
+ const second=selectedRanked[1]||null;
  const margin=second?best.score-second.score:100;
  const accepted=best.score>=threshold&&margin>=MIN_MARGIN;
  return {
-  name:accepted?best.name:"Onbekende auto",
+  name:accepted?best.name:"Geen zekere match",
   bestName:best.name,
   score:best.score,
   secondName:second?.name||"",
   secondScore:second?.score||0,
   margin,
   accepted,
+  selectedRanked,
   features
  };
 }
+
+function renderSelectedMatches(ranked){
+ const query=$("recognitionSearch").value.trim().toLocaleLowerCase("nl");
+ const list=$("selectedMatchesList");
+ const filtered=(ranked||[]).filter(item=>!query||item.name.toLocaleLowerCase("nl").includes(query));
+ list.innerHTML="";
+ if(!filtered.length){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  empty.textContent=selectedCategories.size
+   ?"Geen geselecteerde matches gevonden voor dit filter."
+   :"Vink eerst merken of modellen aan onder 'Welke auto's wil je volgen?'.";
+  list.append(empty);
+  return;
+ }
+ filtered.slice(0,5).forEach((item,idx)=>{
+  const row=document.createElement("div");
+  row.className="match-row";
+  const left=document.createElement("strong");
+  left.textContent=(idx+1)+". "+item.name+" ("+item.samples+" ref.)";
+  const pill=document.createElement("span");
+  pill.className="match-pill";
+  pill.textContent=item.score+"%";
+  row.append(left,pill);
+  list.append(row);
+ });
+}
+
+function recordRecentScan(match){
+ if(!match||!match.accepted)return;
+ const entry={name:match.name,score:match.score,time:new Date().toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit",second:"2-digit"})};
+ recentScans=[entry,...recentScans.filter(x=>x.name!==entry.name||x.time===entry.time)].slice(0,8);
+ const wrap=$("recentScansList");
+ wrap.innerHTML="";
+ recentScans.forEach(s=>{
+  const chip=document.createElement("span");
+  chip.className="scan-chip";
+  chip.textContent=s.name+" · "+s.score+"% ("+s.time+")";
+  wrap.append(chip);
+ });
+}
+
 function showMatch(match){
  currentMatch=match;
  $("score").textContent=match.score+"%";
  $("bar").style.width=match.score+"%";
- $("resultName").textContent=match.accepted?match.name:"Onbekende auto";
+ $("resultName").textContent=match.accepted?match.name:"Geen zekere geselecteerde match";
  $("resultDetail").textContent=match.accepted
-  ?"Beste overeenkomst: "+match.bestName+" · verschil met tweede match: "+match.margin+" punten"
-  :"Beste kandidaat: "+match.bestName+" ("+match.score+"%) · geen betrouwbare match";
+  ?"Beste geselecteerde match: "+match.bestName+" · marge: "+match.margin+" punten"
+  :"Beste geselecteerde kandidaat: "+match.bestName+" ("+match.score+"%) · drempel "+threshold+"% / marge "+MIN_MARGIN;
+ renderSelectedMatches(match.selectedRanked||[]);
+ recordRecentScan(match);
 }
 function captureFrame(){
  if(!stream||video.readyState<2)throw new Error("Camera is nog niet klaar.");
- canvas.width=video.videoWidth;
- canvas.height=video.videoHeight;
- ctx.drawImage(video,0,0);
- return canvas.toDataURL("image/jpeg",.88);
+ const maxW=960;
+ const scale=Math.min(1,maxW/(video.videoWidth||maxW));
+ canvas.width=Math.max(1,Math.round((video.videoWidth||640)*scale));
+ canvas.height=Math.max(1,Math.round((video.videoHeight||480)*scale));
+ ctx.drawImage(video,0,0,canvas.width,canvas.height);
+ return canvas.toDataURL("image/jpeg",.84);
 }
 function showPreview(photo){
  $("preview").src=photo;
@@ -705,7 +841,7 @@ function setPending(photo,match){
  $("feedbackStatus").textContent="";
  if(scanning){
   reviewPaused=true;
-  status("Mogelijke geselecteerde auto gevonden. Beoordeel de herkenning.");
+  status("Geselecteerde match gevonden. Beoordeel of ga door met scannen.");
  }
 }
 async function recognisePhoto(photo,ask=true){
@@ -728,12 +864,14 @@ async function startCamera(){
   });
   video.srcObject=stream;
   video.style.display="block";
+  $("plateGuide").classList.add("active");
   $("placeholder").style.display="none";
   await video.play();
   $("startBtn").disabled=true;
   $("stopBtn").disabled=false;
   $("liveBtn").disabled=false;
   $("photoBtn").disabled=false;
+  $("scanPlateBtn").disabled=false;
   status("Camera actief.");
  }catch(error){
   status("Camera kon niet starten: "+error.message);
@@ -752,11 +890,13 @@ function stopCamera(){
  stopLive();
  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
  video.pause();video.srcObject=null;video.style.display="none";
+ $("plateGuide").classList.remove("active");
  $("placeholder").style.display="block";
  $("startBtn").disabled=false;
  $("stopBtn").disabled=true;
  $("liveBtn").disabled=true;
  $("photoBtn").disabled=true;
+ $("scanPlateBtn").disabled=true;
  status("Camera staat uit.");
 }
 async function takePhoto(){
@@ -799,7 +939,7 @@ async function answerYes(){
   await addToQueue(photo,match,match.name,"yes");
   await saveAlbum(photo,match);
   hideFeedback();
-  status("Bevestiging opgeslagen. Wacht op goedkeuring van de hoofdgebruiker.");
+  status("Bevestiging opgeslagen. Klaar voor de volgende auto.");
  }catch(error){
   $("feedbackStatus").textContent="Opslaan mislukt: "+error.message;
   status("Opslaan mislukt. Je beoordeling is nog niet gesloten.");
@@ -822,30 +962,30 @@ async function confirmCorrection(){
   await saveAlbum(photo,{...match,name,accepted:true});
   hideFeedback();
   renderCategoryControls();
-  status("Correctie opgeslagen. Wacht op goedkeuring van de hoofdgebruiker.");
+  status("Correctie opgeslagen. Klaar voor de volgende auto.");
  }catch(error){$("feedbackStatus").textContent="Opslaan mislukt: "+error.message;}
 }
 function dismissReview(){
  hideFeedback();
- status(scanning?"Beoordeling overgeslagen. Live scan gaat verder.":"Beoordeling gesloten.");
+ status(scanning?"Beoordeling overgeslagen. Continue scan gaat verder.":"Beoordeling gesloten.");
 }
 async function startLive(){
  if(!stream||scanning||!modelReady)return;
  scanning=true;reviewPaused=false;
  deadline=Date.now()+10*60*1000;
  $("liveBtn").disabled=true;
- status("Live scannen gestart.");
+ status("Continue multi-car scan gestart.");
  liveInterval=setInterval(async()=>{
   if(!scanning||busy||reviewPaused||!stream||video.readyState<2)return;
-  if(Date.now()-lastScan<1500)return;
+  if(Date.now()-lastScan<1400)return;
   busy=true;lastScan=Date.now();
   try{
    const photo=captureFrame();
    const match=await recognisePhoto(photo,false);
    if(match.accepted&&selectedCategories.has(match.name)){
-    const signature=match.name+"_"+Math.floor(match.score/5);
+    const signature=match.name+"_"+Math.floor(match.score/6);
     const now=Date.now();
-    const isRepeat=signature===lastPromptSignature&&now-lastPromptTime<20000;
+    const isRepeat=signature===lastPromptSignature&&now-lastPromptTime<9000;
     if(!isRepeat&&!pendingPhoto){
      currentPhoto=photo;showPreview(photo);
      $("saveBtn").disabled=false;
@@ -857,28 +997,78 @@ async function startLive(){
    }
   }catch(error){status("Scanfout: "+error.message);}
   finally{busy=false;}
- },500);
+ },550);
  clockInterval=setInterval(()=>{
   const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
-  $("timer").textContent="Live scan · "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
+  $("timer").textContent="Continue scan · "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
   if(left<=0){stopLive();status("Maximale scantijd van 10 minuten bereikt.");}
  },400);
 }
+
+/* Meldingen: één tik AAN / UIT */
+function syncNotificationUI(){
+ $("notifications").checked=notificationsEnabled;
+ $("notificationBtn").textContent=notificationsEnabled
+  ?"Meldingen: AAN (tik om uit te zetten)"
+  :"Meldingen: UIT (tik om aan te zetten)";
+ $("notificationBtn").className=notificationsEnabled?"primary full":"secondary full";
+}
+function loadNotificationPref(){
+ try{
+  const saved=localStorage.getItem(NOTIF_KEY);
+  notificationsEnabled=saved==="1"&&("Notification"in window)&&Notification.permission==="granted";
+ }catch(e){notificationsEnabled=false;}
+ syncNotificationUI();
+}
 function notifyMatch(match){
- if(!$("notifications").checked||!("Notification"in window)||Notification.permission!=="granted")return;
+ if(!notificationsEnabled||!("Notification"in window)||Notification.permission!=="granted")return;
  try{new Notification("AutoSpotter · "+match.name,{body:match.score+"% overeenkomst"});}
  catch(e){console.warn(e);}
 }
-async function enableNotifications(){
- if(!("Notification"in window)){status("Deze browser ondersteunt geen meldingen.");return;}
- const permission=await Notification.requestPermission();
- $("notifications").checked=permission==="granted";
- status(permission==="granted"?"Meldingen ingeschakeld.":"Geen toestemming voor meldingen.");
+async function toggleNotifications(){
+ if(notifBusy)return;
+ notifBusy=true;
+ try{
+  if(!("Notification"in window)){
+   notificationsEnabled=false;
+   localStorage.setItem(NOTIF_KEY,"0");
+   syncNotificationUI();
+   status("Deze browser ondersteunt geen meldingen.");
+   return;
+  }
+  if(notificationsEnabled){
+   notificationsEnabled=false;
+   localStorage.setItem(NOTIF_KEY,"0");
+   syncNotificationUI();
+   status("Meldingen uitgeschakeld.");
+   return;
+  }
+  let permission=Notification.permission;
+  if(permission==="default"){
+   permission=await Notification.requestPermission();
+  }
+  if(permission==="granted"){
+   notificationsEnabled=true;
+   localStorage.setItem(NOTIF_KEY,"1");
+   syncNotificationUI();
+   status("Meldingen ingeschakeld.");
+  }else{
+   notificationsEnabled=false;
+   localStorage.setItem(NOTIF_KEY,"0");
+   syncNotificationUI();
+   status("Geen toestemming voor meldingen in browserinstellingen.");
+  }
+ }finally{
+  notifBusy=false;
+ }
 }
+
 function updateThreshold(){
  threshold=Number($("threshold").value);
  $("thresholdValue").textContent=threshold+"%";
 }
+
+/* Meerdere referentiefoto's tegelijk uploaden */
 async function renderReferences(){
  const categories=getCategories();
  $("referenceCounts").innerHTML="";
@@ -894,24 +1084,166 @@ async function renderReferences(){
   $("referenceCounts").innerHTML='<div class="empty">Nog geen referentievoorbeelden.</div>';
  }
 }
-async function addReference(){
- const file=$("referenceFile").files[0];
- if(!file){status("Kies eerst een foto.");return;}
- if(!file.type.startsWith("image/")){status("Kies een afbeeldingsbestand.");return;}
+async function addReferencesBatch(){
+ const files=[...($("referenceFile").files||[])].filter(f=>f.type.startsWith("image/"));
+ if(!files.length){status("Kies eerst één of meer afbeeldingsbestanden.");return;}
+ const name=$("newModel").value;
+ let added=0,failed=0;
+ $("addReferenceBtn").disabled=true;
  try{
-  status("Foto wordt geanalyseerd...");
-  const data=await fileToData(file);
-  const img=await loadImage(data);
-  const features=await extractFeatures(img);
-  const name=$("newModel").value;
-  const ref={id:uid(),name,features,source:"manual",createdAt:Date.now()};
-  await putItem("references",ref);
-  references.push(ref);
+  for(let i=0;i<files.length;i++){
+   const msg="Referentiefoto "+(i+1)+" van "+files.length+" wordt verwerkt...";
+   status(msg);$("refUploadStatus").textContent=msg;
+   try{
+    const normalized=await normalizeImageFile(files[i],1024,.85);
+    const img=await loadImage(normalized);
+    const features=await extractFeatures(img);
+    const ref={id:uid(),name,features,source:"manual",createdAt:Date.now()+i};
+    await putItem("references",ref);
+    references.push(ref);
+    added++;
+   }catch(err){
+    console.warn("Referentiefoto mislukt:",files[i].name,err);
+    failed++;
+   }
+  }
   $("referenceFile").value="";
   await renderReferences();renderCategoryControls();
-  status("Referentievoorbeeld toegevoegd voor "+name+".");
- }catch(error){status("Toevoegen mislukt: "+error.message);}
+  const doneMsg=added+" referentiefoto('s) toegevoegd voor "+name+(failed?" ("+failed+" mislukt)":"")+".";
+  status(doneMsg);$("refUploadStatus").textContent=doneMsg;
+ }finally{
+  $("addReferenceBtn").disabled=false;
+ }
 }
+
+/* KentisPot: OCR + RDW */
+function normalizePlate(raw){
+ return String(raw||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+}
+function formatPlate(clean){
+ if(clean.length!==6)return clean;
+ const patterns=[/^([A-Z]{2})([0-9]{2})([A-Z]{2})$/,/^([0-9]{2})([A-Z]{2})([0-9]{2})$/,/^([0-9]{2})([A-Z]{3})([0-9]{1})$/,/^([0-9]{1})([A-Z]{3})([0-9]{2})$/,/^([A-Z]{2})([0-9]{3})([A-Z]{1})$/,/^([A-Z]{1})([0-9]{3})([A-Z]{2})$/,/^([A-Z]{3})([0-9]{2})([A-Z]{1})$/,/^([A-Z]{1})([0-9]{2})([A-Z]{3})$/,/^([0-9]{3})([A-Z]{2})([0-9]{1})$/];
+ for(const p of patterns){const m=clean.match(p);if(m)return m[1]+"-"+m[2]+"-"+m[3];}
+ return clean;
+}
+function extractPlateCandidate(text){
+ const tokens=String(text||"").toUpperCase().match(/[A-Z0-9-]{6,9}/g)||[];
+ for(const tok of tokens){
+  const clean=normalizePlate(tok);
+  if(clean.length===6&&/[A-Z]/.test(clean)&&/[0-9]/.test(clean))return clean;
+ }
+ const compact=normalizePlate(text);
+ const m=compact.match(/[A-Z0-9]{6}/);
+ return m?m[0]:"";
+}
+async function ensureOCR(){
+ if(!window.Tesseract)throw new Error("OCR-bibliotheek niet beschikbaar.");
+ if(!tesseractWorker){
+  tesseractWorker=await Tesseract.createWorker("eng");
+  await tesseractWorker.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-"});
+ }
+ return tesseractWorker;
+}
+async function runPlateOCRFromCanvas(sourceCanvas){
+ $("plateStatus").textContent="KentisPot leest kenteken met OCR...";
+ const worker=await ensureOCR();
+ const {data}=await worker.recognize(sourceCanvas);
+ const plate=extractPlateCandidate(data?.text||"");
+ if(!plate)throw new Error("Geen geldig kenteken herkend in beeld. Vul het kenteken handmatig in.");
+ $("plateInput").value=formatPlate(plate);
+ await lookupRDW(plate);
+}
+async function scanPlateFromCamera(){
+ if(!stream||video.readyState<2){$("plateStatus").textContent="Start eerst de camera.";return;}
+ const vw=video.videoWidth,vh=video.videoHeight;
+ const cropX=Math.round(vw*.12),cropY=Math.round(vh*.68);
+ const cropW=Math.round(vw*.76),cropH=Math.round(vh*.20);
+ ocrCanvas.width=Math.max(300,cropW);
+ ocrCanvas.height=Math.max(90,cropH);
+ ocrCtx.drawImage(video,cropX,cropY,cropW,cropH,0,0,ocrCanvas.width,ocrCanvas.height);
+ try{
+  await runPlateOCRFromCanvas(ocrCanvas);
+ }catch(err){
+  $("plateStatus").textContent=err.message;
+ }
+}
+async function scanPlateFromFile(file){
+ if(!file)return;
+ const dataUrl=await normalizeImageFile(file,1200,.9);
+ const img=await loadImage(dataUrl);
+ ocrCanvas.width=img.width;ocrCanvas.height=img.height;
+ ocrCtx.drawImage(img,0,0);
+ try{
+  await runPlateOCRFromCanvas(ocrCanvas);
+ }catch(err){
+  $("plateStatus").textContent=err.message;
+ }
+}
+function readRdwCache(plate){
+ try{
+  const cache=JSON.parse(localStorage.getItem(RDW_CACHE_KEY)||"{}");
+  const hit=cache[plate];
+  if(hit&&Date.now()-hit.ts<24*3600*1000)return hit.data;
+ }catch(e){}
+ return null;
+}
+function writeRdwCache(plate,data){
+ try{
+  const cache=JSON.parse(localStorage.getItem(RDW_CACHE_KEY)||"{}");
+  cache[plate]={ts:Date.now(),data};
+  localStorage.setItem(RDW_CACHE_KEY,JSON.stringify(cache));
+ }catch(e){}
+}
+function renderRdwCard(plate,data){
+ const box=$("plateResult");
+ box.hidden=false;
+ const merk=data.merk||"Onbekend";
+ const handelsbenaming=data.handelsbenaming||"Onbekend";
+ const kleur=data.eerste_kleur||"Onbekend";
+ const brandstof=data.brandstof_omschrijving||"Onbekend";
+ const datum=data.datum_eerste_toelating||"Onbekend";
+ const apk=data.vervaldatum_apk||"Onbekend";
+ box.innerHTML=
+  '<div class="plate-badge">'+formatPlate(plate)+'</div>'+
+  '<div class="plate-grid">'+
+  '<div class="plate-kv"><span>Merk</span><strong>'+merk+'</strong></div>'+
+  '<div class="plate-kv"><span>Model</span><strong>'+handelsbenaming+'</strong></div>'+
+  '<div class="plate-kv"><span>Kleur</span><strong>'+kleur+'</strong></div>'+
+  '<div class="plate-kv"><span>Brandstof</span><strong>'+brandstof+'</strong></div>'+
+  '<div class="plate-kv"><span>Eerste toelating</span><strong>'+datum+'</strong></div>'+
+  '<div class="plate-kv"><span>APK geldig tot</span><strong>'+apk+'</strong></div>'+
+  '</div>';
+}
+async function lookupRDW(rawPlate){
+ const plate=normalizePlate(rawPlate||$("plateInput").value);
+ if(plate.length<4){$("plateStatus").textContent="Vul een geldig Nederlands kenteken in.";return;}
+ $("plateInput").value=formatPlate(plate);
+ const cached=readRdwCache(plate);
+ if(cached){
+  renderRdwCard(plate,cached);
+  $("plateStatus").textContent="RDW-gegevens geladen uit cache.";
+  return;
+ }
+ $("plateStatus").textContent="RDW Open Data wordt geraadpleegd...";
+ try{
+  const url="https://opendata.rdw.nl/resource/m9d7-ebf2.json?kenteken="+encodeURIComponent(plate);
+  const res=await fetch(url);
+  if(!res.ok)throw new Error("RDW-antwoord HTTP "+res.status);
+  const rows=await res.json();
+  if(!Array.isArray(rows)||!rows.length){
+   $("plateResult").hidden=true;
+   $("plateStatus").textContent="Geen voertuig gevonden bij de RDW voor "+formatPlate(plate)+".";
+   return;
+  }
+  const vehicle=rows[0];
+  writeRdwCache(plate,vehicle);
+  renderRdwCard(plate,vehicle);
+  $("plateStatus").textContent="RDW-gegevens opgehaald voor "+formatPlate(plate)+".";
+ }catch(err){
+  $("plateStatus").textContent="RDW-opzoeking mislukt: "+err.message;
+ }
+}
+
 async function renderAlbum(){
  const items=await storeAll("album");
  $("album").innerHTML="";
@@ -1041,10 +1373,12 @@ async function restoreBackup(){
  }
 }
 
-// Zoeken opent automatisch het merkenpaneel zodat zoekresultaten zichtbaar zijn.
 $("categorySearch").addEventListener("input",()=>{
  if($("categorySearch").value.trim())$("brandsAccordion").open=true;
  renderCategoryControls();
+});
+$("recognitionSearch").addEventListener("input",()=>{
+ renderSelectedMatches(currentMatch?.selectedRanked||[]);
 });
 
 $("startBtn").onclick=startCamera;
@@ -1056,19 +1390,26 @@ $("saveBtn").onclick=()=>{
  else status("Maak eerst een foto.");
 };
 $("threshold").oninput=updateThreshold;
-$("notificationBtn").onclick=enableNotifications;
+$("notifications").onchange=toggleNotifications;
+$("notificationBtn").onclick=toggleNotifications;
 $("yesBtn").onclick=answerYes;
 $("noBtn").onclick=answerNo;
 $("correctBtn").onclick=confirmCorrection;
 $("dismissBtn").onclick=dismissReview;
-$("addReferenceBtn").onclick=addReference;
+$("addReferenceBtn").onclick=addReferencesBatch;
 $("deleteAlbumBtn").onclick=deleteAllAlbum;
 $("backupBtn").onclick=downloadBackup;
 $("restoreBtn").onclick=restoreBackup;
+$("scanPlateBtn").onclick=scanPlateFromCamera;
+$("uploadPlateBtn").onclick=()=>$("plateFile").click();
+$("plateFile").onchange=e=>{if(e.target.files?.[0])scanPlateFromFile(e.target.files[0]);};
+$("lookupPlateBtn").onclick=()=>lookupRDW($("plateInput").value);
+$("plateInput").addEventListener("keydown",e=>{if(e.key==="Enter")lookupRDW($("plateInput").value);});
 
 updateThreshold();
 loadFavorites();
 loadSelectedCategories();
+loadNotificationPref();
 
 (async()=>{
  try{
