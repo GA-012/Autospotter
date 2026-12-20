@@ -45,7 +45,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .feedback h3{margin:0 0 7px;font-size:16px}
 .feedback p{font-size:13px;color:var(--muted);margin:0 0 10px}
 .feedback-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-select,input[type=text]{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:#0d1726;color:var(--text);font-size:14px}
+select,input[type=text],input[type=search]{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:#0d1726;color:var(--text);font-size:14px}
 label{font-size:13px;color:var(--muted)}
 .setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
 .setting-row strong{color:var(--accent)}
@@ -66,7 +66,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 .badge{display:inline-block;background:#29374a;padding:4px 8px;border-radius:20px;font-size:11px;color:var(--muted)}
 .ref-summary{padding:12px;background:var(--panel2);border-radius:11px;margin:8px 0;font-size:14px;display:flex;justify-content:space-between;gap:10px}
 .category-choice{display:flex;align-items:center;gap:10px;padding:9px;background:#182638;border-radius:9px;margin:5px 0}
-.category-choice label{flex:1;color:var(--text)}
+.category-choice label{flex:1;color:var(--text);cursor:pointer}
 .category-choice input{margin:0}
 .brand-group{background:var(--panel2);border-radius:11px;margin:8px 0;overflow:hidden}
 .brand-group summary{padding:13px;cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
@@ -75,6 +75,15 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 .brand-group[open] summary::after{content:"−"}
 .brand-models{padding:0 10px 8px}
 .brand-group summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.favorite-box{background:#182b36;border:1px solid #31574f;border-radius:13px;padding:12px;margin:12px 0}
+.favorite-box h3{font-size:14px;margin:0 0 8px;color:var(--accent)}
+.favorite-row{display:flex;align-items:center;gap:8px;margin:5px 0;padding:8px;background:#203744;border-radius:9px}
+.favorite-row label{flex:1;color:var(--text);cursor:pointer}
+.star-btn{width:38px;min-width:38px;padding:7px;margin:0;background:#34475a;color:#ffd76a;font-size:18px}
+.star-btn.active{background:#4b4125;color:#ffdc65}
+.search-wrap{margin:13px 0}
+.search-wrap input{width:100%}
+.search-hint{font-size:11px;color:var(--muted);margin-top:6px}
 @media(max-width:380px){.actions{grid-template-columns:1fr}h1{font-size:25px}}
 </style>
 </head>
@@ -106,7 +115,16 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 
 <section class="panel">
 <h2>🚗 Welke auto's wil je volgen?</h2>
-<p class="note">Tik op een automerk om de modellen te openen. Alleen aangevinkte modellen kunnen een bevestigingsvraag geven. Andere modellen worden wel vergeleken. Onbekende auto's geven geen melding.</p>
+<p class="note">Vink de modellen aan die je wilt volgen. Alleen aangevinkte modellen kunnen een bevestigingsvraag geven. Andere modellen worden wel vergeleken. Onbekende auto's geven geen melding.</p>
+<div class="favorite-box">
+<h3>⭐ Mijn 6 favoriete auto's</h3>
+<div id="favoriteCategories"></div>
+<div class="search-hint">Gebruik de sterren in de merkenlijst om favorieten toe te voegen of te verwijderen.</div>
+</div>
+<div class="search-wrap">
+<input type="search" id="categorySearch" placeholder="🔎 Zoek een merk of model..." autocomplete="off">
+<div class="search-hint">Zoek bijvoorbeeld op Audi, Golf, Jeep of Model 3.</div>
+</div>
 <div id="watchCategories"></div>
 </section>
 
@@ -117,7 +135,6 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <div class="progress"><div class="progress-fill" id="bar"></div></div>
 <div class="result-name" id="resultName">Model wordt geladen</div>
 <div class="result-detail" id="resultDetail">Even geduld...</div>
-
 <div class="feedback" id="feedback" hidden>
 <h3>Klopt deze herkenning?</h3>
 <p>Je beoordeling wordt eerst opgeslagen en ter controle aangeboden. Het voorbeeld wordt pas na goedkeuring door de hoofdgebruiker gebruikt.</p>
@@ -245,6 +262,11 @@ const INITIAL_REFERENCES=[
  {file:"IMG_0957.jpeg",name:"Audi A3"}
 ];
 
+const DEFAULT_FAVORITES=[
+ "Audi A3","BMW 3 Serie","Volkswagen Golf",
+ "Mercedes-Benz C-Klasse","Tesla Model 3","Scane auto"
+];
+
 const $=id=>document.getElementById(id);
 const video=$("video"),canvas=$("canvas");
 const ctx=canvas.getContext("2d",{willReadFrequently:true});
@@ -257,10 +279,47 @@ let pendingPhoto=null,pendingMatch=null;
 let reviewPaused=false,lastPromptSignature="",lastPromptTime=0;
 let db=null;
 let selectedCategories=new Set(["Audi A3","Scane auto"]);
+let favoriteCategories=[];
 const MIN_MARGIN=8;
 
 function status(message){$("status").textContent=message;}
 function uid(){return Date.now()+"_"+Math.random().toString(36).slice(2,9);}
+
+function loadFavorites(){
+ try{
+  const saved=JSON.parse(localStorage.getItem("autospotter_favorites"));
+  favoriteCategories=Array.isArray(saved)
+   ? [...new Set(saved.filter(x=>typeof x==="string"&&x.trim()))].slice(0,6)
+   : [...DEFAULT_FAVORITES];
+ }catch(e){favoriteCategories=[...DEFAULT_FAVORITES];}
+}
+function saveFavorites(){
+ try{localStorage.setItem("autospotter_favorites",JSON.stringify(favoriteCategories));}
+ catch(e){console.warn("Favorieten konden niet worden bewaard:",e);}
+}
+function loadSelectedCategories(){
+ try{
+  const saved=JSON.parse(localStorage.getItem("autospotter_selected"));
+  if(Array.isArray(saved))selectedCategories=new Set(saved.filter(x=>typeof x==="string"));
+ }catch(e){console.warn("Selecties konden niet worden geladen:",e);}
+}
+function saveSelectedCategories(){
+ try{localStorage.setItem("autospotter_selected",JSON.stringify([...selectedCategories]));}
+ catch(e){console.warn("Selecties konden niet worden bewaard:",e);}
+}
+function toggleFavorite(name){
+ if(favoriteCategories.includes(name)){
+  favoriteCategories=favoriteCategories.filter(x=>x!==name);
+ }else{
+  if(favoriteCategories.length>=6){
+   alert("Je kunt maximaal zes favoriete auto's kiezen. Verwijder eerst een favoriet.");
+   return;
+  }
+  favoriteCategories.push(name);
+ }
+ saveFavorites();
+ renderCategoryControls();
+}
 
 function catalogNames(){
  const names=["Audi A3","Scane auto"];
@@ -342,7 +401,8 @@ function fileToData(file){
   reader.onload=()=>resolve(reader.result);
   reader.onerror=()=>reject(reader.error);
   reader.readAsDataURL(file);
- });
+ }
+ );
 }
 
 async function extractFeatures(source){
@@ -363,37 +423,95 @@ function cosineSimilarity(a,b){
  return Math.max(0,Math.min(1,dot));
 }
 
-/* Automerken en modellen worden per merk inklapbaar weergegeven. */
-function renderCategoryControls(){
- const categories=getCategories();
- const container=$("watchCategories");
- container.innerHTML="";
+function addChoice(name,parent){
+ const row=document.createElement("div");
+ row.className="category-choice";
 
- const addChoice=(name,parent)=>{
-  const row=document.createElement("div");
-  row.className="category-choice";
-
-  const check=document.createElement("input");
-  check.type="checkbox";
-  check.checked=selectedCategories.has(name);
-  check.id="watch_"+name.replace(/[^a-z0-9]/gi,"_");
-
-  check.onchange=()=>{
-   if(check.checked)selectedCategories.add(name);
-   else selectedCategories.delete(name);
-  };
-
-  const label=document.createElement("label");
-  label.htmlFor=check.id;
-  label.textContent=name;
-
-  row.append(check,label);
-  parent.append(row);
+ const check=document.createElement("input");
+ check.type="checkbox";
+ check.checked=selectedCategories.has(name);
+ check.id="watch_"+name.replace(/[^a-z0-9]/gi,"_");
+ check.onchange=()=>{
+  if(check.checked)selectedCategories.add(name);
+  else selectedCategories.delete(name);
+  saveSelectedCategories();
  };
 
+ const label=document.createElement("label");
+ label.htmlFor=check.id;
+ label.textContent=name;
+
+ const star=document.createElement("button");
+ star.type="button";
+ star.className="star-btn"+(favoriteCategories.includes(name)?" active":"");
+ star.textContent=favoriteCategories.includes(name)?"★":"☆";
+ star.title=favoriteCategories.includes(name)?"Verwijder uit favorieten":"Voeg toe aan favorieten";
+ star.setAttribute("aria-label",star.title);
+ star.onclick=()=>toggleFavorite(name);
+
+ row.append(check,label,star);
+ parent.append(row);
+}
+
+function renderCategoryControls(){
+ const categories=getCategories();
+ const search=$("categorySearch").value.trim().toLocaleLowerCase("nl");
+ const container=$("watchCategories");
+ const favoritesBox=$("favoriteCategories");
+
+ container.innerHTML="";
+ favoritesBox.innerHTML="";
+
+ if(!favoriteCategories.length){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  empty.textContent="Nog geen favorieten gekozen. Voeg auto's toe met de sterren in de merkenlijst.";
+  favoritesBox.append(empty);
+ }else{
+  favoriteCategories.forEach(name=>{
+   const row=document.createElement("div");
+   row.className="favorite-row";
+
+   const check=document.createElement("input");
+   check.type="checkbox";
+   check.checked=selectedCategories.has(name);
+   check.id="favorite_"+name.replace(/[^a-z0-9]/gi,"_");
+   check.onchange=()=>{
+    if(check.checked)selectedCategories.add(name);
+    else selectedCategories.delete(name);
+    saveSelectedCategories();
+    renderCategoryControls();
+   };
+
+   const label=document.createElement("label");
+   label.htmlFor=check.id;
+   label.textContent=name;
+
+   const star=document.createElement("button");
+   star.type="button";
+   star.className="star-btn active";
+   star.textContent="★";
+   star.title="Verwijder uit favorieten";
+   star.onclick=()=>toggleFavorite(name);
+
+   row.append(check,label,star);
+   favoritesBox.append(row);
+  });
+ }
+
+ let visibleCount=0;
+
  for(const [brand,models] of Object.entries(CATALOG)){
+  const matching=models.filter(modelName=>{
+   const name=modelName==="Scane auto"?"Scane auto":brand+" "+modelName;
+   return name.toLocaleLowerCase("nl").includes(search)||
+    brand.toLocaleLowerCase("nl").includes(search);
+  });
+  if(!matching.length)continue;
+
   const group=document.createElement("details");
   group.className="brand-group";
+  if(search)group.open=true;
 
   const summary=document.createElement("summary");
   summary.textContent=brand;
@@ -402,24 +520,23 @@ function renderCategoryControls(){
   const modelContainer=document.createElement("div");
   modelContainer.className="brand-models";
 
-  for(const modelName of models){
-   if(modelName==="Scane auto")continue;
-   addChoice(brand+" "+modelName,modelContainer);
-  }
-
-  if(brand==="Scania"){
-   addChoice("Scane auto",modelContainer);
-  }
+  matching.forEach(modelName=>{
+   addChoice(modelName==="Scane auto"?"Scane auto":brand+" "+modelName,modelContainer);
+   visibleCount++;
+  });
 
   group.append(modelContainer);
   container.append(group);
  }
 
- const extra=categories.filter(name=>!catalogNames().includes(name));
+ const catalog=new Set(catalogNames());
+ const extra=categories.filter(name=>!catalog.has(name));
+ const matchingExtra=extra.filter(name=>name.toLocaleLowerCase("nl").includes(search));
 
- if(extra.length){
+ if(matchingExtra.length){
   const group=document.createElement("details");
   group.className="brand-group";
+  group.open=true;
 
   const summary=document.createElement("summary");
   summary.textContent="Overige categorieën";
@@ -427,24 +544,29 @@ function renderCategoryControls(){
 
   const modelContainer=document.createElement("div");
   modelContainer.className="brand-models";
-  extra.forEach(name=>addChoice(name,modelContainer));
+  matchingExtra.forEach(name=>{addChoice(name,modelContainer);visibleCount++;});
 
   group.append(modelContainer);
   container.append(group);
+ }
+
+ if(!visibleCount){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  empty.textContent="Geen merken of modellen gevonden.";
+  container.append(empty);
  }
 
  const modelSelect=$("newModel");
  const correctionSelect=$("correctModel");
  const oldModel=modelSelect.value;
  const oldCorrection=correctionSelect.value;
-
  modelSelect.innerHTML="";
  correctionSelect.innerHTML="";
 
  categories.forEach(name=>{
   const a=document.createElement("option");
   a.value=name;a.textContent=name;modelSelect.append(a);
-
   const b=document.createElement("option");
   b.value=name;b.textContent=name;correctionSelect.append(b);
  });
@@ -525,11 +647,9 @@ function showMatch(match){
  $("score").textContent=match.score+"%";
  $("bar").style.width=match.score+"%";
  $("resultName").textContent=match.accepted?match.name:"Onbekende auto";
- if(match.accepted){
-  $("resultDetail").textContent="Beste overeenkomst: "+match.bestName+" · verschil met tweede match: "+match.margin+" punten";
- }else{
-  $("resultDetail").textContent="Beste kandidaat: "+match.bestName+" ("+match.score+"%) · geen betrouwbare match";
- }
+ $("resultDetail").textContent=match.accepted
+  ?"Beste overeenkomst: "+match.bestName+" · verschil met tweede match: "+match.margin+" punten"
+  :"Beste kandidaat: "+match.bestName+" ("+match.score+"%) · geen betrouwbare match";
 }
 function captureFrame(){
  if(!stream||video.readyState<2)throw new Error("Camera is nog niet klaar.");
@@ -567,9 +687,7 @@ async function recognisePhoto(photo,ask=true){
  const img=await loadImage(photo);
  const match=await findBestMatch(img);
  showMatch(match);
- if(ask&&match.accepted&&selectedCategories.has(match.name)){
-  setPending(photo,match);
- }
+ if(ask&&match.accepted&&selectedCategories.has(match.name))setPending(photo,match);
  return match;
 }
 async function startCamera(){
@@ -641,11 +759,9 @@ async function addToQueue(photo,match,name,answer){
  const item={
   id:uid(),data:photo,name,features,answer,
   originalGuess:match?.bestName||match?.name||"Onbekend",
-  score:match?.score||0,
-  margin:match?.margin??null,
+  score:match?.score||0,margin:match?.margin??null,
   date:new Date().toLocaleString("nl-NL"),
-  createdAt:Date.now(),
-  state:"pending"
+  createdAt:Date.now(),state:"pending"
  };
  await putItem("queue",item);
  await renderQueue();
@@ -658,7 +774,7 @@ async function answerYes(){
   await addToQueue(photo,match,match.name,"yes");
   await saveAlbum(photo,match);
   hideFeedback();
-  status("Bevestiging veilig opgeslagen. Wacht op goedkeuring van de hoofdgebruiker.");
+  status("Bevestiging opgeslagen. Wacht op goedkeuring van de hoofdgebruiker.");
  }catch(error){
   $("feedbackStatus").textContent="Opslaan mislukt: "+error.message;
   status("Opslaan mislukt. Je beoordeling is nog niet gesloten.");
@@ -681,10 +797,8 @@ async function confirmCorrection(){
   await saveAlbum(photo,{...match,name,accepted:true});
   hideFeedback();
   renderCategoryControls();
-  status("Correctie veilig opgeslagen. Wacht op goedkeuring van de hoofdgebruiker.");
- }catch(error){
-  $("feedbackStatus").textContent="Opslaan mislukt: "+error.message;
- }
+  status("Correctie opgeslagen. Wacht op goedkeuring van de hoofdgebruiker.");
+ }catch(error){$("feedbackStatus").textContent="Opslaan mislukt: "+error.message;}
 }
 function dismissReview(){
  hideFeedback();
@@ -727,9 +841,8 @@ async function startLive(){
 }
 function notifyMatch(match){
  if(!$("notifications").checked||!("Notification"in window)||Notification.permission!=="granted")return;
- try{
-  new Notification("AutoSpotter · "+match.name,{body:match.score+"% overeenkomst"});
- }catch(e){console.warn(e);}
+ try{new Notification("AutoSpotter · "+match.name,{body:match.score+"% overeenkomst"});}
+ catch(e){console.warn(e);}
 }
 async function enableNotifications(){
  if(!("Notification"in window)){status("Deze browser ondersteunt geen meldingen.");return;}
@@ -746,15 +859,11 @@ async function renderReferences(){
  $("referenceCounts").innerHTML="";
  for(const name of categories){
   const countValue=references.filter(r=>r.name===name).length;
-  if(countValue===0)continue;
-  const row=document.createElement("div");
-  row.className="ref-summary";
-  const title=document.createElement("strong");
-  title.textContent=name;
-  const count=document.createElement("span");
-  count.textContent=countValue+" voorbeelden";
-  row.append(title,count);
-  $("referenceCounts").append(row);
+  if(!countValue)continue;
+  const row=document.createElement("div");row.className="ref-summary";
+  const title=document.createElement("strong");title.textContent=name;
+  const count=document.createElement("span");count.textContent=countValue+" voorbeelden";
+  row.append(title,count);$("referenceCounts").append(row);
  }
  if(!$("referenceCounts").children.length){
   $("referenceCounts").innerHTML='<div class="empty">Nog geen referentievoorbeelden.</div>';
@@ -858,7 +967,9 @@ async function downloadBackup(){
    app:"AutoSpotter",formatVersion:1,createdAt:new Date().toISOString(),
    references:await storeAll("references"),
    album:await storeAll("album"),
-   queue:await storeAll("queue")
+   queue:await storeAll("queue"),
+   favorites:favoriteCategories,
+   selectedCategories:[...selectedCategories]
   };
   const blob=new Blob([JSON.stringify(backup)],{type:"application/json"});
   const url=URL.createObjectURL(blob);
@@ -886,6 +997,14 @@ async function restoreBackup(){
    if(!Array.isArray(records))continue;
    for(const record of records)if(record&&record.id)await putItem(storeName,record);
   }
+  if(Array.isArray(parsed.favorites)){
+   favoriteCategories=[...new Set(parsed.favorites.filter(x=>typeof x==="string"))].slice(0,6);
+   saveFavorites();
+  }
+  if(Array.isArray(parsed.selectedCategories)){
+   selectedCategories=new Set(parsed.selectedCategories.filter(x=>typeof x==="string"));
+   saveSelectedCategories();
+  }
   references=(await storeAll("references")).filter(x=>x.features);
   await renderReferences();renderCategoryControls();
   await renderAlbum();await renderQueue();
@@ -897,6 +1016,7 @@ async function restoreBackup(){
  }
 }
 
+$("categorySearch").addEventListener("input",renderCategoryControls);
 $("startBtn").onclick=startCamera;
 $("stopBtn").onclick=stopCamera;
 $("liveBtn").onclick=startLive;
@@ -917,6 +1037,9 @@ $("backupBtn").onclick=downloadBackup;
 $("restoreBtn").onclick=restoreBackup;
 
 updateThreshold();
+loadFavorites();
+loadSelectedCategories();
+
 (async()=>{
  try{
   await openDB();
