@@ -637,24 +637,56 @@ function extractPlateCandidate(text){
 function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
 async function scanPlateOCR(){
  try{
-  $("plateScanBtn").disabled=true;$("plateStatus").textContent="Kenteken wordt op meerdere beelden gecontroleerd...";
-  const worker=await getOCRWorker(),votes=new Map(),samples=5;
+  $("plateScanBtn").disabled=true;
+  $("plateStatus").textContent="Kenteken wordt op meerdere beelden gecontroleerd...";
+
+  const worker=await getOCRWorker();
+  const votes=new Map();
+  const samples=5;
+  let ocrText=[];
+
   for(let i=0;i<samples;i++){
-   if(!plateStream)throw new Error("De kentekencamera is gestopt.");
    if(plateVideo.readyState<2)await wait(250);
-   const frame=plateFrameForOCR(),result=await worker.recognize(frame),candidate=extractPlateCandidate(result.data.text);
+
+   const frame=plateFrameForOCR();
+   const result=await worker.recognize(frame);
+   const candidate=extractPlateCandidate(result.data.text);
+
+   ocrText.push(result.data.text);
+
    if(candidate)votes.set(candidate,(votes.get(candidate)||0)+1);
+
    $("plateStatus").textContent="Beeld "+(i+1)+" van "+samples+" gecontroleerd...";
+
    if(i<samples-1)await wait(220);
   }
+
   const ranked=[...votes.entries()].sort((a,b)=>b[1]-a[1]);
-  if(!ranked.length){$("plateStatus").textContent="Geen bruikbaar kenteken gevonden. Houd de camera stil, zorg voor goed licht en probeer opnieuw of voer het handmatig in.";return;}
+
+  if(!ranked.length){
+   $("plateResult").hidden=true;
+   $("plateStatus").textContent="OCR las: "+ocrText.join(" | ");
+   return;
+  }
+
   const [candidate,count]=ranked[0];
-  if(count<3){$("plateStatus").textContent="De beelden geven geen voldoende overeenstemming. OCR vond verschillende mogelijkheden. Probeer opnieuw of voer het kenteken handmatig in.";$("plateResult").hidden=true;return;}
-  $("plateManual").value=candidate;$("plateResult").hidden=true;
+
+  if(count<3){
+   $("plateResult").hidden=true;
+   $("plateStatus").textContent="De beelden geven geen voldoende overeenstemming. Probeer opnieuw of voer het kenteken handmatig in.";
+   return;
+  }
+
+  $("plateManual").value=candidate;
+  $("plateResult").hidden=true;
   $("plateStatus").textContent="OCR-voorstel: "+candidate+" ("+count+" van "+samples+" beelden). Controleer of het kenteken exact klopt en druk daarna zelf op ‘Kenteken opzoeken bij RDW’.";
- }catch(error){console.error(error);$("plateStatus").textContent="Kenteken uitlezen mislukt: "+error.message;}
- finally{$("plateScanBtn").disabled=!plateStream;}
+
+ }catch(error){
+  console.error(error);
+  $("plateStatus").textContent="Kenteken uitlezen mislukt: "+error.message;
+ }finally{
+  $("plateScanBtn").disabled=!plateStream;
+ }
 }
 async function lookupRDW(rawPlate){
  const plate=normalizePlate(rawPlate);
