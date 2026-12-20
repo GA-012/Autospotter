@@ -118,10 +118,10 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 
 .plate-guide{
  position:absolute;
- left:8%;
- top:35%;
- width:84%;
- height:30%;
+ left:10%;
+ top:40%;
+ width:80%;
+ height:20%;
  border:3px solid #55d6be;
  border-radius:10px;
  box-shadow:0 0 0 999px rgba(0,0,0,.38);
@@ -156,9 +156,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
  color:var(--accent);
 }
 
-}.plate-result strong{
- color:var(--accent);
-}
+
 
 .plate-zoom{
  margin-top:14px;
@@ -183,11 +181,11 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <h1>AutoSpotter</h1>
 <p>Voertuigherkenning · Goedgekeurde referentiedatabase</p>
 </header>
-
 <section class="panel">
 <h2>📷 Camera</h2>
 <div class="camera">
-<video id="video" autoplay muted playsinline></video>
+ <video id="video" autoplay muted playsinline></video>
+ <div class="plate-guide"></div>
 <div class="placeholder" id="placeholder"><span>📸</span>Camera staat uit</div>
 </div>
 <div class="actions">
@@ -282,8 +280,9 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <section class="panel">
 <h2>🚘 KentisPot · Nederlands kenteken</h2>
 <p class="note">Scan een kenteken met de camera of voer het handmatig in. De herkende combinatie wordt gecontroleerd via de openbare RDW-voertuiggegevens. OCR-herkenning kan fouten maken; controleer het kenteken en de voertuiggegevens.</p>
-<div class="plate-frame">
-<video id="plateVideo" autoplay muted playsinline></video>
+<div class="plate-frame" id="plateFrame">
+ <video id="plateVideo" autoplay muted playsinline></video>
+ <div class="plate-guide"></div>
 <div class="placeholder" id="platePlaceholder"><span>🔎</span>Kentekencamera staat uit</div>
 </div>
 <div class="actions">
@@ -607,8 +606,10 @@ async function startPlateCamera(){
  if(!navigator.mediaDevices?.getUserMedia){$("plateStatus").textContent="Camera vereist HTTPS en cameratoegang.";return;}
  stopPlateCamera();
  try{plateStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}}});plateVideo.srcObject=plateStream;plateVideo.style.display="block";$("platePlaceholder").style.display="none";await plateVideo.play();$("plateStartBtn").disabled=true;$("plateStopBtn").disabled=false;$("plateScanBtn").disabled=false;$("plateStatus").textContent="Kentekencamera actief. Houd het kenteken scherp en midden in beeld.";}
+  $("plateFrame").classList.add("active");
  catch(error){$("plateStatus").textContent="Kentekencamera kon niet starten: "+error.message;stopPlateCamera();}
 }
+ $("plateFrame").classList.remove("active");
 function stopPlateCamera(){
  if(plateStream){plateStream.getTracks().forEach(track=>track.stop());plateStream=null;}
  plateVideo.pause();plateVideo.srcObject=null;plateVideo.style.display="none";$("platePlaceholder").style.display="block";$("plateStartBtn").disabled=false;$("plateStopBtn").disabled=true;$("plateScanBtn").disabled=true;
@@ -620,6 +621,9 @@ async function getOCRWorker(){
  ocrWorker=await ocrWorkerPromise;
  await ocrWorker.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789- ",preserve_interword_spaces:"1",tessedit_pageseg_mode:Tesseract.PSM.SINGLE_LINE});
  return ocrWorker;
+ const cropW=Math.round(w*.80),cropH=Math.round(h*.20),sx=Math.round(w*.10),sy=Math.round(h*.40);
+const outW=Math.max(1000,cropW*2),outH=Math.round(outW*cropH/cropW);
+const canvas=document.createElement("canvas");canvas.width=outW;canvas.height=outH;
 }
 function plateFrameForOCR(){
  if(!plateStream||plateVideo.readyState<2)throw new Error("De kentekencamera is nog niet klaar.");
