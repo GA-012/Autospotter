@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -7,31 +6,26 @@
 <meta name="theme-color" content="#101827">
 <title>AutoSpotter</title>
 <style>
-:root {
-  --bg:#0b1220;--panel:#151f30;--panel2:#202e42;
-  --accent:#55d6be;--blue:#579bff;--text:#f3f6fb;
-  --muted:#9aa9bd;--danger:#ff6577;--border:#2b3a50;
+:root{
+ --bg:#0b1220;--panel:#151f30;--panel2:#202e42;
+ --accent:#55d6be;--blue:#579bff;--text:#f3f6fb;
+ --muted:#9aa9bd;--danger:#ff6577;--border:#2b3a50;
 }
 *{box-sizing:border-box}
-body{margin:0;padding:18px 13px 40px;background:var(--bg);
-color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;padding:18px 13px 40px;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 main{max-width:760px;margin:auto}
 header{text-align:center;padding:12px 0 22px}
-.logo{display:inline-flex;width:55px;height:55px;align-items:center;
-justify-content:center;border-radius:17px;background:#193b43;color:var(--accent);font-size:28px}
+.logo{display:inline-flex;width:55px;height:55px;align-items:center;justify-content:center;border-radius:17px;background:#193b43;color:var(--accent);font-size:28px}
 h1{font-size:29px;margin:10px 0 4px;letter-spacing:-.8px}
 header p{color:var(--muted);font-size:14px;margin:0}
-.panel{background:var(--panel);border:1px solid var(--border);
-border-radius:18px;padding:17px;margin-bottom:15px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:17px;margin-bottom:15px}
 h2{font-size:17px;margin:0 0 14px}
-.camera{position:relative;aspect-ratio:4/3;background:#050a12;
-border-radius:13px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.camera{position:relative;aspect-ratio:4/3;background:#050a12;border-radius:13px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 video{width:100%;height:100%;object-fit:cover;display:none}
 .placeholder{text-align:center;color:var(--muted)}
 .placeholder span{display:block;font-size:38px;margin-bottom:8px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
-button{border:0;border-radius:11px;padding:13px 10px;font-size:14px;
-font-weight:700;cursor:pointer;background:var(--panel2);color:var(--text)}
+button{border:0;border-radius:11px;padding:13px 10px;font-size:14px;font-weight:700;cursor:pointer;background:var(--panel2);color:var(--text)}
 button:disabled{opacity:.4;cursor:not-allowed}
 .primary{background:var(--accent);color:#09201e}
 .blue{background:var(--blue);color:#071629}
@@ -50,8 +44,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .feedback h3{margin:0 0 7px;font-size:16px}
 .feedback p{font-size:13px;color:var(--muted);margin:0 0 10px}
 .feedback-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-select,input[type=text]{width:100%;padding:12px;border:1px solid var(--border);
-border-radius:10px;background:#0d1726;color:var(--text);font-size:14px}
+select,input[type=text]{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:#0d1726;color:var(--text);font-size:14px}
 label{font-size:13px;color:var(--muted)}
 .setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
 .setting-row strong{color:var(--accent)}
@@ -66,10 +59,11 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 .item button{width:calc(100% - 14px);margin:0 7px 8px;padding:9px;font-size:12px}
 .empty{text-align:center;color:var(--muted);font-size:13px;padding:15px}
 .note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
-.photo-preview{display:none;width:100%;max-height:240px;object-fit:contain;
-background:#070d17;border-radius:12px;margin-top:12px}
+.photo-preview{display:none;width:100%;max-height:240px;object-fit:contain;background:#070d17;border-radius:12px;margin-top:12px}
 hr{border:0;border-top:1px solid var(--border);margin:17px 0}
 footer{text-align:center;color:#718198;font-size:11px;padding:10px}
+.badge{display:inline-block;background:#29374a;padding:4px 8px;border-radius:20px;font-size:11px;color:var(--muted)}
+.ref-summary{padding:12px;background:var(--panel2);border-radius:11px;margin:8px 0;font-size:14px;display:flex;justify-content:space-between}
 @media(max-width:380px){.actions{grid-template-columns:1fr}h1{font-size:25px}}
 </style>
 </head>
@@ -78,7 +72,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <header>
 <div class="logo">🚘</div>
 <h1>AutoSpotter</h1>
-<p>Live autoherkenning · Eigen referentiedatabase</p>
+<p>Voertuigherkenning · Goedgekeurde referentiedatabase</p>
 </header>
 
 <section class="panel">
@@ -94,34 +88,35 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <button class="secondary" id="photoBtn" disabled>Foto maken</button>
 </div>
 <button class="secondary full" id="saveBtn" disabled>Foto bewaren in album</button>
-<div class="status" id="status">Start de camera om te beginnen.</div>
+<div class="status" id="status">AI-model wordt voorbereid...</div>
 <div class="timer" id="timer"></div>
 <img id="preview" class="photo-preview" alt="Laatste camerafoto">
 </section>
 
 <section class="panel">
 <h2>Herkenningsresultaat</h2>
-<div class="score" id="score">0%</div>
-<div class="score-label">Beeldovereenkomst met beste referentie</div>
+<div class="score" id="score">—</div>
+<div class="score-label">Overeenkomst met goedgekeurde beeldkenmerken</div>
 <div class="progress"><div class="progress-fill" id="bar"></div></div>
-<div class="result-name" id="resultName">Nog geen herkenning</div>
-<div class="result-detail" id="resultDetail">Maak een foto of start live scannen.</div>
+<div class="result-name" id="resultName">Model wordt geladen</div>
+<div class="result-detail" id="resultDetail">Even geduld...</div>
 
 <div class="feedback" id="feedback" hidden>
 <h3>Klopt deze herkenning?</h3>
-<p>Beoordeel de foto. Alleen foto's die jij goedkeurt worden aan de referentiedatabase toegevoegd.</p>
+<p>Je beoordeling wordt eerst ter controle aangeboden. Het voorbeeld wordt pas na goedkeuring door de hoofdgebruiker gebruikt voor herkenning.</p>
 <div class="feedback-buttons">
 <button class="primary" id="yesBtn">Ja, klopt!</button>
 <button class="danger" id="noBtn">Nee, andere auto</button>
 </div>
 <div id="correctBox" hidden>
-<p style="margin-top:13px">Kies het juiste automodel:</p>
+<p style="margin-top:13px">Kies de juiste categorie:</p>
 <select id="correctModel">
 <option value="Audi A3">Audi A3</option>
-<option value="Renault Zoe">Renault Zoe</option>
+<option value="Scane auto">Scane auto</option>
 </select>
-<button class="blue full" id="correctBtn">Bevestig juiste model</button>
+<button class="blue full" id="correctBtn">Correctie indienen</button>
 </div>
+<button class="secondary full" id="dismissBtn">Niet beoordelen</button>
 <div class="status" id="feedbackStatus"></div>
 </div>
 </section>
@@ -129,39 +124,40 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <section class="panel">
 <h2>⚙️ Instellingen</h2>
 <div class="setting-row">
-<label for="threshold">Meldings- en opslaggrens</label>
-<strong id="thresholdValue">75%</strong>
+<label for="threshold">Herkenningsgrens</label>
+<strong id="thresholdValue">70%</strong>
 </div>
-<input type="range" id="threshold" min="50" max="95" value="75">
+<input type="range" id="threshold" min="40" max="95" value="70">
 <div class="setting-row">
 <label for="notifications">Browsermeldingen gebruiken</label>
 <input type="checkbox" id="notifications">
 </div>
 <button class="secondary full" id="notificationBtn">Meldingen toestaan</button>
-<div class="note">De grens bepaalt wanneer een overeenkomst als mogelijke match wordt behandeld. Een hoog percentage is geen garantie dat het model klopt.</div>
+<div class="note">De overeenkomstscore is geen kans dat de herkenning juist is.</div>
 </section>
 
 <section class="panel">
 <h2>🧠 Referentiedatabase</h2>
-<p class="note">Deze foto's worden gebruikt om toekomstige camerabeelden te vergelijken. De oorspronkelijke foto's blijven in je GitHub-repository staan.</p>
-<div class="setting-row">
-<strong>Audi A3</strong><span id="audiCount">0 foto's</span>
-</div>
-<div class="grid" id="audiRefs"></div>
-<div class="setting-row" style="margin-top:18px">
-<strong>Renault Zoe</strong><span id="renaultCount">0 foto's</span>
-</div>
-<div class="grid" id="renaultRefs"></div>
+<p class="note">Oorspronkelijke foto's en goedgekeurde voorbeelden worden intern gebruikt en niet als voorbeeldfoto's getoond.</p>
+<div class="ref-summary"><strong>Audi A3</strong><span id="audiCount">0 voorbeelden</span></div>
+<div class="ref-summary"><strong>Scane auto</strong><span id="scaneCount">0 voorbeelden</span></div>
 <hr>
-<label for="newModel">Model van nieuwe referentiefoto</label>
+<label for="newModel">Categorie van nieuwe referentiefoto</label>
 <select id="newModel">
 <option value="Audi A3">Audi A3</option>
-<option value="Renault Zoe">Renault Zoe</option>
+<option value="Scane auto">Scane auto</option>
 </select>
 <label for="referenceFile" style="display:block;margin-top:12px">Foto toevoegen</label>
 <input type="file" id="referenceFile" accept="image/*" style="margin-top:8px;width:100%">
-<button class="blue full" id="addReferenceBtn">Foto toevoegen aan referentiedatabase</button>
-<div class="note">Voeg duidelijke foto's toe waarop de auto goed zichtbaar is. Goedgekeurde foto's tellen direct mee bij volgende vergelijkingen.</div>
+<button class="blue full" id="addReferenceBtn">Foto toevoegen als goedgekeurd voorbeeld</button>
+<div class="note">Handmatig toegevoegde foto's worden direct als referentie gebruikt.</div>
+</section>
+
+<section class="panel">
+<h2>🛡️ Controle hoofdgebruiker <span class="badge" id="queueCount">0 te beoordelen</span></h2>
+<p class="note">Nieuwe beoordelingen komen eerst in deze lokale wachtrij. Alleen na goedkeuring worden ze aan de herkenningsdatabase toegevoegd. Deze controle is nog niet beveiligd met een account of wachtwoord.</p>
+<div id="reviewQueue"></div>
+<div class="empty" id="queueEmpty">Geen voorbeelden die wachten op controle.</div>
 </section>
 
 <section class="panel">
@@ -173,499 +169,570 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 
 <footer>AutoSpotter · Lokale herkenningsdatabase</footer>
 </main>
-
 <canvas id="canvas" hidden></canvas>
 
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
 <script>
 "use strict";
 
-const INITIAL_REFERENCES = [
-  {file:"IMG_0953.jpeg",name:"Audi A3"},
-  {file:"IMG_0955.jpeg",name:"Renault Zoe"},
-  {file:"IMG_0956.jpeg",name:"Renault Zoe"},
-  {file:"IMG_0957.jpeg",name:"Audi A3"}
+const INITIAL_REFERENCES=[
+ {file:"IMG_0953.jpeg",name:"Audi A3"},
+ {file:"IMG_0955.jpeg",name:"Scane auto"},
+ {file:"IMG_0956.jpeg",name:"Scane auto"},
+ {file:"IMG_0957.jpeg",name:"Audi A3"}
 ];
 
-const $ = id => document.getElementById(id);
-const video = $("video");
-const canvas = $("canvas");
-const ctx = canvas.getContext("2d",{willReadFrequently:true});
+const $=id=>document.getElementById(id);
+const video=$("video"),canvas=$("canvas");
+const ctx=canvas.getContext("2d",{willReadFrequently:true});
 
-let stream = null;
-let references = [];
-let referencesReady = false;
-let liveInterval = null;
-let clockInterval = null;
-let scanning = false;
-let busy = false;
-let deadline = 0;
-let lastScan = 0;
-let threshold = 75;
-let currentPhoto = null;
-let currentMatch = null;
-let pendingPhoto = null;
-let pendingMatch = null;
-let sessionSaved = new Set();
-let sessionNotified = new Set();
+let stream=null,model=null,modelReady=false;
+let references=[],liveInterval=null,clockInterval=null;
+let scanning=false,busy=false,deadline=0,lastScan=0;
+let threshold=70,currentPhoto=null,currentMatch=null;
+let pendingPhoto=null,pendingMatch=null;
+let reviewPaused=false;
+let lastPromptSignature="",lastPromptTime=0;
+let db=null;
 
 function status(message){$("status").textContent=message;}
-function getStored(key,fallback){
-  try{
-    const value=localStorage.getItem(key);
-    return value===null?fallback:JSON.parse(value);
-  }catch{return fallback;}
-}
-function setStored(key,value){
-  try{
-    localStorage.setItem(key,JSON.stringify(value));
-    return true;
-  }catch{
-    status("Opslagruimte vol. Verwijder eerst enkele foto's.");
-    return false;
-  }
-}
-function getCustomRefs(){return getStored("as_custom_refs",[]);}
-function getAlbum(){return getStored("as_album",[]);}
-function updateThreshold(){
-  threshold=Number($("threshold").value);
-  $("thresholdValue").textContent=threshold+"%";
+function uid(){return Date.now()+"_"+Math.random().toString(36).slice(2,9);}
+
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open("AutoSpotterDB",1);
+  request.onupgradeneeded=()=>{
+   const d=request.result;
+   if(!d.objectStoreNames.contains("references"))d.createObjectStore("references",{keyPath:"id"});
+   if(!d.objectStoreNames.contains("album"))d.createObjectStore("album",{keyPath:"id"});
+   if(!d.objectStoreNames.contains("queue"))d.createObjectStore("queue",{keyPath:"id"});
+  };
+  request.onsuccess=()=>{db=request.result;resolve(db);};
+  request.onerror=()=>reject(request.error);
+ });
 }
 
-function imageFromFile(file){
-  return new Promise((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onload=()=>{
-      const img=new Image();
-      img.onload=()=>resolve({img,data:reader.result});
-      img.onerror=()=>reject(new Error("Afbeelding kan niet worden geopend."));
-      img.src=reader.result;
-    };
-    reader.onerror=()=>reject(new Error("Bestand kan niet worden gelezen."));
-    reader.readAsDataURL(file);
-  });
+function storeAll(name){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(name,"readonly");
+  const req=tx.objectStore(name).getAll();
+  req.onsuccess=()=>resolve(req.result||[]);
+  req.onerror=()=>reject(req.error);
+ });
+}
+function putItem(name,item){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(name,"readwrite");
+  tx.objectStore(name).put(item);
+  tx.oncomplete=()=>resolve(true);
+  tx.onerror=()=>reject(tx.error);
+ });
+}
+function deleteItem(name,id){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(name,"readwrite");
+  tx.objectStore(name).delete(id);
+  tx.oncomplete=()=>resolve(true);
+  tx.onerror=()=>reject(tx.error);
+ });
+}
+function clearStore(name){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(name,"readwrite");
+  tx.objectStore(name).clear();
+  tx.oncomplete=()=>resolve(true);
+  tx.onerror=()=>reject(tx.error);
+ });
 }
 function loadImage(src){
-  return new Promise((resolve,reject)=>{
-    const img=new Image();
-    img.onload=()=>resolve(img);
-    img.onerror=()=>reject(new Error("Foto niet gevonden: "+src));
-    img.src=src;
-  });
+ return new Promise((resolve,reject)=>{
+  const img=new Image();
+  img.onload=()=>resolve(img);
+  img.onerror=()=>reject(new Error("Afbeelding kon niet worden geladen: "+src));
+  img.src=src;
+ });
+}
+function fileToData(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=()=>reject(reader.error);
+  reader.readAsDataURL(file);
+ });
 }
 
-// Difference hash: 64 vergelijkingsbits op basis van grijswaarden.
-function makeHash(source){
-  const sw=source.videoWidth||source.naturalWidth||source.width;
-  const sh=source.videoHeight||source.naturalHeight||source.height;
-  if(!sw||!sh)throw new Error("Geen geldig beeld.");
+/* MobileNet haalt beeldkenmerken uit de afbeelding.
+   Het model wordt hiermee niet opnieuw getraind. */
+async function extractFeatures(source){
+ if(!modelReady)throw new Error("AI-model is nog niet klaar.");
+ const tensor=model.infer(source,true);
+ try{
+  const values=await tensor.data();
+  let norm=0;
+  for(let i=0;i<values.length;i++)norm+=values[i]*values[i];
+  norm=Math.sqrt(norm)||1;
+  return Array.from(values,v=>v/norm);
+ }finally{
+  tensor.dispose();
+ }
+}
+function cosineSimilarity(a,b){
+ if(!a||!b||a.length!==b.length)return 0;
+ let dot=0;
+ for(let i=0;i<a.length;i++)dot+=a[i]*b[i];
+ return Math.max(0,Math.min(1,dot));
+}
+async function loadModel(){
+ try{
+  status("TensorFlow wordt geladen...");
+  await tf.ready();
+  status("AI-beeldmodel wordt geladen...");
+  model=await mobilenet.load({version:2,alpha:1.0});
+  modelReady=true;
+  status("AI-model klaar. Referentiefoto's worden verwerkt...");
+  await loadReferences();
+  status("AutoSpotter is klaar voor gebruik.");
+ }catch(error){
+  console.error(error);
+  status("AI-model kon niet laden. Controleer internet en vernieuw de pagina.");
+ }
+}
 
-  const crop=Math.min(sw,sh);
-  const sx=(sw-crop)/2, sy=(sh-crop)/2;
-  canvas.width=9;canvas.height=8;
-  ctx.drawImage(source,sx,sy,crop,crop,0,0,9,8);
-  const data=ctx.getImageData(0,0,9,8).data;
-  const hash=[];
-  for(let y=0;y<8;y++){
-    for(let x=0;x<8;x++){
-      const a=(y*9+x)*4,b=(y*9+x+1)*4;
-      const left=data[a]*.299+data[a+1]*.587+data[a+2]*.114;
-      const right=data[b]*.299+data[b+1]*.587+data[b+2]*.114;
-      hash.push(left>right?1:0);
-    }
+async function loadReferences(){
+ const saved=await storeAll("references");
+ for(const item of saved){
+  if(item.source==="original"||String(item.id).startsWith("original_")){
+   await deleteItem("references",item.id);
   }
-  return hash;
-}
-function compareHashes(a,b){
-  let equal=0;
-  for(let i=0;i<64;i++)if(a[i]===b[i])equal++;
-  return Math.round(equal/64*100);
-}
+ }
+ references=(await storeAll("references")).filter(item=>item.features);
 
-async function loadReferences(force=false){
-  if(referencesReady&&!force)return true;
-  status("Referentiefoto's laden...");
-  const result=[];
+ for(const item of INITIAL_REFERENCES){
   try{
-    for(const item of INITIAL_REFERENCES){
-      const img=await loadImage(item.file);
-      result.push({
-        name:item.name,file:item.file,source:"original",
-        hash:makeHash(img),preview:item.file
-      });
-    }
-    for(const item of getCustomRefs()){
-      const img=await loadImage(item.data);
-      result.push({
-        name:item.name,file:item.id,source:"custom",
-        hash:makeHash(img),preview:item.data
-      });
-    }
-    references=result;
-    referencesReady=true;
-    renderReferences();
-    status("Referentiedatabase geladen: "+references.length+" foto's.");
-    return true;
+   const img=await loadImage(item.file);
+   const features=await extractFeatures(img);
+   const ref={id:"original_"+item.file,name:item.name,features,source:"original"};
+   await putItem("references",ref);
+   references.push(ref);
   }catch(error){
-    referencesReady=false;
-    status("Referentiefoto niet geladen: "+error.message);
-    return false;
+   console.warn("Oorspronkelijke foto niet geladen:",item.file,error);
   }
+ }
+ await renderReferences();
 }
 
-function findBestMatch(source){
-  const hash=makeHash(source);
-  let best=null;
-  for(const ref of references){
-    const score=compareHashes(hash,ref.hash);
-    if(!best||score>best.score){
-      best={name:ref.name,score,file:ref.file};
-    }
+async function findBestMatch(source){
+ const features=await extractFeatures(source);
+ let best=null;
+ for(const ref of references){
+  const similarity=cosineSimilarity(features,ref.features);
+  const score=Math.round(similarity*100);
+  if(!best||score>best.score){
+   best={name:ref.name,score,features,refId:ref.id};
   }
-  return best;
+ }
+ return best;
 }
-
 function showMatch(match){
-  currentMatch=match;
-  $("score").textContent=match.score+"%";
-  $("bar").style.width=match.score+"%";
-  $("resultName").textContent=match.score>=threshold?match.name:"Geen match boven de ingestelde grens";
-  $("resultDetail").textContent="Beste overeenkomst: "+match.file+" · "+match.score+"%";
+ currentMatch=match;
+ $("score").textContent=match.score+"%";
+ $("bar").style.width=match.score+"%";
+ $("resultName").textContent=match.score>=threshold?match.name:"Geen match boven de grens";
+ $("resultDetail").textContent="Beste overeenkomst · beeldkenmerk-score: "+match.score+"%";
 }
-
 function captureFrame(){
-  if(!stream||video.readyState<2)throw new Error("Camera is nog niet klaar.");
-  canvas.width=video.videoWidth;
-  canvas.height=video.videoHeight;
-  ctx.drawImage(video,0,0);
-  return canvas.toDataURL("image/jpeg",.85);
+ if(!stream||video.readyState<2)throw new Error("Camera is nog niet klaar.");
+ canvas.width=video.videoWidth;
+ canvas.height=video.videoHeight;
+ ctx.drawImage(video,0,0);
+ return canvas.toDataURL("image/jpeg",.88);
 }
-
+function showPreview(photo){
+ $("preview").src=photo;
+ $("preview").style.display="block";
+}
+function hideFeedback(){
+ $("feedback").hidden=true;
+ $("correctBox").hidden=true;
+ $("feedbackStatus").textContent="";
+ pendingPhoto=null;
+ pendingMatch=null;
+ reviewPaused=false;
+}
 function setPending(photo,match){
-  pendingPhoto=photo;
-  pendingMatch=match;
-  $("feedback").hidden=false;
-  $("correctBox").hidden=true;
-  $("feedbackStatus").textContent="";
+ if(pendingPhoto)return;
+ pendingPhoto=photo;
+ pendingMatch=match;
+ $("feedback").hidden=false;
+ $("correctBox").hidden=true;
+ $("feedbackStatus").textContent="";
+ if(scanning){
+  reviewPaused=true;
+  status("Mogelijke match gevonden. Beoordeel de herkenning.");
+ }
 }
-
-async function recogniseFrame(photo,askFeedback=true){
-  if(!references.length){
-    status("Er zijn geen referentiefoto's beschikbaar.");
-    return null;
-  }
-  try{
-    const img=await loadImage(photo);
-    const match=findBestMatch(img);
-    showMatch(match);
-    if(match.score>=threshold){
-      if(askFeedback)setPending(photo,match);
-      return match;
-    }
-    if(askFeedback){
-      $("feedback").hidden=true;
-      $("feedbackStatus").textContent="";
-    }
-    return match;
-  }catch(error){
-    status("Herkenning mislukt: "+error.message);
-    return null;
-  }
+async function recognisePhoto(photo,ask=true){
+ const img=await loadImage(photo);
+ const match=await findBestMatch(img);
+ if(!match){
+  $("resultName").textContent="Nog geen referenties beschikbaar";
+  return null;
+ }
+ showMatch(match);
+ if(ask&&match.score>=threshold)setPending(photo,match);
+ return match;
 }
 
 async function startCamera(){
-  if(!navigator.mediaDevices?.getUserMedia){
-    status("Camera vereist HTTPS en cameratoegang.");
-    return;
-  }
+ if(!modelReady){status("Het AI-model wordt nog geladen.");return;}
+ if(!navigator.mediaDevices?.getUserMedia){
+  status("Camera vereist HTTPS en cameratoegang.");
+  return;
+ }
+ stopCamera();
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({
+   audio:false,
+   video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}
+  });
+  video.srcObject=stream;
+  video.style.display="block";
+  $("placeholder").style.display="none";
+  await video.play();
+  $("startBtn").disabled=true;
+  $("stopBtn").disabled=false;
+  $("liveBtn").disabled=false;
+  $("photoBtn").disabled=false;
+  status("Camera actief.");
+ }catch(error){
+  status("Camera kon niet starten: "+error.message);
   stopCamera();
-  if(!await loadReferences())return;
-
-  try{
-    stream=await navigator.mediaDevices.getUserMedia({
-      audio:false,
-      video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}
-    });
-    video.srcObject=stream;
-    video.style.display="block";
-    $("placeholder").style.display="none";
-    await video.play();
-    $("startBtn").disabled=true;
-    $("stopBtn").disabled=false;
-    $("liveBtn").disabled=false;
-    $("photoBtn").disabled=false;
-    status("Camera actief.");
-  }catch(error){
-    status("Camera kon niet starten: "+error.message);
-    stopCamera();
-  }
+ }
 }
-
 function stopLive(){
-  scanning=false;
-  if(liveInterval)clearInterval(liveInterval);
-  if(clockInterval)clearInterval(clockInterval);
-  liveInterval=null;clockInterval=null;
-  $("timer").textContent="";
-  $("liveBtn").disabled=!stream;
-  busy=false;
+ scanning=false;
+ if(liveInterval)clearInterval(liveInterval);
+ if(clockInterval)clearInterval(clockInterval);
+ liveInterval=null;
+ clockInterval=null;
+ $("timer").textContent="";
+ $("liveBtn").disabled=!stream;
+ busy=false;
 }
 function stopCamera(){
-  stopLive();
-  if(stream){
-    stream.getTracks().forEach(track=>track.stop());
-    stream=null;
-  }
-  video.pause();
-  video.srcObject=null;
-  video.style.display="none";
-  $("placeholder").style.display="block";
-  $("startBtn").disabled=false;
-  $("stopBtn").disabled=true;
-  $("liveBtn").disabled=true;
-  $("photoBtn").disabled=true;
-  status("Camera staat uit.");
+ stopLive();
+ if(stream){
+  stream.getTracks().forEach(t=>t.stop());
+  stream=null;
+ }
+ video.pause();
+ video.srcObject=null;
+ video.style.display="none";
+ $("placeholder").style.display="block";
+ $("startBtn").disabled=false;
+ $("stopBtn").disabled=true;
+ $("liveBtn").disabled=true;
+ $("photoBtn").disabled=true;
+ status("Camera staat uit.");
 }
-
 async function takePhoto(){
-  try{
-    const photo=captureFrame();
-    currentPhoto=photo;
-    $("preview").src=photo;
-    $("preview").style.display="block";
-    $("saveBtn").disabled=false;
-    await recogniseFrame(photo,true);
-    status("Foto gemaakt. Beoordeel de herkenning.");
-  }catch(error){status(error.message);}
+ try{
+  const photo=captureFrame();
+  currentPhoto=photo;
+  showPreview(photo);
+  $("saveBtn").disabled=false;
+  const match=await recognisePhoto(photo,true);
+  if(match)status(match.score>=threshold?"Mogelijke herkenning gevonden. Beoordeel deze.":"Foto geanalyseerd. Geen match boven de grens.");
+ }catch(error){
+  status("Foto maken mislukt: "+error.message);
+ }
 }
-
-function saveAlbum(photo,match){
-  const album=getAlbum();
-  album.unshift({
-    id:Date.now()+"_"+Math.random().toString(36).slice(2,8),
-    data:photo,name:match?.name||"Onbekende auto",
-    score:match?.score||0,date:new Date().toLocaleString("nl-NL")
-  });
-  if(!setStored("as_album",album))return false;
-  renderAlbum();
-  return true;
+async function saveAlbum(photo,match){
+ const item={
+  id:uid(),data:photo,name:match?.name||"Onbekende auto",
+  score:match?.score||0,date:new Date().toLocaleString("nl-NL")
+ };
+ await putItem("album",item);
+ await renderAlbum();
 }
-function saveManualPhoto(){
-  if(!currentPhoto){status("Maak eerst een foto.");return;}
-  if(saveAlbum(currentPhoto,currentMatch))status("Foto bewaard in het album.");
+async function addToQueue(photo,match,name,answer){
+ const img=await loadImage(photo);
+ const features=await extractFeatures(img);
+ const item={
+  id:uid(),data:photo,name,features,answer,
+  originalGuess:match?.name||"Onbekend",
+  score:match?.score||0,
+  date:new Date().toLocaleString("nl-NL"),
+  state:"pending"
+ };
+ await putItem("queue",item);
+ await renderQueue();
 }
-
-function approveReference(photo,name){
-  const refs=getCustomRefs();
-  const id="ref_"+Date.now()+"_"+Math.random().toString(36).slice(2,7);
-  refs.push({id,name,data:photo,approved:true});
-  if(!setStored("as_custom_refs",refs))return false;
-  referencesReady=false;
-  loadReferences(true);
-  return true;
+async function answerYes(){
+ if(!pendingPhoto||!pendingMatch)return;
+ const photo=pendingPhoto,match=pendingMatch;
+ hideFeedback();
+ try{
+  await addToQueue(photo,match,match.name,"yes");
+  await saveAlbum(photo,match);
+  status("Bevestiging opgeslagen. Wacht op goedkeuring door de hoofdgebruiker.");
+ }catch(error){
+  status("Opslaan mislukt: "+error.message);
+ }
 }
-
-function acceptMatch(){
-  if(!pendingPhoto||!pendingMatch)return;
-  if(approveReference(pendingPhoto,pendingMatch.name)){
-    saveAlbum(pendingPhoto,pendingMatch);
-    $("feedback").hidden=true;
-    $("feedbackStatus").textContent="Foto goedgekeurd en toegevoegd aan de referentiedatabase.";
-    status("Referentiefoto toegevoegd voor "+pendingMatch.name+".");
-  }
+function answerNo(){
+ if(!pendingPhoto)return;
+ $("correctBox").hidden=false;
+ $("feedbackStatus").textContent="Kies de juiste categorie.";
 }
-
-function rejectMatch(){
-  $("correctBox").hidden=false;
-  $("feedbackStatus").textContent="Kies hieronder het juiste automodel.";
+async function confirmCorrection(){
+ if(!pendingPhoto||!pendingMatch)return;
+ const photo=pendingPhoto,match=pendingMatch;
+ const name=$("correctModel").value;
+ hideFeedback();
+ try{
+  await addToQueue(photo,match,name,"corrected");
+  await saveAlbum(photo,{name,score:match.score});
+  status("Correctie opgeslagen. Wacht op goedkeuring door de hoofdgebruiker.");
+ }catch(error){
+  status("Opslaan mislukt: "+error.message);
+ }
 }
-function confirmCorrectModel(){
-  if(!pendingPhoto)return;
-  const name=$("correctModel").value;
-  const corrected={name,score:pendingMatch?.score||0,file:"Feedback"};
-  if(approveReference(pendingPhoto,name)){
-    saveAlbum(pendingPhoto,corrected);
-    $("feedback").hidden=true;
-    $("feedbackStatus").textContent="Bedankt! De foto is toegevoegd als "+name+".";
-    status("Feedback verwerkt. Nieuwe referentie voor "+name+".");
-  }
+function dismissReview(){
+ hideFeedback();
+ status(scanning?"Bevestiging overgeslagen. Live scan gaat verder.":"Beoordeling gesloten.");
 }
-
 async function startLive(){
-  if(!stream||scanning)return;
-  if(!await loadReferences())return;
-  scanning=true;
-  sessionSaved.clear();
-  sessionNotified.clear();
-  deadline=Date.now()+10*60*1000;
-  $("liveBtn").disabled=true;
-  status("Live scannen gestart.");
-
-  liveInterval=setInterval(async()=>{
-    if(!scanning||busy||!stream||video.readyState<2)return;
-    if(Date.now()-lastScan<1100)return;
-    busy=true;lastScan=Date.now();
-
-    try{
-      const photo=captureFrame();
-      const match=await recogniseFrame(photo,false);
-      if(match&&match.score>=threshold){
-        if(!sessionSaved.has(match.name)){
-          if(saveAlbum(photo,match))sessionSaved.add(match.name);
-        }
-        if(!sessionNotified.has(match.name)){
-          notifyMatch(match);
-          sessionNotified.add(match.name);
-        }
-        // Eén feedbackvraag per scansessie. De gebruiker kan deze beoordelen.
-        if(!$("feedback").hidden===false){
-          // Geen automatische pop-up bij iedere frame.
-        }
-        if($("feedback").hidden)setPending(photo,match);
-      }
-    }catch(error){status("Scanfout: "+error.message);}
-    finally{busy=false;}
-  },700);
-
-  clockInterval=setInterval(()=>{
-    const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
-    $("timer").textContent="Live scan · "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
-    if(left<=0){
-      stopLive();
-      status("Maximale scantijd van 10 minuten bereikt.");
+ if(!stream||scanning||!modelReady)return;
+ scanning=true;
+ reviewPaused=false;
+ deadline=Date.now()+10*60*1000;
+ $("liveBtn").disabled=true;
+ status("Live scannen gestart.");
+ liveInterval=setInterval(async()=>{
+  if(!scanning||busy||reviewPaused||!stream||video.readyState<2)return;
+  if(Date.now()-lastScan<1500)return;
+  busy=true;
+  lastScan=Date.now();
+  try{
+   const photo=captureFrame();
+   const match=await recognisePhoto(photo,false);
+   if(match&&match.score>=threshold&&!pendingPhoto){
+    const signature=match.name+"_"+Math.round(match.score/5);
+    const now=Date.now();
+    const isRepeat=signature===lastPromptSignature&&now-lastPromptTime<20000;
+    if(!isRepeat){
+     currentPhoto=photo;
+     showPreview(photo);
+     setPending(photo,match);
+     lastPromptSignature=signature;
+     lastPromptTime=now;
+     notifyMatch(match);
     }
-  },400);
+   }
+  }catch(error){
+   status("Scanfout: "+error.message);
+  }finally{
+   busy=false;
+  }
+ },500);
+ clockInterval=setInterval(()=>{
+  const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+  $("timer").textContent="Live scan · "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
+  if(left<=0){
+   stopLive();
+   status("Maximale scantijd van 10 minuten bereikt.");
+  }
+ },400);
 }
-
 function notifyMatch(match){
-  if(!$("notifications").checked)return;
-  if(!("Notification" in window)||Notification.permission!=="granted")return;
-  try{
-    new Notification("AutoSpotter · Mogelijke match",{
-      body:match.name+" · Beeldovereenkomst "+match.score+"%"
-    });
-  }catch(error){console.warn(error);}
+ if(!$("notifications").checked||!("Notification"in window)||Notification.permission!=="granted")return;
+ try{
+  new Notification("AutoSpotter · Mogelijke match",{
+   body:match.name+" · "+match.score+"% overeenkomst"
+  });
+ }catch(e){console.warn(e);}
 }
-
 async function enableNotifications(){
-  if(!("Notification" in window)){
-    status("Deze browser ondersteunt geen meldingen.");return;
-  }
-  try{
-    const permission=await Notification.requestPermission();
-    $("notifications").checked=permission==="granted";
-    status(permission==="granted"?"Meldingen ingeschakeld.":"Geen toestemming voor meldingen.");
-  }catch{status("Meldingen konden niet worden ingeschakeld.");}
+ if(!("Notification"in window)){
+  status("Deze browser ondersteunt geen meldingen.");
+  return;
+ }
+ const permission=await Notification.requestPermission();
+ $("notifications").checked=permission==="granted";
+ status(permission==="granted"?"Meldingen ingeschakeld.":"Geen toestemming voor meldingen.");
+}
+function updateThreshold(){
+ threshold=Number($("threshold").value);
+ $("thresholdValue").textContent=threshold+"%";
 }
 
-function renderReferences(){
-  const audi=references.filter(r=>r.name==="Audi A3");
-  const renault=references.filter(r=>r.name==="Renault Zoe");
-  $("audiCount").textContent=audi.length+" foto's";
-  $("renaultCount").textContent=renault.length+" foto's";
-  renderRefGroup(audi,$("audiRefs"));
-  renderRefGroup(renault,$("renaultRefs"));
-}
-function renderRefGroup(items,container){
-  container.innerHTML="";
-  for(const item of items){
-    const card=document.createElement("div");
-    card.className="item";
-    const img=document.createElement("img");
-    img.src=item.preview;
-    img.alt=item.name;
-    const info=document.createElement("div");
-    info.className="item-info";
-    const name=document.createElement("strong");
-    name.textContent=item.name;
-    const type=document.createElement("small");
-    type.textContent=item.source==="original"?"Oorspronkelijke foto":"Eigen referentiefoto";
-    info.append(name,type);
-    card.append(img,info);
-    if(item.source==="custom"){
-      const del=document.createElement("button");
-      del.className="danger";
-      del.textContent="Referentie verwijderen";
-      del.onclick=()=>deleteReference(item.file);
-      card.append(del);
-    }
-    container.append(card);
-  }
+async function renderReferences(){
+ const audi=references.filter(r=>r.name==="Audi A3");
+ const scane=references.filter(r=>r.name==="Scane auto");
+ $("audiCount").textContent=audi.length+" voorbeelden";
+ $("scaneCount").textContent=scane.length+" voorbeelden";
 }
 async function addReference(){
-  const file=$("referenceFile").files[0];
-  if(!file){status("Kies eerst een foto.");return;}
-  if(!file.type.startsWith("image/")){status("Kies een afbeeldingsbestand.");return;}
-  try{
-    const result=await imageFromFile(file);
-    const name=$("newModel").value;
-    if(approveReference(result.data,name)){
-      $("referenceFile").value="";
-      status("Nieuwe referentiefoto toegevoegd voor "+name+".");
-    }
-  }catch(error){status(error.message);}
+ const file=$("referenceFile").files[0];
+ if(!file){status("Kies eerst een foto.");return;}
+ if(!file.type.startsWith("image/")){
+  status("Kies een afbeeldingsbestand.");
+  return;
+ }
+ try{
+  status("Foto wordt geanalyseerd...");
+  const data=await fileToData(file);
+  const img=await loadImage(data);
+  const features=await extractFeatures(img);
+  const name=$("newModel").value;
+  const ref={id:uid(),name,features,source:"manual"};
+  await putItem("references",ref);
+  references.push(ref);
+  $("referenceFile").value="";
+  await renderReferences();
+  status("Goedgekeurd referentievoorbeeld toegevoegd voor "+name+".");
+ }catch(error){
+  status("Toevoegen mislukt: "+error.message);
+ }
 }
-function deleteReference(id){
-  if(!confirm("Deze eigen referentiefoto verwijderen?"))return;
-  const refs=getCustomRefs().filter(r=>r.id!==id);
-  if(setStored("as_custom_refs",refs)){
-    referencesReady=false;
-    loadReferences(true);
-    status("Referentiefoto verwijderd.");
-  }
+async function renderAlbum(){
+ const items=await storeAll("album");
+ $("album").innerHTML="";
+ $("albumCount").textContent="("+items.length+")";
+ $("albumEmpty").style.display=items.length?"none":"block";
+ for(const item of items){
+  const card=document.createElement("div");
+  card.className="item";
+  const img=document.createElement("img");
+  img.src=item.data;
+  img.alt=item.name;
+  const info=document.createElement("div");
+  info.className="item-info";
+  const name=document.createElement("strong");
+  name.textContent=item.name;
+  const detail=document.createElement("small");
+  detail.textContent=item.score+"% · "+item.date;
+  info.append(name,detail);
+  const del=document.createElement("button");
+  del.className="danger";
+  del.textContent="Verwijderen";
+  del.onclick=async()=>{
+   await deleteItem("album",item.id);
+   await renderAlbum();
+  };
+  card.append(img,info,del);
+  $("album").append(card);
+ }
+}
+async function deleteAllAlbum(){
+ if(!confirm("Weet je zeker dat je alle albumfoto's wilt verwijderen?"))return;
+ await clearStore("album");
+ await renderAlbum();
+ status("Album leeggemaakt.");
 }
 
-function renderAlbum(){
-  const album=getAlbum();
-  $("album").innerHTML="";
-  $("albumCount").textContent="("+album.length+")";
-  $("albumEmpty").style.display=album.length?"none":"block";
-  for(const item of album){
-    const card=document.createElement("div");
-    card.className="item";
-    const img=document.createElement("img");
-    img.src=item.data;img.alt=item.name;
-    const info=document.createElement("div");
-    info.className="item-info";
-    const name=document.createElement("strong");
-    name.textContent=item.name;
-    const detail=document.createElement("small");
-    detail.textContent=item.score+"% · "+item.date;
-    info.append(name,detail);
-    const del=document.createElement("button");
-    del.className="danger";
-    del.textContent="Verwijderen";
-    del.onclick=()=>deleteAlbumItem(item.id);
-    card.append(img,info,del);
-    $("album").append(card);
-  }
+async function renderQueue(){
+ const items=await storeAll("queue");
+ const pending=items.filter(x=>x.state==="pending");
+ $("queueCount").textContent=pending.length+" te beoordelen";
+ $("reviewQueue").innerHTML="";
+ $("queueEmpty").style.display=pending.length?"none":"block";
+ for(const item of pending){
+  const card=document.createElement("div");
+  card.className="item";
+  card.style.marginBottom="12px";
+  const img=document.createElement("img");
+  img.src=item.data;
+  img.alt="Foto ter beoordeling";
+  const info=document.createElement("div");
+  info.className="item-info";
+  const title=document.createElement("strong");
+  title.textContent="Voorgesteld model: "+item.name;
+  const detail=document.createElement("small");
+  detail.textContent="Eerste herkenning: "+item.originalGuess+" · "+item.score+"% · "+item.date;
+  const answer=document.createElement("small");
+  answer.textContent=item.answer==="yes"?"Gebruiker bevestigde herkenning":"Gebruiker corrigeerde herkenning";
+  answer.style.display="block";
+  answer.style.marginTop="5px";
+  info.append(title,detail,answer);
+  const approve=document.createElement("button");
+  approve.className="primary";
+  approve.textContent="Goedkeuren voor herkenning";
+  approve.onclick=()=>approveQueued(item.id);
+  const reject=document.createElement("button");
+  reject.className="danger";
+  reject.textContent="Afwijzen";
+  reject.onclick=()=>rejectQueued(item.id);
+  card.append(img,info,approve,reject);
+  $("reviewQueue").append(card);
+ }
 }
-function deleteAlbumItem(id){
-  if(setStored("as_album",getAlbum().filter(x=>x.id!==id)))renderAlbum();
+async function approveQueued(id){
+ const queue=await storeAll("queue");
+ const item=queue.find(x=>x.id===id&&x.state==="pending");
+ if(!item)return;
+ if(!confirm("Weet je zeker dat je dit voorbeeld wilt goedkeuren voor "+item.name+"?"))return;
+ const ref={
+  id:"learned_"+item.id,
+  name:item.name,
+  features:item.features,
+  source:"learned"
+ };
+ await putItem("references",ref);
+ item.state="approved";
+ item.reviewedAt=new Date().toLocaleString("nl-NL");
+ await putItem("queue",item);
+ references.push(ref);
+ await renderReferences();
+ await renderQueue();
+ status("Voorbeeld goedgekeurd en toegevoegd aan de herkenningsdatabase.");
 }
-function deleteAllAlbum(){
-  if(!confirm("Weet je zeker dat je alle albumfoto's wilt verwijderen?"))return;
-  localStorage.removeItem("as_album");
-  renderAlbum();
-  status("Album leeggemaakt.");
+async function rejectQueued(id){
+ const queue=await storeAll("queue");
+ const item=queue.find(x=>x.id===id&&x.state==="pending");
+ if(!item)return;
+ if(!confirm("Weet je zeker dat je dit voorbeeld wilt afwijzen?"))return;
+ item.state="rejected";
+ item.reviewedAt=new Date().toLocaleString("nl-NL");
+ await putItem("queue",item);
+ await renderQueue();
+ status("Voorbeeld afgewezen. Het wordt niet gebruikt voor herkenning.");
 }
 
 $("startBtn").onclick=startCamera;
 $("stopBtn").onclick=stopCamera;
 $("liveBtn").onclick=startLive;
 $("photoBtn").onclick=takePhoto;
-$("saveBtn").onclick=saveManualPhoto;
+$("saveBtn").onclick=()=>{
+ if(currentPhoto){
+  saveAlbum(currentPhoto,currentMatch).then(()=>status("Foto in album opgeslagen."));
+ }else{
+  status("Maak eerst een foto.");
+ }
+};
 $("threshold").oninput=updateThreshold;
 $("notificationBtn").onclick=enableNotifications;
-$("yesBtn").onclick=acceptMatch;
-$("noBtn").onclick=rejectMatch;
-$("correctBtn").onclick=confirmCorrectModel;
+$("yesBtn").onclick=answerYes;
+$("noBtn").onclick=answerNo;
+$("correctBtn").onclick=confirmCorrection;
+$("dismissBtn").onclick=dismissReview;
 $("addReferenceBtn").onclick=addReference;
 $("deleteAlbumBtn").onclick=deleteAllAlbum;
 
 updateThreshold();
-renderAlbum();
-loadReferences();
-
+(async()=>{
+ try{
+  await openDB();
+  await renderAlbum();
+  await renderQueue();
+  await loadModel();
+ }catch(error){
+  console.error(error);
+  status("Lokale database kon niet worden geopend: "+error.message);
+ }
+})();
 window.addEventListener("pagehide",stopCamera);
 </script>
 </body>
