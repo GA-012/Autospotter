@@ -50,12 +50,12 @@ button.secondary { background:#34465d; color:white; }
 button.stop { background:#d94d58; color:white; }
 button.small { padding:8px 11px; font-size:13px; }
 .actions { display:flex; flex-wrap:wrap; gap:9px; }
-.cam-wrap {
+.cam-box {
   position:relative;
+  margin-top:12px;
   background:#080d14;
   border-radius:12px;
   overflow:hidden;
-  margin-top:12px;
 }
 video, .photo-preview {
   width:100%;
@@ -70,20 +70,23 @@ video, .photo-preview {
   position:absolute;
   left:12%;
   right:12%;
-  bottom:12%;
+  bottom:11%;
   height:20%;
   border:2px dashed rgba(85,214,190,.85);
   border-radius:8px;
   pointer-events:none;
 }
-.zoom-bar {
+.zoom-row {
   display:flex;
   align-items:center;
   flex-wrap:wrap;
-  gap:10px;
+  gap:8px;
   margin-top:10px;
+  padding:10px 12px;
+  background:#111e2e;
+  border-radius:10px;
 }
-.zoom-bar strong { min-width:46px; text-align:right; color:var(--teal); }
+.zoom-row strong { min-width:44px; color:var(--teal); }
 .hidden { display:none !important; }
 .status {
   padding:12px;
@@ -155,7 +158,7 @@ input[type=text] {
   border-radius:10px;
   min-width:0;
 }
-.album-card p { margin:6px 0; font-size:13px; }
+.ref-card p, .album-card p { margin:6px 0; font-size:13px; }
 .album-card .muted { font-size:12px; }
 .tabs { display:flex; gap:8px; margin-bottom:12px; }
 .tabs button { flex:1; }
@@ -184,7 +187,7 @@ footer { text-align:center; color:var(--muted); font-size:12px; padding:15px; }
 <main>
 <header>
   <h1>🚘 AutoSpotter</h1>
-  <div class="subtitle">Voertuigherkenning · Zoom · KentisPot RDW</div>
+  <div class="subtitle">Voertuigherkenning met je eigen referentiefoto's</div>
 </header>
 
 <div id="banner" class="banner hidden">
@@ -208,14 +211,14 @@ footer { text-align:center; color:var(--muted); font-size:12px; padding:15px; }
     <button id="stop" class="stop">■ Stop</button>
   </div>
 
-  <div id="camWrap" class="cam-wrap hidden">
+  <div id="camBox" class="cam-box hidden">
     <video id="camera" autoplay playsinline muted></video>
-    <div class="plate-guide" id="plateGuide"></div>
+    <div class="plate-guide"></div>
   </div>
 
-  <div class="zoom-bar">
+  <div class="zoom-row">
     <label for="zoomRange" style="margin:0">Zoom</label>
-    <input id="zoomRange" type="range" min="1" max="4" step="0.1" value="1" disabled style="flex:1;min-width:120px">
+    <input id="zoomRange" type="range" min="1" max="4" step="0.1" value="1" disabled style="flex:1;min-width:110px">
     <strong id="zoomLabel">1.0x</strong>
     <button class="secondary small zoom-btn" data-zoom="1" disabled>1x</button>
     <button class="secondary small zoom-btn" data-zoom="2" disabled>2x</button>
@@ -242,17 +245,17 @@ footer { text-align:center; color:var(--muted); font-size:12px; padding:15px; }
 </section>
 
 <section class="panel">
-  <h2>3. KentisPot · Kenteken &amp; RDW-training</h2>
+  <h2>3. Kenteken &amp; RDW (KentisPot)</h2>
   <div class="actions">
     <button id="scanKenteken" class="secondary" disabled>Lees kenteken uit camera</button>
     <button id="kiesKentekenFoto" class="secondary">Foto kiezen voor OCR</button>
     <input id="kentekenBestand" type="file" accept="image/*" class="hidden">
   </div>
   <div class="actions" style="margin-top:10px">
-    <input id="kentekenInvoer" type="text" placeholder="Bijv. AB-123-C" autocapitalize="characters">
+    <input id="kentekenInvoer" type="text" placeholder="Kenteken (bijv. AB-123-C)" autocapitalize="characters">
     <button id="zoekRdw">RDW opzoeken</button>
   </div>
-  <div id="kentekenStatus" class="status">Richt het kenteken in het gestippelde vakje of vul het in.</div>
+  <div id="kentekenStatus" class="status">Richt het kenteken in het vakje of vul het handmatig in.</div>
   <div id="kentekenResultaat" class="plate-box hidden"></div>
 </section>
 
@@ -273,22 +276,23 @@ footer { text-align:center; color:var(--muted); font-size:12px; padding:15px; }
   <h2>5. Vaste referentiefoto's</h2>
   <div class="reference-grid">
     <div class="ref-card">
-      <img src="IMG_0953.jpeg" alt="Audi A3 referentie 1">
-      <p>Audi A3 – foto 1</p>
+      <img src="IMG_0953.jpeg" alt="IMG_0953">
+      <p>Renault Zoe – foto 1 (IMG_0953)</p>
     </div>
     <div class="ref-card">
-      <img src="IMG_0955.jpeg" alt="Renault Zoe referentie 1">
-      <p>Renault Zoe – foto 1</p>
+      <img src="IMG_0955.jpeg" alt="IMG_0955">
+      <p>Audi A3 – foto 1 (IMG_0955)</p>
     </div>
     <div class="ref-card">
-      <img src="IMG_0956.jpeg" alt="Renault Zoe referentie 2">
-      <p>Renault Zoe – foto 2</p>
+      <img src="IMG_0956.jpeg" alt="IMG_0956">
+      <p>Audi A3 – foto 2 (IMG_0956)</p>
     </div>
     <div class="ref-card">
-      <img src="IMG_0957.jpeg" alt="Audi A3 referentie 2">
-      <p>Audi A3 – foto 2</p>
+      <img src="IMG_0957.jpeg" alt="IMG_0957">
+      <p>Renault Zoe – foto 2 (IMG_0957)</p>
     </div>
   </div>
+  <p class="muted">Controleer even of de bijschriften bij jouw eigen bestanden in de repo passen.</p>
 </section>
 
 <section class="panel">
@@ -330,56 +334,31 @@ const ocrCanvas = $("ocrCanvas");
 const ocrCtx = ocrCanvas.getContext("2d", { willReadFrequently:true });
 
 const referenties = [
-  { bestand:"IMG_0953.jpeg", naam:"Audi A3" },
-  { bestand:"IMG_0955.jpeg", naam:"Renault Zoe scanauto" },
-  { bestand:"IMG_0956.jpeg", naam:"Renault Zoe scanauto" },
-  { bestand:"IMG_0957.jpeg", naam:"Audi A3" }
+  { bestand:"IMG_0953.jpeg", naam:"Renault Zoe scanauto" },
+  { bestand:"IMG_0955.jpeg", naam:"Audi A3" },
+  { bestand:"IMG_0956.jpeg", naam:"Audi A3" },
+  { bestand:"IMG_0957.jpeg", naam:"Renault Zoe scanauto" }
 ];
 
-let ai = null;
-let referentieKenmerken = [];
-let aiKlaar = false;
-let aiLaden = null;
-let stream = null;
-let videoTrack = null;
-let zoomCaps = null;
-let currentZoom = 1;
-let bewaking = false;
-let sessie = 0;
-let timer = null;
-let scanBezig = false;
-let laatsteFoto = null;
-let laatsteHerkenning = null;
-let laatsteRdwVoertuig = null;
-let huidigFilter = "Alle";
-let autoOpgeslagenInDezeEpisode = false;
-let framesZonderHerkenning = 0;
-let databasePromise = null;
-let tesseractWorker = null;
-
-const MINIMALE_MARGE = 0.015;
-const WACHTTIJD_TUSSEN_SCANS = 1800;
-
-/* Nederlandse kentekenpatronen (zonder streepjes) */
-const NL_PLATE_PATTERNS = [
-  /^[A-Z]{2}\d{2}\d{2}$/,
-  /^\d{2}\d{2}[A-Z]{2}$/,
-  /^\d{2}[A-Z]{2}\d{2}$/,
-  /^[A-Z]{2}\d{2}[A-Z]{2}$/,
-  /^[A-Z]{2}\d{3}[A-Z]$/,
-  /^[A-Z]\d{3}[A-Z]{2}$/,
-  /^\d[A-Z]{3}\d{2}$/,
-  /^\d{2}[A-Z]{3}\d$/,
-  /^[A-Z]{3}\d{2}[A-Z]$/,
-  /^[A-Z]\d{2}[A-Z]{3}$/,
-  /^\d{3}[A-Z]{2}\d$/,
-  /^\d[A-Z]{2}\d{3}$/
+const NL_PATTERNS = [
+  /^[A-Z]{2}\d{4}$/, /^\d{4}[A-Z]{2}$/, /^\d{2}[A-Z]{2}\d{2}$/, /^[A-Z]{2}\d{2}[A-Z]{2}$/,
+  /^[A-Z]{2}\d{3}[A-Z]$/, /^[A-Z]\d{3}[A-Z]{2}$/, /^\d[A-Z]{3}\d{2}$/, /^\d{2}[A-Z]{3}\d$/,
+  /^[A-Z]{3}\d{2}[A-Z]$/, /^[A-Z]\d{2}[A-Z]{3}$/, /^\d{3}[A-Z]{2}\d$/, /^\d[A-Z]{2}\d{3}$/
 ];
 
-function status(tekst) { $("status").textContent = tekst; }
+let ai = null, referentieKenmerken = [], aiKlaar = false, aiLaden = null;
+let stream = null, videoTrack = null, zoomCaps = null, currentZoom = 1;
+let bewaking = false, sessie = 0, timer = null, scanBezig = false;
+let laatsteFoto = null, laatsteHerkenning = null, laatsteRdw = null;
+let huidigFilter = "Alle", autoOpgeslagen = false, framesZonder = 0;
+let dbPromise = null, ocrWorker = null, meldingenAan = false;
 
-function toonBanner(tekst) {
-  $("bannerTekst").textContent = tekst;
+const MIN_MARGE = 0.015, WACHTTIJD = 1800;
+
+function status(t) { $("status").textContent = t; }
+
+function toonBanner(t) {
+  $("bannerTekst").textContent = t;
   $("banner").classList.remove("hidden");
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -393,152 +372,126 @@ function toonBanner(tekst) {
 }
 
 function gekozenVoertuigen() {
-  const lijst = [];
-  if ($("zoekAudi").checked) lijst.push("Audi A3");
-  if ($("zoekRenault").checked) lijst.push("Renault Zoe scanauto");
-  return lijst;
+  const r = [];
+  if ($("zoekAudi").checked) r.push("Audi A3");
+  if ($("zoekRenault").checked) r.push("Renault Zoe scanauto");
+  return r;
 }
 
 function blobVanDataUrl(dataUrl) {
-  const delen = dataUrl.split(",");
-  const mime = delen[0].match(/:(.*?);/)[1];
-  const bytes = atob(delen[1]);
-  const array = new Uint8Array(bytes.length);
-  for (let i = 0; i < bytes.length; i++) array[i] = bytes.charCodeAt(i);
-  return new Blob([array], { type:mime });
+  const [meta, data] = dataUrl.split(",");
+  const mime = meta.match(/:(.*?);/)[1];
+  const bytes = atob(data);
+  const arr = new Uint8Array(bytes.length);
+  for (let i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);
+  return new Blob([arr], { type:mime });
 }
 
-function openDatabase() {
-  if (databasePromise) return databasePromise;
-  databasePromise = new Promise((resolve, reject) => {
-    const request = indexedDB.open("AutoSpotterDatabase", 2);
-    request.onupgradeneeded = () => {
-      const db = request.result;
-      if (!db.objectStoreNames.contains("fotos")) db.createObjectStore("fotos", { keyPath:"id", autoIncrement:true });
-      if (!db.objectStoreNames.contains("wachtrij")) db.createObjectStore("wachtrij", { keyPath:"id", autoIncrement:true });
+function openDB() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((res, rej) => {
+    const req = indexedDB.open("AutoSpotterDatabase", 2);
+    req.onupgradeneeded = () => {
+      const d = req.result;
+      if (!d.objectStoreNames.contains("fotos")) d.createObjectStore("fotos", { keyPath:"id", autoIncrement:true });
+      if (!d.objectStoreNames.contains("wachtrij")) d.createObjectStore("wachtrij", { keyPath:"id", autoIncrement:true });
     };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
+    req.onsuccess = () => res(req.result);
+    req.onerror = () => rej(req.error);
   });
-  return databasePromise;
+  return dbPromise;
 }
 
-async function bewaarInDatabase(blob, naam, score) {
-  const db = await openDatabase();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction("fotos", "readwrite");
-    tx.objectStore("fotos").add({ blob, naam, score, datum:new Date().toISOString() });
-    tx.oncomplete = resolve;
-    tx.onerror = () => reject(tx.error);
+async function addStore(store, obj) {
+  const db = await openDB();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(store, "readwrite");
+    tx.objectStore(store).add(obj);
+    tx.oncomplete = res; tx.onerror = () => rej(tx.error);
   });
 }
-
-async function haalStoreOp(storeNaam) {
-  const db = await openDatabase();
-  return new Promise((resolve, reject) => {
-    const req = db.transaction(storeNaam, "readonly").objectStore(storeNaam).getAll();
-    req.onsuccess = () => resolve(req.result || []);
-    req.onerror = () => reject(req.error);
+async function getStore(store) {
+  const db = await openDB();
+  return new Promise((res, rej) => {
+    const req = db.transaction(store, "readonly").objectStore(store).getAll();
+    req.onsuccess = () => res(req.result || []); req.onerror = () => rej(req.error);
   });
 }
-
-async function verwijderUitStore(storeNaam, id) {
-  const db = await openDatabase();
-  return new Promise((resolve, reject) => {
-    const req = db.transaction(storeNaam, "readwrite").objectStore(storeNaam).delete(id);
-    req.onsuccess = resolve;
-    req.onerror = () => reject(req.error);
+async function delStore(store, id) {
+  const db = await openDB();
+  return new Promise((res, rej) => {
+    const req = db.transaction(store, "readwrite").objectStore(store).delete(id);
+    req.onsuccess = res; req.onerror = () => rej(req.error);
   });
 }
-
-async function wisDatabase() {
-  const db = await openDatabase();
-  return new Promise((resolve, reject) => {
-    const req = db.transaction("fotos", "readwrite").objectStore("fotos").clear();
-    req.onsuccess = resolve;
-    req.onerror = () => reject(req.error);
+async function clearStore(store) {
+  const db = await openDB();
+  return new Promise((res, rej) => {
+    const req = db.transaction(store, "readwrite").objectStore(store).clear();
+    req.onsuccess = res; req.onerror = () => rej(req.error);
   });
 }
-
-function datumTekst(iso) { return new Date(iso).toLocaleString("nl-NL"); }
 
 async function toonAlbum() {
-  try {
-    const fotos = await haalStoreOp("fotos");
-    const album = $("album");
-    album.innerHTML = "";
-    const zichtbaar = fotos
-      .filter(f => huidigFilter === "Alle" || f.naam === huidigFilter)
-      .sort((a, b) => new Date(b.datum) - new Date(a.datum));
-    $("albumLeeg").classList.toggle("hidden", zichtbaar.length !== 0);
-
-    for (const item of zichtbaar) {
-      const kaart = document.createElement("div");
-      kaart.className = "album-card";
-      const img = document.createElement("img");
-      const url = URL.createObjectURL(item.blob);
-      img.src = url;
-      img.onload = () => URL.revokeObjectURL(url);
-      const naam = document.createElement("p"); naam.textContent = item.naam;
-      const info = document.createElement("p"); info.className = "muted";
-      info.textContent = datumTekst(item.datum) + " · " + Math.round(item.score * 100) + "%";
-      const knop = document.createElement("button"); knop.className = "secondary small"; knop.textContent = "Verwijder";
-      knop.onclick = async () => { await verwijderUitStore("fotos", item.id); await toonAlbum(); };
-      kaart.append(img, naam, info, knop);
-      album.appendChild(kaart);
-    }
-  } catch (fout) {
-    status("Album kon niet laden: " + fout.message);
+  const fotos = await getStore("fotos");
+  const box = $("album");
+  box.innerHTML = "";
+  const zichtbaar = fotos
+    .filter(f => huidigFilter === "Alle" || f.naam === huidigFilter)
+    .sort((a, b) => new Date(b.datum) - new Date(a.datum));
+  $("albumLeeg").classList.toggle("hidden", zichtbaar.length !== 0);
+  for (const item of zichtbaar) {
+    const kaart = document.createElement("div"); kaart.className = "album-card";
+    const img = document.createElement("img");
+    const url = URL.createObjectURL(item.blob);
+    img.src = url; img.onload = () => URL.revokeObjectURL(url);
+    const p1 = document.createElement("p"); p1.textContent = item.naam;
+    const p2 = document.createElement("p"); p2.className = "muted";
+    p2.textContent = new Date(item.datum).toLocaleString("nl-NL") + " · " + Math.round(item.score * 100) + "%";
+    const btn = document.createElement("button"); btn.className = "secondary small"; btn.textContent = "Verwijder";
+    btn.onclick = async () => { await delStore("fotos", item.id); await toonAlbum(); };
+    kaart.append(img, p1, p2, btn); box.append(kaart);
   }
 }
 
 async function toonWachtrij() {
-  const items = await haalStoreOp("wachtrij");
+  const items = await getStore("wachtrij");
   const box = $("wachtrij");
   box.innerHTML = "";
   $("wachtrijLeeg").classList.toggle("hidden", items.length !== 0);
-
   for (const item of items) {
-    const kaart = document.createElement("div");
-    kaart.className = "album-card";
+    const kaart = document.createElement("div"); kaart.className = "album-card";
     if (item.blob) {
       const img = document.createElement("img");
       const url = URL.createObjectURL(item.blob);
-      img.src = url;
-      img.onload = () => URL.revokeObjectURL(url);
-      kaart.appendChild(img);
+      img.src = url; img.onload = () => URL.revokeObjectURL(url);
+      kaart.append(img);
     }
-    const naam = document.createElement("p"); naam.textContent = item.naam + " (" + (item.kenteken || "") + ")";
-    const goed = document.createElement("button"); goed.className = "small"; goed.textContent = "Goedkeuren naar album";
-    goed.onclick = async () => {
-      await bewaarInDatabase(item.blob, item.naam, 1);
-      await verwijderUitStore("wachtrij", item.id);
+    const p = document.createElement("p"); p.textContent = item.naam + (item.kenteken ? " (" + item.kenteken + ")" : "");
+    const ok = document.createElement("button"); ok.className = "small"; ok.textContent = "Goedkeuren";
+    ok.onclick = async () => {
+      await addStore("fotos", { blob:item.blob, naam:item.naam, score:1, datum:new Date().toISOString() });
+      await delStore("wachtrij", item.id);
       await toonAlbum(); await toonWachtrij();
     };
-    const weg = document.createElement("button"); weg.className = "stop small"; weg.textContent = "Verwijder";
-    weg.style.marginLeft = "6px";
-    weg.onclick = async () => { await verwijderUitStore("wachtrij", item.id); await toonWachtrij(); };
-    kaart.append(naam, goed, weg);
-    box.appendChild(kaart);
+    const del = document.createElement("button"); del.className = "stop small"; del.textContent = "Verwijder"; del.style.marginLeft = "6px";
+    del.onclick = async () => { await delStore("wachtrij", item.id); await toonWachtrij(); };
+    kaart.append(p, ok, del); box.append(kaart);
   }
 }
 
-function normaliseer(vector) {
-  let som = 0;
-  for (const waarde of vector) som += waarde * waarde;
-  const lengte = Math.sqrt(som) || 1;
-  return vector.map(waarde => waarde / lengte);
+function norm(v) {
+  let s = 0; for (const x of v) s += x * x;
+  const l = Math.sqrt(s) || 1;
+  return v.map(x => x / l);
 }
-
-async function haalKenmerkenOp(bron) {
-  const resultaat = await ai(bron);
-  return normaliseer(Array.from(resultaat.data));
+async function kenmerken(bron) {
+  const r = await ai(bron);
+  return norm(Array.from(r.data));
 }
-
-function overeenkomst(a, b) {
-  let som = 0;
-  for (let i = 0; i < a.length; i++) som += a[i] * b[i];
-  return som;
+function sim(a, b) {
+  let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i];
+  return s;
 }
 
 async function laadAI() {
@@ -548,39 +501,30 @@ async function laadAI() {
     status("AI-model wordt eenmalig geladen...");
     ai = await pipeline("image-feature-extraction", "Xenova/clip-vit-base-patch32");
     status("Referentiefoto's worden geanalyseerd...");
-    const resultaten = [];
-    for (const foto of referenties) {
-      const img = new Image();
-      img.src = foto.bestand;
-      await new Promise((resolve, reject) => {
-        img.onload = resolve;
-        img.onerror = () => reject(new Error("Referentiefoto ontbreekt: " + foto.bestand));
-      });
-      resultaten.push({ naam:foto.naam, kenmerken:await haalKenmerkenOp(img) });
+    const lijst = [];
+    for (const ref of referenties) {
+      const img = new Image(); img.src = ref.bestand;
+      await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(new Error("Ontbreekt: " + ref.bestand)); });
+      lijst.push({ naam:ref.naam, kenmerken:await kenmerken(img) });
     }
-    referentieKenmerken = resultaten;
-    aiKlaar = true;
+    referentieKenmerken = lijst; aiKlaar = true;
     status("Herkenning is klaar.");
   })();
   try { await aiLaden; } catch (e) { aiLaden = null; throw e; }
 }
 
-function setZoomUI(enabled) {
-  $("zoomRange").disabled = !enabled;
-  document.querySelectorAll(".zoom-btn").forEach(b => { b.disabled = !enabled; });
+function setZoomUI(on) {
+  $("zoomRange").disabled = !on;
+  document.querySelectorAll(".zoom-btn").forEach(b => { b.disabled = !on; });
 }
 
-async function setCameraZoom(val) {
+async function setZoom(val) {
   const v = Math.max(1, Math.min(4, Number(val) || 1));
   currentZoom = v;
   $("zoomRange").value = String(v);
   $("zoomLabel").textContent = v.toFixed(1) + "x";
   if (videoTrack && zoomCaps && typeof videoTrack.applyConstraints === "function") {
-    try {
-      await videoTrack.applyConstraints({ advanced:[{ zoom:v }] });
-      camera.style.transform = "";
-      return;
-    } catch (_) {}
+    try { await videoTrack.applyConstraints({ advanced:[{ zoom:v }] }); camera.style.transform = ""; return; } catch (_) {}
   }
   camera.style.transformOrigin = "center center";
   camera.style.transform = v > 1 ? "scale(" + v + ")" : "";
@@ -590,25 +534,18 @@ async function startCamera() {
   if (stream) return true;
   try {
     status("Camera wordt gestart...");
-    stream = await navigator.mediaDevices.getUserMedia({
-      audio:false,
-      video:{ facingMode:{ ideal:"environment" }, width:{ ideal:1280 }, height:{ ideal:720 } }
-    });
+    stream = await navigator.mediaDevices.getUserMedia({ audio:false, video:{ facingMode:{ ideal:"environment" }, width:{ ideal:1280 }, height:{ ideal:720 } } });
     videoTrack = stream.getVideoTracks()[0] || null;
     zoomCaps = videoTrack?.getCapabilities?.().zoom || null;
     camera.srcObject = stream;
-    $("camWrap").classList.remove("hidden");
+    $("camBox").classList.remove("hidden");
     await camera.play();
-    setZoomUI(true);
-    await setCameraZoom(1);
-    $("maakFoto").disabled = false;
-    $("play").disabled = false;
-    $("scanKenteken").disabled = false;
+    setZoomUI(true); await setZoom(1);
+    $("maakFoto").disabled = $("play").disabled = $("scanKenteken").disabled = false;
     status("Camera is actief.");
     return true;
-  } catch (fout) {
-    stream = null;
-    status("Camera kon niet starten: " + fout.message);
+  } catch (e) {
+    status("Camera kon niet starten: " + e.message);
     return false;
   }
 }
@@ -616,22 +553,18 @@ async function startCamera() {
 function stopCamera() {
   if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
   videoTrack = null; zoomCaps = null; currentZoom = 1;
-  camera.style.transform = "";
-  setZoomUI(false);
-  $("zoomRange").value = "1";
-  $("zoomLabel").textContent = "1.0x";
+  camera.style.transform = ""; setZoomUI(false);
+  $("zoomRange").value = "1"; $("zoomLabel").textContent = "1.0x";
   camera.pause(); camera.srcObject = null;
-  $("camWrap").classList.add("hidden");
-  $("maakFoto").disabled = true;
-  $("play").disabled = true;
-  $("scanKenteken").disabled = true;
+  $("camBox").classList.add("hidden");
+  $("maakFoto").disabled = $("play").disabled = $("scanKenteken").disabled = true;
 }
 
 function maakBeeld() {
-  if (!camera.videoWidth || !camera.videoHeight) throw new Error("Camera nog niet klaar.");
-  const schaal = Math.min(1, 640 / camera.videoWidth);
-  canvas.width = Math.round(camera.videoWidth * schaal);
-  canvas.height = Math.round(camera.videoHeight * schaal);
+  if (!camera.videoWidth) throw new Error("Camera nog niet klaar.");
+  const s = Math.min(1, 640 / camera.videoWidth);
+  canvas.width = Math.round(camera.videoWidth * s);
+  canvas.height = Math.round(camera.videoHeight * s);
   const z = (!zoomCaps && currentZoom > 1) ? currentZoom : 1;
   if (z > 1) {
     const sw = camera.videoWidth / z, sh = camera.videoHeight / z;
@@ -642,46 +575,38 @@ function maakBeeld() {
   return canvas.toDataURL("image/jpeg", 0.85);
 }
 
-async function herkenAfbeelding(beeld) {
+async function herken(beeld) {
   await laadAI();
-  const kenmerken = await haalKenmerkenOp(beeld);
+  const k = await kenmerken(beeld);
   return ["Audi A3", "Renault Zoe scanauto"].map(naam => {
-    const scores = referentieKenmerken.filter(r => r.naam === naam).map(r => overeenkomst(kenmerken, r.kenmerken));
-    return { naam, score:scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : -1 };
+    const sc = referentieKenmerken.filter(r => r.naam === naam).map(r => sim(k, r.kenmerken));
+    return { naam, score:sc.length ? sc.reduce((a, b) => a + b, 0) / sc.length : -1 };
   }).sort((a, b) => b.score - a.score);
 }
 
-function toonResultaat(resultaten) {
-  const selectie = gekozenVoertuigen();
-  const geschikt = resultaten.filter(r => selectie.includes(r.naam));
+function toonResultaat(lijst) {
+  const sel = gekozenVoertuigen().filter(n => lijst.some(x => x.naam === n));
+  const gesch = lijst.filter(x => sel.includes(x.naam));
   $("resultaat").classList.remove("hidden");
-  if (!geschikt.length) {
-    $("resultaatNaam").textContent = "Geen voertuig geselecteerd";
-    $("resultaatScore").textContent = "—";
-    $("scoreBalk").style.width = "0%";
-    return null;
-  }
-  const beste = geschikt[0], tweede = geschikt[1];
-  const percentage = Math.max(0, Math.min(100, Math.round(beste.score * 100)));
-  const marge = tweede ? beste.score - tweede.score : 1;
+  if (!gesch.length) { $("resultaatNaam").textContent = "Geen voertuig geselecteerd"; $("resultaatScore").textContent = "—"; return null; }
+  const b = gesch[0], t = gesch[1];
+  const pct = Math.max(0, Math.min(100, Math.round(b.score * 100)));
+  const marge = t ? b.score - t.score : 1;
   const grens = Number($("drempel").value) / 100;
-  const voldoende = beste.score >= grens && marge >= MINIMALE_MARGE;
-  $("resultaatNaam").textContent = beste.naam;
-  $("resultaatScore").textContent = percentage + "%";
-  $("scoreBalk").style.width = percentage + "%";
-  $("scoreBalk").style.background = voldoende ? "var(--green)" : (beste.score >= grens ? "var(--orange)" : "var(--red)");
-  $("resultaatUitleg").textContent = voldoende ? "Sterke overeenkomst." : "Onder grens of te weinig marge.";
-  return { naam:beste.naam, score:beste.score, voldoende };
+  const ok = b.score >= grens && marge >= MIN_MARGE;
+  $("resultaatNaam").textContent = b.naam;
+  $("resultaatScore").textContent = pct + "%";
+  $("scoreBalk").style.width = pct + "%";
+  $("scoreBalk").style.background = ok ? "var(--green)" : (b.score >= grens ? "var(--orange)" : "var(--red)");
+  $("resultaatUitleg").textContent = ok ? "Sterke overeenkomst." : "Onder grens of te weinig marge.";
+  return { naam:b.naam, score:b.score, voldoende:ok };
 }
 
-async function automatischeOpslag(beeld, herkenning) {
-  if (!herkenning || !herkenning.voldoende || autoOpgeslagenInDezeEpisode) return;
-  await bewaarInDatabase(blobVanDataUrl(beeld), herkenning.naam, herkenning.score);
-  autoOpgeslagenInDezeEpisode = true;
-  toonBanner(herkenning.naam + " herkend en opgeslagen!");
-  await toonAlbum();
+async function stuurMelding(h) {
+  if (!meldingenAan || !h?.voldoende) return;
+  toonBanner(h.naam + " herkend (" + Math.round(h.score * 100) + "%).");
   if ("Notification" in window && Notification.permission === "granted") {
-    try { new Notification("AutoSpotter", { body:herkenning.naam + " herkend en opgeslagen." }); } catch (_) {}
+    try { new Notification("AutoSpotter", { body:h.naam + " herkend." }); } catch (_) {}
   }
 }
 
@@ -689,190 +614,125 @@ async function maakFoto() {
   if (!stream) return;
   $("maakFoto").disabled = true;
   try {
-    const beeld = maakBeeld();
-    laatsteFoto = beeld;
-    $("fotoPreview").src = beeld;
-    $("fotoPreview").classList.remove("hidden");
-    $("bewaarFoto").classList.remove("hidden");
-    $("verwijderFoto").classList.remove("hidden");
-    const herkenning = toonResultaat(await herkenAfbeelding(beeld));
-    laatsteHerkenning = herkenning;
-    if (herkenning?.voldoende) toonBanner(herkenning.naam + " herkend (" + Math.round(herkenning.score * 100) + "%).");
+    const beeld = maakBeeld(); laatsteFoto = beeld;
+    $("fotoPreview").src = beeld; $("fotoPreview").classList.remove("hidden");
+    $("bewaarFoto").classList.remove("hidden"); $("verwijderFoto").classList.remove("hidden");
+    const h = toonResultaat(await herken(beeld)); laatsteHerkenning = h;
+    if (h?.voldoende) await stuurMelding(h);
     status("Foto geanalyseerd.");
   } catch (e) { status("Herkenning mislukt: " + e.message); }
   finally { $("maakFoto").disabled = !stream; }
 }
 
-async function scanLoop(mijnSessie) {
-  if (!bewaking || mijnSessie !== sessie || !stream) return;
-  if (scanBezig) { timer = setTimeout(() => scanLoop(mijnSessie), 500); return; }
+async function scanLoop(mijn) {
+  if (!bewaking || mijn !== sessie || !stream) return;
+  if (scanBezig) { timer = setTimeout(() => scanLoop(mijn), 500); return; }
   scanBezig = true;
   try {
     const beeld = maakBeeld();
-    const herkenning = toonResultaat(await herkenAfbeelding(beeld));
-    laatsteHerkenning = herkenning;
-    if (herkenning?.voldoende) {
-      framesZonderHerkenning = 0;
-      await automatischeOpslag(beeld, herkenning);
-    } else if (++framesZonderHerkenning >= 3) {
-      autoOpgeslagenInDezeEpisode = false;
-    }
+    const h = toonResultaat(await herken(beeld)); laatsteHerkenning = h;
+    if (h?.voldoende) {
+      framesZonder = 0;
+      if (!autoOpgeslagen) {
+        await addStore("fotos", { blob:blobVanDataUrl(beeld), naam:h.naam, score:h.score, datum:new Date().toISOString() });
+        autoOpgeslagen = true; await toonAlbum(); await stuurMelding(h);
+      }
+    } else if (++framesZonder >= 3) { autoOpgeslagen = false; }
   } catch (e) { status("Scanfout: " + e.message); }
   finally { scanBezig = false; }
-  if (bewaking && mijnSessie === sessie) timer = setTimeout(() => scanLoop(mijnSessie), WACHTTIJD_TUSSEN_SCANS);
+  if (bewaking && mijn === sessie) timer = setTimeout(() => scanLoop(mijn), WACHTTIJD);
 }
 
 async function startBewaking() {
   if (bewaking) return;
   if (!stream && !(await startCamera())) return;
   await laadAI();
-  sessie++; const mijnSessie = sessie; bewaking = true;
-  autoOpgeslagenInDezeEpisode = false; framesZonderHerkenning = 0;
+  sessie++; const mijn = sessie; bewaking = true; autoOpgeslagen = false; framesZonder = 0;
   $("play").disabled = true; $("stop").disabled = false;
   status("Livebewaking gestart (max. 10 minuten).");
   timer = setTimeout(() => stopBewaking("Maximale scantijd van 10 minuten bereikt."), 600000);
-  scanLoop(mijnSessie);
+  scanLoop(mijn);
 }
 
-function stopBewaking(bericht = "Bewaking gestopt.") {
+function stopBewaking(msg = "Bewaking gestopt.") {
   bewaking = false; sessie++;
   if (timer) { clearTimeout(timer); timer = null; }
-  stopCamera();
-  $("play").disabled = false;
-  status(bericht);
+  stopCamera(); $("play").disabled = false; status(msg);
 }
 
-/* KentisPot OCR + NL-patroonfilter + RDW */
 const normPlate = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-
-function formatPlate(clean) {
-  if (clean.length !== 6) return clean;
-  const parts = clean.match(/^([A-Z0-9]{2})([A-Z0-9]{2})([A-Z0-9]{2})$/);
-  return parts ? parts[1] + "-" + parts[2] + "-" + parts[3] : clean;
+function fmtPlate(c) {
+  const m = c.match(/^([A-Z0-9]{2})([A-Z0-9]{2})([A-Z0-9]{2})$/);
+  return m ? m[1] + "-" + m[2] + "-" + m[3] : c;
 }
-
-function extractBestNlPlate(text) {
-  const rawTokens = String(text || "").toUpperCase().match(/[A-Z0-9-]{6,9}/g) || [];
-  let best = null;
-
-  for (const tok of rawTokens) {
-    const clean = normPlate(tok);
-    if (clean.length !== 6) continue;
-    const matchesPattern = NL_PLATE_PATTERNS.some(rx => rx.test(clean));
-    if (!matchesPattern) continue;
-
-    let score = 10;
-    if (tok.includes("-")) score += 4;
-    if (/[A-Z]/.test(clean) && /\d/.test(clean)) score += 3;
-    if (!best || score > best.score) best = { clean, score };
+function findPlate(text) {
+  const toks = String(text || "").toUpperCase().match(/[A-Z0-9-]{6,9}/g) || [];
+  for (const t of toks) {
+    const c = normPlate(t);
+    if (c.length === 6 && NL_PATTERNS.some(rx => rx.test(c))) return c;
   }
-  return best ? best.clean : "";
+  return "";
 }
-
-async function getTesseract() {
-  if (!window.Tesseract) throw new Error("OCR-script niet geladen.");
-  if (!tesseractWorker) {
+async function getOCR() {
+  if (!window.Tesseract) throw new Error("OCR niet geladen.");
+  if (!ocrWorker) {
     $("kentekenStatus").textContent = "OCR-engine starten...";
-    tesseractWorker = await Tesseract.createWorker("eng");
-    await tesseractWorker.setParameters({
-      tessedit_char_whitelist: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-"
-    });
+    ocrWorker = await Tesseract.createWorker("eng");
+    await ocrWorker.setParameters({ tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-" });
   }
-  return tesseractWorker;
+  return ocrWorker;
 }
-
-function tekenNaarOcrCanvas(bron, crop, filterCss) {
-  const w = bron.videoWidth || bron.naturalWidth || bron.width;
-  const h = bron.videoHeight || bron.naturalHeight || bron.height;
-  if (!w || !h) throw new Error("Beeld heeft nog geen formaat.");
-
-  const z = (!zoomCaps && currentZoom > 1) ? currentZoom : 1;
-  const viewW = w / z, viewH = h / z;
-  const viewX = (w - viewW) / 2, viewY = (h - viewH) / 2;
-
-  const sx = viewX + viewW * crop.x;
-  const sy = viewY + viewH * crop.y;
-  const sw = viewW * crop.w;
-  const sh = viewH * crop.h;
-
-  ocrCanvas.width = Math.max(640, Math.round(sw));
-  ocrCanvas.height = Math.max(190, Math.round(sh));
-  ocrCtx.save();
-  ocrCtx.filter = filterCss;
-  ocrCtx.drawImage(bron, sx, sy, sw, sh, 0, 0, ocrCanvas.width, ocrCanvas.height);
-  ocrCtx.restore();
-}
-
-async function leesKentekenVanBron(bron, crops) {
-  const worker = await getTesseract();
-  const filters = [
-    "grayscale(1) contrast(1.8) brightness(1.05)",
-    "grayscale(1) contrast(2.3) brightness(1.12)"
-  ];
-
-  for (const crop of crops) {
-    for (const filterCss of filters) {
-      tekenNaarOcrCanvas(bron, crop, filterCss);
-      const { data } = await worker.recognize(ocrCanvas);
-      const clean = extractBestNlPlate(data?.text || "");
-      if (clean) {
-        $("kentekenInvoer").value = formatPlate(clean);
-        $("kentekenStatus").textContent = "Kenteken gelezen: " + formatPlate(clean) + " (controleer en zoek op RDW).";
-        await zoekRdw(clean);
-        return clean;
-      }
+async function scanOCR(bron, crops) {
+  const w = await getOCR();
+  const sw0 = bron.videoWidth || bron.naturalWidth || bron.width;
+  const sh0 = bron.videoHeight || bron.naturalHeight || bron.height;
+  for (const c of crops) {
+    for (const f of ["grayscale(1) contrast(1.8)", "grayscale(1) contrast(2.3)"]) {
+      ocrCanvas.width = Math.max(640, Math.round(sw0 * c.w));
+      ocrCanvas.height = Math.max(190, Math.round(sh0 * c.h));
+      ocrCtx.save(); ocrCtx.filter = f;
+      ocrCtx.drawImage(bron, sw0 * c.x, sh0 * c.y, sw0 * c.w, sh0 * c.h, 0, 0, ocrCanvas.width, ocrCanvas.height);
+      ocrCtx.restore();
+      const { data } = await w.recognize(ocrCanvas);
+      const plate = findPlate(data?.text || "");
+      if (plate) { $("kentekenInvoer").value = fmtPlate(plate); await zoekRdw(plate); return; }
     }
   }
-  throw new Error("Geen geldig Nederlands kenteken herkend. Vul het kenteken handmatig in of kies een strakke foto.");
+  throw new Error("Geen geldig kenteken herkend; vul handmatig in of kies een foto.");
 }
-
 async function zoekRdw(raw) {
   const plate = normPlate(raw || $("kentekenInvoer").value);
   if (plate.length < 4) { $("kentekenStatus").textContent = "Vul een geldig kenteken in."; return; }
-  $("kentekenInvoer").value = formatPlate(plate);
+  $("kentekenInvoer").value = fmtPlate(plate);
   $("kentekenStatus").textContent = "RDW wordt geraadpleegd...";
   const res = await fetch("https://opendata.rdw.nl/resource/m9d7-ebf2.json?kenteken=" + encodeURIComponent(plate));
   const rows = await res.json();
-  if (!rows.length) {
-    $("kentekenResultaat").classList.add("hidden");
-    $("kentekenStatus").textContent = "Geen voertuig gevonden bij RDW voor " + formatPlate(plate) + ".";
-    return;
-  }
+  if (!rows.length) { $("kentekenResultaat").classList.add("hidden"); $("kentekenStatus").textContent = "Niet gevonden bij RDW."; return; }
   const v = rows[0];
-  laatsteRdwVoertuig = { plate, merk:v.merk || "", model:v.handelsbenaming || "", kleur:v.eerste_kleur || "" };
+  laatsteRdw = { plate, merk:v.merk || "", model:v.handelsbenaming || "" };
   $("kentekenResultaat").classList.remove("hidden");
   $("kentekenResultaat").innerHTML =
-    '<div class="plate-badge">' + formatPlate(plate) + '</div>' +
+    '<div class="plate-badge">' + fmtPlate(plate) + '</div>' +
     '<p style="margin:8px 0"><strong>' + (v.merk || "") + ' ' + (v.handelsbenaming || "") + '</strong> · ' + (v.eerste_kleur || "") + '</p>' +
-    '<button id="voegToeWachtrij" class="small">Gebruik als trainingsvoorbeeld (wachtrij)</button>';
-  $("voegToeWachtrij").onclick = async () => {
+    '<button id="naarWachtrij" class="small">Zet in trainingswachtrij</button>';
+  $("naarWachtrij").onclick = async () => {
     const bron = laatsteFoto || (stream ? maakBeeld() : null);
     if (!bron) { $("kentekenStatus").textContent = "Maak eerst een foto van de auto."; return; }
-    const db = await openDatabase();
-    const label = (laatsteRdwVoertuig.merk + " " + laatsteRdwVoertuig.model).trim();
-    await new Promise((resolve, reject) => {
-      const tx = db.transaction("wachtrij", "readwrite");
-      tx.objectStore("wachtrij").add({ blob:blobVanDataUrl(bron), naam:label, kenteken:formatPlate(plate), datum:new Date().toISOString() });
-      tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
-    });
-    await toonWachtrij();
-    $("kentekenStatus").textContent = "Toegevoegd aan wachtrij als: " + label;
+    await addStore("wachtrij", { blob:blobVanDataUrl(bron), naam:(laatsteRdw.merk + " " + laatsteRdw.model).trim(), kenteken:fmtPlate(plate), datum:new Date().toISOString() });
+    await toonWachtrij(); $("kentekenStatus").textContent = "Toegevoegd aan wachtrij.";
   };
   $("kentekenStatus").textContent = "RDW-gegevens opgehaald.";
 }
 
 $("bannerSluit").onclick = () => $("banner").classList.add("hidden");
 $("startCamera").onclick = async () => { if (await startCamera()) laadAI().catch(e => status("AI fout: " + e.message)); };
-$("maakFoto").onclick = maakFoto;
-$("play").onclick = startBewaking;
-$("stop").onclick = () => stopBewaking();
-$("zoomRange").oninput = e => setCameraZoom(e.target.value);
-document.querySelectorAll(".zoom-btn").forEach(b => { b.onclick = () => setCameraZoom(b.dataset.zoom); });
+$("maakFoto").onclick = maakFoto; $("play").onclick = startBewaking; $("stop").onclick = () => stopBewaking();
+$("zoomRange").oninput = e => setZoom(e.target.value);
+document.querySelectorAll(".zoom-btn").forEach(b => { b.onclick = () => setZoom(b.dataset.zoom); });
 $("bewaarFoto").onclick = async () => {
   if (!laatsteFoto) return;
-  await bewaarInDatabase(blobVanDataUrl(laatsteFoto), laatsteHerkenning?.voldoende ? laatsteHerkenning.naam : "Handmatige foto", laatsteHerkenning?.score || 0);
-  await toonAlbum();
-  $("bewaarFoto").classList.add("hidden"); $("verwijderFoto").classList.add("hidden");
+  await addStore("fotos", { blob:blobVanDataUrl(laatsteFoto), naam:laatsteHerkenning?.voldoende ? laatsteHerkenning.naam : "Handmatige foto", score:laatsteHerkenning?.score || 0, datum:new Date().toISOString() });
+  await toonAlbum(); $("bewaarFoto").classList.add("hidden"); $("verwijderFoto").classList.add("hidden");
 };
 $("verwijderFoto").onclick = () => {
   laatsteFoto = laatsteHerkenning = null;
@@ -887,49 +747,31 @@ document.querySelectorAll("[data-filter]").forEach(k => {
 });
 $("verwijderAlles").onclick = async () => {
   if (!confirm("Weet je zeker dat je alle foto's uit het album wilt verwijderen?")) return;
-  await wisDatabase(); await toonAlbum(); status("Album leeggemaakt.");
+  await clearStore("fotos"); await toonAlbum(); status("Album leeggemaakt.");
 };
 $("meldingen").onclick = async () => {
-  toonBanner("Meldingen getest!");
-  if (!("Notification" in window)) { status("Deze browser ondersteunt geen meldingen."); return; }
-  const toestemming = await Notification.requestPermission();
-  status(toestemming === "granted" ? "Meldingen zijn ingeschakeld." : "Browsermeldingen niet toegestaan op dit toestel; banner blijft werken.");
+  meldingenAan = !meldingenAan;
+  $("meldingen").textContent = meldingenAan ? "Meldingen ingeschakeld (tik om uit te zetten)" : "Meldingen inschakelen";
+  $("meldingen").className = meldingenAan ? "" : "secondary";
+  if (meldingenAan && "Notification" in window && Notification.permission === "default") {
+    try { await Notification.requestPermission(); } catch (_) {}
+  }
+  if (meldingenAan) toonBanner("Meldingen staan aan.");
 };
 $("scanKenteken").onclick = async () => {
-  const btn = $("scanKenteken");
-  btn.disabled = true;
-  try {
-    if (!stream || camera.readyState < 2) throw new Error("Camera is nog niet klaar.");
-    $("kentekenStatus").textContent = "Kenteken uit camera lezen...";
-    await leesKentekenVanBron(camera, [
-      { x:0.12, y:0.65, w:0.76, h:0.25 },
-      { x:0.06, y:0.45, w:0.88, h:0.48 },
-      { x:0.0,  y:0.0,  w:1.0,  h:1.0 }
-    ]);
-  } catch (e) {
-    $("kentekenStatus").textContent = e.message;
-  } finally {
-    btn.disabled = !stream;
-  }
+  $("scanKenteken").disabled = true;
+  try { await scanOCR(camera, [{ x:.12, y:.65, w:.76, h:.25 }, { x:.06, y:.45, w:.88, h:.48 }, { x:0, y:0, w:1, h:1 }]); }
+  catch (e) { $("kentekenStatus").textContent = e.message; }
+  finally { $("scanKenteken").disabled = !stream; }
 };
 $("kiesKentekenFoto").onclick = () => $("kentekenBestand").click();
 $("kentekenBestand").onchange = async e => {
   const f = e.target.files?.[0]; if (!f) return;
-  const img = new Image();
-  const url = URL.createObjectURL(f);
-  img.src = url;
+  const img = new Image(); const url = URL.createObjectURL(f); img.src = url;
   await new Promise(r => { img.onload = r; });
-  try {
-    $("kentekenStatus").textContent = "Kenteken uit foto lezen...";
-    await leesKentekenVanBron(img, [
-      { x:0.0,  y:0.45, w:1.0,  h:0.55 },
-      { x:0.0,  y:0.0,  w:1.0,  h:1.0 }
-    ]);
-  } catch (err) {
-    $("kentekenStatus").textContent = err.message;
-  } finally {
-    URL.revokeObjectURL(url);
-  }
+  try { await scanOCR(img, [{ x:0, y:.45, w:1, h:.55 }, { x:0, y:0, w:1, h:1 }]); }
+  catch (err) { $("kentekenStatus").textContent = err.message; }
+  finally { URL.revokeObjectURL(url); }
 };
 $("zoekRdw").onclick = () => zoekRdw($("kentekenInvoer").value);
 
