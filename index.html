@@ -647,7 +647,7 @@ $("plateManual").addEventListener("keydown",event=>{if(event.key==="Enter")handl
 $("plateManual").addEventListener("input",()=>{$("plateManual").value=$("plateManual").value.toUpperCase().replace(/[^A-Z0-9-]/g,"");});
 updateThreshold();loadFavorites();loadSelectedCategories();
 (async()=>{
- try{await openDB();try{if(navigator.storage?.persist){const persistent=await navigator.storage.persist();console.log("Persistente opslag aangevraagd:",persistent);}}catch(e){console.warn("Persistente opslag niet beschikbaar:",e);}
+ try{await openDB();await loadAutoDatabase();tpersist){const persistent=await navigator.storage.persist();console.log("Persistente opslag aangevraagd:",persistent);}}catch(e){console.warn("Persistente opslag niet beschikbaar:",e);}
   await renderAlbum();await renderQueue();await loadModel();
  }catch(error){console.error(error);status("Lokale database kon niet worden geopend: "+error.message);}
 })();
