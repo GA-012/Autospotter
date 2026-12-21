@@ -200,6 +200,12 @@ input[type=range],input[type=checkbox]{accent-color:var(--accent)}
 .plate-result{background:#1b1d1b}
 .plate-number{background:#ffd54a;color:#151515}
 .mono-icon{display:inline-block;filter:grayscale(1) brightness(.95) sepia(1) saturate(7) hue-rotate(74deg);line-height:1}
+/* Navigatie: Terug volgt het vorige scherm; Home sluit alle mappen. */
+.folder-toolbar{gap:7px;flex-wrap:wrap}
+.folder-toolbar button{padding:10px 11px;font-size:13px}
+#folderStepBack{color:var(--accent)}
+.folder-toolbar h2{flex:1;min-width:100px;overflow-wrap:anywhere}
+@media(max-width:350px){.folder-toolbar h2{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -225,7 +231,7 @@ input[type=range],input[type=checkbox]{accent-color:var(--accent)}
 
 <section class="panel">
 <h2><span class="mono-icon" aria-hidden="true">📷</span> Camera</h2>
-<div class="note" style="margin:0 0 10px">AutoSpotter · Versie 6.5 · snelle voertuigscan</div>
+<div class="note" style="margin:0 0 10px">AutoSpotter · Versie 6.6 · snelle voertuigscan</div>
 <div class="camera">
 <video id="video" autoplay muted playsinline></video>
 <div id="livePlateDetectionBox" hidden aria-hidden="true"></div>
@@ -360,7 +366,8 @@ input[type=range],input[type=checkbox]{accent-color:var(--accent)}
 <dialog id="folderDialog" aria-labelledby="folderTitle" class="folder-dialog">
 <div class="folder-shell">
  <div class="folder-toolbar">
- <button class="secondary" id="folderBack" type="button">← Home</button>
+ <button class="secondary" id="folderStepBack" type="button" aria-label="Eén scherm terug">← Terug</button>
+ <button class="secondary" id="folderBack" type="button" aria-label="Direct naar Home">⌂ Home</button>
  <h2 id="folderTitle" tabindex="-1">Mappen</h2>
  </div>
  <div id="folderReferences" hidden><section class="panel">
@@ -500,7 +507,7 @@ input[type=range],input[type=checkbox]{accent-color:var(--accent)}
 </section></div>
  <div id="folderKentisPot" hidden><section class="panel">
 <h2><span class="mono-icon" aria-hidden="true">🚘</span> KentisPot · Nederlands kenteken</h2>
-<div class="note">Versie 6.5 · lokale kentekenlabels · doorlopend Live scannen</div>
+<div class="note">Versie 6.6 · lokale kentekenlabels · doorlopend Live scannen</div>
 <p class="note">Het groene kader verschijnt bij een detectie tijdens de scan. Richt op één kenteken en houd de camera kort stil: beide beelden worden vlak na elkaar vastgelegd. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
@@ -2693,16 +2700,41 @@ const folderPages={kentispot:["folderKentisPot","KentisPot"],references:["folder
 function toggleFolderMenu(open){
  $("folderMenu").hidden=!open;$("folderMenuToggle").setAttribute("aria-expanded",String(open));
 }
-function openFolder(name){
- if(!Object.hasOwn(folderPages,name))return;
- toggleFolderMenu(false);
+let activeFolder=null,folderHistory=[],folderReturnToMenu=false;
+function displayFolder(name,scrollTop=0){
+ const dialog=$("folderDialog");
+ activeFolder=name;
  for(const [key,[id]] of Object.entries(folderPages))$(id).hidden=key!==name;
  $("folderTitle").textContent=folderPages[name][1];
- const dialog=$("folderDialog");
  if(!dialog.open)dialog.showModal();
- dialog.scrollTop=0;$("folderTitle").focus({preventScroll:true});
+ dialog.scrollTop=scrollTop;$("folderTitle").focus({preventScroll:true});
 }
-function closeFolder(){if($("folderDialog").open)$("folderDialog").close();}
+function openFolder(name){
+ if(!Object.hasOwn(folderPages,name))return;
+ const dialog=$("folderDialog");
+ if(dialog.open){
+  if(activeFolder===name)return; // hetzelfde scherm niet opnieuw in de geschiedenis zetten
+  if(activeFolder)folderHistory.push({name:activeFolder,scrollTop:dialog.scrollTop});
+ }else{
+  folderHistory=[];
+  folderReturnToMenu=!$("folderMenu").hidden;
+ }
+ toggleFolderMenu(false);
+ displayFolder(name);
+}
+function closeFolder(){
+ folderHistory=[];activeFolder=null;folderReturnToMenu=false;
+ toggleFolderMenu(false);
+ if($("folderDialog").open)$("folderDialog").close();
+}
+function goBackFolder(){
+ if(!$("folderDialog").open)return;
+ const previous=folderHistory.pop();
+ if(previous){displayFolder(previous.name,previous.scrollTop);return;}
+ const returnToMenu=folderReturnToMenu;
+ closeFolder();
+ if(returnToMenu)toggleFolderMenu(true);
+}
 function refreshFolderCounts(){
  const live=!$("livePlateReviewBox").hidden,manual=!$("plateConfirmBox").hidden;
  const count=Number(live)+Number(manual);
@@ -2716,19 +2748,25 @@ function refreshFolderCounts(){
 $("folderMenuToggle").onclick=()=>toggleFolderMenu($("folderMenu").hidden);
 $("folderMenu").querySelectorAll("[data-folder]").forEach(button=>button.onclick=()=>openFolder(button.dataset.folder));
 $("folderBack").onclick=closeFolder;
+$("folderStepBack").onclick=goBackFolder;
+$("folderDialog").addEventListener("cancel",event=>{event.preventDefault();goBackFolder();});
 $("folderDialog").addEventListener("close",()=>{$("folderMenuToggle").focus({preventScroll:true});});
-document.addEventListener("click",event=>{if(!$("folderNav").contains(event.target))toggleFolderMenu(false);});
+document.addEventListener("click",event=>{if(!$("folderNav").contains(event.target)&&!$("folderDialog").contains(event.target))toggleFolderMenu(false);});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!$("folderMenu").hidden){toggleFolderMenu(false);$("folderMenuToggle").focus();}});
 $("livePlateFolderShortcut").onclick=()=>openFolder("plates");
 $("manualPlateFolderShortcut").onclick=()=>openFolder("plates");
+function returnToKentisPot(){
+ if($("folderDialog").open&&folderHistory[folderHistory.length-1]?.name==="kentispot")goBackFolder();
+ else openFolder("kentispot");
+}
 function openKentisPotResult(){
- openFolder("kentispot");
+ returnToKentisPot();
  const target=$("plateResult").hidden?$("plateStatus"):$("plateResult");
  target.scrollIntoView({block:"start"});
 }
 $("folderRDWLink").onclick=openKentisPotResult;
 $("liveRDWFolderLink").onclick=openKentisPotResult;
-$("folderBackKentisPot").onclick=()=>openFolder("kentispot");
+$("folderBackKentisPot").onclick=returnToKentisPot;
 $("activeKentisPotLink").onclick=()=>openFolder("kentispot");
 $("kentisAlertsLink").onclick=()=>openFolder("alerts");
 // Camera status remains visible on Home even if KentisPot is not the active screen.
