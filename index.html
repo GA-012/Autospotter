@@ -585,9 +585,9 @@ async function restoreBackup(){
 const PLATE_MODEL_URL="https://huggingface.co/Rickkosse/rfdetr_licences_plate_detector/resolve/main/rfdetr-large.onnx";
 const PLATE_MODEL_SIZE=768;
 const PLATE_CONFIDENCE=0.50;
-const PLATE_OCR_CONFIDENCE=65;
+const PLATE_OCR_CONFIDENCE=45; // Alleen voor vroeg afronden; lagere scores mogen ter beoordeling.
 const PLATE_SAMPLES=5;
-const PLATE_REQUIRED_VOTES=3;
+const PLATE_REQUIRED_VOTES=2; // Twee overtuigende lezingen zijn voldoende voor vroeg afronden.
 let plateDetectorSession=null,plateDetectorPromise=null;
 let plateScanBusy=false,plateStarting=false,plateGeneration=0,plateZoom=1;
 let pendingPlate=null,plateLookupBusy=false;
@@ -615,12 +615,14 @@ function clearPlateReview(){
  $("plateConfirmBox").hidden=true;
  $("plateConfirmNumber").textContent="";
 }
-function showPlateReview(candidate,count){
+function showPlateReview(candidate,count,uncertain=false){
  pendingPlate=candidate;
  $("plateManual").value=candidate;
  $("plateConfirmNumber").textContent=candidate;
  $("plateConfirmBox").hidden=false;
- plateStatus("Kenteken herkend op "+count+" beelden. Controleer de foto en kies Akkoord of Niet juist.");
+ plateStatus(uncertain
+  ?"Kentekenvoorstel: "+candidate+" ("+count+" "+(count===1?"lezing":"lezingen")+"). Controleer de foto; kies Akkoord als het klopt."
+  :"Kenteken herkend op "+count+" beelden. Controleer de foto en kies Akkoord of Niet juist.");
 }
 function rejectPlateReview(){
  if(!pendingPlate||plateScanBusy||plateLookupBusy)return;
@@ -839,8 +841,8 @@ function plateFrameForOCR(frame,box,enhance){
  plateCtx.putImageData(image,0,0);
  return plateCanvas;
 }
-// Automatisch alleen gangbare NL-kentekenpatronen met zes tekens.
-// Ongewone combinaties blijven handmatig opzoekbaar; nooit letters/cijfers raden.
+// Gangbare Nederlandse kentekenpatronen hebben voorrang.
+// Andere aannemelijke OCR-lezingen worden alleen als voorstel getoond; nooit tekens raden.
 const PLATE_PATTERNS=[
  /^[A-Z]{2}\d{4}$/, /^\d{4}[A-Z]{2}$/, /^\d{2}[A-Z]{2}\d{2}$/,
  /^[A-Z]{2}\d{2}[A-Z]{2}$/, /^[A-Z]{4}\d{2}$/, /^\d{2}[A-Z]{4}$/,
@@ -848,10 +850,43 @@ const PLATE_PATTERNS=[
  /^[A-Z]\d{3}[A-Z]{2}$/, /^[A-Z]{3}\d{2}[A-Z]$/, /^[A-Z]\d{2}[A-Z]{3}$/,
  /^\d[A-Z]{2}\d{3}$/, /^\d{3}[A-Z]{2}\d$/
 ];
+function isStandardPlate(value){
+ return PLATE_PATTERNS.some(rx=>rx.test(value));
+}
+function isPlausiblePlate(value){
+ return /^[A-Z0-9]{6,8}$/.test(value)&&/[A-Z]/.test(value)&&/[0-9]/.test(value);
+}
 function extractPlateCandidate(text){
  const raw=String(text||"").toUpperCase().trim();
- const clean=raw.replace(/[^A-Z0-9]/g,"");
- return PLATE_PATTERNS.some(rx=>rx.test(clean))?clean:"";
+ // Een los NL-landlabel kan in de OCR-tekst voorkomen.
+ const withoutCountry=raw.replace(/^NL[\s-]+/,"");
+ const values=[...new Set([
+  normalizePlate(withoutCountry),
+  ...withoutCountry.split(/[\n\r]+/).map(normalizePlate)
+ ])].filter(isPlausiblePlate);
+ return values.find(isStandardPlate)||values[0]||"";
+}
+function rememberPlateReading(votes,candidate,confidence,crop){
+ const score=Number.isFinite(Number(confidence))?Math.max(0,Math.min(100,Number(confidence))):0;
+ let item=votes.get(candidate);
+ if(!item){item={candidate,count:0,confidentCount:0,total:0,bestScore:-1,crop:""};votes.set(candidate,item);}
+ item.count++;
+ item.total+=score;
+ if(score>=PLATE_OCR_CONFIDENCE)item.confidentCount++;
+ if(score>item.bestScore){item.bestScore=score;item.crop=crop;}
+ return item;
+}
+function bestPlateReading(votes){
+ return [...votes.values()].sort((a,b)=>
+  b.count-a.count||
+  Number(isStandardPlate(b.candidate))-Number(isStandardPlate(a.candidate))||
+  b.total/b.count-a.total/a.count
+ )[0]||null;
+}
+function reviewPlateReading(item,uncertain){
+ const preview=$("plateCropPreview");
+ if(item.crop){preview.src=item.crop;preview.hidden=false;}
+ showPlateReview(item.candidate,item.count,uncertain);
 }
 async function scanPlateOCR(){
  if(!plateStream||plateScanBusy||plateStarting||pendingPlate||plateLookupBusy)return;
@@ -884,10 +919,11 @@ async function scanPlateOCR(){
     const result=await worker.recognize(crop);
     if(!isActive())return;
     const candidate=extractPlateCandidate(result.data.text);
-    if(candidate&&result.data.confidence>=PLATE_OCR_CONFIDENCE){
-     const count=(votes.get(candidate)||0)+1;votes.set(candidate,count);
-     if(count>=PLATE_REQUIRED_VOTES){
-      showPlateReview(candidate,count);
+    if(candidate){
+     const reading=rememberPlateReading(votes,candidate,result.data.confidence,preview.src);
+     // Alleen snel afronden bij twee voldoende sterke lezingen van een gangbaar patroon.
+     if(isStandardPlate(candidate)&&reading.confidentCount>=PLATE_REQUIRED_VOTES){
+      reviewPlateReading(reading,false);
       return;
      }
     }
@@ -895,8 +931,12 @@ async function scanPlateOCR(){
    if(i<PLATE_SAMPLES-1)await wait(250);
   }
   if(isActive()){
-   if(!detected)plateStatus("Geen kenteken gedetecteerd. Kom dichterbij of gebruik de zoom en scan opnieuw.");
-   else plateStatus("Kenteken gevonden, maar tekst niet betrouwbaar genoeg. Scan opnieuw of voer het kenteken handmatig in.");
+   const best=bestPlateReading(votes);
+   if(best){
+    // Ook één of meerdere zwakkere lezingen worden aan de gebruiker voorgelegd.
+    reviewPlateReading(best,true);
+   }else if(!detected)plateStatus("Geen kenteken gedetecteerd. Kom dichterbij of gebruik de zoom en scan opnieuw.");
+   else plateStatus("Kenteken gevonden, maar geen volledige combinatie gelezen. Scan opnieuw of voer het kenteken handmatig in.");
   }
  }catch(error){
   console.error(error);
