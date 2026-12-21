@@ -231,7 +231,7 @@ input[type=range],input[type=checkbox]{accent-color:var(--accent)}
 
 <section class="panel">
 <h2><span class="mono-icon" aria-hidden="true">📷</span> Camera</h2>
-<div class="note" style="margin:0 0 10px">AutoSpotter · Versie 6.6 · snelle voertuigscan</div>
+<div class="note" style="margin:0 0 10px">AutoSpotter · Versie 6.7 · snelle voertuigscan</div>
 <div class="camera">
 <video id="video" autoplay muted playsinline></video>
 <div id="livePlateDetectionBox" hidden aria-hidden="true"></div>
@@ -434,6 +434,15 @@ input[type=range],input[type=checkbox]{accent-color:var(--accent)}
  </div>
 <div class="feedback" id="plateConfirmBox" hidden>
  <h3>Klopt dit kenteken? · KentisPot</h3>
+<div class="note" id="fastOCRStatus" aria-live="polite">FastPlateOCR wordt bij de eerste scan voorbereid. Tesseract blijft beschikbaar.</div>
+<details class="brand-accordion">
+<summary>AI-kentekenlezer installeren</summary>
+<div class="brand-accordion-content">
+<p class="note">Plaats beide officiële modelbestanden ongewijzigd naast index.html in dezelfde GitHub-repository. Herlaad vervolgens deze app. Analyse vindt lokaal plaats.</p>
+<p><a style="color:var(--accent)" href="https://github.com/ankandrew/fast-plate-ocr/releases/download/arg-plates/cct_xs_v2_global.onnx" target="_blank" rel="noopener noreferrer">ONNX-model downloaden</a></p>
+<p><a style="color:var(--accent)" href="https://github.com/ankandrew/fast-plate-ocr/releases/download/arg-plates/cct_xs_v2_global_plate_config.yaml" target="_blank" rel="noopener noreferrer">Bijbehorende YAML-configuratie downloaden</a></p>
+<p class="note">FastPlateOCR, MIT, ankandrew. Tesseract blijft als reserve. Automatische suggesties moeten worden gecontroleerd.</p>
+</div></details>
 <img id="plateCropPreview" alt="Uitgesneden kenteken voor OCR" hidden>
  <p>OCR-uitvoer: <span id="plateRawOCR"></span></p>
  <p id="plateCorrectionNotice" hidden></p>
@@ -507,7 +516,7 @@ input[type=range],input[type=checkbox]{accent-color:var(--accent)}
 </section></div>
  <div id="folderKentisPot" hidden><section class="panel">
 <h2><span class="mono-icon" aria-hidden="true">🚘</span> KentisPot · Nederlands kenteken</h2>
-<div class="note">Versie 6.6 · lokale kentekenlabels · doorlopend Live scannen</div>
+<div class="note">Versie 6.7 · lokale kentekenlabels · doorlopend Live scannen</div>
 <p class="note">Het groene kader verschijnt bij een detectie tijdens de scan. Richt op één kenteken en houd de camera kort stil: beide beelden worden vlak na elkaar vastgelegd. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
@@ -1645,13 +1654,14 @@ async function getOCRWorker(){
 }
 // Voorladen en scannen delen dezelfde detector- en OCR-laadpromises.
 async function preparePlateModels(generation){
+ void getFastOCR();
  const active=()=>generation===plateGeneration&&!!plateStream;
  const readyStatus=message=>{if(active())$("plateReadyStatus").textContent=message;};
  readyStatus(plateDetectorSession?"Kentekendetector geladen.":"AI-model wordt op de achtergrond geladen (circa 128 MB)...");
  const session=await getPlateDetector();
  if(!active())return null;
  readyStatus(ocrWorker?"OCR is geladen.":"Kentekendetector geladen. OCR wordt voorbereid...");
- const worker=await getOCRWorker();
+ const worker=await getOCRWorker().catch(error=>{console.warn("Reserve-OCR niet geladen:",error);return null;});
  if(!active())return null;
  readyStatus("✓ KentisPot staat klaar. Je kunt direct scannen.");
  return {session,worker};
@@ -1962,6 +1972,140 @@ function extractPlateCandidate(text){
  // Geen willekeurige tekens verwijderen of een te lange combinatie voorstellen.
  return "";
 }
+// FastPlateOCR cct-xs-v2-global-model: officiële ONNX + bijbehorende YAML.
+// https://github.com/ankandrew/fast-plate-ocr (MIT, auteur ankandrew).
+const FAST_OCR_MODEL="./cct_xs_v2_global.onnx";
+const FAST_OCR_CONFIG="./cct_xs_v2_global_plate_config.yaml";
+let fastOCRPromise=null,fastOCRSession=null;
+function fastOCRStatus(message){$("fastOCRStatus").textContent=message;}
+function parseFastOCRConfig(text){
+ const fields={};let key="";
+ for(const line of String(text).split(/\r?\n/)){
+  const match=line.match(/^([a-z_]+):\s*(.*?)\s*(?:\s+#.*)?$/);
+  if(match){key=match[1];fields[key]=match[2].trim();continue;}
+  const item=line.match(/^\s*-\s*(\d+)\s*(?:#.*)?$/);
+  if(item&&key==="padding_color")fields[key]+=" "+item[1];
+ }
+ const field=(k,fallback="")=>(fields[k]??fallback).replace(/^(['"])(.*)\1$/,"$2");
+ const alphabet=field("alphabet"),pad=field("pad_char"),slots=Number(field("max_plate_slots")),w=Number(field("img_width")),h=Number(field("img_height"));
+ const color=field("image_color_mode","grayscale").toLowerCase(),aspect=field("keep_aspect_ratio","false").toLowerCase();
+ const padding=String(fields.padding_color||"114").match(/\d+/g)?.map(Number)||[114];
+ if(!Number.isInteger(w)||w<16||w>512||!Number.isInteger(h)||h<16||h>256||!Number.isInteger(slots)||slots<6||slots>20||!/^[A-Z0-9_]+$/.test(alphabet)||new Set(alphabet).size!==alphabet.length||!pad||pad.length!==1||!alphabet.includes(pad)||!["rgb","grayscale"].includes(color)||!["true","false"].includes(aspect)||!padding.every(n=>n>=0&&n<=255)||(padding.length!==1&&padding.length!==3))throw new Error("Onverwachte FastPlateOCR-configuratie");
+ return {alphabet,pad,slots,w,h,color,aspect:aspect==="true",padding:padding.length===1?[padding[0],padding[0],padding[0]]:padding};
+}
+function decodeFastOCR(data,cfg){
+ if(!data||data.length!==cfg.slots*cfg.alphabet.length)throw new Error("Onverwachte FastPlateOCR-uitvoervorm");
+ const chars=[],probs=[],n=cfg.alphabet.length;
+ for(let i=0;i<cfg.slots;i++){
+  let best=-Infinity,index=-1,sum=0;
+  for(let j=0;j<n;j++){const v=data[i*n+j];if(!Number.isFinite(v)||v<0||v>1.001)throw new Error("Ongeldige FastPlateOCR-kans");sum+=v;if(v>best){best=v;index=j;}}
+  if(Math.abs(sum-1)>.06)throw new Error("Onverwachte FastPlateOCR-kansen");
+  chars.push(cfg.alphabet[index]);probs.push(best);
+ }
+ while(chars.at(-1)===cfg.pad){chars.pop();probs.pop();}
+ const text=chars.join(""),candidate=(!text.includes(cfg.pad)&&/^[A-Z0-9]{6}$/.test(text)&&isStandardPlate(text))?text:"";
+ return {text,candidate,confidence:probs.length?Math.min(...probs)*100:0,engine:"FastPlateOCR"};
+}
+function fastOCRPixels(frame,box,cfg){
+ // Originele kleuren, geen gele maskers, geen binarisatie en geen letters raden.
+ const x=Math.max(0,box.x),y=Math.max(0,box.y),w=Math.min(frame.width-x,box.w),h=Math.min(frame.height-y,box.h);
+ if(w<=0||h<=0)throw new Error("Lege kentekenuitsnede");
+ const c=document.createElement("canvas");c.width=cfg.w;c.height=cfg.h;
+ const cx=c.getContext("2d",{willReadFrequently:true});cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality="high";
+ cx.fillStyle="rgb("+cfg.padding.join(",")+")";cx.fillRect(0,0,cfg.w,cfg.h);
+ let dw=cfg.w,dh=cfg.h,dx=0,dy=0;
+ if(cfg.aspect){const k=Math.min(cfg.w/w,cfg.h/h);dw=Math.max(1,Math.round(w*k));dh=Math.max(1,Math.round(h*k));dx=Math.floor((cfg.w-dw)/2);dy=Math.floor((cfg.h-dh)/2);}
+ cx.drawImage(frame,x,y,w,h,dx,dy,dw,dh);
+ const rgba=cx.getImageData(0,0,cfg.w,cfg.h).data,channels=cfg.color==="rgb"?3:1;
+ const pixels=new Uint8Array(cfg.w*cfg.h*channels);
+ for(let i=0;i<cfg.w*cfg.h;i++){if(channels===3){pixels[i*3]=rgba[i*4];pixels[i*3+1]=rgba[i*4+1];pixels[i*3+2]=rgba[i*4+2];}else pixels[i]=Math.round(.299*rgba[i*4]+.587*rgba[i*4+1]+.114*rgba[i*4+2]);}
+ c.width=c.height=1;
+ return {pixels,shape:[1,cfg.h,cfg.w,channels]};
+}
+function createFastOCRWorker(modelURL){
+ return new Promise((resolve,reject)=>{
+  const source=`let session;
+  self.onmessage=async({data:m})=>{
+   let tensor,result;
+   try{
+    if(m.type==="init"){
+     importScripts("https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js");
+     ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
+     session=await ort.InferenceSession.create(m.url,{executionProviders:["wasm"],graphOptimizationLevel:"all"});
+     if(session.inputNames.length!==1||session.inputNames[0]!=="input"||!session.outputNames.includes("plate"))throw new Error("Niet het verwachte FastPlateOCR-model");
+     self.postMessage({type:"ready"});
+    }else if(m.type==="run"){
+     tensor=new ort.Tensor("uint8",m.pixels,m.shape);
+     result=await session.run({input:tensor},["plate"]);
+     const data=Float32Array.from(result.plate.data);
+     self.postMessage({type:"result",data},[data.buffer]);
+    }
+   }catch(e){self.postMessage({type:"error",message:String(e.message||e)});}
+   finally{tensor?.dispose?.();if(result)Object.values(result).forEach(t=>t.dispose?.());}
+  };`;
+  let worker,url,timer,ready=false,job=null,closed=false;
+  const fail=error=>{
+   if(closed)return;closed=true;clearTimeout(timer);worker?.terminate();if(url)URL.revokeObjectURL(url);
+   if(!ready)reject(error);
+   if(job){clearTimeout(job.timer);job.reject(error);job=null;}
+   fastOCRSession=null;fastOCRStatus("FastPlateOCR niet beschikbaar · Tesseract blijft actief. Herlaad om opnieuw te proberen.");
+  };
+  try{url=URL.createObjectURL(new Blob([source],{type:"text/javascript"}));worker=new Worker(url);}
+  catch(error){fail(error);return;}
+  const api={run(pixels,shape){return new Promise((resolve,reject)=>{
+   if(closed||job){reject(new Error("Kentekenlezer niet beschikbaar"));return;}
+   job={resolve,reject,timer:setTimeout(()=>fail(new Error("AI-tekstherkenning duurde te lang")),15000)};
+   try{worker.postMessage({type:"run",pixels,shape},[pixels.buffer]);}catch(error){fail(error);}
+  });},close(){fail(new Error("Gesloten"));}};
+  timer=setTimeout(()=>fail(new Error("FastPlateOCR laden duurde te lang")),30000);
+  worker.onerror=e=>fail(new Error(e.message||"AI-achtergrondproces niet beschikbaar"));
+  worker.onmessage=({data:m})=>{
+   if(m.type==="ready"){clearTimeout(timer);if(url){URL.revokeObjectURL(url);url=null;}ready=true;resolve(api);}
+   else if(m.type==="result"&&job){const j=job;job=null;clearTimeout(j.timer);j.resolve(m.data);}
+   else if(m.type==="error")fail(new Error(m.message));
+  };
+  try{worker.postMessage({type:"init",url:modelURL});}catch(error){fail(error);}
+ });
+}
+async function getFastOCR(){
+ if(fastOCRPromise)return fastOCRPromise;
+ fastOCRPromise=(async()=>{
+  fastOCRStatus("FastPlateOCR voorbereiden...");
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+  let text;
+  try{
+   const response=await fetch(FAST_OCR_CONFIG,{signal:controller.signal});
+   if(!response.ok)throw new Error("Modelconfiguratie ontbreekt");
+   text=await response.text();
+  }finally{clearTimeout(timer);}
+  const cfg=parseFastOCRConfig(text);
+  const api=await createFastOCRWorker(new URL(FAST_OCR_MODEL,location.href).href);
+  fastOCRSession={cfg,api};fastOCRStatus("FastPlateOCR klaar · Tesseract als reserve.");
+  return fastOCRSession;
+ })().catch(error=>{console.warn("FastPlateOCR:",error);fastOCRStatus("FastPlateOCR niet geladen. Controleer de twee modelbestanden; Tesseract werkt door.");return null;});
+ return fastOCRPromise;
+}
+async function readPlateUsingEngines(worker,crop,frame,box,active){
+ let ai=null;
+ try{
+  const session=await getFastOCR();if(!active())return null;
+  if(session&&fastOCRSession){
+   const {pixels,shape}=fastOCRPixels(frame,box,session.cfg);
+   const output=await session.api.run(pixels,shape);
+   if(!active())return null;
+   ai=decodeFastOCR(output,session.cfg);
+   if(ai.candidate&&ai.confidence>=75){fastOCRStatus("Laatste lezing: FastPlateOCR · controleer de zes tekens.");return ai;}
+  }
+ }catch(error){console.warn("FastPlateOCR-lezing niet gelukt:",error);}
+ if(!active())return null;
+ if(!worker){if(ai)return ai;throw new Error("Geen OCR-lezer beschikbaar");}
+ const result=await worker.recognize(crop);if(!active())return null;
+ const text=String(result.data.text||"").trim(),candidate=extractPlateCandidate(text);
+ if(isStandardPlate(candidate)){if(fastOCRSession)fastOCRStatus("Laatste lezing: Tesseract als reserve · controleer de zes tekens.");return {text,candidate,confidence:Number(result.data.confidence),engine:"Tesseract"};}
+ if(ai?.candidate){fastOCRStatus("Laatste lezing: FastPlateOCR · onzeker, controle noodzakelijk.");return ai;} // volledig maar onzeker, altijd menselijke controle
+ return {text:text||ai?.text||"",candidate:"",confidence:Number(result.data.confidence)||0,engine:"Tesseract"};
+}
+
 function rememberPlateReading(votes,candidate,confidence,crop){
  const score=Number.isFinite(Number(confidence))?Math.max(0,Math.min(100,Number(confidence))):0;
  let item=votes.get(candidate);
@@ -2038,15 +2182,15 @@ async function scanPlateOCR(){
    preview.hidden=false;
    plateStatus("Tekens uitlezen · beeld "+(index+1)+" van "+PLATE_SAMPLES+"...");
    await wait(30);if(!isActive())return null;
-   const result=await worker.recognize(crop);
-   if(!isActive())return null;
-   const rawText=String(result.data.text||"").trim();
-   return {candidate:extractPlateCandidate(rawText),confidence:Number(result.data.confidence),rawText,crop:preview.src,vehiclePhoto:sample.vehiclePhoto};
+   const result=await readPlateUsingEngines(worker,crop,sample.frame,box,isActive);
+   if(!isActive()||!result)return null;
+   const rawText=result.text;
+   return {candidate:result.candidate,confidence:result.confidence,rawText,crop:preview.src,vehiclePhoto:sample.vehiclePhoto};
   }
   function record(reading){
    detected++;lastVehiclePhoto=reading.vehiclePhoto;lastDetectedCrop=reading.crop;
    $("plateRawOCR").textContent=reading.rawText||"Geen OCR-tekst ontvangen";
-   if(reading.candidate){
+   if(isStandardPlate(reading.candidate)){
     const previousBest=votes.get(reading.candidate)?.bestScore??-1;
     const item=rememberPlateReading(votes,reading.candidate,reading.confidence,reading.crop);
     if(item.bestScore>previousBest){item.rawText=reading.rawText;item.vehiclePhoto=reading.vehiclePhoto;}
@@ -2440,6 +2584,7 @@ async function preloadLivePlateModels(generation,activeStream){
   if(!active())return;
   startPreviewPlateWatch();
   // OCR alvast laden voor Live scannen; de preview zelf leest geen tekst.
+  void getFastOCR();
   try{await getOCRWorker();}catch(error){console.warn("OCR voorladen niet gelukt; Live scannen kan opnieuw proberen",error);}
  }catch(error){
   if(active())$("livePlateStatus").textContent="Voorladen mislukt: "+error.message+". Probeer Live scannen.";
@@ -2466,7 +2611,7 @@ function captureLivePlateReviewCrop(frame,box){
 }
 function offerLivePlateReview(candidate,raw,frame,box,now=Date.now()){
  if(livePlateReview||plateLookupBusy||!scanning||!stream||!$("watchPlatesEnabled").checked)return false;
- const plate=isPlausiblePlate(candidate)?candidate:"";
+ const plate=isStandardPlate(candidate)?candidate:"";
  const signature=plate||"unreadable";
  if(signature===lastLivePlatePrompt&&now-lastLivePlatePromptAt<45000)return false;
  let photo="";
@@ -2588,7 +2733,7 @@ async function scanLiveWatchedPlate(){
   await wait(30);if(!active())return;
   const session=await getPlateDetector();if(!active())return;
   $("livePlateStatus").textContent=ocrWorker?"Kentekencontrole: OCR is klaar.":"Kentekencontrole: OCR wordt voorbereid...";
-  const worker=await getOCRWorker();if(!active())return;
+  const worker=await getOCRWorker().catch(error=>{console.warn("Reserve-OCR niet geladen:",error);return null;});if(!active())return;
   $("livePlateStatus").textContent="Kentekencontrole: kenteken zoeken in camerabeeld...";
   if(!captureVisibleLivePlateFrame())return;
   const boxes=await detectPlate(session,livePlateFrame);if(!active())return;
@@ -2597,12 +2742,12 @@ async function scanLiveWatchedPlate(){
   $("livePlateStatus").textContent="Kenteken gedetecteerd · tekens worden gelezen...";
   // Eén duidelijkste kenteken per live cyclus, alleen lokale vergelijking met eigen lijst.
   const crop=plateFrameForOCR(livePlateFrame,boxes[0],true,false);
-  const result=await worker.recognize(crop);if(!active())return;
-  const candidate=extractPlateCandidate(result.data.text);
+  const result=await readPlateUsingEngines(worker,crop,livePlateFrame,boxes[0],active);if(!active()||!result)return;
+  const candidate=result.candidate;
   // Vraag ook zonder kentekenlijst om visuele controle. Alleen een bevestiging
   // vraagt RDW op; een vermoedelijk extra teken telt niet als automatische lijstmatch.
-  const offered=offerLivePlateReview(candidate,result.data.text,livePlateFrame,boxes[0]);
-  if(!hasExtraPlatePrefix(result.data.text,candidate)&&markWatchedReading(candidate,Number(result.data.confidence)))notifyWatchedPlate(candidate);
+  const offered=offerLivePlateReview(candidate,result.text,livePlateFrame,boxes[0]);
+  if(candidate&&!hasExtraPlatePrefix(result.text,candidate)&&markWatchedReading(candidate,result.engine==="FastPlateOCR"&&result.confidence<75?0:result.confidence))notifyWatchedPlate(candidate);
   $("livePlateStatus").textContent=offered?"Kenteken gedetecteerd · controleer de afzonderlijke kentekenvraag.":candidate?"Kentekencontrole actief · lijst lokaal vergeleken.":"Kenteken gedetecteerd · OCR heeft geen leesbare tekens gevonden.";
  }catch(error){
   if(active()){
@@ -2856,7 +3001,7 @@ updateThreshold();loadFavorites();loadSelectedCategories();loadWatchedPlates();r
  }catch(error){console.error(error);status("Lokale database kon niet worden geopend: "+error.message);}
 })();
 window.addEventListener("pageshow",()=>{deferredInternetSuspended=false;});
-window.addEventListener("pagehide",()=>{stopExtraCar();deferredInternetSuspended=true;stopInternetReferences();stopCamera();stopPlateCamera();if(ocrWorker){ocrWorker.terminate().catch(()=>{});ocrWorker=null;ocrWorkerPromise=null;}});
+window.addEventListener("pagehide",()=>{if(fastOCRSession){fastOCRSession.api.close();fastOCRSession=null;fastOCRPromise=null;}stopExtraCar();deferredInternetSuspended=true;stopInternetReferences();stopCamera();stopPlateCamera();if(ocrWorker){ocrWorker.terminate().catch(()=>{});ocrWorker=null;ocrWorkerPromise=null;}});
 </script>
 </body>
 </html>
