@@ -223,8 +223,8 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 
 <section class="panel">
 <h2>🚘 KentisPot · Nederlands kenteken</h2>
-<div class="note">Versie: snelle scan + RDW-leren 4.0</div>
-<p class="note">Richt op één kenteken en start de scan. Controleer het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
+<div class="note">Versie 4.1 · precies 2 scanbeelden</div>
+<p class="note">Richt op één kenteken en houd de camera stil tijdens de twee beelden. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
  <div id="plateDetectionBox" hidden></div>
@@ -242,12 +242,13 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 </div>
 <div class="note" id="plateCameraQuality">Cameraresolutie: camera staat uit.</div>
 <div class="note">Voor scherpere beelden: gebruik goed licht, houd de camera stil en gebruik indien mogelijk de achtercamera.</div>
-<button class="blue full" id="plateScanBtn" disabled>Kenteken scannen (AI + OCR)</button>
+<button class="blue full" id="plateScanBtn" disabled>Kenteken scannen (2 beelden)</button>
 <img id="plateCropPreview" alt="Uitgesneden kenteken voor OCR" hidden>
 <div class="feedback" id="plateConfirmBox" hidden>
  <h3>Klopt dit kenteken?</h3>
  <p>OCR-uitvoer: <span id="plateRawOCR"></span></p>
  <div id="plateConfirmNumber" class="plate-number"></div>
+ <div id="plateAlternatives" hidden></div>
  <label for="plateReviewEdit">Pas het voorstel aan als een teken niet klopt</label>
  <input id="plateReviewEdit" type="text" autocomplete="off" style="text-transform:uppercase;margin:8px 0">
  <p>Vergelijk de tekens met het kenteken op de foto hierboven.</p>
@@ -615,7 +616,7 @@ const PLATE_MODEL_URL="https://huggingface.co/Rickkosse/rfdetr_licences_plate_de
 const PLATE_MODEL_SIZE=768;
 const PLATE_CONFIDENCE=0.35;
 const PLATE_OCR_CONFIDENCE=45; // Alleen voor vroeg afronden; lagere scores mogen ter beoordeling.
-const PLATE_SAMPLES=2;
+const PLATE_SAMPLES=2; // Exact twee camerabeelden per handmatige scan.
 const PLATE_REQUIRED_VOTES=2; // Twee overtuigende lezingen zijn voldoende voor vroeg afronden.
 let plateDetectorSession=null,plateDetectorPromise=null;
 let plateScanBusy=false,plateStarting=false,plateGeneration=0,plateZoom=1;
@@ -653,6 +654,7 @@ function clearPlateReview(){
  $("rdwTrainStatus").textContent="";
  $("plateConfirmBox").hidden=true;
  $("plateConfirmNumber").textContent="";
+ $("plateAlternatives").replaceChildren();$("plateAlternatives").hidden=true;
 }
 function prepareRDWTrainingPhoto(photo){
  pendingVehiclePhoto=photo||null;
@@ -1010,12 +1012,28 @@ function rememberPlateReading(votes,candidate,confidence,crop){
  if(score>item.bestScore){item.bestScore=score;item.crop=crop;}
  return item;
 }
-function bestPlateReading(votes){
+function rankPlateReadings(votes){
  return [...votes.values()].sort((a,b)=>
+  Number(isPlausiblePlate(b.candidate))-Number(isPlausiblePlate(a.candidate))||
   b.count-a.count||
   Number(isStandardPlate(b.candidate))-Number(isStandardPlate(a.candidate))||
   b.total/b.count-a.total/a.count
- )[0]||null;
+ );
+}
+function showPlateAlternatives(readings){
+ const list=$("plateAlternatives");
+ list.replaceChildren();list.hidden=readings.length<2;
+ if(list.hidden)return;
+ const note=document.createElement("p");
+ note.textContent="De twee beelden geven verschillende lezingen. Kies de juiste of verbeter de tekst.";
+ list.append(note);
+ for(const item of readings){
+  const button=document.createElement("button");
+  button.type="button";button.className="secondary full";
+  button.textContent=item.candidate;
+  button.onclick=()=>reviewPlateReading(item,true);
+  list.append(button);
+ }
 }
 function reviewPlateReading(item,uncertain){
  const preview=$("plateCropPreview");
@@ -1061,20 +1079,18 @@ async function scanPlateOCR(){
      const previousBest=votes.get(candidate)?.bestScore??-1;
      const reading=rememberPlateReading(votes,candidate,result.data.confidence,preview.src);
      if(reading.bestScore>previousBest){reading.rawText=rawText;reading.vehiclePhoto=vehiclePhoto;}
-     // Toon de eerste volledige lezing, ongeacht OCR-score of patroon.
-     if(candidate.length>=6&&candidate.length<=8){
-      reviewPlateReading(reading,true);
-      return;
-     }
+     // Vergelijk beide beelden, ook als het eerste al een volledige lezing geeft.
     }
    }else resetPlateBox();
    if(i<PLATE_SAMPLES-1)await wait(250);
   }
   if(isActive()){
-   const best=bestPlateReading(votes);
+   const readings=rankPlateReadings(votes);
+   const best=readings[0];
    if(best){
-    // Ook één of meerdere zwakkere lezingen worden aan de gebruiker voorgelegd.
-    reviewPlateReading(best,true);
+    // Stel ook een zwakke lezing voor; de gebruiker houdt de laatste keuze.
+    reviewPlateReading(best,best.count!==PLATE_SAMPLES||!isPlausiblePlate(best.candidate));
+    showPlateAlternatives(readings);
    }else if(!detected)plateStatus("Geen kenteken gedetecteerd. Kom dichterbij of gebruik de zoom en scan opnieuw.");
    else{if(lastDetectedCrop){$("plateCropPreview").src=lastDetectedCrop;$("plateCropPreview").hidden=false;}showPlateReview("",0,true,lastVehiclePhoto);}
   }
@@ -1309,4 +1325,3 @@ window.addEventListener("pagehide",()=>{stopCamera();stopPlateCamera();if(ocrWor
 </script>
 </body>
 </html>
-
