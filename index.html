@@ -223,7 +223,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 
 <section class="panel">
 <h2>🚘 KentisPot · Nederlands kenteken</h2>
-<div class="note">Versie 4.1 · precies 2 scanbeelden</div>
+<div class="note">Versie 4.2 · verbeterde OCR · 2 beelden</div>
 <p class="note">Richt op één kenteken en houd de camera stil tijdens de twee beelden. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
@@ -940,6 +940,54 @@ function findBluePlateBand(data,width,height){
  if(runStart>=0&&runStart<=startLimit&&runEnd-runStart>=minRun)bestEnd=runEnd;
  return bestEnd;
 }
+// Haal de gele kentekenplaat los van de donkere bumper en het blauwe NL-vlak.
+// Belangrijk: gebruik de kleur alleen voor de uitsnede, niet om letters te raden.
+function prepareYellowPlateOCR(rgba,w,h,enhance){
+ const mask=new Uint8Array(w*h),gray=new Uint8Array(w*h);
+ const cols=new Uint32Array(w),rows=new Uint32Array(h);
+ let total=0;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const j=y*w+x,i=j*4,r=rgba[i],g=rgba[i+1],b=rgba[i+2];
+  gray[j]=Math.round(.299*r+.587*g+.114*b);
+  if(r>90&&g>65&&r-b>35&&g-b>20&&r>=g*.90){
+   mask[j]=1;cols[x]++;rows[y]++;total++;
+  }
+ }
+ if(total<w*h*.14)return null;
+ function quantile(counts,fraction){
+  let sum=0;for(let i=0;i<counts.length;i++){sum+=counts[i];if(sum>=total*fraction)return i;}
+  return counts.length-1;
+ }
+ const x1=quantile(cols,.01),x2=quantile(cols,.99)+1;
+ const y1=quantile(rows,.01),y2=quantile(rows,.99)+1;
+ const cw=x2-x1,ch=y2-y1;
+ if(cw<16||ch<8||cw/ch<1.6||cw/w<.35)return null;
+ const pad=Math.max(12,Math.round(ch*.17));
+ const width=cw+2*pad,height=ch+2*pad;
+ const data=new Uint8ClampedArray(width*height*4);data.fill(255);
+ let usableRows=0;
+ const histogram=new Uint32Array(256);
+ for(let y=y1;y<y2;y++){
+  histogram.fill(0);
+  let left=w,right=-1,count=0;
+  for(let x=x1;x<x2;x++)if(mask[y*w+x]){
+   left=Math.min(left,x);right=x;count++;histogram[gray[y*w+x]]++;
+  }
+  if(count<cw*.25)continue;
+  usableRows++;
+  let median=0,sum=0;
+  while(median<255){sum+=histogram[median];if(sum>=count/2)break;median++;}
+  // Twee verschillende contrastdrempels op de twee camerabeelden.
+  const limit=median*(enhance?.72:.65);
+  for(let x=left;x<=right;x++){
+   const k=((y-y1+pad)*width+x-x1+pad)*4;
+   const v=gray[y*w+x]<limit?0:255;
+   data[k]=data[k+1]=data[k+2]=v;
+  }
+ }
+ if(usableRows<ch*.6)return null;
+ return {data,width,height};
+}
 function plateFrameForOCR(frame,box,enhance,showPreview=true){
  const padX=box.w*.04,padY=box.h*.08;
  const x=Math.max(0,box.x-padX),y=Math.max(0,box.y-padY);
@@ -956,6 +1004,15 @@ function plateFrameForOCR(frame,box,enhance,showPreview=true){
  // Bewaar een kleurenfoto voor menselijke controle, vóór de OCR-filtering.
  const originalPreview=showPreview?plateCanvas.toDataURL("image/png"):"";
  const area=plateCtx.getImageData(border,border,ow,oh);
+ const yellow=prepareYellowPlateOCR(area.data,ow,oh,enhance);
+ if(yellow){
+  if(showPreview){$("plateCropPreview").src=originalPreview;$("plateCropPreview").hidden=false;$("plateCropPreview").dataset.ocrBand="yellow";}
+  plateCanvas.width=yellow.width;plateCanvas.height=yellow.height;
+  const output=plateCtx.createImageData(yellow.width,yellow.height);
+  output.data.set(yellow.data);plateCtx.putImageData(output,0,0);
+  return plateCanvas;
+ }
+ // Niet-gele kentekens behouden de bestaande grijswaardenmethode.
  const bandEnd=findBluePlateBand(area.data,ow,oh);
  if(bandEnd>0){
   // Maak het volledige blauwe landvlak inclusief witte NL-letters onleesbaar voor OCR.
@@ -1092,7 +1149,11 @@ async function scanPlateOCR(){
     reviewPlateReading(best,best.count!==PLATE_SAMPLES||!isPlausiblePlate(best.candidate));
     showPlateAlternatives(readings);
    }else if(!detected)plateStatus("Geen kenteken gedetecteerd. Kom dichterbij of gebruik de zoom en scan opnieuw.");
-   else{if(lastDetectedCrop){$("plateCropPreview").src=lastDetectedCrop;$("plateCropPreview").hidden=false;}showPlateReview("",0,true,lastVehiclePhoto);}
+   else{
+    if(lastDetectedCrop){$("plateCropPreview").src=lastDetectedCrop;$("plateCropPreview").hidden=false;}
+    showPlateReview("",0,true,lastVehiclePhoto);
+    plateStatus("Kenteken gevonden, maar de OCR kon geen tekens lezen op beide beelden. Probeer opnieuw of vul het voorstel aan.");
+   }
   }
  }catch(error){
   console.error(error);
