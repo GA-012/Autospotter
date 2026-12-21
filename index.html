@@ -223,8 +223,8 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 
 <section class="panel">
 <h2>🚘 KentisPot · Nederlands kenteken</h2>
-<div class="note">Versie 4.3 · snellere camera · 2 beelden</div>
-<p class="note">Richt op één kenteken en houd de camera stil tijdens de twee beelden. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
+<div class="note">Versie 4.4 · snelle kentekenscan · 2 beelden</div>
+<p class="note">Richt op één kenteken en houd de camera kort stil: beide beelden worden vlak na elkaar vastgelegd. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
  <div id="plateDetectionBox" hidden></div>
@@ -932,7 +932,7 @@ async function getOCRWorker(){
  return ocrWorkerPromise;
 }
 // Neem exact het zichtbare gedeelte van de camera over, inclusief digitale zoom.
-function capturePlateSnapshot(){
+function capturePlateSnapshot(target=plateSnapshot){
  if(!plateStream||plateVideo.readyState<2)throw new Error("De kentekencamera is nog niet klaar.");
  const w=plateVideo.videoWidth,h=plateVideo.videoHeight;
  const frame=$("plateVideo").parentElement;
@@ -941,10 +941,10 @@ function capturePlateSnapshot(){
  if(w/h>ratio)cw=h*ratio;else ch=w/ratio;
  cw/=plateZoom;ch/=plateZoom;
  const cap=Math.min(1,1920/Math.max(cw,ch));
- plateSnapshot.width=Math.max(1,Math.round(cw*cap));
- plateSnapshot.height=Math.max(1,Math.round(ch*cap));
- plateSnapshot.getContext("2d").drawImage(plateVideo,(w-cw)/2,(h-ch)/2,cw,ch,0,0,plateSnapshot.width,plateSnapshot.height);
- return plateSnapshot;
+ target.width=Math.max(1,Math.round(cw*cap));
+ target.height=Math.max(1,Math.round(ch*cap));
+ target.getContext("2d").drawImage(plateVideo,(w-cw)/2,(h-ch)/2,cw,ch,0,0,target.width,target.height);
+ return target;
 }
 // Modelkaart: RGB, NCHW Float32, ImageNet normalisatie, 768×768.
 // https://huggingface.co/Rickkosse/rfdetr_licences_plate_detector
@@ -1189,54 +1189,80 @@ async function scanPlateOCR(){
  const generation=plateGeneration,isActive=()=>generation===plateGeneration&&!!plateStream;
  plateScanBusy=true;updatePlateButtons();resetPlateBox();
  $("plateResult").hidden=true;$("plateManual").value="";$("plateRawOCR").textContent="";
+ const secondSnapshot=document.createElement("canvas");
  try{
   plateStatus(plateDetectorSession?"Kentekendetector wordt voorbereid...":"ONNX-kentekendetector laden (eerste keer circa 128 MB). Even geduld...");
   await wait(50);if(!isActive())return;
   const session=await getPlateDetector();
   if(!isActive())return;
   plateStatus("OCR wordt voorbereid...");
-  await wait(50);if(!isActive())return;
   const worker=await getOCRWorker();
   if(!isActive())return;
-  const votes=new Map();
-  let detected=0,lastDetectedCrop="",lastVehiclePhoto=null;
+  // Leg de beelden kort na elkaar vast, vóór de zware analyse. Zo is de
+  // kans groter dat hetzelfde kenteken nog op dezelfde plek staat.
+  const samples=[];
   for(let i=0;i<PLATE_SAMPLES;i++){
+   plateStatus("Beeld "+(i+1)+" van "+PLATE_SAMPLES+" vastleggen...");
+   await wait(i===0?30:140);if(!isActive())return;
+   const frame=capturePlateSnapshot(i===0?plateSnapshot:secondSnapshot);
+   samples.push({frame,vehiclePhoto:captureVehicleTrainingPhoto()});
+  }
+  const votes=new Map();
+  let detected=0,lastDetectedCrop="",lastVehiclePhoto=null,firstBox=null,firstReading=null;
+  async function readSample(sample,box,index){
+   if(!isActive())return null;
+   showPlateBox(box,sample.frame);
+   const crop=plateFrameForOCR(sample.frame,box,index===0);
+   const preview=$("plateCropPreview");
+   preview.hidden=false;
+   plateStatus("Tekens uitlezen · beeld "+(index+1)+" van "+PLATE_SAMPLES+"...");
+   await wait(30);if(!isActive())return null;
+   const result=await worker.recognize(crop);
+   if(!isActive())return null;
+   const rawText=String(result.data.text||"").trim();
+   return {candidate:extractPlateCandidate(rawText),confidence:Number(result.data.confidence),rawText,crop:preview.src,vehiclePhoto:sample.vehiclePhoto};
+  }
+  function record(reading){
+   detected++;lastVehiclePhoto=reading.vehiclePhoto;lastDetectedCrop=reading.crop;
+   $("plateRawOCR").textContent=reading.rawText||"Geen OCR-tekst ontvangen";
+   if(reading.candidate){
+    const previousBest=votes.get(reading.candidate)?.bestScore??-1;
+    const item=rememberPlateReading(votes,reading.candidate,reading.confidence,reading.crop);
+    if(item.bestScore>previousBest){item.rawText=reading.rawText;item.vehiclePhoto=reading.vehiclePhoto;}
+   }
+  }
+  for(let i=0;i<samples.length;i++){
    if(!isActive())return;
-   plateStatus("Kenteken zoeken · beeld "+(i+1)+" van "+PLATE_SAMPLES+"...");
-   await wait(50);if(!isActive())return;
-   const frame=capturePlateSnapshot();
-   const vehiclePhoto=captureVehicleTrainingPhoto();
-   const boxes=await detectPlate(session,frame);
-   if(!isActive())return;
-   // Neem uitsluitend de best scorende detectie per beeld.
-   if(boxes.length){
-    detected++;lastVehiclePhoto=vehiclePhoto;
-    const box=boxes[0];
-    showPlateBox(box,frame);
-    const crop=plateFrameForOCR(frame,box,i%2===0);
-    const preview=$("plateCropPreview");
-    preview.hidden=false;lastDetectedCrop=preview.src;
-    plateStatus("Tekens uitlezen · beeld "+(i+1)+" van "+PLATE_SAMPLES+"...");
-    await wait(50);if(!isActive())return;
-    const result=await worker.recognize(crop);
+   const sample=samples[i];
+   // Een tweede ONNX-inferentie is niet nodig als een zelfstandige tweede
+   // OCR-lezing op het nieuwe beeld overeenkomt met de eerste.
+   if(i===1&&firstBox&&firstReading&&isStandardPlate(firstReading.candidate)&&
+      firstReading.confidence>=PLATE_OCR_CONFIDENCE&&
+      sample.frame.width===samples[0].frame.width&&sample.frame.height===samples[0].frame.height){
+    const quick=await readSample(sample,firstBox,i);
     if(!isActive())return;
-    const rawText=String(result.data.text||"").trim();
-    const candidate=extractPlateCandidate(rawText);
-    $("plateRawOCR").textContent=rawText||"Geen OCR-tekst ontvangen";
-    if(candidate){
-     const previousBest=votes.get(candidate)?.bestScore??-1;
-     const reading=rememberPlateReading(votes,candidate,result.data.confidence,preview.src);
-     if(reading.bestScore>previousBest){reading.rawText=rawText;reading.vehiclePhoto=vehiclePhoto;}
-     // Vergelijk beide beelden, ook als het eerste al een volledige lezing geeft.
+    if(quick&&quick.candidate===firstReading.candidate&&quick.confidence>=PLATE_OCR_CONFIDENCE){
+     record(quick);
+     continue;
     }
-   }else resetPlateBox();
-   if(i<PLATE_SAMPLES-1)await wait(250);
+    // Afwijkende/lege lezing: lokaliseer opnieuw op hetzelfde tweede beeld.
+    // Een mislukte snelle lezing telt niet als stem.
+   }
+   plateStatus("Kenteken zoeken · beeld "+(i+1)+" van "+PLATE_SAMPLES+"...");
+   await wait(30);if(!isActive())return;
+   const boxes=await detectPlate(session,sample.frame);
+   if(!isActive())return;
+   if(!boxes.length){resetPlateBox();continue;}
+   const box=boxes[0],reading=await readSample(sample,box,i);
+   if(!isActive())return;
+   if(reading){
+    record(reading);
+    if(i===0){firstBox=box;firstReading=reading;}
+   }
   }
   if(isActive()){
-   const readings=rankPlateReadings(votes);
-   const best=readings[0];
+   const readings=rankPlateReadings(votes),best=readings[0];
    if(best){
-    // Stel ook een zwakke lezing voor; de gebruiker houdt de laatste keuze.
     reviewPlateReading(best,best.count!==PLATE_SAMPLES||!isPlausiblePlate(best.candidate));
     showPlateAlternatives(readings);
    }else if(!detected)plateStatus("Geen kenteken gedetecteerd. Kom dichterbij of gebruik de zoom en scan opnieuw.");
@@ -1250,6 +1276,9 @@ async function scanPlateOCR(){
   console.error(error);
   if(isActive())plateStatus("Kentekenscan mislukt: "+error.message+". Probeer opnieuw of gebruik handmatige RDW-invoer.");
  }finally{
+  // Geef de twee camerabuffers weer vrij; het detectormodel blijft geladen.
+  secondSnapshot.width=secondSnapshot.height=1;
+  plateSnapshot.width=plateSnapshot.height=1;
   plateScanBusy=false;updatePlateButtons();
  }
 }
