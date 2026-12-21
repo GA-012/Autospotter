@@ -218,6 +218,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 
 <section class="panel">
 <h2>🚘 KentisPot · Nederlands kenteken</h2>
+<div class="note">Versie: vrije OCR-bevestiging 1.0</div>
 <p class="note">Richt op één kenteken en start de scan. Controleer het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
@@ -235,6 +236,8 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <div class="feedback" id="plateConfirmBox" hidden>
  <h3>Klopt dit kenteken?</h3>
  <div id="plateConfirmNumber" class="plate-number"></div>
+ <label for="plateReviewEdit">Pas het voorstel aan als een teken niet klopt</label>
+ <input id="plateReviewEdit" type="text" autocomplete="off" style="text-transform:uppercase;margin:8px 0">
  <p>Vergelijk de tekens met het kenteken op de foto hierboven.</p>
  <div class="feedback-buttons">
   <button class="primary" type="button" id="plateApproveBtn">✓ Akkoord</button>
@@ -584,7 +587,7 @@ async function restoreBackup(){
  /* KentisPot: RF-DETR kentekendetectie, lokaal OCR en RDW. */
 const PLATE_MODEL_URL="https://huggingface.co/Rickkosse/rfdetr_licences_plate_detector/resolve/main/rfdetr-large.onnx";
 const PLATE_MODEL_SIZE=768;
-const PLATE_CONFIDENCE=0.50;
+const PLATE_CONFIDENCE=0.35;
 const PLATE_OCR_CONFIDENCE=45; // Alleen voor vroeg afronden; lagere scores mogen ter beoordeling.
 const PLATE_SAMPLES=5;
 const PLATE_REQUIRED_VOTES=2; // Twee overtuigende lezingen zijn voldoende voor vroeg afronden.
@@ -619,6 +622,7 @@ function showPlateReview(candidate,count,uncertain=false){
  pendingPlate=candidate;
  $("plateManual").value=candidate;
  $("plateConfirmNumber").textContent=candidate;
+ $("plateReviewEdit").value=candidate;
  $("plateConfirmBox").hidden=false;
  plateStatus(uncertain
   ?"Kentekenvoorstel: "+candidate+" ("+count+" "+(count===1?"lezing":"lezingen")+"). Controleer de foto; kies Akkoord als het klopt."
@@ -634,7 +638,8 @@ function rejectPlateReview(){
 }
 async function approvePlateReview(){
  if(!pendingPlate||plateScanBusy||plateLookupBusy)return;
- const candidate=pendingPlate;
+ const candidate=normalizePlate($("plateReviewEdit").value);
+ if(candidate.length<6||candidate.length>8){plateStatus("Corrigeer het voorstel naar 6 tot 8 letters/cijfers en kies Akkoord.");return;}
  clearPlateReview();
  await lookupConfirmedPlate(candidate);
 }
@@ -864,7 +869,7 @@ function extractPlateCandidate(text){
   normalizePlate(withoutCountry),
   ...withoutCountry.split(/[\n\r]+/).map(normalizePlate)
  ])].filter(isPlausiblePlate);
- return values.find(isStandardPlate)||values[0]||"";
+ return values.find(isStandardPlate)||values[0]||normalizePlate(withoutCountry);
 }
 function rememberPlateReading(votes,candidate,confidence,crop){
  const score=Number.isFinite(Number(confidence))?Math.max(0,Math.min(100,Number(confidence))):0;
@@ -921,9 +926,9 @@ async function scanPlateOCR(){
     const candidate=extractPlateCandidate(result.data.text);
     if(candidate){
      const reading=rememberPlateReading(votes,candidate,result.data.confidence,preview.src);
-     // Alleen snel afronden bij twee voldoende sterke lezingen van een gangbaar patroon.
-     if(isStandardPlate(candidate)&&reading.confidentCount>=PLATE_REQUIRED_VOTES){
-      reviewPlateReading(reading,false);
+     // Toon de eerste volledige lezing, ongeacht OCR-score of patroon.
+     if(candidate.length>=6&&candidate.length<=8){
+      reviewPlateReading(reading,true);
       return;
      }
     }
@@ -936,7 +941,7 @@ async function scanPlateOCR(){
     // Ook één of meerdere zwakkere lezingen worden aan de gebruiker voorgelegd.
     reviewPlateReading(best,true);
    }else if(!detected)plateStatus("Geen kenteken gedetecteerd. Kom dichterbij of gebruik de zoom en scan opnieuw.");
-   else plateStatus("Kenteken gevonden, maar geen volledige combinatie gelezen. Scan opnieuw of voer het kenteken handmatig in.");
+   else plateStatus("Kenteken gevonden, maar OCR heeft geen letters of cijfers gelezen. Scan opnieuw.");
   }
  }catch(error){
   console.error(error);
@@ -1028,6 +1033,7 @@ $("startBtn").onclick=startCamera;$("stopBtn").onclick=stopCamera;$("liveBtn").o
 $("saveBtn").onclick=()=>{if(currentPhoto)saveAlbum(currentPhoto,currentMatch).then(()=>status("Foto in album opgeslagen."));else status("Maak eerst een foto.");};
 $("threshold").oninput=updateThreshold;$("notificationBtn").onclick=enableNotifications;$("yesBtn").onclick=answerYes;$("noBtn").onclick=answerNo;$("correctBtn").onclick=confirmCorrection;$("dismissBtn").onclick=dismissReview;
 $("addReferenceBtn").onclick=addReference;$("deleteAlbumBtn").onclick=deleteAllAlbum;$("backupBtn").onclick=downloadBackup;$("restoreBtn").onclick=restoreBackup;
+$("plateReviewEdit").oninput=()=>{$("plateConfirmNumber").textContent=$("plateReviewEdit").value.toUpperCase();};
 $("plateApproveBtn").onclick=approvePlateReview;
 $("plateRejectBtn").onclick=rejectPlateReview;
 $("plateZoom").oninput=updatePlateZoom;
