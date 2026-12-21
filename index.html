@@ -218,7 +218,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 
 <section class="panel">
 <h2>🚘 KentisPot · Nederlands kenteken</h2>
-<div class="note">Versie: vrije OCR-bevestiging 1.0</div>
+<div class="note">Versie: OCR altijd bevestigen 2.0</div>
 <p class="note">Richt op één kenteken en start de scan. Controleer het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
@@ -235,6 +235,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <img id="plateCropPreview" alt="Uitgesneden kenteken voor OCR" hidden>
 <div class="feedback" id="plateConfirmBox" hidden>
  <h3>Klopt dit kenteken?</h3>
+ <p>OCR-uitvoer: <span id="plateRawOCR"></span></p>
  <div id="plateConfirmNumber" class="plate-number"></div>
  <label for="plateReviewEdit">Pas het voorstel aan als een teken niet klopt</label>
  <input id="plateReviewEdit" type="text" autocomplete="off" style="text-transform:uppercase;margin:8px 0">
@@ -619,7 +620,7 @@ function clearPlateReview(){
  $("plateConfirmNumber").textContent="";
 }
 function showPlateReview(candidate,count,uncertain=false){
- pendingPlate=candidate;
+ pendingPlate=candidate||" ";
  $("plateManual").value=candidate;
  $("plateConfirmNumber").textContent=candidate;
  $("plateReviewEdit").value=candidate;
@@ -891,13 +892,14 @@ function bestPlateReading(votes){
 function reviewPlateReading(item,uncertain){
  const preview=$("plateCropPreview");
  if(item.crop){preview.src=item.crop;preview.hidden=false;}
+ $("plateRawOCR").textContent=item.rawText||item.candidate;
  showPlateReview(item.candidate,item.count,uncertain);
 }
 async function scanPlateOCR(){
  if(!plateStream||plateScanBusy||plateStarting||pendingPlate||plateLookupBusy)return;
  const generation=plateGeneration,isActive=()=>generation===plateGeneration&&!!plateStream;
  plateScanBusy=true;updatePlateButtons();resetPlateBox();
- $("plateResult").hidden=true;$("plateManual").value="";
+ $("plateResult").hidden=true;$("plateManual").value="";$("plateRawOCR").textContent="";
  try{
   plateStatus("ONNX-kentekendetector laden (eerste keer circa 128 MB)...");
   const session=await getPlateDetector();
@@ -923,9 +925,12 @@ async function scanPlateOCR(){
     preview.src=crop.toDataURL("image/png");preview.hidden=false;
     const result=await worker.recognize(crop);
     if(!isActive())return;
-    const candidate=extractPlateCandidate(result.data.text);
+    const rawText=String(result.data.text||"").trim();
+    const candidate=extractPlateCandidate(rawText);
+    $("plateRawOCR").textContent=rawText||"Geen OCR-tekst ontvangen";
     if(candidate){
      const reading=rememberPlateReading(votes,candidate,result.data.confidence,preview.src);
+     reading.rawText=rawText;
      // Toon de eerste volledige lezing, ongeacht OCR-score of patroon.
      if(candidate.length>=6&&candidate.length<=8){
       reviewPlateReading(reading,true);
@@ -941,7 +946,7 @@ async function scanPlateOCR(){
     // Ook één of meerdere zwakkere lezingen worden aan de gebruiker voorgelegd.
     reviewPlateReading(best,true);
    }else if(!detected)plateStatus("Geen kenteken gedetecteerd. Kom dichterbij of gebruik de zoom en scan opnieuw.");
-   else plateStatus("Kenteken gevonden, maar OCR heeft geen letters of cijfers gelezen. Scan opnieuw.");
+   else showPlateReview("",0,true);
   }
  }catch(error){
   console.error(error);
