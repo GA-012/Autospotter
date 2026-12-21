@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#060606">
 <title>AutoSpotter</title>
 <style>
 :root{
@@ -126,6 +126,80 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 .folder-toolbar h2{margin:0;font-size:clamp(16px,4vw,20px)}
 .folder-toolbar button{flex-shrink:0}
 #folderPlates .status:empty{display:none}
+
+/* Compacte kaarten en tegelmenu (v6.5). Geen extra AI- of camerawerk. */
+body{background:radial-gradient(ellipse at 50% 0%,#1b2c44 0%,var(--bg) 46%)}
+.panel{box-shadow:0 6px 24px #04091433}
+.folder-menu{width:min(360px,calc(100vw - 28px));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
+.folder-menu button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;min-height:105px;margin:0;padding:13px 10px;background:#1d2c40;border:1px solid #30435b;border-radius:13px;font-size:13px;overflow-wrap:anywhere;line-height:1.3}
+.folder-menu button:hover,.folder-menu button:focus-visible{background:#293c55;border-color:var(--accent)}
+.folder-menu .folder-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;background:#173b40;border-radius:10px;font-size:21px}
+.folder-menu .folder-count{position:absolute;top:10px;right:9px;margin:0}
+.recognition-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 9px}
+.recognition-head h3{margin:0;font-size:14px;color:var(--muted)}
+.live-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid #2c6555;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:800;letter-spacing:.5px;background:#143a33;color:#70e1b8}
+.live-pill::before{content:"";width:7px;height:7px;background:#55d6be;border-radius:50%}
+.recognition-card{display:flex;align-items:center;gap:10px;background:#1d2c40;border:1px solid #30435b;border-radius:13px;padding:11px;margin:7px 0;min-width:0}
+.recognition-card .result-icon,.vehicle-icon{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;background:#193b43;color:var(--accent);font-size:23px}
+.recognition-card .recognition-info{flex:1;min-width:0}
+.recognition-card .result-name{text-align:left;font-size:16px;line-height:1.3;letter-spacing:-.25px;overflow-wrap:anywhere}
+.recognition-card .result-detail{text-align:left;font-size:11px;line-height:1.45;margin:4px 0 0}
+.recognition-card .score{flex:0 0 auto;text-align:center;border-radius:10px;padding:6px 8px;min-width:48px;font-size:17px;font-weight:800;letter-spacing:0;color:#7ce6bc;background:#163b34}
+.recognition-card .progress{height:4px;margin:7px 0 0}
+.recognition-card.uncertain .score{background:#29384b;color:var(--muted)}
+.recognition-card.uncertain .result-icon{background:#29384b;color:var(--muted)}
+.recognition-card.scan-auto-card{background:#302e23;border-color:#625735}
+.recognition-card.scan-auto-card .result-icon,.recognition-card.scan-auto-card .score{background:#463c23;color:#f8d778}
+.recognition-card.scan-auto-card .result-name{color:#ffe4a0}
+.favorite-box{background:#152535}
+.favorite-row,.category-choice{padding:9px;min-height:55px;background:#1d3043;border:1px solid #2b4157;gap:8px}
+.favorite-row .vehicle-icon,.category-choice .vehicle-icon{width:34px;height:34px;font-size:20px;background:#193b43;border-radius:9px}
+.vehicle-icon.scan-kind{background:#493b24;color:#ffdc79}
+.favorite-row label,.category-choice label{font-weight:650;overflow-wrap:anywhere}
+.favorite-row input,.category-choice input{flex:0 0 auto}
+.folder-toggle:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:650px){#favoriteCategories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#favoriteCategories .favorite-row{margin:0}}
+@media(max-width:350px){.recognition-card{gap:7px;padding:9px}.recognition-card .result-icon{width:34px;height:34px;font-size:20px}.recognition-card .score{font-size:15px;min-width:44px}.folder-menu button{font-size:12px}}
+
+/* Zwarte interface met witte tekst en herkenbare neongroene iconen. */
+:root{--bg:#060606;--panel:#101010;--panel2:#1b1b1b;--accent:#43f58b;--blue:#43f58b;--text:#f7f7f7;--muted:#a5aaa8;--danger:#ff6577;--border:#2c2e2d}
+body{background:var(--bg)}
+header p,footer{color:var(--muted)}
+.logo{background:#121c16;border:1px solid #264332;color:var(--accent)}
+.panel{box-shadow:0 6px 24px #0005}
+.camera,.plate-frame,#plateCropPreview,#livePlateReviewImage,.photo-preview{background:#020202}
+.primary,.blue{background:var(--accent);color:#062214}
+.secondary{background:#222423;color:var(--text);border:1px solid #393d3a}
+.danger{background:#2b1518;color:#ff8c98;border:1px solid #52272e}
+button:disabled{opacity:.42}
+.progress,.upload-progress{background:#272b28}
+.feedback{background:#121c16;border-color:#264c36}
+select,input[type=text],input[type=search]{background:#090909;border-color:#383c39}
+input[type=range],input[type=checkbox]{accent-color:var(--accent)}
+.favorite-box,.brand-accordion{background:#111311;border-color:#2b372e}
+.favorite-row,.category-choice,.brand-group,.ref-summary,.item{background:#191b19;border-color:#2b322d}
+.favorite-row .vehicle-icon,.category-choice .vehicle-icon,.recognition-card .result-icon,.folder-menu .folder-icon{background:#14231a;border:1px solid #21412d;color:var(--accent)}
+.favorite-row .vehicle-icon.scan-kind,.category-choice .vehicle-icon.scan-kind{background:#14231a;color:var(--accent)}
+.star-btn{background:#272b28;color:#78837b;border:1px solid #343b36}
+.star-btn.active{background:#142d1e;color:var(--accent);border-color:#255b38}
+.folder-toggle{background:#171917;color:var(--accent);border-color:#2d3830}
+.folder-menu{background:#111311;border-color:#30362f}
+.folder-menu button{background:#1b1e1b;border-color:#333b34}
+.folder-menu button:hover,.folder-menu button:focus-visible{background:#1d3022;border-color:var(--accent)}
+.folder-count,.badge{background:#183523;color:var(--accent)}
+.recognition-card{background:#191c19;border-color:#303a31}
+.recognition-card .score{background:#152d1d;color:var(--accent)}
+.recognition-card.uncertain .score{background:#242824;color:#a6afa8}
+.recognition-card.uncertain .result-icon{background:#1b211c;color:var(--accent)}
+.recognition-card.scan-auto-card{background:#19221b;border-color:#425d45}
+.recognition-card.scan-auto-card .result-icon,.recognition-card.scan-auto-card .score{background:#15311e;color:var(--accent)}
+.recognition-card.scan-auto-card .result-name{color:var(--text)}
+.recognition-card.scan-auto-card .result-detail{color:#b4c2b6}
+.live-pill{background:#153220;color:var(--accent);border-color:#315f3e}
+.rdw-extra,.rdw-field{border-color:var(--border)}
+.plate-result{background:#1b1d1b}
+.plate-number{background:#ffd54a;color:#151515}
+.mono-icon{display:inline-block;filter:grayscale(1) brightness(.95) sepia(1) saturate(7) hue-rotate(74deg);line-height:1}
 </style>
 </head>
 <body>
@@ -134,28 +208,28 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <div class="folder-nav" id="folderNav">
 <button id="folderMenuToggle" class="folder-toggle" type="button" aria-label="Mappen openen" aria-controls="folderMenu" aria-expanded="false">⋮</button>
 <nav id="folderMenu" class="folder-menu" aria-label="Mappen" hidden>
-<button type="button" data-folder="kentispot">📁 KentisPot</button>
-<button type="button" data-folder="references">📁 Referentiedatabase</button>
-<button type="button" data-folder="photos">📁 Wachtende foto's <span id="photoFolderCount" class="folder-count">0</span></button>
-<button type="button" data-folder="plates">📁 Wachtende kentekens <span id="plateFolderCount" class="folder-count">0</span></button>
-<button type="button" data-folder="album">📁 Albumfoto's <span id="albumFolderCount" class="folder-count">0</span></button>
-<button type="button" data-folder="backup">📁 Back-up van gegevens</button>
-<button type="button" data-folder="alerts">📁 Kentekenmeldingen</button>
-<button type="button" data-folder="settings">📁 Instellingen</button>
+<button type="button" data-folder="kentispot"><span class="folder-icon" aria-hidden="true"><span class="mono-icon">🔎</span></span><span>KentisPot</span></button>
+<button type="button" data-folder="references"><span class="folder-icon" aria-hidden="true"><span class="mono-icon">🧠</span></span><span>Referentiedatabase</span></button>
+<button type="button" data-folder="photos"><span class="folder-icon" aria-hidden="true"><span class="mono-icon">🖼️</span></span><span>Wachtende foto's</span><span id="photoFolderCount" class="folder-count">0</span></button>
+<button type="button" data-folder="plates"><span class="folder-icon" aria-hidden="true"><span class="mono-icon">🔢</span></span><span>Wachtende kentekens</span><span id="plateFolderCount" class="folder-count">0</span></button>
+<button type="button" data-folder="album"><span class="folder-icon" aria-hidden="true"><span class="mono-icon">📷</span></span><span>Albumfoto's</span><span id="albumFolderCount" class="folder-count">0</span></button>
+<button type="button" data-folder="backup"><span class="folder-icon" aria-hidden="true"><span class="mono-icon">💾</span></span><span>Back-up van gegevens</span></button>
+<button type="button" data-folder="alerts"><span class="folder-icon" aria-hidden="true"><span class="mono-icon">🔔</span></span><span>Kentekenmeldingen</span></button>
+<button type="button" data-folder="settings"><span class="folder-icon" aria-hidden="true"><span class="mono-icon">⚙️</span></span><span>Instellingen</span></button>
 </nav>
 </div>
-<div class="logo">🚘</div>
+<div class="logo"><span class="mono-icon" aria-hidden="true">🚘</span></div>
 <h1>AutoSpotter</h1>
 <p>Voertuigherkenning · Goedgekeurde referentiedatabase</p>
 </header>
 
 <section class="panel">
-<h2>📷 Camera</h2>
-<div class="note" style="margin:0 0 10px">AutoSpotter · Versie 6.4 · snelle voertuigscan</div>
+<h2><span class="mono-icon" aria-hidden="true">📷</span> Camera</h2>
+<div class="note" style="margin:0 0 10px">AutoSpotter · Versie 6.5 · snelle voertuigscan</div>
 <div class="camera">
 <video id="video" autoplay muted playsinline></video>
 <div id="livePlateDetectionBox" hidden aria-hidden="true"></div>
-<div class="placeholder" id="placeholder"><span>📸</span>Camera staat uit</div>
+<div class="placeholder" id="placeholder"><span class="mono-icon" aria-hidden="true">📸</span>Camera staat uit</div>
 </div>
 <div class="actions">
 <button class="primary" id="startBtn">Camera starten</button>
@@ -165,6 +239,40 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 </div>
 <div class="status" id="status">AI-model wordt voorbereid...</div>
 <div class="timer" id="timer"></div>
+<div class="recognition-head"><h3>Herkenningsresultaten</h3><span class="live-pill" id="liveRecognitionPill" hidden>LIVE</span></div>
+<div id="brandRecognitionCard" class="recognition-card uncertain">
+ <span class="result-icon" aria-hidden="true"><span id="brandRecognitionIcon" class="mono-icon">🚗</span></span>
+ <div class="recognition-info">
+  <div class="result-name" id="resultName">Model wordt geladen</div>
+  <div class="result-detail" id="resultDetail">Even geduld...</div>
+  <div class="progress" aria-hidden="true"><div class="progress-fill" id="bar"></div></div>
+ </div>
+ <div class="score" id="score" aria-label="Beeldovereenkomst">—</div>
+</div>
+<div id="scanAutoRecognitionCard" class="recognition-card scan-auto-card" hidden>
+ <span class="result-icon" aria-hidden="true"><span class="mono-icon">📷</span></span>
+ <div class="recognition-info"><div class="result-name">Mogelijke scanauto</div><div class="result-detail">Overeenkomst met scanauto-referenties</div></div>
+ <div class="score" id="scanAutoRecognitionScore" aria-label="Scanauto-overeenkomst">—</div>
+</div>
+<div class="feedback" id="feedback" hidden>
+<h3>Klopt deze herkenning?</h3>
+<p>Je beoordeling wordt eerst opgeslagen en ter controle aangeboden. Het voorbeeld wordt pas na goedkeuring door de hoofdgebruiker gebruikt.</p>
+<div class="feedback-buttons">
+<button class="primary" id="yesBtn">Ja, klopt!</button>
+<button class="danger" id="noBtn">Nee, andere auto</button>
+</div>
+<div id="correctBox" hidden>
+<p style="margin-top:13px">Zoek en kies het juiste merk/model:</p>
+<input id="correctModelSearch" type="search" placeholder="Zoek bijvoorbeeld Audi A3 of BMW..." autocomplete="off" style="margin:0 0 8px">
+<select id="correctModel"></select>
+<label for="newCategoryName" style="display:block;margin-top:12px">Of stel een nieuwe categorie voor:</label>
+<input id="newCategoryName" type="text" placeholder="Bijvoorbeeld Jeep Wrangler">
+<button class="blue full" id="correctBtn">Correctie indienen</button>
+</div>
+<button class="secondary full" id="dismissBtn">Niet beoordelen</button>
+<div class="status" id="feedbackStatus"></div>
+</div>
+
 <div class="feedback" id="livePlateAlert" hidden role="status">
  <h3 id="livePlateAlertText"></h3>
  <button class="secondary full" id="dismissPlateAlert" type="button">Melding sluiten</button>
@@ -217,38 +325,13 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 </div>
 </section>
 
-<section class="panel">
-<h2>Herkenningsresultaat</h2>
-<div class="score" id="score">—</div>
-<div class="score-label">Overeenkomst met goedgekeurde beeldkenmerken</div>
-<div class="progress"><div class="progress-fill" id="bar"></div></div>
-<div class="result-name" id="resultName">Model wordt geladen</div>
-<div class="result-detail" id="resultDetail">Even geduld...</div>
-<div class="feedback" id="feedback" hidden>
-<h3>Klopt deze herkenning?</h3>
-<p>Je beoordeling wordt eerst opgeslagen en ter controle aangeboden. Het voorbeeld wordt pas na goedkeuring door de hoofdgebruiker gebruikt.</p>
-<div class="feedback-buttons">
-<button class="primary" id="yesBtn">Ja, klopt!</button>
-<button class="danger" id="noBtn">Nee, andere auto</button>
-</div>
-<div id="correctBox" hidden>
-<p style="margin-top:13px">Zoek en kies het juiste merk/model:</p>
-<input id="correctModelSearch" type="search" placeholder="Zoek bijvoorbeeld Audi A3 of BMW..." autocomplete="off" style="margin:0 0 8px">
-<select id="correctModel"></select>
-<label for="newCategoryName" style="display:block;margin-top:12px">Of stel een nieuwe categorie voor:</label>
-<input id="newCategoryName" type="text" placeholder="Bijvoorbeeld Jeep Wrangler">
-<button class="blue full" id="correctBtn">Correctie indienen</button>
-</div>
-<button class="secondary full" id="dismissBtn">Niet beoordelen</button>
-<div class="status" id="feedbackStatus"></div>
-</div>
-</section>
+
 
 <section class="panel">
-<h2>🚗 Welke auto's wil je volgen?</h2>
+<h2><span class="mono-icon" aria-hidden="true">🚗</span> Welke auto's wil je volgen?</h2>
 <p class="note">Vink de modellen aan die je wilt volgen. Tijdens Live scannen kunnen alleen aangevinkte modellen een bevestigingsvraag geven. Bij Foto maken worden alle beschikbare merk/model-referenties vergeleken. Kies ook Scane auto voor de afzonderlijke scanautovraag tijdens Live scannen, alleen vanaf 60% overeenkomst. Andere modellen worden wel vergeleken. Onbekende auto's geven geen melding.</p>
 <div class="favorite-box">
-<h3>⭐ Mijn 6 favoriete auto's</h3>
+<h3><span class="mono-icon" aria-hidden="true">⭐</span> Mijn 6 favoriete auto's</h3>
 <div id="favoriteCategories"></div>
 <div class="search-hint">Gebruik de sterren in de merkenlijst om favorieten toe te voegen of te verwijderen.</div>
 </div>
@@ -281,11 +364,11 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
  <h2 id="folderTitle" tabindex="-1">Mappen</h2>
  </div>
  <div id="folderReferences" hidden><section class="panel">
-<h2>🧠 Referentiedatabase</h2>
+<h2><span class="mono-icon" aria-hidden="true">🧠</span> Referentiedatabase</h2>
 <p class="note">Oorspronkelijke foto's en goedgekeurde voorbeelden worden intern gebruikt. De foto's worden niet als decoratieve referentiefoto's getoond.</p>
 <div id="referenceCounts"></div>
 <hr>
-<h3>🏷️ Kentekenreferenties</h3>
+<h3><span class="mono-icon" aria-hidden="true">🏷️</span> Kentekenreferenties</h3>
 <p class="note">Een opgeslagen voertuiglabel wordt bij een herhaald gelezen kenteken in Live scannen getoond. Dit staat los van de visuele herkenning. Alleen voor voertuigen waarvoor je deze functie mag gebruiken. Geen locatie of waarnemingsgeschiedenis.</p>
 <div id="plateLabelList"></div>
 <label for="manageLabelPlate">Kenteken</label>
@@ -311,7 +394,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 </section>
 </div>
  <div id="folderPhotos" hidden><section class="panel">
-<h2>🖼️ Wachtende foto’s <span class="badge" id="queueCount">0 te beoordelen</span></h2>
+<h2><span class="mono-icon" aria-hidden="true">🖼️</span> Wachtende foto’s <span class="badge" id="queueCount">0 te beoordelen</span></h2>
 <p class="note">Wachtende beoordelingen worden lokaal bewaard en opnieuw geladen wanneer je de app opent. Alleen na goedkeuring worden voorbeelden actief. Deze controle is nog niet beveiligd met een account of wachtwoord.</p>
 <div id="reviewQueue"></div>
 <div class="empty" id="queueEmpty">Geen voorbeelden die wachten op controle.</div>
@@ -375,14 +458,14 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
  </section>
  </div>
  <div id="folderAlbum" hidden><section class="panel">
-<h2>🖼️ Album <span id="albumCount" style="color:#55d6be">(0)</span></h2>
+<h2><span class="mono-icon" aria-hidden="true">🖼️</span> Album <span id="albumCount" style="color:#55d6be">(0)</span></h2>
 <div class="grid" id="album"></div>
 <div class="empty" id="albumEmpty">Nog geen foto's opgeslagen.</div>
 <button class="danger full" id="deleteAlbumBtn">Hele album verwijderen</button>
 <div class="status" id="albumFolderStatus" aria-live="polite"></div>
 </section></div>
  <div id="folderBackup" hidden><section class="panel">
-<h2>💾 Back-up van gegevens</h2>
+<h2><span class="mono-icon" aria-hidden="true">💾</span> Back-up van gegevens</h2>
 <p class="note">Maak regelmatig een back-up van je referentiefoto's, wachtrij en album. Bewaar het bestand op een veilige plek. Terugzetten voegt de gegevens uit de back-up toe aan de lokale database.</p>
 <button class="blue full" id="backupBtn">Back-up downloaden</button>
 <label for="restoreFile" style="display:block;margin-top:12px">Back-up terugzetten</label>
@@ -391,7 +474,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <div class="status" id="backupStatus"></div>
 </section></div>
  <div id="folderAlerts" hidden><section class="panel">
-<h2>🔔 Kentekenmeldingen</h2>
+<h2><span class="mono-icon" aria-hidden="true">🔔</span> Kentekenmeldingen</h2>
 <p class="note">Voeg een kenteken toe om tijdens Live scannen een mogelijke match te melden. Gebruik dit alleen voor voertuigen waarvoor je deze functie mag gebruiken. De lijst blijft op dit apparaat; er wordt geen locatie of waarnemingsgeschiedenis bijgehouden. Schakel de optie hieronder vóór het starten van de voertuigcamera in voor vooraf laden en hogere cameraresolutie. Ook met alleen de gewone camera aan verschijnt bij detectie kort een groene cirkel. Kentekens lezen en bevestigen gebeurt pas na het starten van Live scannen. Ook zonder kentekenlijst wordt om bevestiging gevraagd. Alleen bij Akkoord wordt RDW geraadpleegd.</p>
 <label for="watchPlateInput">Kenteken toevoegen</label>
 <input id="watchPlateInput" type="text" autocomplete="off" placeholder="AB-123-C" maxlength="12" style="margin-top:7px;text-transform:uppercase">
@@ -401,7 +484,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <div class="note" id="watchPlateStatus" aria-live="polite"></div>
 </section></div>
  <div id="folderSettings" hidden><section class="panel">
-<h2>⚙️ Instellingen</h2>
+<h2><span class="mono-icon" aria-hidden="true">⚙️</span> Instellingen</h2>
 <div class="setting-row">
 <label for="threshold">Minimale overeenkomst voor bevestiging</label>
 <strong id="thresholdValue">65%</strong>
@@ -416,13 +499,13 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <div class="status" id="settingsFolderStatus" aria-live="polite"></div>
 </section></div>
  <div id="folderKentisPot" hidden><section class="panel">
-<h2>🚘 KentisPot · Nederlands kenteken</h2>
-<div class="note">Versie 6.4 · lokale kentekenlabels · doorlopend Live scannen</div>
+<h2><span class="mono-icon" aria-hidden="true">🚘</span> KentisPot · Nederlands kenteken</h2>
+<div class="note">Versie 6.5 · lokale kentekenlabels · doorlopend Live scannen</div>
 <p class="note">Het groene kader verschijnt bij een detectie tijdens de scan. Richt op één kenteken en houd de camera kort stil: beide beelden worden vlak na elkaar vastgelegd. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
  <div id="plateDetectionBox" hidden aria-hidden="true"></div>
-<div class="placeholder" id="platePlaceholder"><span>🔎</span>Kentekencamera staat uit</div>
+<div class="placeholder" id="platePlaceholder"><span class="mono-icon" aria-hidden="true">🔎</span>Kentekencamera staat uit</div>
 </div>
 <div class="actions">
 <button class="primary" id="plateStartBtn">Kentekencamera starten</button>
@@ -609,13 +692,26 @@ async function extractFeatures(source){
  finally{tensor.dispose();}
 }
 function cosineSimilarity(a,b){if(!a||!b||a.length!==b.length)return 0;let dot=0;for(let i=0;i<a.length;i++)dot+=a[i]*b[i];return Math.max(0,Math.min(1,dot));}
+// Voertuigicoontjes voor de kaarten. Illustratief, niet merkgebonden.
+function vehicleIcon(name){
+ const value=String(name||"");
+ if(isScanAutoLabel(value))return "📷";
+ if(/scania|transit|transporter|caddy|sprinter|partner|kangoo|berlingo/i.test(value))return "🚐";
+ if(/land rover|range rover|jeep|q[2-8]\b|xc[469]0|bmw x[1-7]|tiguan|touareg|kodiaq|suv/i.test(value))return "🚙";
+ if(/porsche 911|mustang|mx-5|r8|amg gt/i.test(value))return "🏎️";
+ return "🚗";
+}
+function createVehicleIcon(name){
+ const icon=document.createElement("span");icon.className="vehicle-icon"+(isScanAutoLabel(name)?" scan-kind":"");
+ const glyph=document.createElement("span");glyph.className="mono-icon";glyph.textContent=vehicleIcon(name);icon.append(glyph);icon.setAttribute("aria-hidden","true");return icon;
+}
 function addChoice(name,parent){
  const row=document.createElement("div");row.className="category-choice";
  const check=document.createElement("input");check.type="checkbox";check.checked=selectedCategories.has(name);check.id="watch_"+name.replace(/[^a-z0-9]/gi,"_");
  check.onchange=()=>{if(check.checked)selectedCategories.add(name);else selectedCategories.delete(name);saveSelectedCategories();};
  const label=document.createElement("label");label.htmlFor=check.id;label.textContent=name;
  const star=document.createElement("button");star.type="button";star.className="star-btn"+(favoriteCategories.includes(name)?" active":"");star.textContent=favoriteCategories.includes(name)?"★":"☆";star.title=favoriteCategories.includes(name)?"Verwijder uit favorieten":"Voeg toe aan favorieten";star.setAttribute("aria-label",star.title);star.onclick=()=>toggleFavorite(name);
- row.append(check,label,star);parent.append(row);
+ row.append(check,createVehicleIcon(name),label,star);parent.append(row);
 }
 function renderCategoryControls(){
  const categories=getCategories(),search=$("categorySearch").value.trim().toLocaleLowerCase("nl"),container=$("watchCategories"),favoritesBox=$("favoriteCategories");
@@ -627,7 +723,7 @@ function renderCategoryControls(){
   check.onchange=()=>{if(check.checked)selectedCategories.add(name);else selectedCategories.delete(name);saveSelectedCategories();renderCategoryControls();};
   const label=document.createElement("label");label.htmlFor=check.id;label.textContent=name;
   const star=document.createElement("button");star.type="button";star.className="star-btn active";star.textContent="★";star.title="Verwijder uit favorieten";star.onclick=()=>toggleFavorite(name);
-  row.append(check,label,star);favoritesBox.append(row);
+  row.append(check,createVehicleIcon(name),label,star);favoritesBox.append(row);
  });
  let visibleCount=0;
  for(const [brand,models] of Object.entries(CATALOG)){
@@ -663,7 +759,7 @@ function renderCorrectionOptions(categories=getCategories()){
  if(!filtered.length){const option=document.createElement("option");option.value="";option.textContent="Geen merk of model gevonden";correctionSelect.append(option);}
 }
 async function loadModel(){
- try{status("TensorFlow wordt geladen...");await tf.ready();status("AI-beeldmodel wordt geladen...");model=await mobilenet.load({version:2,alpha:1.0});modelReady=true;status("AI-model klaar. Referentiefoto's worden geladen...");await loadReferences();status("AutoSpotter is klaar voor gebruik.");}
+ try{status("TensorFlow wordt geladen...");await tf.ready();status("AI-beeldmodel wordt geladen...");model=await mobilenet.load({version:2,alpha:1.0});modelReady=true;status("AI-model klaar. Referentiefoto's worden geladen...");await loadReferences();if(!currentMatch){$("resultName").textContent="Nog geen herkenning";$("resultDetail").textContent="Start Live scannen of maak een foto.";}status("AutoSpotter is klaar voor gebruik.");}
  catch(error){console.error(error);status("AI-model kon niet laden. Controleer internet en vernieuw de pagina.");}
 }
 async function loadReferences(){
@@ -715,6 +811,10 @@ function clearScanAutoReview(){
  $("scanAutoReviewScore").textContent="";$("scanAutoReviewMessage").textContent="";
 }
 function updateScanAutoResult(photo,match,now=Date.now()){
+ const show=!!(scanAutoSelected()&&match?.accepted);
+ $("scanAutoRecognitionCard").hidden=!show;
+ $("scanAutoRecognitionScore").textContent=show?match.score+"%":"—";
+
  if(!scanAutoSelected()){$("scanAutoStatus").textContent="Scanauto-herkenning staat uit in de modellenlijst.";return false;}
  if(!match){$("scanAutoStatus").textContent="Scanauto-herkenning: nog geen goedgekeurde referentievoorbeelden.";return false;}
  $("scanAutoStatus").textContent="Scanauto-overeenkomst: "+match.score+"% · vraag vanaf "+SCANAUTO_THRESHOLD+"%.";
@@ -745,7 +845,7 @@ function rejectScanAutoReview(){
  clearScanAutoReview();
  $("scanAutoStatus").textContent="Scanauto afgewezen. Deze foto wordt niet als scanauto opgeslagen.";
 }
-function showMatch(match){currentMatch=match;$("score").textContent=match.score+"%";$("bar").style.width=match.score+"%";$("resultName").textContent=match.accepted?match.name:"Onbekende auto";$("resultDetail").textContent=match.accepted?"Beste overeenkomst: "+match.bestName+" · verschil met tweede match: "+match.margin+" punten":"Beste kandidaat: "+match.bestName+" ("+match.score+"%) · geen betrouwbare match";}
+function showMatch(match){currentMatch=match;$("brandRecognitionCard").className="recognition-card"+(match.accepted?"":" uncertain");$("brandRecognitionIcon").textContent=match.accepted?vehicleIcon(match.name):"🚗";$("score").textContent=match.score+"%";$("bar").style.width=match.score+"%";$("resultName").textContent=match.accepted?match.name:"Onbekende auto";$("resultDetail").textContent=match.accepted?"Beste overeenkomst: "+match.bestName+" · verschil met tweede match: "+match.margin+" punten":"Beste kandidaat: "+match.bestName+" ("+match.score+"%) · geen betrouwbare match";}
 function captureFrame(){if(!stream||video.readyState<2)throw new Error("Camera is nog niet klaar.");canvas.width=video.videoWidth;canvas.height=video.videoHeight;ctx.drawImage(video,0,0);return canvas.toDataURL("image/jpeg",.88);}
 function captureLiveVehicleFrame(){
  if(!stream||video.readyState<2||!video.videoWidth||!video.videoHeight)throw new Error("Camera is nog niet klaar.");
@@ -1059,7 +1159,7 @@ async function startCamera(){
  }catch(error){if(generation===vehicleCameraGeneration){console.error(error);stopCamera();status("Camera kon niet starten: "+error.message);}}
  finally{vehicleCameraStarting=false;if(!stream)$("startBtn").disabled=false;}
 }
- function stopLive(){scanning=false;extraCarActions();$("scanAutoStatus").textContent="";stopLivePlateWatch();if(liveInterval)clearInterval(liveInterval);if(clockInterval)clearInterval(clockInterval);liveInterval=null;clockInterval=null;$("timer").textContent="";$("liveBtn").disabled=!stream;}
+ function stopLive(){scanning=false;$("liveRecognitionPill").hidden=true;$("scanAutoRecognitionCard").hidden=true;extraCarActions();$("scanAutoStatus").textContent="";stopLivePlateWatch();if(liveInterval)clearInterval(liveInterval);if(clockInterval)clearInterval(clockInterval);liveInterval=null;clockInterval=null;$("timer").textContent="";$("liveBtn").disabled=!stream;}
 function stopCamera(){++vehicleCameraGeneration;stopLive();if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}video.pause();video.srcObject=null;video.style.display="none";$("placeholder").style.display="block";$("startBtn").disabled=vehicleCameraStarting;$("stopBtn").disabled=true;$("liveBtn").disabled=true;$("photoBtn").disabled=true;status("Camera staat uit.");scheduleDeferredInternetReferences();}
 async function takePhoto(){
  if(!stream||photoActionBusy||currentPhoto)return;
@@ -1133,7 +1233,7 @@ async function scanLiveVehicleFrame(){
  }catch(error){if(scanning)status("Scanfout: "+error.message);}finally{lastScanFinished=Date.now();busy=false;}
 }
 async function startLive(){
- if(!stream||scanning||!modelReady)return;stopExtraCar("Extra AI gestopt voor Live scannen.");scanning=true;extraCarActions();reviewPaused=!!pendingPhoto;deadline=Date.now()+10*60*1000;$("liveBtn").disabled=true;status("Live scannen gestart.");startLivePlateWatch();
+ if(!stream||scanning||!modelReady)return;stopExtraCar("Extra AI gestopt voor Live scannen.");scanning=true;$("liveRecognitionPill").hidden=false;extraCarActions();reviewPaused=!!pendingPhoto;deadline=Date.now()+10*60*1000;$("liveBtn").disabled=true;status("Live scannen gestart.");startLivePlateWatch();
  lastScan=0;lastScanFinished=0;
  liveInterval=setInterval(scanLiveVehicleFrame,200);
  void scanLiveVehicleFrame();
