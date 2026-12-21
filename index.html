@@ -223,7 +223,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 
 <section class="panel">
 <h2>🚘 KentisPot · Nederlands kenteken</h2>
-<div class="note">Versie 4.4 · snelle kentekenscan · 2 beelden</div>
+<div class="note">Versie 4.5 · OCR voor schuine kentekens · 2 beelden</div>
 <p class="note">Richt op één kenteken en houd de camera kort stil: beide beelden worden vlak na elkaar vastgelegd. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
@@ -1028,7 +1028,7 @@ function findBluePlateBand(data,width,height){
 }
 // Haal de gele kentekenplaat los van de donkere bumper en het blauwe NL-vlak.
 // Belangrijk: gebruik de kleur alleen voor de uitsnede, niet om letters te raden.
-function prepareYellowPlateOCR(rgba,w,h,enhance){
+function prepareYellowPlateOCR(rgba,w,h,enhance,allowCorrection=true){
  const mask=new Uint8Array(w*h),gray=new Uint8Array(w*h);
  const cols=new Uint32Array(w),rows=new Uint32Array(h);
  let total=0;
@@ -1047,7 +1047,42 @@ function prepareYellowPlateOCR(rgba,w,h,enhance){
  const x1=quantile(cols,.01),x2=quantile(cols,.99)+1;
  const y1=quantile(rows,.01),y2=quantile(rows,.99)+1;
  const cw=x2-x1,ch=y2-y1;
- if(cw<16||ch<8||cw/ch<1.6||cw/w<.35)return null;
+ if(cw<16||ch<8||cw/w<.35)return null;
+ // Schat de helling uit de boven- en onderrand van het gele vlak.
+ // Alleen het interne OCR-beeld wordt aangepast; de kleurenfoto blijft intact.
+ if(allowCorrection){
+  let n=0,sx=0,sy=0,sxx=0,sxy=0,peak=0;
+  for(let x=x1;x<x2;x++)peak=Math.max(peak,cols[x]);
+  const margin=Math.round(cw*.12);
+  for(let x=x1+margin;x<x2-margin;x++){
+   if(cols[x]<peak*.40)continue;
+   let top=-1,bottom=-1;
+   for(let y=0;y<h;y++)if(mask[y*w+x]){if(top<0)top=y;bottom=y;}
+   if(top<0||bottom-top<8)continue;
+   const cy=(top+bottom)/2;
+   n++;sx+=x;sy+=cy;sxx+=x*x;sxy+=x*cy;
+  }
+  const span=n*sxx-sx*sx;
+  const slope=span>0?(n*sxy-sx*sy)/span:0;
+  if(n>=cw*.35&&Math.abs(slope)>.035&&Math.abs(slope)<.65){
+   const angle=Math.atan(slope),cos=Math.cos(angle),sin=Math.sin(angle);
+   const cx=(w-1)/2,cy=(h-1)/2;
+   const width=Math.ceil(w*Math.abs(cos)+h*Math.abs(sin))+4;
+   const height=Math.ceil(h*Math.abs(cos)+w*Math.abs(sin))+4;
+   const straight=new Uint8ClampedArray(width*height*4);straight.fill(255);
+   for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    const dx=x-(width-1)/2,dy=y-(height-1)/2;
+    const px=cx+cos*dx-sin*dy,py=cy+sin*dx+cos*dy;
+    const a=Math.floor(px),b=Math.floor(py),fx=px-a,fy=py-b;
+    if(a<0||a>=w-1||b<0||b>=h-1)continue;
+    const i=(b*w+a)*4,j=(y*width+x)*4;
+    for(let c=0;c<3;c++)straight[j+c]=(rgba[i+c]*(1-fx)+rgba[i+4+c]*fx)*(1-fy)+(rgba[i+w*4+c]*(1-fx)+rgba[i+w*4+4+c]*fx)*fy;
+   }
+   const corrected=prepareYellowPlateOCR(straight,width,height,enhance,false);
+   if(corrected)return corrected;
+  }
+ }
+ if(cw/ch<1.6)return null;
  const pad=Math.max(12,Math.round(ch*.17));
  const width=cw+2*pad,height=ch+2*pad;
  const data=new Uint8ClampedArray(width*height*4);data.fill(255);
