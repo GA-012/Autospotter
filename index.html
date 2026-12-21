@@ -218,7 +218,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 
 <section class="panel">
 <h2>🚘 KentisPot · Nederlands kenteken</h2>
-<div class="note">Versie: OCR altijd bevestigen 2.0</div>
+<div class="note">Versie: NL-filter + HD-camera 3.0</div>
 <p class="note">Richt op één kenteken en start de scan. Controleer het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
@@ -231,6 +231,12 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 </div>
 <div class="setting-row"><label for="plateZoom">Digitale zoom</label><strong id="plateZoomValue">1.0×</strong></div>
 <input type="range" id="plateZoom" min="1" max="3" step="0.1" value="1" disabled>
+<div id="plateNativeZoomBox" hidden>
+ <div class="setting-row"><label for="plateNativeZoom">Camerazoom (indien ondersteund)</label><strong id="plateNativeZoomValue"></strong></div>
+ <input type="range" id="plateNativeZoom" disabled>
+</div>
+<div class="note" id="plateCameraQuality">Cameraresolutie: camera staat uit.</div>
+<div class="note">Voor scherpere beelden: gebruik goed licht, houd de camera stil en gebruik indien mogelijk de achtercamera.</div>
 <button class="blue full" id="plateScanBtn" disabled>Kenteken scannen (AI + OCR)</button>
 <img id="plateCropPreview" alt="Uitgesneden kenteken voor OCR" hidden>
 <div class="feedback" id="plateConfirmBox" hidden>
@@ -595,6 +601,7 @@ const PLATE_REQUIRED_VOTES=2; // Twee overtuigende lezingen zijn voldoende voor 
 let plateDetectorSession=null,plateDetectorPromise=null;
 let plateScanBusy=false,plateStarting=false,plateGeneration=0,plateZoom=1;
 let pendingPlate=null,plateLookupBusy=false;
+let plateNativeZoomBusy=false;
 const plateSnapshot=document.createElement("canvas");
 const plateInput=document.createElement("canvas");
 plateInput.width=plateInput.height=PLATE_MODEL_SIZE;
@@ -607,7 +614,8 @@ function updatePlateButtons(){
  const active=!!plateStream,reviewing=!!pendingPlate;
  $("plateStartBtn").disabled=active||plateStarting||plateScanBusy||plateLookupBusy;
  $("plateStopBtn").disabled=!active&&!plateStarting;
- $("plateScanBtn").disabled=!active||plateScanBusy||plateStarting||reviewing||plateLookupBusy;
+ $("plateScanBtn").disabled=!active||plateScanBusy||plateStarting||reviewing||plateLookupBusy||plateNativeZoomBusy;
+ $("plateNativeZoom").disabled=!active||plateScanBusy||plateStarting||reviewing||plateLookupBusy||plateNativeZoomBusy;
  $("plateManual").disabled=plateScanBusy||reviewing||plateLookupBusy;
  $("plateLookupBtn").disabled=plateScanBusy||reviewing||plateLookupBusy;
  $("plateZoom").disabled=!active||plateScanBusy||reviewing||plateLookupBusy;
@@ -669,6 +677,47 @@ function updatePlateZoom(){
  resetPlateBox();
 }
 
+function updatePlateCameraQuality(){
+ if(!plateStream){$("plateCameraQuality").textContent="Cameraresolutie: camera staat uit.";return;}
+ const track=plateStream.getVideoTracks()[0];
+ const settings=track?.getSettings?.()||{};
+ const w=plateVideo.videoWidth||settings.width,h=plateVideo.videoHeight||settings.height;
+ $("plateCameraQuality").textContent=w&&h
+  ?"Cameraresolutie: "+w+" × "+h+" pixels. "+(w>=1920||h>=1920?"Hoge resolutie.":"De camera levert minder dan Full HD.")
+  :"Cameraresolutie wordt bepaald...";
+}
+function configurePlateNativeZoom(track){
+ const box=$("plateNativeZoomBox"),input=$("plateNativeZoom");
+ let range,settings;
+ try{range=track.getCapabilities?.()?.zoom;settings=track.getSettings?.()||{};}catch(_){box.hidden=true;return;}
+ if(!range||!Number.isFinite(range.min)||!Number.isFinite(range.max)||range.max<=range.min||!Number.isFinite(settings.zoom)){
+  box.hidden=true;return;
+ }
+ input.min=range.min;input.max=range.max;
+ input.step=Number.isFinite(range.step)&&range.step>0?range.step:0.1;
+ input.value=settings.zoom;
+ $("plateNativeZoomValue").textContent=Number(settings.zoom).toFixed(1)+"×";
+ box.hidden=false;
+}
+async function setPlateNativeZoom(){
+ if(!plateStream||plateNativeZoomBusy||plateScanBusy||pendingPlate||plateLookupBusy||$("plateNativeZoomBox").hidden)return;
+ const generation=plateGeneration,track=plateStream.getVideoTracks()[0];
+ const input=$("plateNativeZoom"),zoom=Number(input.value);
+ if(!Number.isFinite(zoom))return;
+ plateNativeZoomBusy=true;updatePlateButtons();
+ try{
+  // Preserve existing resolution and autofocus preferences.
+  const current=track.getConstraints?.()||{};
+  await track.applyConstraints({...current,advanced:[...(current.advanced||[]).filter(rule=>!("zoom" in rule)),{zoom}]});
+  if(generation!==plateGeneration)return;
+  const actual=track.getSettings?.()?.zoom;
+  if(Number.isFinite(actual)){input.value=actual;$("plateNativeZoomValue").textContent=actual.toFixed(1)+"×";}
+  resetPlateBox();updatePlateCameraQuality();
+ }catch(error){
+  if(generation===plateGeneration){configurePlateNativeZoom(track);plateStatus("Camerazoom niet beschikbaar. Digitale zoom blijft mogelijk.");}
+ }finally{plateNativeZoomBusy=false;updatePlateButtons();}
+}
+
 async function startPlateCamera(){
  if(plateStarting||plateStream||plateScanBusy||plateLookupBusy)return;
  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){
@@ -682,7 +731,7 @@ async function startPlateCamera(){
  try{
   let newStream;
   try{
-   newStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}}});
+   newStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:3840},height:{ideal:2160}}});
   }catch(error){
    // Alleen bij ongeschikte camera-instellingen proberen we een eenvoudiger verzoek.
    if(!["OverconstrainedError","ConstraintNotSatisfiedError","NotFoundError"].includes(error.name)||generation!==plateGeneration)throw error;
@@ -703,10 +752,11 @@ async function startPlateCamera(){
   try{
    const capabilities=track.getCapabilities?.();
    if(capabilities?.focusMode?.includes("continuous"))
-    await track.applyConstraints({advanced:[{focusMode:"continuous"}]});
+    await track.applyConstraints({...track.getConstraints?.(),advanced:[...(track.getConstraints?.()?.advanced||[]),{focusMode:"continuous"}]});
   }catch(e){console.info("Continue autofocus niet beschikbaar:",e);}
   if(generation!==plateGeneration)return;
   $("plateZoom").value="1";updatePlateZoom();
+  configurePlateNativeZoom(track);updatePlateCameraQuality();
   plateStatus("Camera actief. Richt op één kenteken en druk op Kenteken scannen.");
  }catch(error){
   if(generation===plateGeneration){
@@ -731,6 +781,7 @@ function stopPlateCamera(){
  if(plateStream){plateStream.getTracks().forEach(track=>track.stop());plateStream=null;}
  plateVideo.pause();plateVideo.srcObject=null;plateVideo.style.display="none";
  $("platePlaceholder").style.display="block";resetPlateBox();
+ $("plateNativeZoomBox").hidden=true;updatePlateCameraQuality();
  updatePlateButtons();plateStatus("Kentekencamera staat uit.");
 }
 async function getPlateDetector(){
@@ -826,17 +877,54 @@ function showPlateBox(box,frame){
  el.style.width=100*box.w/frame.width+"%";el.style.height=100*box.h/frame.height+"%";
  el.hidden=false;
 }
+// Detecteer een aaneengesloten blauw landvlak uitsluitend aan de linker rand.
+function findBluePlateBand(data,width,height){
+ const limit=Math.floor(width*.23);
+ const startLimit=Math.floor(width*.11);
+ const y1=Math.floor(height*.12),y2=Math.ceil(height*.88);
+ const minRun=Math.max(2,Math.round(width*.025));
+ let runStart=-1,runEnd=-1,bestEnd=0;
+ for(let x=0;x<limit;x++){
+  let blue=0;
+  for(let y=y1;y<y2;y++){
+   const k=(y*width+x)*4,r=data[k],g=data[k+1],b=data[k+2];
+   if(b>48&&b-r>24&&b-g>8&&b>r*1.25)blue++;
+  }
+  if(blue/Math.max(1,y2-y1)>.30){
+   if(runStart<0)runStart=x;
+   runEnd=x+1;
+  }else if(runStart>=0){
+   if(runStart<=startLimit&&runEnd-runStart>=minRun)bestEnd=runEnd;
+   runStart=-1;runEnd=-1;
+  }
+ }
+ if(runStart>=0&&runStart<=startLimit&&runEnd-runStart>=minRun)bestEnd=runEnd;
+ return bestEnd;
+}
 function plateFrameForOCR(frame,box,enhance){
  const padX=box.w*.04,padY=box.h*.08;
  const x=Math.max(0,box.x-padX),y=Math.max(0,box.y-padY);
  const w=Math.min(frame.width-x,box.w+2*padX),h=Math.min(frame.height-y,box.h+2*padY);
- const scale=Math.min(4,Math.max(1,1100/w),1600/w,500/h);
+ const scale=Math.min(6,Math.max(1,1400/w),1800/w,650/h);
  const border=12;
  plateCanvas.width=Math.max(1,Math.round(w*scale))+2*border;
  plateCanvas.height=Math.max(1,Math.round(h*scale))+2*border;
  const ow=plateCanvas.width-2*border,oh=plateCanvas.height-2*border;
  plateCtx.fillStyle="#fff";plateCtx.fillRect(0,0,plateCanvas.width,plateCanvas.height);
+ plateCtx.imageSmoothingEnabled=true;
+ plateCtx.imageSmoothingQuality="high";
  plateCtx.drawImage(frame,x,y,w,h,border,border,ow,oh);
+ // Bewaar een kleurenfoto voor menselijke controle, vóór de OCR-filtering.
+ const originalPreview=plateCanvas.toDataURL("image/png");
+ const area=plateCtx.getImageData(border,border,ow,oh);
+ const bandEnd=findBluePlateBand(area.data,ow,oh);
+ if(bandEnd>0){
+  // Maak het volledige blauwe landvlak inclusief witte NL-letters onleesbaar voor OCR.
+  plateCtx.fillStyle="#fff";plateCtx.fillRect(border,border,bandEnd,oh);
+ }
+ $("plateCropPreview").src=originalPreview;
+ $("plateCropPreview").hidden=false;
+ $("plateCropPreview").dataset.ocrBand=bandEnd>0?"yes":"no";
  const image=plateCtx.getImageData(0,0,plateCanvas.width,plateCanvas.height);
  const data=image.data;
  for(let i=0;i<data.length;i+=4){
@@ -864,7 +952,12 @@ function isPlausiblePlate(value){
 }
 function extractPlateCandidate(text){
  const raw=String(text||"").toUpperCase().trim();
- // Een los NL-landlabel kan in de OCR-tekst voorkomen.
+ const clean=normalizePlate(raw);
+ // Een normaal NL-kenteken bevat zes tekens. Een OCR-uitkomst met acht
+ // tekens die begint met NL bevat vermoedelijk het extra landlabel.
+ // Behoud een echte zescijferige/zesletterige combinatie die met NL begint.
+ if(/^NL[A-Z0-9]{6}$/.test(clean)&&isPlausiblePlate(clean.slice(2)))return clean.slice(2);
+ if(clean.length===6)return clean;
  const withoutCountry=raw.replace(/^NL[\s-]+/,"");
  const values=[...new Set([
   normalizePlate(withoutCountry),
@@ -896,7 +989,7 @@ function reviewPlateReading(item,uncertain){
  showPlateReview(item.candidate,item.count,uncertain);
 }
 async function scanPlateOCR(){
- if(!plateStream||plateScanBusy||plateStarting||pendingPlate||plateLookupBusy)return;
+ if(!plateStream||plateScanBusy||plateStarting||pendingPlate||plateLookupBusy||plateNativeZoomBusy)return;
  const generation=plateGeneration,isActive=()=>generation===plateGeneration&&!!plateStream;
  plateScanBusy=true;updatePlateButtons();resetPlateBox();
  $("plateResult").hidden=true;$("plateManual").value="";$("plateRawOCR").textContent="";
@@ -908,7 +1001,7 @@ async function scanPlateOCR(){
   const worker=await getOCRWorker();
   if(!isActive())return;
   const votes=new Map();
-  let detected=0;
+  let detected=0,lastDetectedCrop="";
   for(let i=0;i<PLATE_SAMPLES;i++){
    if(!isActive())return;
    plateStatus("Kenteken zoeken · beeld "+(i+1)+" van "+PLATE_SAMPLES+"...");
@@ -922,7 +1015,7 @@ async function scanPlateOCR(){
     showPlateBox(box,frame);
     const crop=plateFrameForOCR(frame,box,i%2===0);
     const preview=$("plateCropPreview");
-    preview.src=crop.toDataURL("image/png");preview.hidden=false;
+    preview.hidden=false;lastDetectedCrop=preview.src;
     const result=await worker.recognize(crop);
     if(!isActive())return;
     const rawText=String(result.data.text||"").trim();
@@ -946,7 +1039,7 @@ async function scanPlateOCR(){
     // Ook één of meerdere zwakkere lezingen worden aan de gebruiker voorgelegd.
     reviewPlateReading(best,true);
    }else if(!detected)plateStatus("Geen kenteken gedetecteerd. Kom dichterbij of gebruik de zoom en scan opnieuw.");
-   else showPlateReview("",0,true);
+   else{if(lastDetectedCrop){$("plateCropPreview").src=lastDetectedCrop;$("plateCropPreview").hidden=false;}showPlateReview("",0,true);}
   }
  }catch(error){
   console.error(error);
@@ -1042,6 +1135,8 @@ $("plateReviewEdit").oninput=()=>{$("plateConfirmNumber").textContent=$("plateRe
 $("plateApproveBtn").onclick=approvePlateReview;
 $("plateRejectBtn").onclick=rejectPlateReview;
 $("plateZoom").oninput=updatePlateZoom;
+$("plateNativeZoom").onchange=setPlateNativeZoom;
+plateVideo.addEventListener("resize",updatePlateCameraQuality);
 $("plateStartBtn").onclick=startPlateCamera;$("plateStopBtn").onclick=stopPlateCamera;$("plateScanBtn").onclick=scanPlateOCR;$("plateLookupBtn").onclick=handlePlateManual;
 $("plateManual").addEventListener("keydown",event=>{if(event.key==="Enter")handlePlateManual();});
 $("plateManual").addEventListener("input",()=>{$("plateManual").value=$("plateManual").value.toUpperCase().replace(/[^A-Z0-9-]/g,"");});
