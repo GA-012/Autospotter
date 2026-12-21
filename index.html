@@ -223,7 +223,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 
 <section class="panel">
 <h2>🚘 KentisPot · Nederlands kenteken</h2>
-<div class="note">Versie 4.6 · OCR bij onscherpte · 2 beelden</div>
+<div class="note">Versie 4.7 · AI-model vooraf laden · 2 beelden</div>
 <p class="note">Richt op één kenteken en houd de camera kort stil: beide beelden worden vlak na elkaar vastgelegd. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
@@ -242,6 +242,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 </div>
 <div class="note" id="plateCameraQuality">Cameraresolutie: camera staat uit.</div>
 <div class="note">Voor scherpere beelden: gebruik goed licht, houd de camera stil en gebruik indien mogelijk de achtercamera.</div>
+<div class="note" id="plateReadyStatus" aria-live="polite">AI-model wordt voorbereid zodra je de camera start.</div>
 <button class="blue full" id="plateScanBtn" disabled>Kenteken scannen (2 beelden)</button>
 <img id="plateCropPreview" alt="Uitgesneden kenteken voor OCR" hidden>
 <div class="feedback" id="plateConfirmBox" hidden>
@@ -266,7 +267,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <div class="status" id="plateStatus" aria-live="polite"></div>
 <div class="plate-result" id="plateResult" hidden></div>
 <div class="note" id="rdwLearnResult" aria-live="polite"></div>
-<div class="note">Het ONNX-model (circa 128 MB) wordt bij de eerste scan geladen. Volgende scans hergebruiken het model. Waar mogelijk rekent de detector op de achtergrond. Beeldanalyse en Tesseract-OCR gebeuren in de browser; alleen het kenteken wordt voor de opzoeking aan RDW doorgegeven. Internet en HTTPS of localhost zijn nodig. Handmatige invoer blijft beschikbaar.</div>
+<div class="note">Het ONNX-model (circa 128 MB) en OCR worden al voorbereid zodra de kentekencamera actief is. Geladen modellen blijven beschikbaar zolang de pagina open is. Je kunt direct scannen zodra KentisPot klaar is, of eerder drukken en wachten tot het laden klaar is. Waar mogelijk rekent de detector op de achtergrond. Beeldanalyse en Tesseract-OCR gebeuren in de browser; alleen het kenteken wordt voor de opzoeking aan RDW doorgegeven. Internet en HTTPS of localhost zijn nodig. Handmatige invoer blijft beschikbaar.</div>
 </section>
 
 <section class="panel">
@@ -818,6 +819,7 @@ async function startPlateCamera(){
   $("plateZoom").value="1";updatePlateZoom();
   configurePlateNativeZoom(track);updatePlateCameraQuality();
   plateStatus("Camera actief. Richt op één kenteken en druk op Kenteken scannen.");
+  void preloadPlateModels(generation);
  }catch(error){
   if(generation===plateGeneration){
    stopPlateCamera();
@@ -843,6 +845,7 @@ function stopPlateCamera(){
  $("platePlaceholder").style.display="block";resetPlateBox();
  $("plateNativeZoomBox").hidden=true;updatePlateCameraQuality();
  updatePlateButtons();plateStatus("Kentekencamera staat uit.");
+ $("plateReadyStatus").textContent="Camera uit. Geladen modellen blijven beschikbaar zolang de pagina open is.";
 }
 // Houd ONNX-rekenwerk buiten de schermthread. Bij ongeschikte browsers blijft
 // het oorspronkelijke WASM-pad beschikbaar, zonder een tweede camerabeeld te nemen.
@@ -930,6 +933,34 @@ async function getOCRWorker(){
   })().catch(error=>{ocrWorkerPromise=null;throw error;});
  }
  return ocrWorkerPromise;
+}
+// Voorladen en scannen delen dezelfde detector- en OCR-laadpromises.
+async function preparePlateModels(generation){
+ const active=()=>generation===plateGeneration&&!!plateStream;
+ const readyStatus=message=>{if(active())$("plateReadyStatus").textContent=message;};
+ readyStatus(plateDetectorSession?"Kentekendetector geladen.":"AI-model wordt op de achtergrond geladen (circa 128 MB)...");
+ const session=await getPlateDetector();
+ if(!active())return null;
+ readyStatus(ocrWorker?"OCR is geladen.":"Kentekendetector geladen. OCR wordt voorbereid...");
+ const worker=await getOCRWorker();
+ if(!active())return null;
+ readyStatus("✓ KentisPot staat klaar. Je kunt direct scannen.");
+ return {session,worker};
+}
+async function preloadPlateModels(generation){
+ const active=()=>generation===plateGeneration&&!!plateStream;
+ if(!active())return;
+ if(!plateDetectorSession||!ocrWorker){
+  $("plateReadyStatus").textContent="KentisPot wordt alvast voorbereid...";
+  // Geef de browser eerst tijd om het camerabeeld te tonen.
+  await wait(100);
+ }
+ if(!active())return;
+ try{await preparePlateModels(generation);}
+ catch(error){
+  if(active()&&!plateScanBusy)$("plateReadyStatus").textContent="Voorladen niet gelukt. Druk op Kenteken scannen om opnieuw te proberen.";
+  console.warn("KentisPot voorladen:",error);
+ }
 }
 // Neem exact het zichtbare gedeelte van de camera over, inclusief digitale zoom.
 function capturePlateSnapshot(target=plateSnapshot){
@@ -1229,13 +1260,13 @@ async function scanPlateOCR(){
  $("plateResult").hidden=true;$("plateManual").value="";$("plateRawOCR").textContent="";
  const secondSnapshot=document.createElement("canvas");
  try{
-  plateStatus(plateDetectorSession?"Kentekendetector wordt voorbereid...":"ONNX-kentekendetector laden (eerste keer circa 128 MB). Even geduld...");
-  await wait(50);if(!isActive())return;
-  const session=await getPlateDetector();
-  if(!isActive())return;
-  plateStatus("OCR wordt voorbereid...");
-  const worker=await getOCRWorker();
-  if(!isActive())return;
+  if(!plateDetectorSession||!ocrWorker){
+   plateStatus("Even wachten tot KentisPot klaar is. Daarna worden de twee beelden vastgelegd...");
+   await wait(50);if(!isActive())return;
+  }
+  const prepared=await preparePlateModels(generation);
+  if(!isActive()||!prepared)return;
+  const {session,worker}=prepared;
   // Leg de beelden kort na elkaar vast, vóór de zware analyse. Zo is de
   // kans groter dat hetzelfde kenteken nog op dezelfde plek staat.
   const samples=[];
@@ -1312,7 +1343,10 @@ async function scanPlateOCR(){
   }
  }catch(error){
   console.error(error);
-  if(isActive())plateStatus("Kentekenscan mislukt: "+error.message+". Probeer opnieuw of gebruik handmatige RDW-invoer.");
+  if(isActive()){
+   if(!plateDetectorSession||!ocrWorker)$("plateReadyStatus").textContent="AI-model of OCR niet klaar. Probeer opnieuw.";
+   plateStatus("Kentekenscan mislukt: "+error.message+". Probeer opnieuw of gebruik handmatige RDW-invoer.");
+  }
  }finally{
   // Geef de twee camerabuffers weer vrij; het detectormodel blijft geladen.
   secondSnapshot.width=secondSnapshot.height=1;
