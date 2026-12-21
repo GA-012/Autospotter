@@ -223,7 +223,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 
 <section class="panel">
 <h2>🚘 KentisPot · Nederlands kenteken</h2>
-<div class="note">Versie 4.5 · OCR voor schuine kentekens · 2 beelden</div>
+<div class="note">Versie 4.6 · OCR bij onscherpte · 2 beelden</div>
 <p class="note">Richt op één kenteken en houd de camera kort stil: beide beelden worden vlak na elkaar vastgelegd. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
@@ -1098,11 +1098,14 @@ function prepareYellowPlateOCR(rgba,w,h,enhance,allowCorrection=true){
   usableRows++;
   let median=0,sum=0;
   while(median<255){sum+=histogram[median];if(sum>=count/2)break;median++;}
-  // Twee verschillende contrastdrempels op de twee camerabeelden.
-  const limit=median*(enhance?.72:.65);
+  // Behoud subtiele grijswaarden bij het eerste beeld (voor vage cijfers).
+  // Het tweede beeld gebruikt een hogere drempel om lichte, vage streken
+  // niet te verliezen. Niets aan de kentekentekst wordt automatisch geraden.
+  const limit=median*.85;
   for(let x=left;x<=right;x++){
    const k=((y-y1+pad)*width+x-x1+pad)*4;
-   const v=gray[y*w+x]<limit?0:255;
+   const intensity=gray[y*w+x];
+   const v=enhance?Math.max(0,Math.min(255,(intensity-median*.25)*255/Math.max(1,median*.70))):(intensity<limit?0:255);
    data[k]=data[k+1]=data[k+2]=v;
   }
  }
