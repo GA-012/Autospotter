@@ -97,8 +97,9 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 .plate-frame{position:relative;aspect-ratio:16/9;background:#050a12;border-radius:13px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:10px 0}
 .plate-frame video{width:100%;height:100%;object-fit:cover}
  
-#plateDetectionBox{position:absolute;border:3px solid var(--accent);border-radius:5px;pointer-events:none;box-shadow:0 0 0 1px #0b1220}
-#plateDetectionBox[hidden],#plateCropPreview[hidden]{display:none}
+#plateDetectionBox,#livePlateDetectionBox{z-index:2;position:absolute;border:3px solid var(--accent);border-radius:5px;pointer-events:none;box-shadow:0 0 0 1px #0b1220}
+#livePlateDetectionBox{border-radius:50%;border-color:#35e87b;background:transparent}
+#plateDetectionBox[hidden],#livePlateDetectionBox[hidden],#plateCropPreview[hidden]{display:none}
 #plateCropPreview{display:block;width:100%;max-height:160px;object-fit:contain;background:#050a12;border-radius:10px;margin-top:12px}
 #plateVideo{transform-origin:center}
 #plateConfirmBox{text-align:center}
@@ -125,6 +126,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 <h2>📷 Camera</h2>
 <div class="camera">
 <video id="video" autoplay muted playsinline></video>
+<div id="livePlateDetectionBox" hidden aria-hidden="true"></div>
 <div class="placeholder" id="placeholder"><span>📸</span>Camera staat uit</div>
 </div>
 <div class="actions">
@@ -223,11 +225,11 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 
 <section class="panel">
 <h2>🚘 KentisPot · Nederlands kenteken</h2>
-<div class="note">Versie 4.7 · AI-model vooraf laden · 2 beelden</div>
-<p class="note">Richt op één kenteken en houd de camera kort stil: beide beelden worden vlak na elkaar vastgelegd. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
+<div class="note">Versie 4.9 · groene live-cirkel · AI-model vooraf laden · 2 beelden</div>
+<p class="note">Het groene kader verschijnt bij een detectie tijdens de scan. Richt op één kenteken en houd de camera kort stil: beide beelden worden vlak na elkaar vastgelegd. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
- <div id="plateDetectionBox" hidden></div>
+ <div id="plateDetectionBox" hidden aria-hidden="true"></div>
 <div class="placeholder" id="platePlaceholder"><span>🔎</span>Kentekencamera staat uit</div>
 </div>
 <div class="actions">
@@ -272,7 +274,7 @@ footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 
 <section class="panel">
 <h2>🔔 Kentekenmeldingen</h2>
-<p class="note">Voeg een kenteken toe om tijdens Live scannen een mogelijke match te melden. Gebruik dit alleen voor voertuigen waarvoor je deze functie mag gebruiken. De lijst blijft op dit apparaat; er wordt geen locatie of waarnemingsgeschiedenis bijgehouden.</p>
+<p class="note">Voeg een kenteken toe om tijdens Live scannen een mogelijke match te melden. Gebruik dit alleen voor voertuigen waarvoor je deze functie mag gebruiken. De lijst blijft op dit apparaat; er wordt geen locatie of waarnemingsgeschiedenis bijgehouden. Schakel de optie hieronder vóór het starten van de voertuigcamera in voor vooraf laden en hogere cameraresolutie. Tijdens Live scannen verschijnt alleen bij detectie van een kenteken kort een groene cirkel rond het kenteken.</p>
 <label for="watchPlateInput">Kenteken toevoegen</label>
 <input id="watchPlateInput" type="text" autocomplete="off" placeholder="AB-123-C" maxlength="12" style="margin-top:7px;text-transform:uppercase">
 <button class="primary full" id="addWatchPlateBtn" type="button">Kenteken toevoegen</button>
@@ -536,12 +538,14 @@ async function startCamera(){
  vehicleCameraStarting=true;$("startBtn").disabled=true;$("stopBtn").disabled=false;
  status("Voertuigcamera wordt gestart...");
  try{
-  const fresh=await requestSpotterCamera(1280,720);
+  const plateEnabled=$("watchPlatesEnabled").checked;
+  const fresh=await requestSpotterCamera(plateEnabled?1920:1280,plateEnabled?1080:720);
   if(generation!==vehicleCameraGeneration){fresh.getTracks().forEach(t=>t.stop());return;}
   stream=fresh;video.srcObject=stream;video.style.display="block";$("placeholder").style.display="none";
   await withDeadline(video.play(),12000,"Camera-afspeeltijd verstreken. Probeer opnieuw.");
   if(generation!==vehicleCameraGeneration)return;
   $("stopBtn").disabled=false;$("liveBtn").disabled=false;$("photoBtn").disabled=false;status("Camera actief.");
+  if($("watchPlatesEnabled").checked)void preloadLivePlateModels(generation,fresh);
  }catch(error){if(generation===vehicleCameraGeneration){console.error(error);stopCamera();status("Camera kon niet starten: "+error.message);}}
  finally{vehicleCameraStarting=false;if(!stream)$("startBtn").disabled=false;}
 }
@@ -637,6 +641,7 @@ let plateScanBusy=false,plateStarting=false,plateGeneration=0,plateZoom=1;
 let pendingPlate=null,plateLookupBusy=false;
 let pendingVehiclePhoto=null;
 let watchedPlates=new Set(),livePlateBusy=false,livePlateTimer=null,livePlateGeneration=0;
+let livePlateBoxTimer=null;
 const livePlateSeen=new Map(),livePlateLastAlert=new Map();
 const livePlateFrame=document.createElement("canvas");
 const vehiclePhotoCanvas=document.createElement("canvas");
@@ -687,6 +692,8 @@ function clearPlateReview(){
  $("rdwTrainStatus").textContent="";
  $("plateConfirmBox").hidden=true;
  $("plateConfirmNumber").textContent="";
+ $("plateReviewEdit").value="";
+ $("plateRawOCR").textContent="";
  $("plateAlternatives").replaceChildren();$("plateAlternatives").hidden=true;
 }
 function prepareRDWTrainingPhoto(photo){
@@ -713,8 +720,11 @@ function rejectPlateReview(){
  clearPlateReview();
  $("plateManual").value="";
  resetPlateBox();
+ // Verwijder ook de tijdelijke beeldbuffers van de afgewezen scan.
+ plateCanvas.width=plateCanvas.height=1;
+ vehiclePhotoCanvas.width=vehiclePhotoCanvas.height=1;
  updatePlateButtons();
- plateStatus("Kenteken afgewezen. Scan opnieuw of voer het juiste kenteken handmatig in.");
+ plateStatus("Kenteken afgewezen. Foto verwijderd. Scan opnieuw of voer het juiste kenteken handmatig in.");
 }
 async function approvePlateReview(){
  if(!pendingPlate||plateScanBusy||plateLookupBusy)return;
@@ -740,7 +750,9 @@ async function lookupConfirmedPlate(raw,trainingPhoto=null){
 }
 function resetPlateBox(){
  $("plateDetectionBox").hidden=true;
- $("plateCropPreview").hidden=true;
+ const preview=$("plateCropPreview");
+ preview.hidden=true;
+ preview.removeAttribute("src");
 }
 function updatePlateZoom(){
  plateZoom=Number($("plateZoom").value)||1;
@@ -1027,11 +1039,45 @@ async function detectPlate(session,frame){
   if(outputs)Object.values(outputs).forEach(t=>t.dispose?.());
  }
 }
+// Het handmatige snapshot komt overeen met het zichtbare, ingezoomde camerabeeld.
 function showPlateBox(box,frame){
  const el=$("plateDetectionBox");
  el.style.left=100*box.x/frame.width+"%";el.style.top=100*box.y/frame.height+"%";
  el.style.width=100*box.w/frame.width+"%";el.style.height=100*box.h/frame.height+"%";
  el.hidden=false;
+}
+// De voertuigcamera gebruikt object-fit:cover. Corrigeer voor afgesneden
+// randen bij een staand telefoonbeeld; de detector werkt op het hele frame.
+function hideLivePlateBox(){
+ if(livePlateBoxTimer!==null)clearTimeout(livePlateBoxTimer);
+ livePlateBoxTimer=null;
+ $("livePlateDetectionBox").hidden=true;
+}
+function coverPlateBox(box,sourceW,sourceH,viewW,viewH){
+ if(!sourceW||!sourceH||!viewW||!viewH)return null;
+ const scale=Math.max(viewW/sourceW,viewH/sourceH);
+ const dx=(viewW-sourceW*scale)/2,dy=(viewH-sourceH*scale)/2;
+ const x=Math.max(0,box.x*scale+dx),y=Math.max(0,box.y*scale+dy);
+ const right=Math.min(viewW,(box.x+box.w)*scale+dx),bottom=Math.min(viewH,(box.y+box.h)*scale+dy);
+ if(right<=x||bottom<=y)return null;
+ return {x:x/viewW*100,y:y/viewH*100,w:(right-x)/viewW*100,h:(bottom-y)/viewH*100};
+}
+function showLivePlateBox(box,frame){
+ hideLivePlateBox();
+ const view=video.parentElement;
+ const viewW=view?.clientWidth||frame.width,viewH=view?.clientHeight||frame.height;
+ const coords=coverPlateBox(box,frame.width,frame.height,viewW,viewH);
+ if(!coords)return;
+ const el=$("livePlateDetectionBox");
+ // Gebruik pixels voor een echte cirkel, ook op een niet-vierkant scherm.
+ const w=coords.w/100*viewW,h=coords.h/100*viewH;
+ const diameter=Math.max(24,Math.ceil(Math.hypot(w,h)+8));
+ const cx=(coords.x+coords.w/2)/100*viewW,cy=(coords.y+coords.h/2)/100*viewH;
+ el.style.left=(cx-diameter/2)+"px";el.style.top=(cy-diameter/2)+"px";
+ el.style.width=diameter+"px";el.style.height=diameter+"px";
+ el.hidden=false;
+ // De cirkel toont een echte modeldetectie, geen tracking of gegarandeerde OCR-match.
+ livePlateBoxTimer=setTimeout(hideLivePlateBox,2500);
 }
 // Detecteer een aaneengesloten blauw landvlak uitsluitend aan de linker rand.
 function findBluePlateBand(data,width,height){
@@ -1415,8 +1461,26 @@ function addWatchedPlate(){
  watchedPlates.add(plate);const saved=saveWatchedPlates();renderWatchedPlates();$("watchPlateInput").value="";
  if(saved)$("watchPlateStatus").textContent="Kenteken toegevoegd. Schakel kentekencontrole in voor Live scannen.";
 }
+// Voorbereiden bij het starten van de voertuigcamera, zonder foto's te maken.
+async function preloadLivePlateModels(generation,activeStream){
+ const active=()=>generation===vehicleCameraGeneration&&stream===activeStream&&!!stream&&$("watchPlatesEnabled").checked&&!scanning;
+ if(!active())return;
+ try{
+  $("livePlateStatus").textContent=plateDetectorSession?"Kentekendetector klaar; OCR wordt voorbereid...":"Kentekencontrole: AI-model wordt geladen (circa 128 MB)...";
+  await wait(100);
+  if(!active())return;
+  await getPlateDetector();
+  if(!active())return;
+  $("livePlateStatus").textContent="Kentekencontrole: OCR wordt voorbereid...";
+  await getOCRWorker();
+  if(active())$("livePlateStatus").textContent="✓ Kentekencontrole klaar. Start Live scannen.";
+ }catch(error){
+  if(active())$("livePlateStatus").textContent="Voorladen mislukt: "+error.message+". Probeer Live scannen.";
+ }
+}
 function stopLivePlateWatch(){
  livePlateGeneration++;
+ hideLivePlateBox();
  if(livePlateTimer!==null)clearInterval(livePlateTimer);livePlateTimer=null;
  livePlateSeen.clear();livePlateLastAlert.clear();
  $("livePlateStatus").textContent="";
@@ -1444,27 +1508,37 @@ function notifyWatchedPlate(plate){
  }
 }
 async function scanLiveWatchedPlate(){
- if(!scanning||!stream||video.readyState<2||!$("watchPlatesEnabled").checked||!watchedPlates.size||livePlateBusy||plateScanBusy||plateStream)return;
+ if(!scanning||!stream||video.readyState<2||!$("watchPlatesEnabled").checked||livePlateBusy||plateScanBusy||plateStream)return;
  const generation=livePlateGeneration,activeStream=stream;
  const active=()=>generation===livePlateGeneration&&scanning&&stream===activeStream&&$("watchPlatesEnabled").checked&&!plateStream;
  livePlateBusy=true;updatePlateButtons();
  try{
-  $("livePlateStatus").textContent="Kentekencontrole: detector wordt voorbereid...";
+  hideLivePlateBox();
+  $("livePlateStatus").textContent=plateDetectorSession?"Kentekencontrole: detector is klaar.":"Kentekencontrole: AI-model wordt geladen (circa 128 MB)...";
+  await wait(30);if(!active())return;
   const session=await getPlateDetector();if(!active())return;
+  $("livePlateStatus").textContent=ocrWorker?"Kentekencontrole: OCR is klaar.":"Kentekencontrole: OCR wordt voorbereid...";
+  const worker=await getOCRWorker();if(!active())return;
+  $("livePlateStatus").textContent="Kentekencontrole: kenteken zoeken in camerabeeld...";
   const w=video.videoWidth,h=video.videoHeight;if(!w||!h)return;
   livePlateFrame.width=w;livePlateFrame.height=h;
   livePlateFrame.getContext("2d").drawImage(video,0,0,w,h);
   const boxes=await detectPlate(session,livePlateFrame);if(!active())return;
   if(!boxes.length){$("livePlateStatus").textContent="Kentekencontrole actief · geen kenteken in beeld.";return;}
-  const worker=await getOCRWorker();if(!active())return;
+  showLivePlateBox(boxes[0],livePlateFrame);
+  if(!watchedPlates.size){$("livePlateStatus").textContent="Kenteken gedetecteerd · voeg een kenteken toe voor meldingen.";return;}
+  $("livePlateStatus").textContent="Kenteken gedetecteerd · tekens worden gelezen...";
   // Eén duidelijkste kenteken per live cyclus, alleen lokale vergelijking met eigen lijst.
   const crop=plateFrameForOCR(livePlateFrame,boxes[0],true,false);
   const result=await worker.recognize(crop);if(!active())return;
   const candidate=extractPlateCandidate(result.data.text);
   if(markWatchedReading(candidate,Number(result.data.confidence)))notifyWatchedPlate(candidate);
-  $("livePlateStatus").textContent="Kentekencontrole actief · lijst lokaal vergeleken.";
+  $("livePlateStatus").textContent=candidate?"Kentekencontrole actief · lijst lokaal vergeleken.":"Kenteken gedetecteerd · OCR heeft geen leesbare tekens gevonden.";
  }catch(error){
-  if(active())$("livePlateStatus").textContent="Kentekencontrole tijdelijk niet beschikbaar: "+error.message;
+  if(active()){
+   hideLivePlateBox();
+   $("livePlateStatus").textContent="Kentekencontrole tijdelijk niet beschikbaar: "+error.message;
+  }
  }finally{livePlateBusy=false;updatePlateButtons();}
 }
 async function lookupRDW(rawPlate,trainingPhoto=null){
@@ -1564,8 +1638,12 @@ $("plateManual").addEventListener("input",()=>{$("plateManual").value=$("plateMa
 $("addWatchPlateBtn").onclick=addWatchedPlate;
 $("watchPlateInput").addEventListener("keydown",event=>{if(event.key==="Enter")addWatchedPlate();});
 $("watchPlatesEnabled").onchange=()=>{
- livePlateSeen.clear();livePlateGeneration++;
+ livePlateSeen.clear();livePlateGeneration++;hideLivePlateBox();
  $("livePlateStatus").textContent=$("watchPlatesEnabled").checked?"Kentekencontrole ingeschakeld voor Live scannen.":"Kentekencontrole staat uit.";
+ if($("watchPlatesEnabled").checked&&stream){
+  if(scanning)void scanLiveWatchedPlate();
+  else void preloadLivePlateModels(vehicleCameraGeneration,stream);
+ }
 };
 $("dismissPlateAlert").onclick=()=>{$("livePlateAlert").hidden=true;};
 updateThreshold();loadFavorites();loadSelectedCategories();loadWatchedPlates();renderWatchedPlates();
