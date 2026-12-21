@@ -216,7 +216,7 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
 #folderKentisPot:has(#plateResult:not([hidden])):has(#plateStopBtn:disabled) .plate-frame{height:80px}#plateReadyStatus,#fastOCRStatus{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.camera-workspace .status{overflow-wrap:anywhere}#cameraWorkspace .camera #cameraOverlay .recognition-card .result-icon{flex-shrink:0}
 
 
-/* v7.5: onzekere kandidaat blijft ook in de compacte camera-overlay zichtbaar. */
+/* v7.6: onzekere kandidaat blijft ook in de compacte camera-overlay zichtbaar. */
 .camera-workspace .camera #cameraOverlay #brandRecognitionCard.uncertain .result-detail{display:block;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.15;margin:1px 0 0}
 .camera-workspace .camera #cameraOverlay #liveCarAIResult{border-color:var(--accent);background:#102418ee}
 .camera-workspace .camera #cameraOverlay #liveCarAIResult .result-name{color:var(--accent);font-weight:800}
@@ -228,6 +228,11 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
 #liveRDWCard .result-detail{display:block;font-size:10px;white-space:normal;overflow-wrap:anywhere}
 #liveRDWCard img{width:48px;height:29px;object-fit:contain;flex-shrink:0}
 #liveRDWDetails{font-size:10px;padding:6px}
+/* RDW remains directly accessible without opening advanced settings. */
+.rdw-quick-search{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center;margin-top:8px}
+.rdw-quick-search label{grid-column:1/-1;margin:0!important;font-size:12px}
+.rdw-quick-search input,.rdw-quick-search button{min-width:0;margin:0!important;font-size:12px;padding:10px 6px}
+#plateResult:not([hidden]){margin-top:7px}
 </style>
 </head>
 <body>
@@ -248,11 +253,11 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
 </nav>
 </div>
 <div class="logo"><span class="mono-icon" aria-hidden="true">🚘</span></div>
-<div><h1>AutoSpotter</h1><p>Versie 7.5 · VehicleDINO + lokale AI</p></div>
+<div><h1>AutoSpotter</h1><p>Versie 7.6 · VehicleDINO + lokale AI</p></div>
 </header>
 
 <section class="panel camera-workspace" id="cameraWorkspace">
-<div class="workspace-title"><h2 id="workspaceModeLabel">AutoSpotter</h2><span class="note">Camera · v7.5</span></div>
+<div class="workspace-title"><h2 id="workspaceModeLabel">AutoSpotter</h2><span class="note">Camera · v7.6</span></div>
 <div class="mode-switch"><button id="modeAuto" type="button" aria-pressed="true">AutoSpotter</button><button id="modeScan" type="button" aria-pressed="false">ScanSpotter AI</button></div>
 <div class="note" id="scanModeHint" hidden>Scanauto-vraag vanaf 60% overeenkomst; merkresultaat blijft zichtbaar.</div>
 <div id="cameraSourceControls"><label for="vehicleSource">Camerabron (beide modules)</label><select id="vehicleSource"><option value="">Automatisch · achtercamera</option></select><button class="secondary full" id="refreshVehicleSources" type="button">Camera’s vernieuwen</button><div class="note" id="cameraSourceStatus"></div></div>
@@ -562,7 +567,7 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
 <div class="status" id="settingsFolderStatus" aria-live="polite"></div>
 </section></div>
  <div id="folderKentisPot" hidden><section class="panel">
-<div class="workspace-title"><h2>KentisPot</h2><span class="note">Nederlands kenteken · v7.5</span></div>
+<div class="workspace-title"><h2>KentisPot</h2><span class="note">Nederlands kenteken · v7.6</span></div>
 <p class="note">Het groene kader verschijnt bij een detectie tijdens de scan. Richt op één kenteken en houd de camera kort stil: beide beelden worden vlak na elkaar vastgelegd. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
@@ -922,7 +927,7 @@ function learnedLocalMatch(features,vehicleFeatures,legacy){
  const accepted=!!candidate&&learnedMargin>=.04&&candidate.score>=threshold&&supportGap>=MIN_MARGIN;
  return {...legacy,name:accepted?best.name:"Onbekende auto",bestName:best.name,score:candidate?.score||0,margin:supportGap,accepted,learned:true,learnedMargin,scoreSource:"Lokale classifier",vehicleFeatures};
 }
-function learningIdle(){return modelReady&&!stream&&!plateStream&&!vehicleCameraStarting&&!plateStarting&&!internetRefBusy&&!extraCarJob&&!photoActionBusy&&!busy;}
+function learningIdle(){return modelReady&&!stream&&!plateStream&&!vehicleCameraStarting&&!plateStarting&&!internetRefBusy&&!plateLookupBusy&&!plateLabelSaving&&!plateScanBusy&&!livePlateBusy&&!extraCarJob&&!photoActionBusy&&!busy;}
 function renderLearningStatus(){
  $("learnerStatus").textContent=learnStatus;
  const lines=["full","crop"].map(key=>{const s=learnSummary[key];return s?(key==="full"?"Volledige foto's":"Voertuiguitsneden")+": "+s.classes+" modellen · "+s.training+" trainingsvoorbeelden · "+s.duplicates+" bijna-duplicaten overgeslagen · "+(s.validation?s.correct+"/"+s.validation+" interne testbeelden correct":"te weinig testbeelden")+(vehicleLearners[key]?" · actief":" · niet actief"):"";}).filter(Boolean);
@@ -1943,8 +1948,8 @@ async function approvePlateReview(){
  await lookupConfirmedPlate(candidate,trainingPhoto);
 }
 async function lookupConfirmedPlate(raw,trainingPhoto=null){
- if(internetRefBusy){plateStatus("Wacht tot de internetfoto-zoekactie klaar is of stop deze eerst.");return;}
- if(plateLookupBusy||plateScanBusy||pendingPlate)return;
+ if(plateLookupBusy){plateStatus("Er loopt al een RDW-opzoeking. Even geduld.");return;}
+ if(plateScanBusy||pendingPlate||plateLabelSaving){plateStatus("Rond eerst de kentekenscan of beoordeling af.");return;}
  const plate=normalizePlate(raw);
  if(plate.length!==6){
   plateStatus("Controleer het kenteken: precies 6 letters/cijfers, zonder streepjes mee te tellen.");
@@ -1955,7 +1960,7 @@ async function lookupConfirmedPlate(raw,trainingPhoto=null){
  stopPlateCamera();
  updatePlateButtons();
  try{await lookupRDW(plate,trainingPhoto);}
- finally{plateLookupBusy=false;updatePlateButtons();scheduleDeferredInternetReferences();}
+ finally{plateLookupBusy=false;updatePlateButtons();scheduleDeferredInternetReferences();scheduleVehicleLearning();}
 }
 function resetPlateBox(){
  $("plateDetectionBox").hidden=true;
@@ -2965,7 +2970,7 @@ async function queueInternetReferences(target=lastInternetRefTarget){
   else internetStatus("Internetfoto's zoeken niet gelukt: "+error.message+". RDW en de bestaande herkenning blijven werken.");
  }finally{
   try{if(added)await renderQueue();}catch(e){console.warn("Wachtrij verversen mislukt",e);}
-  internetRefBusy=false;internetRefController=null;updateInternetControls();scheduleDeferredInternetReferences();
+  internetRefBusy=false;internetRefController=null;updateInternetControls();scheduleDeferredInternetReferences();scheduleVehicleLearning();
  }
 }
 
@@ -3143,7 +3148,8 @@ function rejectLivePlateReview(){
  $("livePlateStatus").textContent="Kentekenbeoordeling overgeslagen. Live scannen gaat verder.";
 }
 async function approveLivePlateReview(){
- if(!livePlateReview||plateLookupBusy||internetRefBusy||plateLabelSaving)return;
+ if(!livePlateReview||plateLabelSaving)return;
+ if(plateLookupBusy){$("livePlateReviewMessage").textContent="Er loopt al een RDW-opzoeking. Probeer zo opnieuw.";return;}
  const candidate=normalizePlate($("livePlateReviewEdit").value);
  if(candidate.length!==6){$("livePlateReviewMessage").textContent="Vul precies zes kentekentekens in.";return;}
  const reviewPhoto=livePlateReview.photo,reviewSession=vehicleLiveSession;
@@ -3171,7 +3177,7 @@ async function approveLivePlateReview(){
   });
   $("livePlateLookupStatus").textContent=$("plateStatus").textContent;
   if(cardActive()&&!foundVehicle)showLiveRDWCard(reviewPhoto,"RDW: geen resultaat","Bevestigde opname · "+candidate+" · "+$("plateStatus").textContent);
- }finally{plateLookupBusy=false;updatePlateButtons();scheduleDeferredInternetReferences();}
+ }finally{plateLookupBusy=false;updatePlateButtons();scheduleDeferredInternetReferences();scheduleVehicleLearning();}
 }
 function captureVisibleLivePlateFrame(){
  const w=video.videoWidth,h=video.videoHeight;
@@ -3273,6 +3279,31 @@ async function scanLiveWatchedPlate(){
   }
  }finally{livePlateBusy=false;updatePlateButtons();}
 }
+// Separate primary RDW requests from optional photo searches and local learning.
+async function fetchRDWVehicle(plate){
+ const url="https://opendata.rdw.nl/resource/m9d7-ebf2.json?kenteken="+encodeURIComponent(plate)+"&$limit=1";
+ for(let attempt=0;attempt<2;attempt++){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+  try{
+   const response=await fetch(url,{headers:{Accept:"application/json"},signal:controller.signal,cache:"no-store"});
+   if(!response.ok){
+    const error=new Error("RDW antwoordde met HTTP "+response.status);error.httpStatus=response.status;throw error;
+   }
+   const rows=await response.json();
+   if(!Array.isArray(rows))throw new Error("RDW gaf een onverwacht gegevensformaat.");
+   return rows[0]||null;
+  }catch(error){
+   const retryable=!error.httpStatus||error.httpStatus===429||error.httpStatus>=500;
+   if(attempt===1||!retryable){
+    if(error.name==="AbortError")throw new Error("RDW reageert niet binnen de wachttijd");
+    throw error;
+   }
+   plateStatus("RDW reageert niet direct. Er volgt automatisch één nieuwe poging…");
+  }finally{clearTimeout(timer);}
+  await wait(1000);
+ }
+ return null;
+}
 async function lookupRDW(rawPlate,trainingPhoto=null,onVehicle=null){
  $("rdwLearnResult").textContent="";
  lastInternetRefTarget=null;internetStatus("");updateInternetControls();
@@ -3280,16 +3311,9 @@ async function lookupRDW(rawPlate,trainingPhoto=null,onVehicle=null){
  if(plate.length!==6){$("plateStatus").textContent="Voer een Nederlands kenteken in met precies 6 letters/cijfers.";$("plateResult").hidden=true;return;}
  $("plateManual").value=plate;$("plateStatus").textContent="Kenteken "+plate+" wordt opgezocht bij RDW...";$("plateResult").hidden=true;
  try{
-  const url="https://opendata.rdw.nl/resource/m9d7-ebf2.json?kenteken="+encodeURIComponent(plate)+"&$limit=1";
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
-  let rows;
-  try{
-   const response=await fetch(url,{headers:{Accept:"application/json"},signal:controller.signal});
-   if(!response.ok)throw new Error("RDW antwoordde met HTTP "+response.status);
-   rows=await response.json();
-  }finally{clearTimeout(timer);}
-  if(!Array.isArray(rows)||!rows.length){$("plateStatus").textContent="Geen voertuig gevonden bij RDW voor "+plate+". Controleer het kenteken.";return;}
-  const vehicle=rows[0],result=$("plateResult");result.innerHTML="";
+  const vehicle=await fetchRDWVehicle(plate);
+  if(!vehicle){plateStatus("Geen voertuig gevonden bij RDW voor "+plate+". Controleer het kenteken.");return null;}
+  const result=$("plateResult");result.innerHTML="";
   const title=document.createElement("strong");title.textContent=(vehicle.merk||"Merk onbekend")+" "+(vehicle.handelsbenaming||"Model onbekend");
   const details=[["Kenteken",vehicle.kenteken||plate],["Merk",vehicle.merk],["Handelsbenaming",vehicle.handelsbenaming],["Voertuigsoort",vehicle.voertuigsoort],["Kleur",vehicle.eerste_kleur],["Brandstof",vehicle.brandstof_omschrijving],["Datum eerste toelating",formatRDWDate(vehicle.datum_eerste_toelating)],["APK vervaldatum",formatRDWDate(vehicle.vervaldatum_apk)],["Massa rijklaar",vehicle.massa_rijklaar?vehicle.massa_rijklaar+" kg":""]];
   result.append(title);
@@ -3306,17 +3330,19 @@ async function lookupRDW(rawPlate,trainingPhoto=null,onVehicle=null){
   });
   result.append(extra);
   result.hidden=false;
-  if(typeof onVehicle==="function")onVehicle(vehicle);
+  if(typeof onVehicle==="function"){try{onVehicle(vehicle);}catch(error){console.warn("Live RDW-weergave",error);}}
   $("plateStatus").textContent="RDW-gegevens gevonden. Aanvullende brandstofgegevens worden opgehaald...";
-  await addRDWFuelDetails(plate,result);
-  if(trainingPhoto)await queueRDWTraining(trainingPhoto,vehicle);
-  $("plateStatus").textContent="RDW-gegevens gevonden. Controleer de voertuiggegevens hieronder.";
-  lastInternetRefTarget=internetTarget(vehicle);updateInternetControls();
-  if($("internetRefEnabled").checked&&lastInternetRefTarget){
-   if(internetCameraActive())deferInternetReference(lastInternetRefTarget);
-   else await queueInternetReferences(lastInternetRefTarget);
+  try{await addRDWFuelDetails(plate,result);}catch(error){console.warn("Aanvullende RDW-gegevens",error);}
+  plateStatus("RDW-gegevens gevonden. Controleer de voertuiggegevens hieronder.");
+  if(trainingPhoto){
+   try{await queueRDWTraining(trainingPhoto,vehicle);}catch(error){$("rdwLearnResult").textContent="Foto niet opgeslagen: "+error.message;}
   }
- }catch(error){console.error(error);$("plateStatus").textContent="RDW-opzoeking mislukt: "+error.message+". Probeer het later opnieuw.";}
+  try{
+   lastInternetRefTarget=internetTarget(vehicle);updateInternetControls();
+   if($("internetRefEnabled").checked&&lastInternetRefTarget)deferInternetReference(lastInternetRefTarget);
+  }catch(error){internetStatus("Referentiefoto's zoeken niet gelukt: "+error.message);}
+  return vehicle;
+ }catch(error){console.error(error);plateStatus("RDW-opzoeking mislukt: "+error.message+". Controleer internet en probeer opnieuw met Kenteken opzoeken bij RDW.");return null;}
 }
 function appendRDWField(container,label,value){
  if(value===null||value===undefined||value==="")return;
@@ -3531,7 +3557,10 @@ function initCompactLayout(){
  zoomRow.after($('plateNativeZoomBox'));$('plateNativeZoomBox').after($('plateReadyStatus'));$('plateReadyStatus').after($('fastOCRStatus'));$('fastOCRStatus').after($('plateInlineReview'));$('plateInlineReview').after($('plateStatus'));
  const extra=[...plate.children].filter(n=>n.matches?.('.note,.favorite-box')&&!['plateReadyStatus','fastOCRStatus','rdwLearnResult'].includes(n.id));
  const manualLabel=plate.querySelector('label[for=plateManual]');
- compactDetails('Handmatig RDW opzoeken, zoom en instellingen',[manualLabel,$('plateManual'),$('plateLookupBtn'),$('kentisAlertsLink'),...extra],plate,$('plateResult'));
+ const rdwControls=document.createElement('div');rdwControls.className='rdw-quick-search';
+ $('plateStatus').before(rdwControls);rdwControls.append(manualLabel,$('plateManual'),$('plateLookupBtn'));
+ $('plateStatus').after($('plateResult'));
+ compactDetails('Meer KentisPot-instellingen en internetfoto’s',[$('kentisAlertsLink'),...extra],plate);
  $('plateInlineReview').append($('plateConfirmBox'));
  // Keep editable advanced options and results inside their current camera module.
  $('modeAuto').onclick=()=>setSpotterMode('auto');$('modeScan').onclick=()=>setSpotterMode('scan');$('quickKentis').onclick=()=>openFolder('kentispot');
