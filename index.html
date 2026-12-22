@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#060606">
 <title>AutoSpotter</title>
-<!-- Test 8.32: robuuste live-scan planning en zichtbare status, met behoud van oudere gegevens en modules. -->
+<!-- Test 8.34: robuuste live-scan planning en zichtbare status, met behoud van oudere gegevens en modules. -->
 <!-- Test 8.12: based on GitHub 8.10 (c3e43aa5); actual detector outlines, local reference proposals and disagreement handling, memory guard, training diagnostics, additive atomic backup import. No cloud sync, unchanged IndexedDB schema. -->
 <style>
 :root{
@@ -218,7 +218,7 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
 #folderKentisPot:has(#plateResult:not([hidden])):has(#plateStopBtn:disabled) .plate-frame{height:80px}#plateReadyStatus,#fastOCRStatus{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.camera-workspace .status{overflow-wrap:anywhere}#cameraWorkspace .camera #cameraOverlay .recognition-card .result-icon{flex-shrink:0}
 
 
-/* v8.32: onzekere kandidaat blijft ook in de compacte camera-overlay zichtbaar. */
+/* v8.34: onzekere kandidaat blijft ook in de compacte camera-overlay zichtbaar. */
 .camera-workspace .camera #cameraOverlay #brandRecognitionCard.uncertain .result-detail{display:block;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.15;margin:1px 0 0}
 .camera-workspace .camera #cameraOverlay #liveCarAIResult{border-color:var(--accent);background:#102418ee}
 .camera-workspace .camera #cameraOverlay #liveCarAIResult .result-name{color:var(--accent);font-weight:800}
@@ -264,12 +264,12 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
 .vehicle-detection.primary-detection{border-color:#f6cb59}.vehicle-detection.primary-detection.confirmed-proposal{border-color:#4ade80}
 .vehicle-detection span{position:absolute;left:50%;top:0;transform:translate(-50%,-20%);background:#101820e8;color:#fff;padding:3px 6px;border-radius:4px;font-size:10px;white-space:nowrap;max-width:90vw}
 #refTotals,#backupStatus{white-space:pre-line;overflow-wrap:anywhere}
-/* 8.32: beoordeling verandert het camerabeeld niet tijdens scannen. */
+/* 8.34: beoordeling verandert het camerabeeld niet tijdens scannen. */
 #cameraWorkspace:has(#liveRecognitionPill:not([hidden])) .camera{height:clamp(150px,34dvh,350px)}
 @media (max-height:740px){#cameraWorkspace:has(#liveRecognitionPill:not([hidden])) .camera{height:clamp(130px,32dvh,240px)}}
 @media (min-width:600px){#cameraWorkspace:has(#liveRecognitionPill:not([hidden])) .camera{height:clamp(240px,44dvh,480px)}}
 
-/* 8.32: consistent compact workspace, no duplicated camera controls. */
+/* 8.34: consistent compact workspace, no duplicated camera controls. */
 :root{--panel:#111615;--panel2:#1b2220;--border:#2b3632;--accent:#50e795;--text:#eef3f1;--muted:#a3b2ac}
 body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{padding:6px 0 12px;text-align:left}header h1{font-size:23px;margin:0;letter-spacing:-.7px}header p{font-size:11px;margin-top:3px}.logo{width:39px;height:39px;border-radius:12px;font-size:21px}
 .panel{padding:12px;margin-bottom:10px;border-radius:15px}.workspace-title{margin:0 0 9px}.workspace-title h2,h2{font-size:16px;letter-spacing:-.2px;margin:0 0 9px}.note{font-size:12px;line-height:1.4;margin:6px 0}.setting-row{gap:8px;margin:8px 0}.setting-row label{font-size:12px}.setting-row select{max-width:64%}button{min-height:42px;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:650}select,input[type=text],input[type=search]{padding:9px;font-size:16px;min-height:40px;border-radius:9px}.actions{gap:7px;margin-top:8px}.status{margin-top:7px;min-height:0;font-size:12px}.status:empty,.note:empty{display:none}.timer{margin:5px 0;font-size:12px}.compact-options{margin:7px 0;padding:8px 10px}.compact-options summary{font-size:13px}.ref-summary{padding:10px;margin:5px 0}.feedback{padding:10px;margin:9px 0}.folder-menu{border-radius:13px;padding:7px}.folder-menu button{min-height:43px}.folder-menu .menu-section{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:7px 8px 2px}.folder-menu .folder-icon{width:29px;height:29px}.folder-dialog{background:#090d0c}.module-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 12px}.module-links button{background:#19221e;border:1px solid #324139;text-align:left;color:var(--text);min-height:46px}.module-links button span{display:block;color:var(--muted);font-size:11px;font-weight:400}.roof-stage{margin:8px 0;background:#050807;border-radius:11px;overflow:hidden}.roof-stage canvas{display:block;width:100%;height:auto;touch-action:none}.roof-stage canvas[hidden]{display:none}.roof-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.roof-row button{flex:1}.roof-list{display:grid;gap:7px}.roof-list button{text-align:left}.roof-photo-card{padding:10px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;margin:8px 0}.roof-photo-card img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#050807;border-radius:8px}.roof-photo-card h3{margin:5px 0}.roof-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.roof-counts div{padding:10px 6px;border:1px solid var(--border);border-radius:9px;background:var(--panel2);text-align:center;font-size:11px;color:var(--muted)}.roof-counts strong{display:block;font-size:20px;color:var(--text)}#scanSoloBox[data-level="review"]{border:1px dashed #9ac8b5;box-shadow:none}#scanSoloBox[data-level="strong"]{border:2px solid #50e795}#scanSoloCamera{height:clamp(170px,35dvh,350px);aspect-ratio:auto}#roofBuilderTitle{overflow-wrap:anywhere}
@@ -296,7 +296,7 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 #folderScanSpotter #scanSoloCamera{height:clamp(150px,34dvh,350px)}
 @media(min-width:600px){#folderScanSpotter #scanSoloCamera{height:clamp(240px,44dvh,480px)}}
 .solo-quick-settings{padding:5px 10px;margin:8px 0;background:#19221e;border:1px solid #304038;border-radius:11px}.solo-quick-settings .setting-row{margin:5px 0}.solo-quick-settings select{min-width:135px}.solo-quick-settings input[type=checkbox]{width:22px;height:22px;flex-shrink:0}#scanSoloLiveBadge{position:absolute;top:8px;right:8px;z-index:6;border:1px solid #50e79566;border-radius:20px;background:#10251eea;color:#70f2ac;padding:4px 8px;font-size:11px;font-weight:750;pointer-events:none}#scanSoloLiveBadge[hidden]{display:none}#scanSoloHealth{color:#74d7a1;font-weight:600;min-height:17px}#scanSoloWakeStatus{font-size:11px}
-/* 8.32: calm camera workspace, contextual help instead of long visible notes. */
+/* 8.34: calm camera workspace, contextual help instead of long visible notes. */
 .info-fold{margin:4px 0;max-width:100%;border:0;background:transparent;padding:0}
 .info-fold[hidden]{display:none!important}
 .info-fold>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;max-width:100%;cursor:pointer;color:#a6bcb0;font-size:12px;line-height:1.35;padding:5px 8px;min-height:34px;border-radius:8px;border:1px solid #2d3b34;background:#151e19;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
@@ -322,7 +322,17 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 .mac-output{font:inherit;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;background:#0b100e;border:1px solid #29382e;border-radius:10px;padding:10px;color:#d7e4dc}#macLiveBox{font-size:12px;line-height:1.4;margin:6px 0;color:#a6d9bb}#folderMacAI textarea{width:100%;resize:vertical;min-height:84px;padding:10px;background:#151917;color:inherit;border:1px solid #36443b;border-radius:8px;font:inherit}#macLastResult{color:#d3d9d4}#macLiveBox[hidden]{display:none!important}/* iOS native dropdown contrast, including collapsed chosen value. */
 #vehicleOutline,#vehicleOutline option,#scanSoloOutline,#scanSoloOutline option{color:#eef3f1!important;-webkit-text-fill-color:#eef3f1!important;background-color:#101613;color-scheme:dark;opacity:1}
 #vehicleOutline{min-width:0;text-overflow:ellipsis}
-</style>
+#folderMacAI label[for="macAddress"],#folderMacAI label[for="macToken"]{display:block;margin:10px 0 4px}#macAddress,#macToken{width:100%;box-sizing:border-box;background:#151917;color:#eef3f1;border:1px solid #36443b;border-radius:10px;padding:12px;font:inherit}/* Compact navigation: full-width headings and no orphan tile. */
+#folderMenu{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px;align-content:start}
+#folderMenu>.menu-section{grid-column:1/-1;padding:5px 3px 1px;margin:2px 0 0;line-height:1.3}
+#folderMenu>.menu-section:first-child{margin-top:0}
+#folderMenu>button{min-width:0;min-height:76px;padding:8px 10px;gap:6px;justify-content:center;line-height:1.25;font-size:13px;border-radius:11px;overflow-wrap:normal}
+#folderMenu>button>.folder-icon{width:28px;height:28px;font-size:19px;flex-shrink:0}
+#folderMenu>button>span:not(.folder-icon):not(.folder-count){max-width:100%;overflow-wrap:anywhere}
+#folderMenu>button>.folder-count{top:8px;right:8px}
+#folderMenu>button[data-folder="macai"]{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;min-height:49px;gap:10px}
+@media(max-width:350px){#folderMenu>button{font-size:12px;padding:7px 8px;min-height:72px}#folderMenu>button[data-folder="macai"]{min-height:47px}}
+#macAIIndicator{display:inline-block;font-size:12px;color:var(--muted);cursor:pointer}#macAIIndicator[data-state=ready]{color:var(--accent)}#macAIIndicator[data-state=working]{color:#ffcf61}#macTestSend[data-state=ready]:not(:disabled){background:var(--accent);color:#082218}#macTestSend[data-state=working]{background:#634d21;color:#ffdf91}#viewModeToggle{margin-left:auto;font-size:11px;min-height:32px;padding:5px 8px}#macLiveBox{margin:3px 0 0}#plateLabelSearch{width:100%;margin:6px 0}#macQueueStatus{font-size:13px;color:var(--muted)}body[data-view=compact] #workspaceModeLabel{font-size:15px}body[data-view=compact] #homeModuleNav{padding:9px}body[data-view=compact] #viewInfo:not([open]){margin:4px 0}#viewInfo .info-fold{margin:4px 0}</style>
 </head>
 <body>
 <main>
@@ -343,13 +353,13 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 </nav>
 </div>
 <div class="logo"><span class="mono-icon" aria-hidden="true">🚘</span></div>
-<div><h1>AutoSpotter</h1><p>Versie 8.32 · Live herkenning</p></div>
+<div><h1>AutoSpotter</h1><p>Versie 8.34 · Live herkenning</p></div>
 </header>
 
 <div id="homeModuleNav" class="panel" aria-label="Cameramodule">
-<div class="workspace-title"><h2 id="workspaceModeLabel">AutoSpotter</h2><span class="note">Camera · v8.32</span></div>
+<div class="workspace-title"><h2 id="workspaceModeLabel">AutoSpotter</h2><button id="viewModeToggle" class="secondary" type="button" aria-pressed="false">Beheerweergave</button><span class="note">v8.34</span></div>
 <div class="mode-switch" role="group" aria-label="Hoofdweergave"><button id="modeAuto" type="button" aria-pressed="true" aria-controls="cameraWorkspace">AutoSpotter</button><button id="modeScan" type="button" aria-pressed="false" aria-controls="folderScanSpotter">ScanSpotter AI</button></div>
-<div id="macLiveBox" class="status" hidden><span id="macLiveState"></span><div id="macLastResult"></div></div><div class="note" id="scanModeHint" hidden>ScanSpotter · dakcamera-herkenning</div><div id="homeCommonWarning" role="status" hidden></div>
+<details id="macLiveBox" class="status" hidden><summary id="macAIIndicator">○ AI uit</summary><span id="macLiveState"></span><div id="macLastResult"></div><button id="macQueueLink" type="button" class="secondary full">AI-wachtrij openen</button></details><div class="note" id="scanModeHint" hidden>ScanSpotter · dakcamera-herkenning</div><div id="homeCommonWarning" role="status" hidden></div>
 </div>
 <section class="panel camera-workspace" id="cameraWorkspace">
 <div class="setting-row"><label for="performanceMode">Prestatiemodus</label><select id="performanceMode"><option value="fast">Snel · lokale AI</option><option value="balanced" selected>Gebalanceerd (aanbevolen)</option><option value="extended">Uitgebreide AI</option></select></div>
@@ -554,12 +564,12 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 <label for="macToken">Privé toegangscode uit Terminal</label><input id="macToken" type="password" autocomplete="off" placeholder="Toegangscode">
 <div class="actions"><button id="macConnect" class="primary" type="button">Verbinden / testen</button><button id="macDisconnect" class="secondary" type="button">Verbinding verbreken</button></div>
 <div class="setting-row"><label for="macAuto">Onzekere voertuigen aanvullend analyseren</label><input id="macAuto" type="checkbox" disabled></div>
-<details class="compact-options"><summary>Verbinding, privacy en uitleg</summary><p>Start de MacBridge op je eigen MacBook. Beide apparaten op hetzelfde privénetwerk; het lokale certificaat moet vertrouwd zijn. Bij inschakelen worden alleen verkleinde voertuiguitsneden naar je eigen MacBook gestuurd. Geen cloud, automatische goedkeuring, foto-archief of GitHub-publicatie. De scan wacht niet op de MacBook. De toegangscode wordt niet opgeslagen; het adres wel.</p></details>
-<details class="compact-options"><summary>Verbinding testen met een autofoto</summary><label for="macTestPhoto">Kies een voertuigfoto</label><input id="macTestPhoto" type="file" accept="image/*"><button id="macTestSend" class="secondary full" type="button" disabled>Analyseer testfoto op MacBook</button></details><h3>AI-assistent</h3><label for="macQuestion">Vraag of klein codefragment</label><textarea id="macQuestion" rows="4" maxlength="6000" placeholder="Waarom herkent de app mijn auto niet?"></textarea>
+<div class="setting-row"><label for="macRoofAuto">Dakgebieden aanvullend beoordelen (ScanSpotter)</label><input id="macRoofAuto" type="checkbox" disabled></div><p id="macQueueStatus" role="status"></p><details class="compact-options"><summary>Verbinding, privacy en uitleg</summary><p>Start de MacBridge op je eigen MacBook. Beide apparaten op hetzelfde privénetwerk; het lokale certificaat moet vertrouwd zijn. Bij inschakelen worden alleen verkleinde voertuiguitsneden naar je eigen MacBook gestuurd. Geen cloud, automatische goedkeuring, foto-archief of GitHub-publicatie door de MacBridge. De scan wacht niet op de MacBook. De toegangscode wordt niet opgeslagen; het adres wel. De MacBook bewaart maximaal twaalf recente uitkomsten gedurende maximaal 24 uur (opruiming bij gebruik). De foto zelf wordt niet op schijf bewaard. Maximaal acht opdrachten op de MacBook (één tegelijk); bij volle wachtrij worden nieuwe opnamen overgeslagen. Dakvoorstellen zijn experimenteel en geven geen automatische melding of goedkeuring. Bij terugkeer haalt de app de uitkomst op; na een volledige herstart moet je opnieuw verbinden. Stoppen of slaapstand van de MacBook kan de analyse onderbreken.</p></details>
+<details class="compact-options"><summary>Verbinding testen met een autofoto</summary><label for="macTestKind">Soort analyse</label><select id="macTestKind"><option value="vision">Merk en model</option><option value="roof">Dakgebied (camera / geen camera / onzeker)</option></select><label for="macTestPhoto">Kies een voertuig- of dakfoto</label><input id="macTestPhoto" type="file" accept="image/*"><button id="macTestSend" class="secondary full" type="button" disabled>Analyseer testfoto op MacBook</button></details><h3>AI-assistent</h3><label for="macQuestion">Vraag of klein codefragment</label><textarea id="macQuestion" rows="4" maxlength="6000" placeholder="Waarom herkent de app mijn auto niet?"></textarea>
 <button id="macAsk" class="primary full" type="button" disabled>Vraag aan lokale AI</button><pre id="macAnswer" class="mac-output" aria-live="polite">Nog geen antwoord.</pre><button id="macCopy" class="secondary full" type="button">Antwoord kopiëren</button>
 <details class="compact-options"><summary>Instelling aanpassen (na bevestiging)</summary><label for="macSettingKey">Instelling</label><select id="macSettingKey"><option value="performanceMode">Prestatiemodus</option><option value="vehicleOutline">Voertuigkaders</option><option value="liveDuration">Scanduur</option></select><label for="macSettingValue">Nieuwe waarde</label><select id="macSettingValue"></select><button id="macApplySetting" class="secondary full" type="button">Wijziging controleren en toepassen</button></details>
 <details class="compact-options"><summary>Systeemdiagnose</summary><p>Technische toestand, prestaties en foutcategorieën. Geen opgeslagen foto's, kentekens, adressen of wachtwoorden. Bij een vraag deel je deze diagnose met je MacBook.</p><button id="macRefreshDiagnosis" class="secondary full" type="button">Diagnose vernieuwen</button><pre id="macDiagnosis" class="mac-output"></pre></details>
-<details class="compact-options"><summary>MacBook-herkenningsvoorstellen</summary><pre id="macHistory" class="mac-output">Nog geen voorstellen.</pre></details>
+<details class="compact-options"><summary>AI-wachtrij en eerdere herkenningsvoorstellen</summary><pre id="macHistory" class="mac-output">Nog geen voorstellen.</pre></details>
 </section></div>
 <div id="folderLearning" hidden><section class="panel">
 <h2>AI-statistieken en leren</h2>
@@ -584,9 +594,9 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
  <p class="note">Maak eerst een back-up. Deze controle werkt uitsluitend met gegevens die nog op dit apparaat staan. Afgewezen en wachtende foto's worden niet toegevoegd.</p>
 </div>
 <hr>
-<h3><span class="mono-icon" aria-hidden="true">🏷️</span> Kentekenreferenties</h3>
+<h3 id="plateReferenceHeading"><span class="mono-icon" aria-hidden="true">🏷️</span> Kentekenreferenties</h3>
 <p class="note">Een opgeslagen voertuiglabel wordt bij een herhaald gelezen kenteken in Live scannen getoond. Scanauto-labels moeten apart definitief worden goedgekeurd voordat ze in ScanSpotter meetellen. Dit staat los van de visuele herkenning. Alleen voor voertuigen waarvoor je deze functie mag gebruiken. Geen locatie of waarnemingsgeschiedenis.</p>
-<div id="plateLabelList"></div>
+<input id="plateLabelSearch" type="search" placeholder="Zoek kenteken, merk of model" aria-label="Zoek kentekenreferenties"><div id="plateLabelTotals" class="note"></div><div id="plateLabelList"></div>
 <label for="manageLabelPlate">Kenteken</label>
 <input id="manageLabelPlate" type="text" maxlength="10" autocomplete="off" placeholder="AB-123-C" style="margin:5px 0 9px;text-transform:uppercase">
 <label for="manageLabelName">Voertuignaam (optioneel)</label>
@@ -773,7 +783,7 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 <div class="panel"><h2>Trainingsset</h2><p id="roofBuilderCounts" class="note"></p><button id="roofBuilderExport" class="primary" disabled>Trainingsbestand downloaden</button> <p class="small muted">Opgeslagen voorbeelden blijven lokaal bewaard. Exporteer desgewenst een kopie. De huidige ScanSpotter-import vereist ten minste 3 positieve en 8 negatieve bruikbare voorbeelden. Zelfs bij voldoende goedgekeurde foto's kunnen er nog afbeeldingen afvallen als de voertuigdetector de auto niet vindt. Gebruik een foto van één volledig voertuig; alleen een losse camera is niet genoeg. Bewaar dit bestand als privé trainingsmateriaal met bronvermelding.</p><div id="roofBuilderList" class="roof-list"></div></div>
 </div><div id="folderRoofPending" hidden><section class="panel"><div class="roof-counts" id="roofPendingStats"></div><p class="note">Controleer de markering en het label. Alleen na definitieve goedkeuring telt het voorbeeld mee.</p><div id="roofPendingList"></div></section></div><div id="folderRoofRefs" hidden><section class="panel"><div class="roof-counts" id="roofRefsStats"></div><p class="note">Deze database is uitsluitend voor ScanSpotter. De ingebouwde voorbeelden en lokaal goedgekeurde foto’s blijven apart van automerken.</p><div id="roofRefsList"></div></section></div>
  <div id="folderKentisPot" hidden><section class="panel">
-<div class="workspace-title"><h2>KentisPot</h2><span class="note">Nederlands kenteken · v8.32</span></div>
+<div class="workspace-title"><h2>KentisPot</h2><span class="note">Nederlands kenteken · v8.34</span></div>
 <p class="note">Het groene kader verschijnt bij een detectie tijdens de scan. Richt op één kenteken. Eén beeld volstaat bij een sterke exacte lezing; anders volgt een tweede beeld. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
@@ -802,11 +812,11 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 <div class="status" id="plateStatus" aria-live="polite"></div>
 <div class="plate-result" id="plateResult" hidden></div>
 <div class="note" id="rdwLearnResult" aria-live="polite"></div>
-<button class="secondary full" id="kentisAlertsLink" type="button">Kentekenmeldingen beheren</button>
+<button class="secondary full" id="kentisAlertsLink" type="button">Kentekenmeldingen beheren</button><button class="secondary full" id="kentisRefsLink" type="button">Kentekenreferenties</button>
 <div class="favorite-box">
 <h3>🌐 Internetfoto's voor voertuigherkenning</h3>
-<div class="setting-row"><label for="internetRefEnabled">Na bevestigde RDW-opzoeking of goedgekeurd catalogusmodel automatisch referentiefoto's zoeken</label><input id="internetRefEnabled" type="checkbox" checked></div>
-<p class="note">Zoekt via Wikimedia Commons naar foto's van hetzelfde merk/model, indien mogelijk met het eerste toelatingsjaar. Alleen de generieke modelgegevens worden gedeeld, nooit het kenteken of de eigen foto. Bij een tijdelijke zoeklimiet wacht de app automatisch en probeert later opnieuw zolang de pagina open blijft. Maximaal zes voorbeelden per model en toelatingsjaar; het juiste model, de generatie en de licentie moeten worden gecontroleerd. Bij een bevestigde live RDW-opzoeking worden de generieke fotozoekopdrachten in dit venster onthouden totdat beide camera's uit staan. Sluit de pagina niet voordat deze verwerkt zijn.</p>
+<div class="setting-row"><label for="internetRefEnabled">Na bevestigde RDW-opzoeking of goedgekeurd catalogusmodel automatisch Nederlandse referentiefoto’s zoeken</label><input id="internetRefEnabled" type="checkbox" checked></div>
+<p class="note">Zoekt via Wikimedia Commons naar foto's van hetzelfde merk/model met Nederlandse kentekenbroninformatie, indien mogelijk met het eerste toelatingsjaar. Alleen na jouw controle van het zichtbare Nederlandse kenteken worden nieuwe internetfoto’s gebruikt voor herkenning. Alleen de generieke modelgegevens worden gedeeld, nooit het kenteken of de eigen foto. Bij een tijdelijke zoeklimiet wacht de app automatisch en probeert later opnieuw zolang de pagina open blijft. Maximaal zes voorbeelden per model en toelatingsjaar; het juiste model, de generatie en de licentie moeten worden gecontroleerd. Bij een bevestigde live RDW-opzoeking worden de generieke fotozoekopdrachten in dit venster onthouden totdat beide camera's uit staan. Sluit de pagina niet voordat deze verwerkt zijn.</p>
 <button class="secondary full" id="internetRefSearchBtn" type="button" disabled>Zoek foto's voor laatste RDW-voertuig</button>
 <button class="danger full" id="internetRefCancelBtn" type="button" hidden>Zoekactie stoppen</button>
 <div class="status" id="internetRefStatus" aria-live="polite"></div>
@@ -1191,7 +1201,7 @@ async function loadReferences(){
 function isScanAutoLabel(name){
  return /^(scanauto|scaneauto|scanautos)$/.test(String(name||"").toLowerCase().replace(/[^a-z]/g,""));
 }
-function scanAutoSelected(){return false;} // 8.32: dakcamera-herkenning uitsluitend in ScanSpotter.
+function scanAutoSelected(){return false;} // 8.34: dakcamera-herkenning uitsluitend in ScanSpotter.
 function rankReferenceMatches(features,items,key="features"){
  const scores=new Map();
  for(const ref of items){
@@ -1648,8 +1658,9 @@ const VEHICLE_STALE_MS=4500;
 const BRAND_FRAME_MAX_MS=3500,SCENE_RDW_TTL=12000,SCENE_PLATE_GRACE_MS=1000;
 let sceneVehicleBoxes=[];
 let badgeSceneStarted=0,scenePlateChecked=false,scenePlateCandidate="",sceneRDW=null,brandReviewScene=null,rejectedScenePlate=null;
+let preserveStoppedBrand=false;
 function dismissStaleBrandReview(){
- if(photoActionBusy||!pendingPhoto||previewKind!=="live")return;
+ if(preserveStoppedBrand||photoActionBusy||!pendingPhoto||previewKind!=="live")return;
  const photo=pendingPhoto;hideFeedback();clearPhotoPreview(photo);brandReviewScene=null;
 }
 function sceneContext(now=Date.now()){
@@ -1979,30 +1990,9 @@ function renderExtraCarRows(rows,job){
  }
 }
 async function compareExtraInternet(rows,features,job){
- const signal=job.controller.signal;
- if(!features||!rows.length)return 0;
- let compared=0;
- for(const row of rows.slice(0,2)){
-  if(signal.aborted||extraCarJob!==job)return compared;
-  let photos;
-  try{photos=await searchInternetPhotos({name:row.name,year:null},false,signal);}catch(error){if(signal.aborted||error.photoRateLimited)return compared;continue;}
-  let best=-1;
-  for(const meta of photos.slice(0,3)){
-   if(signal.aborted||extraCarJob!==job)return compared;
-   try{
-    const img=await loadImage(await getInternetPhoto(meta,signal));
-    if(signal.aborted||extraCarJob!==job)return compared;
-    const remoteFeatures=await extractFeatures(img);
-    if(signal.aborted||extraCarJob!==job)return compared;
-    const score=Math.round(cosineSimilarity(features,remoteFeatures)*100);
-    row.webCount=(row.webCount||0)+1;compared++;
-    if(score>best){best=score;row.webScore=score;row.webMeta=meta;}
-    if(row.webCount>=2)break;
-   }catch(error){if(signal.aborted||error.photoRateLimited)return compared;}
-  }
-  renderExtraCarRows(rows,job);
- }
- return compared;
+ // A source label alone cannot prove a visible Dutch plate; auto comparison uses only already reviewed references via the existing local matcher.
+ // New search candidates are queued by the confirmed RDW / approved catalog model workflow, not used as instant recognition evidence.
+ return 0;
 }
 async function runExtraCar(){
  if(extraCarJob)return;
@@ -2068,12 +2058,7 @@ async function runExtraCar(){
   if(!rows.length||vehicleMemoryBlocked){extraCarStatus(vehicleMemoryBlocked?"VehicleDINO gepauzeerd wegens geheugentekort. Lokale kandidaat beschikbaar indien gevonden.":"Lokale reserve klaar. Controleer het model.");return;}
   if(decision==="ai"&&mode==="primary"){extraCarStatus("VehicleDINO-voorstel klaar. Geen lokale of internetvergelijking nodig. Controleer het model.");return;}
   if(!$("internetRefEnabled").checked){extraCarStatus("Lokale referenties en AI-voorstellen vergeleken. Controleer het model.");return;}
-  extraCarStatus("Mogelijke modellen gevonden. Wikimedia Commons-foto's worden lokaal vergeleken...");
-  let features=job.match?.features;
-  if(!features)try{features=await extractFeatures(await loadImage(job.photo));}catch(_){}
-  if(!active())return;
-  const compared=await compareExtraInternet(rows,features,job);
-  if(active())extraCarStatus((modelError?"Extra AI niet beschikbaar; lokale kandidaat gebruikt. ":"")+(compared?compared+" openbare foto's vergeleken. ":"Geen bruikbare internetfoto's opgehaald. ")+"Kies zelf het juiste voorstel; de scores zijn geen zekerheid.");
+  extraCarStatus("Lokale referenties en AI-voorstellen vergeleken. Nieuwe Nederlandse internetfoto’s worden pas na modelbevestiging gezocht en na fotogoedkeuring gebruikt.");
  }catch(error){if(active())extraCarStatus("Extra herkenning mislukt: "+error.message);}
  finally{if(extraCarJob===job){extraCarJob=null;extraCarActions();if(typeof scheduleDeferredInternetReferences==="function")scheduleDeferredInternetReferences();}}
 }
@@ -2361,7 +2346,7 @@ function deleteCurrentPhoto(){
  clearPhotoPreview(photo);
  status("Foto verwijderd. Niet opgeslagen in album of referentiedatabase.");
 }
-function hideFeedback(){$("pendingBrandTitle").textContent="Klopt deze herkenning?";$("feedback").hidden=true;$("correctBox").hidden=true;$("feedbackStatus").textContent="";$("newCategoryName").value="";pendingPhoto=null;pendingMatch=null;reviewPaused=false;}
+function hideFeedback(){preserveStoppedBrand=false;$("pendingBrandTitle").textContent="Klopt deze herkenning?";$("feedback").hidden=true;$("correctBox").hidden=true;$("feedbackStatus").textContent="";$("newCategoryName").value="";pendingPhoto=null;pendingMatch=null;reviewPaused=false;}
 function setPending(photo,match){if(pendingPhoto)return;pendingPhoto=photo;pendingMatch=match;$("pendingBrandTitle").textContent="Klopt dit voertuig: "+(match.name||match.bestName||"voertuig")+(match.scoreSource==="VehicleDINO"?" (VehicleDINO)":"")+"?";$("feedback").hidden=false;$("correctBox").hidden=true;$("feedbackStatus").textContent="";if(scanning){reviewPaused=false;status("Live scan blijft actief · controleer dit actuele voertuig.");}}
 async function recognisePhoto(photo,ask=true){const img=await loadImage(photo),match=await findBestMatch(img);showMatch(match);if(ask&&match.accepted&&(selectedCategories.has(match.name)||[...selectedCategories].some(x=>canonicalVehicleName(x)===match.name)))setPending(photo,match);return match;}
 function watchLiveCameraTrack(fresh,generation){
@@ -2439,7 +2424,7 @@ async function releaseIdleModels(manual=false){
  }catch(error){$("releaseMemoryStatus").textContent="Geheugenbeheer deels uitgevoerd: "+error.message;return false;}
  finally{memoryReleaseBusy=false;refreshCameraReadiness();scheduleVehicleLearning();}
 }
-function stopCamera(reason="Camera gestopt."){vehicleZoomBusy=false;vehicleZoom=1;vehicleZoomRevision++;video.style.transform="scale(1)";$("vehicleZoom").value="1";$("vehicleZoomValue").textContent="1.0×";$("vehicleZoom").disabled=true;configureVehicleNativeZoom(null);resumeLiveAfterPhoto=null;++vehicleCameraGeneration;stopLive(reason);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}video.pause();video.srcObject=null;video.style.display="none";$("placeholder").style.display="block";$("startBtn").disabled=vehicleCameraStarting;$("stopBtn").disabled=true;$("liveBtn").disabled=true;$("photoBtn").disabled=true;status("Camera staat uit.");perfMessage(perfPreset().label+" · camera uit.");cameraSourceState();scheduleDeferredInternetReferences();scheduleVehicleLearning();scheduleRoofDataTraining();scheduleIdleModelRelease();}
+function stopCamera(reason="Camera gestopt."){if(pendingPhoto&&previewKind==="live")preserveStoppedBrand=true;vehicleZoomBusy=false;vehicleZoom=1;vehicleZoomRevision++;video.style.transform="scale(1)";$("vehicleZoom").value="1";$("vehicleZoomValue").textContent="1.0×";$("vehicleZoom").disabled=true;configureVehicleNativeZoom(null);resumeLiveAfterPhoto=null;++vehicleCameraGeneration;stopLive(reason);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}video.pause();video.srcObject=null;video.style.display="none";$("placeholder").style.display="block";$("startBtn").disabled=vehicleCameraStarting;$("stopBtn").disabled=true;$("liveBtn").disabled=true;$("photoBtn").disabled=true;status("Camera staat uit.");perfMessage(perfPreset().label+" · camera uit.");cameraSourceState();scheduleDeferredInternetReferences();scheduleVehicleLearning();scheduleRoofDataTraining();scheduleIdleModelRelease();}
 async function takePhoto(){
  if(!stream||photoActionBusy||currentPhoto||!analysisReady())return;
  if(busy||livePlateBusy){status("Wacht een moment tot de lopende AI-analyse klaar is en probeer Foto maken opnieuw.");return;}
@@ -2548,10 +2533,13 @@ async function scanLiveVehicleFrame(){
   }
   if(!active())return;
   if(!box||Date.now()-capturedAt>VEHICLE_STALE_MS){
+   if(!box)macAITrack(frame,[],vehicleSceneEpoch,capturedAt);
    if(!box&&vehicleSceneBox&&briefDetectionGap(Date.now(),vehicleLastSeen)){perfMessage("Voertuig tijdelijk uit beeld · nieuwe detectie volgt.");return;}
    if(!box)repeatAbsent("model");resetVehicleScene();return;
   }
   renderVehicleOutlines(boxes);repeatPresent("model");const moving=relativeVehicleMotion(motionPair,box);reportRepeatMotion(moving);const changed=markVehicleScene(box,Date.now(),boxes,frame);const epoch=vehicleSceneEpoch;
+  if(sceneRDWReady()){const t=macAI.tracks.find(x=>x.index===0&&x.epoch===epoch);if(t){t.known=true;delete t.image;}}
+  macAITrack(frame,boxes,epoch,capturedAt);
   if(!(sharedLivePlateAt&&Date.now()-sharedLivePlateAt<=1500&&currentSceneContext(sharedLivePlateContext))&&!livePlateBusy&&!liveCarAIJob&&livePlateDue()&&Date.now()-capturedAt<=1500){
    livePlateFrame.width=frame.width;livePlateFrame.height=frame.height;livePlateFrame.getContext("2d").drawImage(frame,0,0);
    sharedLivePlateAt=capturedAt;sharedLivePlateContext={...sceneContext(),at:capturedAt,verifiedFrame:true};
@@ -2894,16 +2882,17 @@ async function renderQueue(){
   req.onsuccess=()=>{const cursor=req.result;if(!cursor){resolve(items);return;}if(cursor.value.state==="pending")items.push(cursor.value);cursor.continue();};
   req.onerror=()=>reject(req.error);
  });if(generation!==queueRenderGeneration)return;const visiblePending=pending.filter(x=>!reviewedThisSession.has(x.id));$("queueCount").textContent=visiblePending.length+" te beoordelen";$("reviewQueue").innerHTML="";$("queueEmpty").style.display=visiblePending.length?"none":"block";
- for(const item of visiblePending){const card=document.createElement("div");card.className="item";card.dataset.reviewId=item.id;card.style.marginBottom="12px";const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.src=item.vehicleCrop||item.data;img.alt=item.vehicleCrop?"Voertuiguitsnede ter beoordeling":"Foto ter beoordeling";const info=document.createElement("div");info.className="item-info";const title=document.createElement("strong");title.textContent="Voorgestelde categorie: "+item.name;const detail=document.createElement("small");detail.textContent="Eerste herkenning: "+item.originalGuess+" · "+(item.answer==="internet"?"Internetfoto · RDW-label":item.answer==="rdw"?"RDW-label":item.score+"%"+(item.scoreSource==="VehicleDINO"?" AI-modelscore":""))+" · "+item.date;const answer=document.createElement("small");answer.textContent=item.answer==="manual"?"Handmatig geüpload; controleer de categorie en foto.":item.answer==="scan-auto"?"Gebruiker bevestigde afzonderlijk dat dit een scanauto is.":item.answer==="internet"?"Internetfoto: verifieer het merk/model, de generatie en de licentie op de bronpagina voordat je goedkeurt.":item.answer==="rdw"?"Merk/model afkomstig van RDW; controleer de voertuigfoto":item.answer==="yes"?"Gebruiker bevestigde herkenning":item.answer==="new-category"?"Gebruiker stelde een nieuwe categorie voor":"Gebruiker corrigeerde herkenning";answer.style.display="block";answer.style.marginTop="5px";info.append(title,detail,answer);if(item.datasetMeta){const meta=document.createElement("small");meta.style.display="block";meta.textContent=datasetMetaLabel(item.datasetMeta);info.append(meta);}if(item.internetPhoto)appendInternetAttribution(info,item.internetPhoto);const approve=document.createElement("button");approve.className="primary";approve.textContent="Goedkeuren voor herkenning";approve.onclick=()=>approveQueued(item.id);const reject=document.createElement("button");reject.className="danger";reject.textContent="Afwijzen";reject.onclick=()=>rejectQueued(item.id);card.append(img,info,approve,reject);$("reviewQueue").append(card);}
+ for(const item of visiblePending){const card=document.createElement("div");card.className="item";card.dataset.reviewId=item.id;card.style.marginBottom="12px";const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.src=item.vehicleCrop||item.data;img.alt=item.vehicleCrop?"Voertuiguitsnede ter beoordeling":"Foto ter beoordeling";const info=document.createElement("div");info.className="item-info";const title=document.createElement("strong");title.textContent="Voorgestelde categorie: "+item.name;const detail=document.createElement("small");detail.textContent="Eerste herkenning: "+item.originalGuess+" · "+(item.answer==="internet"?"Internetfoto · RDW-label":item.answer==="rdw"?"RDW-label":item.score+"%"+(item.scoreSource==="VehicleDINO"?" AI-modelscore":""))+" · "+item.date;const answer=document.createElement("small");answer.textContent=item.answer==="manual"?"Handmatig geüpload; controleer de categorie en foto.":item.answer==="scan-auto"?"Gebruiker bevestigde afzonderlijk dat dit een scanauto is.":item.answer==="internet"?"Internetfoto: controleer het zichtbare Nederlandse kenteken, merk/model, generatie en licentie voordat je goedkeurt.":item.answer==="rdw"?"Merk/model afkomstig van RDW; controleer de voertuigfoto":item.answer==="yes"?"Gebruiker bevestigde herkenning":item.answer==="new-category"?"Gebruiker stelde een nieuwe categorie voor":"Gebruiker corrigeerde herkenning";answer.style.display="block";answer.style.marginTop="5px";info.append(title,detail,answer);if(item.datasetMeta){const meta=document.createElement("small");meta.style.display="block";meta.textContent=datasetMetaLabel(item.datasetMeta);info.append(meta);}if(item.internetPhoto)appendInternetAttribution(info,item.internetPhoto);const approve=document.createElement("button");approve.className="primary";approve.textContent="Goedkeuren voor herkenning";approve.onclick=()=>approveQueued(item.id);const reject=document.createElement("button");reject.className="danger";reject.textContent="Afwijzen";reject.onclick=()=>rejectQueued(item.id);card.append(img,info,approve,reject);$("reviewQueue").append(card);}
 }
 const reviewLocks=new Set(),approvedPhotoSearches=new Set();
 async function approveQueued(id){
  if(reviewLocks.size)return;if(!referencesReady||refRecoveryBusy||datasetBusy){$("reviewDecisionStatus").textContent="Wacht tot de referenties geladen zijn.";return;}reviewLocks.add(id);
  try{
   const item=await getSavedItem("queue",id);if(!item||item.state!=="pending")return;
-  if(!confirm(item.internetPhoto?"Heb je het merk/model, de generatie en de hergebruiklicentie op de bronpagina gecontroleerd? Goedkeuren voor "+item.name+"?":"Dit voorbeeld definitief goedkeuren voor "+item.name+"?"))return;
+  if(!confirm(item.internetPhoto?"Heb je een zichtbaar Nederlands kenteken, het merk/model, de generatie en de hergebruiklicentie gecontroleerd? Goedkeuren voor "+item.name+"?":"Dit voorbeeld definitief goedkeuren voor "+item.name+"?"))return;
   if(!vectorOK(item.features))throw new Error("Geen geldige beeldkenmerken; keur dit voorbeeld niet goed.");
   $("reviewDecisionStatus").textContent="Goedkeuring veilig opslaan…";
+  if(item.internetPhoto)item.internetPhoto={...item.internetPhoto,nlPlateVerified:true};
   const duplicate=similarApprovedRef(item.name,item.features);
   const ref={id:"learned_"+item.id,name:item.name,features:item.features,vehicleCrop:item.vehicleCrop||undefined,vehicleFeatures:item.vehicleFeatures||undefined,source:item.internetPhoto?"internet":"learned",createdAt:Date.now(),...(item.internetPhoto?{internetPhoto:item.internetPhoto}:{}),...(item.datasetMeta?{datasetMeta:item.datasetMeta}:{})};
   const approved={...item,state:"approved",duplicate,reviewedAt:new Date().toLocaleString("nl-NL")};
@@ -4018,7 +4007,13 @@ function photoRateMessage(){return "Wikimedia beperkt tijdelijk fotozoekopdracht
 function photoRateError(){const error=new Error(photoRateMessage());error.photoRateLimited=true;return error;}
 function isWikimediaPhotoHost(url){try{return ["commons.wikimedia.org","upload.wikimedia.org","thumb.wikimedia.org"].includes(new URL(url).hostname);}catch(_){return false;}}
 function commonsText(value){return String(value??"").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim();}
+function nlPlateEvidence(page){
+ const m=page?.imageinfo?.[0]?.extmetadata||{};
+ const text=[page?.title,commonsText(m.ImageDescription?.value),commonsText(m.Categories?.value)].join(" ");
+ return /(?:automobiles|cars|vehicles) with (?:license|licence|registration) plates of the netherlands|(?:dutch|netherlands|nederlandse) (?:license plates?|licence plates?|registration plates?|number plates?|kentekens?|kentekenplaten?)|(?:license|licence|registration|number) plates? (?:of|from) the netherlands/i.test(text);
+}
 function commonsPhotoMetadata(page,target,yearSpecific){
+ if(!nlPlateEvidence(page))return null;
  const info=page?.imageinfo?.[0],m=info?.extmetadata;
  if(!info||!m||!/^image\/(jpeg|png|webp)$/i.test(String(info.mime||"")))return null;
  const licenseValue=String(m.LicenseUrl?.value||"").replace(/^http:\/\//i,"https://");
@@ -4027,7 +4022,8 @@ function commonsPhotoMetadata(page,target,yearSpecific){
  const path=new URL(licenseUrl).pathname;
  const license=/^\/licenses\/by\//.test(path)?"by":/^\/publicdomain\/zero\//.test(path)?"cc0":/^\/publicdomain\/mark\//.test(path)?"pdm":"";
  if(!license||!Number.isSafeInteger(page.pageid)||page.pageid<=0)return null;
- return internetPhotoMetadata({source:"wikimedia",id:"commons:"+page.pageid,title:commonsText(page.title).replace(/^File:/i,""),creator:commonsText(m.Artist?.value),license,license_url:licenseUrl,foreign_landing_url:info.descriptionurl,url:info.url,thumbnail:info.thumburl},target,yearSpecific);
+ const meta=internetPhotoMetadata({source:"wikimedia",id:"commons:"+page.pageid,title:commonsText(page.title).replace(/^File:/i,""),creator:commonsText(m.Artist?.value),license,license_url:licenseUrl,foreign_landing_url:info.descriptionurl,url:info.url,thumbnail:info.thumburl},target,yearSpecific);
+ return meta?{...meta,nlPlateSource:true}:null;
 }
 const INTERNET_MAX_BYTES=8*1024*1024;
 let internetRefBusy=false,internetRefController=null,lastInternetRefTarget=null;
@@ -4116,7 +4112,7 @@ function appendInternetAttribution(container,meta){
   const link=document.createElement("a");link.href=href;link.target="_blank";link.rel="noopener noreferrer";link.textContent=label;link.style.color="var(--accent)";link.style.marginRight="12px";link.style.fontSize="12px";container.append(link);
  }
  const year=document.createElement("small");year.style.display="block";
- year.textContent=(meta.firstAdmissionYear?"RDW-eerste toelatingsjaar: "+meta.firstAdmissionYear+" · ":"")+"Controleer merk, model, generatie en licentie op de bronpagina. Het jaar van de foto is niet geverifieerd.";
+ year.textContent=(meta.firstAdmissionYear?"RDW-eerste toelatingsjaar: "+meta.firstAdmissionYear+" · ":"")+"Controleer zichtbaar Nederlands kenteken, merk, model, generatie en licentie op de bronpagina. Broninformatie is geen visuele verificatie.";
  container.append(year);
 }
 async function internetRequest(url,signal,read){
@@ -4144,7 +4140,7 @@ async function searchInternetPhotos(target,yearSpecific,signal){
  if(signal.aborted)throw new Error("Geannuleerd");
  if(photoRateRemaining())throw photoRateError();
  photoNextSearch=Date.now()+3000;
- const params=new URLSearchParams({action:"query",generator:"search",gsrnamespace:"6",gsrsearch:q+" filetype:bitmap",gsrlimit:"20",prop:"imageinfo",iiprop:"url|mime|extmetadata",iiurlwidth:"768",iiextmetadatafilter:"Artist|LicenseUrl",format:"json",formatversion:"2",origin:"*",maxlag:"5"});
+ const params=new URLSearchParams({action:"query",generator:"search",gsrnamespace:"6",gsrsearch:q+' deepcat:"Automobiles with license plates of the Netherlands" filetype:bitmap',gsrlimit:"20",prop:"imageinfo",iiprop:"url|mime|extmetadata",iiurlwidth:"768",iiextmetadatafilter:"Artist|LicenseUrl|Categories|ImageDescription",format:"json",formatversion:"2",origin:"*",maxlag:"5"});
  const data=await internetRequest("https://commons.wikimedia.org/w/api.php?"+params,signal,r=>r.json());
  if(data?.error?.code==="maxlag"){setPhotoRateLimit("60");throw photoRateError();}
  if(data?.error)throw new Error("Wikimedia zoekfout: "+String(data.error.code||"onbekend").slice(0,80));
@@ -4222,7 +4218,7 @@ async function queueInternetReferences(target=lastInternetRefTarget){
   if(target.year)await process(true);
   if(active()&&added<needed)await process(false);
   if(!active())internetStatus("Zoekactie gestopt. "+added+" foto('s) ter beoordeling opgeslagen.");
-  else if(added)internetStatus(added+" internetfoto('s) ter goedkeuring in Wachtende foto’s. Controleer het model, de generatie en de licentie."+(failed?" "+failed+" foto('s) niet bruikbaar.":""));
+  else if(added)internetStatus(added+" internetfoto('s) ter goedkeuring in Wachtende foto’s. Controleer het zichtbare Nederlandse kenteken, model, generatie en licentie."+(failed?" "+failed+" foto('s) niet bruikbaar.":""));
   else internetStatus("Geen nieuwe geschikte internetfoto's gevonden."+(failed?" "+failed+" foto('s) niet toegankelijk of geschikt.":""));
  }catch(error){
   if(signal.aborted)internetStatus("Zoekactie geannuleerd. "+added+" foto('s) ter beoordeling opgeslagen.");
@@ -4246,7 +4242,9 @@ function normalPlateLabel(record){
  const name=String(record?.name||"").trim().slice(0,60);
  const role=["yes","no"].includes(record?.role)?record.role:"unknown";
  if(!name&&role==="unknown")return null;
- return {id:plate,name,role,scanApproved:role==="yes"&&record?.scanApproved===true};
+ const meta=record?.rdw&&typeof record.rdw==="object"?record.rdw:null;
+ const rdw=meta?Object.fromEntries(["merk","handelsbenaming","eerste_kleur","datum_eerste_toelating","brandstof_omschrijving"].map(k=>[k,String(meta[k]||"").slice(0,100)])):null;
+ return {id:plate,name,role,scanApproved:role==="yes"&&record?.scanApproved===true,...(rdw?{rdw}: {})};
 }
 function plateLabelText(item){
  if(!item)return "";
@@ -4273,6 +4271,7 @@ async function savePlateLabel(plate,name,role){
  const previous=plateLabels.get(item.id);
  if(!previous&&plateLabels.size>=PLATE_LABEL_LIMIT)throw new Error("De kentekenreferentielijst is vol. Verwijder eerst een oud label.");
  if(previous?.name===item.name&&previous?.role===item.role)return false;
+ if(previous?.rdw)item.rdw=previous.rdw;
  // A changed label must be reviewed again.
  await putItem("plateLabels",item);
  plateLabels.set(item.id,item);renderPlateLabels();
@@ -4302,12 +4301,15 @@ async function reviewScanPlate(id,approve){
 function renderPlateLabels(){
  const list=$("plateLabelList");list.replaceChildren();
  if(!plateLabels.size){const p=document.createElement("div");p.className="empty";p.textContent="Nog geen opgeslagen kentekenlabels.";list.append(p);return;}
- const items=[...plateLabels.values()].sort((a,b)=>Number(b.role==="yes")-Number(a.role==="yes")||a.id.localeCompare(b.id,"nl"));
+ const query=String($("plateLabelSearch")?.value||"").toLowerCase().trim();
+ const items=[...plateLabels.values()].filter(i=>!query||[i.id,i.name,...Object.values(i.rdw||{})].join(" ").toLowerCase().includes(query)).sort((a,b)=>Number(b.role==="yes")-Number(a.role==="yes")||a.id.localeCompare(b.id,"nl"));
+ $("plateLabelTotals").textContent=items.length+" van "+plateLabels.size+" referenties";
  for(const item of items){
   const row=document.createElement("div");row.className="ref-summary";row.style.alignItems="center";row.style.flexWrap="wrap";
   const info=document.createElement("div");
   const plate=document.createElement("strong");plate.textContent=item.id;
   const detail=document.createElement("div");detail.className="note";detail.textContent=plateLabelText(item);info.append(plate,detail);
+  if(item.rdw){const meta=document.createElement("div");meta.className="note";meta.textContent=[item.rdw.merk,item.rdw.handelsbenaming,item.rdw.eerste_kleur,formatRDWDate(item.rdw.datum_eerste_toelating),item.rdw.brandstof_omschrijving,"Bron: RDW"].filter(Boolean).join(" · ");info.append(meta);}
   const buttons=document.createElement("div");
   const edit=document.createElement("button");edit.type="button";edit.className="secondary";edit.textContent="Bewerken";
   edit.onclick=()=>{$("manageLabelPlate").value=item.id;$("manageLabelName").value=item.name;$("manageLabelRole").value=item.role;$("manageLabelPlate").focus?.();};
@@ -4318,8 +4320,20 @@ function renderPlateLabels(){
    const no=document.createElement("button");no.type="button";no.className="danger";no.textContent="Afwijzen";no.onclick=()=>reviewScanPlate(item.id,false);
    buttons.append(yes,no);
   }
-  buttons.append(edit,del);row.append(info,buttons);list.append(row);
+  const rdw=document.createElement("button");rdw.type="button";rdw.className="secondary";rdw.textContent=item.rdw?"RDW vernieuwen":"RDW toevoegen";rdw.onclick=()=>void updatePlateReferenceRDW(item.id);
+  buttons.append(edit,rdw,del);row.append(info,buttons);list.append(row);
  }
+}
+async function updatePlateReferenceRDW(id){
+ if(plateLabelSaving||!plateLabels.has(id)||!confirm("RDW-gegevens voor deze opgeslagen referentie ophalen?"))return;
+ plateLabelSaving=true;try{
+ const vehicle=await fetchRDWVehicle(id);if(!vehicle)throw Error("Geen RDW-resultaat");
+ const current=plateLabels.get(id);if(!current)return;
+ let fuel=vehicle.brandstof_omschrijving||"";
+ try{const response=await fetch("https://opendata.rdw.nl/resource/8ys7-d773.json?kenteken="+encodeURIComponent(id)+"&$limit=20",{signal:AbortSignal.timeout(8000)});if(response.ok){const rows=await response.json();if(Array.isArray(rows))fuel=[...new Set(rows.map(r=>r.brandstof_omschrijving).filter(Boolean))].join(" / ")||fuel;}}catch(_){}
+ const item=normalPlateLabel({...current,rdw:{...vehicle,brandstof_omschrijving:fuel}});
+ await putItem("plateLabels",item);plateLabels.set(id,item);renderPlateLabels();$("plateLabelStatus").textContent="RDW-gegevens toegevoegd aan bestaande referentie.";
+ }catch(e){$("plateLabelStatus").textContent="RDW niet opgeslagen: "+e.message;}finally{plateLabelSaving=false;}
 }
 async function manageSavePlateLabel(){
  const button=$("manageLabelSaveBtn");if(button.disabled||plateLabelSaving)return;button.disabled=true;plateLabelSaving=true;
@@ -4486,7 +4500,7 @@ function captureVisibleLivePlateFrame(){
 function stopLivePlateWatch(){
  sharedLivePlateContext=null;sharedLivePlateAt=0;liveBrandTurn=false;
  livePlateGeneration++;clearLiveRDWCard();stopAutoRDWLive();resetRepeatKind("plate");
- clearLivePlateReview();
+ // Een open beoordeling hoort bij de bewaarde opname, niet bij de camerastream.
  hideLivePlateBox();
  if(livePlateTimer!==null)clearInterval(livePlateTimer);livePlateTimer=null;
  livePlateSeen.clear();livePlateLastAlert.clear();
@@ -5647,7 +5661,7 @@ async function scanSoloFrame(mediaTime){
   soloSeenEpoch=track.id;soloOfferedEpoch=track.offered?track.id:-1;track.analysed=captured;
   soloVehicle=box;soloLastSeen=captured;
   const el=$("scanSoloBox");el.hidden=true;if(Date.now()-captured<=1800)renderSoloVehicleOverlay(track);else clearSoloVehicleOverlay();
-  if(!roofClassifier){soloRender("Dakcamera-model ontbreekt","Train de ingebouwde dakcamera-voorbeelden.");return;}
+  if(!roofClassifier){maybeMacRoof(frame,track,null);soloRender("Dakcamera-model ontbreekt","Train de ingebouwde dakcamera-voorbeelden.");return;}
   soloPhase="dakcamera-analyse";const region=roofRegion(box),rt=performance.now();roofCropCanvas(frame,region,soloRoofBuffer);
   if($("scanSoloOutline").value!=="off"&&Date.now()-captured<=1800){Object.assign(el.style,{left:region.x*100+"%",top:region.y*100+"%",width:region.w*100+"%",height:region.h*100+"%"});el.dataset.level="review";el.hidden=false;}
   const features=await extractFeatures(soloRoofBuffer),roofElapsed=performance.now()-rt;soloRoofEMA=soloRoofEMA?soloRoofEMA*.8+roofElapsed*.2:roofElapsed;
@@ -5666,6 +5680,7 @@ async function scanSoloFrame(mediaTime){
     if(soloOffer(preview,{score,accepted,roofFeatures:features,linkPhoto:link})){track.offered=true;track.strong=true;}
    }
   }
+  maybeMacRoof(frame,track,score);
   // Existing optional local OCR only runs after the visual alert, opt-in and rate-limited.
   if(accepted&&soloPlateEnabled()){soloPhase="optionele kentekenanalyse";await scanSoloApprovedPlate(frame,box,active);}
  }catch(error){if(active()){soloRender("Analyse probeert opnieuw",String(error.message||error));clearSoloVehicleOverlay();}}
@@ -5859,7 +5874,8 @@ function toggleFolderMenu(open){
 let activeFolder=null,folderHistory=[],folderReturnToMenu=false;
 function displayFolder(name,scrollTop=0){
  const dialog=$("folderDialog");
- if(activeFolder==="kentispot"&&name!=="kentispot"&&kentisMonitoring)stopKentisMonitor();
+ if(activeFolder==="kentispot"&&name!=="kentispot"&&(plateStream||plateStarting||kentisMonitoring))stopPlateCamera();
+ if(name==="kentispot"){if(stream||scanning||vehicleCameraStarting)stopCamera("Camera gestopt bij openen KentisPot.");if(soloStream||soloRunning||soloStarting)stopSoloCamera();}
  if(activeFolder==="roofbuilder"&&name!=="roofbuilder")window.__roofBuilderCancel();
  const leavingPhotos=activeFolder==="photos"&&name!=="photos";
  activeFolder=name;
@@ -5891,7 +5907,7 @@ function openFolder(name){
 }
 function closeFolder(){
  if(activeFolder==="roofbuilder")window.__roofBuilderCancel();
- if(activeFolder==="kentispot"&&kentisMonitoring)stopKentisMonitor();
+ if(activeFolder==="kentispot"&&(plateStream||plateStarting||kentisMonitoring))stopPlateCamera();
  folderHistory=[];activeFolder=null;folderReturnToMenu=false;scheduleReviewRefresh();scheduleVehicleLearning();scheduleDeferredInternetReferences();
  toggleFolderMenu(false);
  if($("folderDialog").open)$("folderDialog").close();compactUpdateReviews();if(scanSpotterMode())refreshScanHome();
@@ -5945,7 +5961,7 @@ $("liveSceneRDWDetails").onclick=()=>{
 };
 $("folderBackKentisPot").onclick=returnToKentisPot;
 $("activeKentisPotLink").onclick=()=>openFolder("kentispot");
-$("kentisAlertsLink").onclick=()=>openFolder("alerts");
+$("kentisAlertsLink").onclick=()=>openFolder("alerts");$("kentisRefsLink").onclick=()=>{openFolder("references");$("plateReferenceHeading").scrollIntoView({block:"start"});};
 // Camera status remains visible on Home even if KentisPot is not the active screen.
 function syncKentisPotCameraShortcut(){
  $("activeKentisPotLink").hidden=$("plateStopBtn").disabled;
@@ -5975,9 +5991,143 @@ refreshFolderCounts();syncFolderPlateStatus();
 let spotterMode='auto',compactReviewChoice='',compactLayoutReady=false,resumeLiveAfterPhoto=null;
 const compactReviewIds={brand:'feedback',scan:'scanAutoReviewBox',plate:'livePlateReviewBox',photo:'photoReview',alert:'livePlateAlert'};
 function scanSpotterMode(){return spotterMode==='scan';}
-// 8.32: optional MacBook analysis. All requests are opt-in, authenticated,
+// 8.34: optional MacBook analysis. All requests are opt-in, authenticated,
 // isolated from the local scan loop and never used as training approvals.
-const macAI={base:"",token:"",enabled:false,auto:false,job:null,epoch:-1,next:0,log:[],events:[],answer:""};
+const macAI={base:"",token:"",enabled:false,auto:false,roof:false,connecting:false,uploading:false,checking:false,generation:0,jobs:[],uncertain:new Map(),events:[],answer:"",next:0,tracks:[],serial:0,skipped:0,session:-1};
+const MAC_CAP=8;
+function macAIPending(){return macAI.jobs.filter(j=>["queued","running"].includes(j.state));}
+function macAIHasRoom(kind){const jobs=macAIPending();return jobs.length+macAI.uncertain.size<MAC_CAP&&jobs.filter(j=>j.kind===kind).length<(kind==="chat"?1:6);}
+function macAIRefresh(){
+ const pending=macAIPending(),running=pending.find(j=>j.state==="running"),connected=macAI.enabled;
+ $("macConnect").disabled=macAI.connecting;
+ $("macDisconnect").disabled=macAI.connecting||!connected;
+ $("macAsk").disabled=!connected||macAI.uploading||!macAIHasRoom("chat");
+ $("macTestSend").disabled=!connected||macAI.uploading||!$("macTestPhoto").files.length||!macAIHasRoom($("macTestKind").value);
+ for(const id of ["macAuto","macRoofAuto"])$(id).disabled=!connected;
+ $("macLiveBox").hidden=!connected;
+ $("macLiveState").textContent=connected?("MacBook AI · "+pending.length+" in behandeling"+(macAI.uncertain.size?" · verbinding controleren":"")):"MacBook AI uit";
+ $("macAIIndicator").textContent=connected?(pending.length?"● AI "+pending.length:"● AI verbonden"):"○ AI uit";
+ $("macAIIndicator").dataset.state=connected?(pending.length?"working":"ready"):"off";
+ $("macTestSend").dataset.state=macAI.uploading?"working":"ready";
+ $("macTestSend").textContent=macAI.uploading?"Foto wordt verstuurd…":"Analyseer testfoto op MacBook";
+ $("macQueueStatus").textContent=pending.length+" van "+MAC_CAP+" plaatsen bezet"+(running?" · analyse loopt "+Math.max(0,Math.floor(Date.now()/1000-(running.started||running.created)))+" s":"")+(macAI.skipped?" · "+macAI.skipped+" niet verstuurd":"");
+ const desc=j=>{const type=j.kind==="roof"?"Dakgebied":j.kind==="chat"?"AI-vraag":"Voertuig";const state={queued:"Wachtend",running:"Analyse loopt",done:"Gereed",error:"Mislukt"}[j.state]||"Onbekend";const metrics=j.result?.timings||{};return new Date(j.created*1000).toLocaleTimeString("nl-NL")+" · "+type+" #"+j.id.slice(0,6)+" · "+state+(j.result?" · "+(j.kind==="chat"?"antwoord beschikbaar":j.result.text)+" · "+j.result.seconds+" s"+(Object.keys(metrics).length?" (laden "+(metrics.load_duration??"–")+" s · beeld/prompt "+(metrics.prompt_eval_duration??"–")+" s · antwoord "+(metrics.eval_duration??"–")+" s)":""):j.error?" · "+j.error:"");};
+ $("macHistory").textContent=macAI.jobs.filter(j=>j.kind!=="chat").map(desc).join("\n")||"Nog geen opnamen.";
+ const last=macAI.jobs.find(j=>j.kind!=="chat"&&j.state==="done"&&j.result);
+ $("macLastResult").textContent=last?"Eerdere opname #"+last.id.slice(0,6)+" · voorstel: "+last.result.text:"";
+ const chat=macAI.jobs.find(j=>j.kind==="chat"&&j.state==="done"&&j.result);
+ if(chat){macAI.answer=chat.result.text||"";$("macAnswer").textContent=macAI.answer;}
+ $("macDiagnosis").textContent=JSON.stringify(macAIDiagnosis(),null,2);
+}
+async function macAIFetch(path,body,base=macAI.base,token=macAI.token){
+ const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),8000);
+ try{
+ const res=await fetch(base+path,{method:body===undefined?"GET":"POST",headers:{Authorization:"Bearer "+token,...(body===undefined?{}:{"Content-Type":"application/json"})},body:body===undefined?undefined:JSON.stringify(body),signal:ctl.signal,cache:"no-store",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer"});
+ const data=await res.json();if(!res.ok){const e=Error(String(data.error||"MacBook niet bereikbaar").slice(0,150));e.http=res.status;throw e;}return data;
+ }finally{clearTimeout(timeout);}
+}
+function macAIMerge(rows){for(const j of rows){const i=macAI.jobs.findIndex(x=>x.id===j.id);if(i<0)macAI.jobs.push(j);else macAI.jobs[i]=j;macAI.uncertain.delete(j.id);}macAI.jobs.sort((a,b)=>b.created-a.created);macAI.jobs=macAI.jobs.slice(0,24);}
+async function macAIPoll(){
+ if(!macAI.enabled||macAI.checking||document.hidden)return;
+ const generation=macAI.generation;macAI.checking=true;
+ try{
+  const {jobs}=await macAIFetch("/jobs");
+  if(generation!==macAI.generation)return;
+  macAIMerge(Array.isArray(jobs)?jobs:[]);
+  for(const [id,at] of macAI.uncertain)if(Date.now()-at>20000){macAI.uncertain.delete(id);macAI.skipped++;}
+  macAI.next=0;
+  macAISetStatus("Verbonden · Qwen3-VL · "+macAIPending().length+" in behandeling");
+ }catch(e){if(generation===macAI.generation){macAI.next=Date.now()+5000;macAISetStatus("Verbinding tijdelijk onderbroken · opnieuw controleren.");if(e.http===403)macAIDisconnect();}}
+ finally{if(generation===macAI.generation){macAI.checking=false;macAIRefresh();}}
+}
+async function macAIRequest(kind,body,source){
+ if(!macAI.enabled||macAI.uploading||!macAIHasRoom(kind)||Date.now()<macAI.next)return false;
+ const id=crypto.randomUUID(),generation=macAI.generation;
+ macAI.uploading=true;macAI.uncertain.set(id,Date.now());macAIRefresh();
+ try{
+  const job=await macAIFetch("/jobs",{id,kind,source,body});
+  if(generation!==macAI.generation)return false;
+  macAIMerge([job]);macAISetStatus("Opname ontvangen · verwerking op MacBook.");return true;
+ }catch(e){
+  if(generation!==macAI.generation)return false;
+  if(e.http)macAI.uncertain.delete(id); // Network failure is ambiguous; poll the ID, never resend.
+  macAI.skipped++;macAI.next=Date.now()+3000;macAISetStatus(e.http?e.message:"Ontvangst onzeker · resultaat wordt gecontroleerd.");
+  return !e.http;
+ }finally{if(generation===macAI.generation){macAI.uploading=false;macAIRefresh();}}
+}
+async function macAIConnect(){
+ if(macAI.connecting||macAI.uploading)return;
+ const base=macAIAddress($("macAddress").value),token=$("macToken").value.trim();
+ if(!base||!token.match(/^[A-Za-z0-9_-]{32,100}$/)){macAISetStatus("Vul HTTPS-adres en toegangscode in.");return;}
+ macAI.connecting=true;macAI.enabled=false;macAI.generation++;macAI.checking=false;macAI.base=base;macAI.token=token;macAI.auto=false;macAI.roof=false;$("macAuto").checked=false;$("macRoofAuto").checked=false;macAIRefresh();
+ try{
+  const data=await macAIFetch("/health");
+  if(data.version!=="8.34")throw Error("Start eerst MacBridge 8.34.");
+  if(!data.ready||data.model!=="qwen3-vl:2b-instruct")throw Error("Lokaal Qwen-model niet beschikbaar.");
+  const list=await macAIFetch("/jobs");macAI.jobs=[];macAI.uncertain.clear();macAIMerge(list.jobs||[]);macAI.enabled=true;macAI.next=0;
+  try{localStorage.setItem("autospotter_mac_address",base);}catch(_){}
+  macAISetStatus("Verbonden · Qwen3-VL");
+ }catch(e){macAISetStatus("Verbinding mislukt: "+e.message);}
+ finally{macAI.connecting=false;macAIRefresh();}
+}
+function macAIDisconnect(){macAI.generation++;macAI.enabled=false;macAI.auto=false;macAI.roof=false;macAI.uploading=false;macAI.checking=false;macAI.token="";macAI.jobs=[];macAI.uncertain.clear();macAI.answer="";$("macAnswer").textContent="Nog geen antwoord.";$("macToken").value="";$("macAuto").checked=false;$("macRoofAuto").checked=false;macAIRefresh();macAISetStatus("Losgekoppeld. Ontvangen opdrachten blijven op MacBook lopen.");}
+function macAISmall(c,limit=384){
+ const small=document.createElement("canvas");
+ try{const scale=Math.min(1,limit/Math.max(c.width,c.height));small.width=Math.max(1,Math.round(c.width*scale));small.height=Math.max(1,Math.round(c.height*scale));small.getContext("2d").drawImage(c,0,0,small.width,small.height);
+ const data=small.toDataURL("image/jpeg",.76).split(",")[1];return data&&data.length<=300000?data:"";
+ }finally{small.width=small.height=1;}
+}
+function macAICrop(frame,box,roof=false){
+ const c=roof?roofCropCanvas(frame,roofRegion(box)):vehicleCropCanvas(frame,box);
+ try{return macAISmall(c,roof?512:384);}finally{c.width=c.height=1;}
+}
+function macAIQuality(frame,box){
+ if(frame.width*box.w<70||frame.height*box.h<40)return 0;
+ const c=document.createElement("canvas");c.width=32;c.height=24;
+ try{const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(frame,box.x*frame.width,box.y*frame.height,box.w*frame.width,box.h*frame.height,0,0,32,24);const d=ctx.getImageData(0,0,32,24).data;let edge=0;for(let i=4;i<d.length;i+=4)edge+=Math.abs(d[i]-d[i-4]);return edge/(d.length/4)*Math.min(2,frame.width*box.w/150);}finally{c.width=c.height=1;}
+}
+function macAITrack(frame,boxes,epoch,now){
+ if(!macAI.enabled||!macAI.auto||liveSafeActive()||document.hidden)return;
+ if(macAI.session!==vehicleLiveSession){macAI.session=vehicleLiveSession;macAI.tracks=[];}
+ const old=macAI.tracks.filter(t=>now-t.seen<1400),used=new Set(),current=[];
+ for(const [index,box] of boxes.slice(0,5).entries()){
+  let track=null,best=.27;
+  for(const t of old)if(!used.has(t)&&!(index===0&&t.index===0&&t.epoch!==epoch)){const iou=boxOverlap(t.box,box);if(iou>best){best=iou;track=t;}}
+  if(!track)track={id:++macAI.serial,created:now,quality:0,sent:false};
+  used.add(track);Object.assign(track,{box,seen:now,index,epoch,departed:false});
+  if(index===0&&sceneRDWReady()){track.known=true;delete track.image;}
+  if(!track.sent&&!track.known&&macAIHasRoom("vision")&&Date.now()>=macAI.next){try{const q=macAIQuality(frame,box);if(q>Math.max(3,track.quality)){const image=macAICrop(frame,box);if(image){track.image=image;track.quality=q;}}}catch(_){}}
+  current.push(track);
+ }
+ // Also offer tracks leaving the view; carry no more than ten temporary crops.
+ const departed=old.filter(t=>!used.has(t));for(const t of departed)t.departed=true;macAI.tracks=[...current,...departed].slice(0,10);
+ macAIFlushTracks(now,false);
+}
+function macAIFlushTracks(now,primaryChecked){
+ if(!macAI.enabled||!macAI.auto||liveSafeActive()||macAI.uploading||!macAIHasRoom("vision")||Date.now()<macAI.next)return;
+ const t=macAI.tracks.find(t=>!t.sent&&!t.known&&t.image&&((t.departed)||(t.index!==0&&now-t.created>=250)||(t.index===0&&(primaryChecked||now-t.created>1600))));
+ if(!t)return;
+ t.sent=true;const image=t.image;delete t.image;
+ void macAIRequest("vision",{image},"live");
+}
+function maybeMacVision(frame,box,match,epoch){
+ const t=macAI.tracks.find(x=>x.index===0&&x.epoch===epoch);
+ if(t&&(match?.accepted||sceneRDWReady())){t.known=true;delete t.image;}
+ macAIFlushTracks(Date.now(),!sceneVisualWait());
+}
+function maybeMacRoof(frame,track,score){
+ if(!macAI.enabled||!macAI.roof||!soloRunning||document.hidden||track.macSent||!macAIHasRoom("roof")||macAI.uploading||score!==null&&score<45)return;
+ try{if(macAIQuality(frame,track.box)<3)return;const image=macAICrop(frame,track.box,true);if(!image)return;track.macSent=true;void macAIRequest("roof",{image},"roof");}catch(_){}
+}
+async function macAIAsk(){const question=$("macQuestion").value.trim();if(question)await macAIRequest("chat",{question,diagnostics:macAIDiagnosis()},"chat");}
+async function macAITestPhoto(){
+ const file=$("macTestPhoto").files[0],kind=$("macTestKind").value;if(!file||!file.type.startsWith("image/")||file.size>15000000)return;
+ if(!confirm("Deze geselecteerde foto naar je eigen MacBook sturen?"))return;
+ let url="",c=null;
+ try{url=URL.createObjectURL(file);const img=await loadImage(url);c=document.createElement("canvas");const scale=Math.min(1,512/Math.max(img.naturalWidth,img.naturalHeight));c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));c.getContext("2d").drawImage(img,0,0,c.width,c.height);const image=macAISmall(c,kind==="roof"?512:384);if(image&&await macAIRequest(kind,{image},kind==="roof"?"roof-test":"test"))$("macTestPhoto").value="";
+ }catch(e){macAISetStatus("Foto niet verstuurd: "+e.message);}
+ finally{if(url)URL.revokeObjectURL(url);if(c)c.width=c.height=1;macAIRefresh();}
+}
 const macSettings={
  performanceMode:{label:"Prestatiemodus",values:{"fast":"Snel","balanced":"Gebalanceerd","extended":"Uitgebreid"}},
  vehicleOutline:{label:"Voertuigkaders",values:{"circle":"Cirkels","rect":"Rechthoeken","off":"Uit"}},
@@ -6003,79 +6153,9 @@ function macAIStatusCategory(text){
  return "";
 }
 function macAIDiagnosis(){
- return {versie:"8.32",module:scanSpotterMode()?"ScanSpotter":"AutoSpotter",camera:!!stream,live:!!scanning,scanSpotterCamera:!!soloStream,scanSpotterLive:!!soloRunning,prestatiemodus:performanceMode,duur:liveDuration,kaders:$("vehicleOutline")?.value||"",kentekenActief:liveOCRAllowed(),rdwActief:autoRDWEnabled(),beeldmodelKlaar:!!modelReady,referenties:Array.isArray(references)?references.length:0,metingen:Object.fromEntries(Object.entries(liveTimings).map(([k,v])=>[k,v.ms])),macAnalyse:!!macAI.job,gebeurtenissen:macAI.events.slice(-20).map(e=>({type:e.kind,leeftijdSec:Math.round((Date.now()-e.at)/1000)}))};
+ return {versie:"8.34",module:scanSpotterMode()?"ScanSpotter":"AutoSpotter",camera:!!stream,live:!!scanning,scanSpotterCamera:!!soloStream,scanSpotterLive:!!soloRunning,prestatiemodus:performanceMode,duur:liveDuration,kaders:$("vehicleOutline")?.value||"",kentekenActief:liveOCRAllowed(),rdwActief:autoRDWEnabled(),beeldmodelKlaar:!!modelReady,referenties:Array.isArray(references)?references.length:0,metingen:Object.fromEntries(Object.entries(liveTimings).map(([k,v])=>[k,v.ms])),macAnalyse:macAIPending().length,gebeurtenissen:macAI.events.slice(-20).map(e=>({type:e.kind,leeftijdSec:Math.round((Date.now()-e.at)/1000)}))};
 }
 function macAISetStatus(message){$("macStatus").textContent=message;}
-function macAIRefresh(){
- $("macConnect").disabled=!!macAI.job;
- $("macAsk").disabled=!macAI.enabled||!!macAI.job;$("macTestSend").disabled=!macAI.enabled||!!macAI.job;
- $("macAuto").disabled=!macAI.enabled;
- $("macDisconnect").disabled=!macAI.enabled&&!macAI.job;
- $("macLiveBox").hidden=!macAI.enabled;
- $("macLiveState").textContent=macAI.job?.kind==="vision"?"MacBook AI analyseert op de achtergrond…":macAI.job?.kind==="chat"?"MacBook AI beantwoordt een vraag":macAI.enabled?"MacBook AI verbonden · "+(macAI.auto?"aanvullende herkenning aan":"automatische herkenning uit"):"MacBook AI uit";
- $("macDiagnosis").textContent=JSON.stringify(macAIDiagnosis(),null,2);
-}
-function macAIResult(text,epoch,seconds){
- const relevant=scanning&&epoch===vehicleSceneEpoch&&!sceneRDWReady();
- const row={text:String(text).slice(0,100),seconds:Number(seconds)||0,relevant,at:Date.now()};
- macAI.log.unshift(row);macAI.log=macAI.log.slice(0,8);
- $("macLastResult").textContent="Laatste MacBook-opname (voorstel): "+row.text+" · "+row.seconds+" s";
- $("macHistory").textContent=macAI.log.map(r=>new Date(r.at).toLocaleTimeString("nl-NL")+" · "+r.text+" · "+r.seconds+" s · "+(r.relevant?"voorstel bij opname":"eerdere opname")).join("\n");
-}
-async function macAIRequest(kind,body,limit=170000){
- if(macAI.job)throw Error("MacBook is bezig");
- const job={kind,controller:new AbortController()};macAI.job=job;
- const timeout=setTimeout(()=>job.controller.abort(),limit);
- try{
-  macAIRefresh();
-  const path=kind==="health"?"/health":"/"+kind;
-  const response=await fetch(macAI.base+path,{method:kind==="health"?"GET":"POST",headers:{Authorization:"Bearer "+macAI.token,...(kind==="health"?{}:{"Content-Type":"application/json"})},body:kind==="health"?undefined:JSON.stringify(body),signal:job.controller.signal,cache:"no-store",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer"});
-  const data=await response.json();
-  if(!response.ok)throw Error(String(data.error||"MacBook niet bereikbaar").slice(0,150));
-  if(macAI.job!==job||job.controller.signal.aborted)throw Error("Verbinding gestopt");
-  return data;
- }finally{clearTimeout(timeout);if(macAI.job===job){macAI.job=null;macAIRefresh();}}
-}
-async function macAIConnect(){
- if(macAI.job)return;
- const base=macAIAddress($("macAddress").value),token=$("macToken").value.trim();
- if(!base||!token.match(/^[A-Za-z0-9_-]{32,100}$/)){macAISetStatus("Vul het HTTPS-adres en de privé toegangscode uit Terminal in.");return;}
- macAI.base=base;macAI.token=token;macAI.enabled=false;macAI.auto=false;$("macAuto").checked=false;
- try{
-  macAISetStatus("Verbinding testen…");
-  const data=await macAIRequest("health",null,8000);
-  if(!data.ready||data.model!=="qwen3-vl:2b-instruct")throw Error("Het lokale Qwen-model is niet beschikbaar.");
-  macAI.enabled=true;macAI.epoch=-1;macAI.next=0;try{localStorage.setItem("autospotter_mac_address",base);}catch(_){}
-  macAISetStatus("Verbonden · Qwen3-VL. Zet automatische herkenning alleen aan als je voertuigfoto’s naar je MacBook wilt sturen.");
- }catch(e){macAI.enabled=false;macAISetStatus("Verbinding mislukt. Controleer wifi, certificaat, Ollama en toegangscode. "+String(e.message).slice(0,150));}
- finally{macAIRefresh();}
-}
-function macAIDisconnect(){
- macAI.job?.controller.abort();macAI.enabled=false;macAI.auto=false;macAI.token="";$("macToken").value="";$("macAuto").checked=false;macAIRefresh();macAISetStatus("MacBook AI uit. Lokale herkenning blijft werken.");
-}
-function macAICrop(frame,box){
- const c=vehicleCropCanvas(frame,box),small=document.createElement("canvas");
- try{const scale=Math.min(1,512/Math.max(c.width,c.height));small.width=Math.max(1,Math.round(c.width*scale));small.height=Math.max(1,Math.round(c.height*scale));small.getContext("2d").drawImage(c,0,0,small.width,small.height);const data=small.toDataURL("image/jpeg",.7).split(",")[1];return data&&data.length<=300000?data:"";}
- finally{c.width=c.height=small.width=small.height=1;}
-}
-function maybeMacVision(frame,box,match,epoch){
- if(!macAI.enabled||!macAI.auto||macAI.job||!scanning||document.hidden||liveSafeActive()||sceneRDWReady()||epoch===macAI.epoch||Date.now()<macAI.next||match?.accepted)return;
- // Pass only the primary vehicle crop. No full street image, queue, auto-training or stale overlay replacement.
- try{
-  const image=macAICrop(frame,box);if(!image)return;
-  macAI.epoch=epoch;macAI.next=Date.now()+15000;
-  void macAIRequest("vision",{image}).then(data=>{
-   if(macAI.enabled&&macAI.auto&&data.text)macAIResult(data.text,epoch,data.seconds);
-  }).catch(()=>{macAI.next=Date.now()+60000;macAIEvent("MacBook beeldanalyse niet beschikbaar");});
- }catch(_){macAI.next=Date.now()+60000;macAIEvent("Uitsnede voor MacBook mislukt");}
-}
-async function macAIAsk(){
- const question=$("macQuestion").value.trim();if(!macAI.enabled||macAI.job||!question)return;
- try{macAISetStatus("AI-assistent denkt na… lokale scan hoeft niet te wachten.");
- const data=await macAIRequest("chat",{question,diagnostics:macAIDiagnosis()});
- $("macAnswer").textContent=data.text||"Geen antwoord.";macAI.answer=data.text||"";macAISetStatus("Antwoord ontvangen · "+data.seconds+" s. Alleen advies, geen code uitgevoerd.");
- }catch(e){macAISetStatus("AI-assistent niet beschikbaar: "+String(e.message).slice(0,150));macAIEvent("MacBook chat niet beschikbaar");}
-}
 function macAISettingOptions(){
  const key=$("macSettingKey").value,select=$("macSettingValue");select.replaceChildren();
  for(const [value,label] of Object.entries(macSettings[key].values)){const opt=document.createElement("option");opt.value=value;opt.textContent=label;select.append(opt);}
@@ -6089,32 +6169,22 @@ function macAIApplySetting(){
  const control=$(key);control.value=value;control.dispatchEvent(new Event("change",{bubbles:true}));
  macAISetStatus(control.value===value?"Instelling opgeslagen via de bestaande AutoSpotter-bediening.":"Instelling niet gewijzigd.");macAIRefresh();
 }
-async function macAITestPhoto(){
- if(!macAI.enabled||macAI.job)return;
- const file=$("macTestPhoto").files[0];if(!file||!file.type.startsWith("image/")||file.size>15000000){macAISetStatus("Kies één afbeelding van maximaal 15 MB.");return;}
- if(!confirm("Deze geselecteerde foto naar je eigen MacBook sturen voor analyse?"))return;
- let url="",c=null;
- try{
-  url=URL.createObjectURL(file);const img=await loadImage(url);c=document.createElement("canvas");const scale=Math.min(1,512/Math.max(img.naturalWidth,img.naturalHeight));c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-  const image=c.toDataURL("image/jpeg",.7).split(",")[1];if(!image||image.length>300000)throw Error("Afbeelding te groot");
-  macAISetStatus("Testfoto wordt geanalyseerd…");const data=await macAIRequest("vision",{image});if(macAI.enabled){macAIResult(data.text,-1,data.seconds);macAISetStatus("Testfoto: "+data.text+" · "+data.seconds+" s (voorstel).");}
- }catch(e){macAISetStatus("Testfoto niet geanalyseerd: "+String(e.message).slice(0,120));}
- finally{if(url)URL.revokeObjectURL(url);if(c)c.width=c.height=1;$("macTestPhoto").value="";}
-}
 function initMacAI(){
  try{$("macAddress").value=localStorage.getItem("autospotter_mac_address")||"";}catch(_){}
  $("macConnect").onclick=()=>void macAIConnect();$("macDisconnect").onclick=macAIDisconnect;
- $("macAuto").onchange=()=>{macAI.auto=macAI.enabled&&$("macAuto").checked;if(!macAI.auto&&macAI.job?.kind==="vision")macAI.job.controller.abort();macAIRefresh();};
+ $("macAuto").onchange=()=>{macAI.auto=macAI.enabled&&$("macAuto").checked;macAI.tracks=[];macAIRefresh();};
+ $("macRoofAuto").onchange=()=>{macAI.roof=macAI.enabled&&$("macRoofAuto").checked;macAIRefresh();};
  $("macAsk").onclick=()=>void macAIAsk();$("macTestSend").onclick=()=>void macAITestPhoto();
- $("macCopy").onclick=async()=>{try{await navigator.clipboard.writeText(macAI.answer);macAISetStatus("Antwoord gekopieerd.");}catch(_){macAISetStatus("Selecteer en kopieer het antwoord handmatig.");}};
+ $("macTestPhoto").onchange=$("macTestKind").onchange=macAIRefresh;
+ $("macCopy").onclick=async()=>{try{await navigator.clipboard.writeText(macAI.answer);macAISetStatus("Antwoord gekopieerd.");}catch(_){macAISetStatus("Selecteer en kopieer handmatig.");}};
  $("macRefreshDiagnosis").onclick=macAIRefresh;
  $("macSettingKey").onchange=macAISettingOptions;$("macApplySetting").onclick=macAIApplySetting;macAISettingOptions();
  window.addEventListener("error",event=>macAIEvent(event instanceof ErrorEvent?"JavaScript-fout":"Bestand of model kon niet laden"));
  window.addEventListener("unhandledrejection",()=>macAIEvent("Onverwerkte AI-/app-taak"));
  for(const id of ["status","scanSoloStatus","plateStatus","liveHealthStatus"]){const el=$(id);if(el)new MutationObserver(()=>{const kind=macAIStatusCategory(el.textContent);if(kind)macAIEvent(kind);}).observe(el,{childList:true,subtree:true,characterData:true});}
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)void macAIPoll();});setInterval(()=>{if(macAI.enabled&&!document.hidden)void macAIPoll();},3000);
  macAIRefresh();
 }
-
 
 // Quiet UI: move only explanatory copy behind a disclosure, not editable fields,
 // result data, safety actions or continuous scan counters. Original IDs stay intact.
@@ -6183,6 +6253,15 @@ function staticInfoLabel(text){
  if(/camerabeeld|camera|scan/.test(t))return {label:"Scaninformatie",tone:""};
  return {label:"Uitleg",tone:""};
 }
+function initViewMode(){
+ const workspace=$("cameraWorkspace"),zoom=$("vehicleOutline").closest(".setting-row");
+ const z=compactDetails("Kaders en zoom",[zoom,$("vehicleZoom").closest(".plate-zoom-quick"),$("vehicleNativeZoom").closest(".plate-zoom-quick")],workspace,zoom);z.id="viewZoom";
+ const folds=[...workspace.querySelectorAll(":scope > .info-fold")].filter(n=>!n.contains($("status")));
+ if(folds.length){const d=compactDetails("Scaninformatie",folds,workspace,folds[0]);d.id="viewInfo";}
+ const toggle=$("viewModeToggle");let compact=true;try{compact=localStorage.getItem("auto_view_mode")!=="admin";}catch(_){}
+ function apply(){document.body.dataset.view=compact?"compact":"admin";toggle.textContent=compact?"Beheerweergave":"Compacte weergave";toggle.setAttribute("aria-pressed",String(!compact));z.open=!compact;if($("viewInfo"))$("viewInfo").open=!compact;}
+ toggle.onclick=()=>{compact=!compact;try{localStorage.setItem("auto_view_mode",compact?"compact":"admin");}catch(_){}apply();};apply();
+}
 function initQuietInfo(){
  if(document.body.dataset.quietInfo==="1")return;document.body.dataset.quietInfo="1";
  // Static, text-only notes: keep guidance on the same screen, collapsed by default.
@@ -6214,9 +6293,10 @@ function refreshScanHome(){
 function setSpotterMode(mode,initial=false){
  const next=mode==='scan'?'scan':'auto',changed=next!==spotterMode;
  if(changed&&!initial){
-  if(next==='scan'&&currentPhoto&&previewKind==="manual"){status("Bewaar of verwijder eerst de open foto.");$("photoReview").scrollIntoView({block:"nearest"});return false;}
+  // Handmatige foto blijft beschikbaar bij terugkeer; wisselen stopt alleen de camera.
   if(next==='scan'&&(stream||vehicleCameraStarting||scanning))stopCamera("Camera gestopt bij wisselen naar ScanSpotter.");
   if(next==='auto'&&(soloStream||soloStarting||soloRunning||soloBusy))stopSoloCamera();
+  if(plateStream||plateStarting||kentisMonitoring)stopPlateCamera();
  }
  spotterMode=next;const scan=scanSpotterMode();
  $('modeAuto').setAttribute('aria-pressed',String(!scan));
@@ -6432,6 +6512,9 @@ try{$("internetRefEnabled").checked=localStorage.getItem("autospotter_internet_r
 configureRepeatSettings();
 initQuietInfo();
 initMacAI();
+initViewMode();
+$("macQueueLink").onclick=()=>openFolder("macai");
+$("plateLabelSearch").oninput=renderPlateLabels;
 updateInternetControls();
 updateThreshold();loadFavorites();loadSelectedCategories();loadWatchedPlates();renderWatchedPlates();
 (async()=>{
