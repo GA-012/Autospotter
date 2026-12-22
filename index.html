@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#060606">
 <title>AutoSpotter</title>
+<!-- Test 8.12: based on GitHub 8.10 (c3e43aa5); actual detector outlines, local reference proposals and disagreement handling, memory guard, training diagnostics, additive atomic backup import. No cloud sync, unchanged IndexedDB schema. -->
 <style>
 :root{
  --bg:#0b1220;--panel:#151f30;--panel2:#202e42;
@@ -216,7 +217,7 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
 #folderKentisPot:has(#plateResult:not([hidden])):has(#plateStopBtn:disabled) .plate-frame{height:80px}#plateReadyStatus,#fastOCRStatus{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.camera-workspace .status{overflow-wrap:anywhere}#cameraWorkspace .camera #cameraOverlay .recognition-card .result-icon{flex-shrink:0}
 
 
-/* v8.10: onzekere kandidaat blijft ook in de compacte camera-overlay zichtbaar. */
+/* v8.12: onzekere kandidaat blijft ook in de compacte camera-overlay zichtbaar. */
 .camera-workspace .camera #cameraOverlay #brandRecognitionCard.uncertain .result-detail{display:block;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.15;margin:1px 0 0}
 .camera-workspace .camera #cameraOverlay #liveCarAIResult{border-color:var(--accent);background:#102418ee}
 .camera-workspace .camera #cameraOverlay #liveCarAIResult .result-name{color:var(--accent);font-weight:800}
@@ -255,6 +256,13 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
 #scanSoloDetectionNotice[hidden]{display:none}
 #scanSoloResult{margin:8px 0}
 #scanSoloResult.detected{border-color:#42eb8c;background:#10281b}
+
+#vehicleDetectionOverlay{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}#vehicleDetectionOverlay[hidden]{display:none!important}#livePlateDetectionBox{z-index:3}
+.vehicle-detection{position:absolute;border:2px solid #579bff;box-shadow:0 0 0 1px #0009;box-sizing:border-box}
+.vehicle-detection.circle{border-radius:50%}.vehicle-detection.rect{border-radius:10px}
+.vehicle-detection.primary-detection{border-color:#f6cb59}.vehicle-detection.primary-detection.confirmed-proposal{border-color:#4ade80}
+.vehicle-detection span{position:absolute;left:50%;top:0;transform:translate(-50%,-20%);background:#101820e8;color:#fff;padding:3px 6px;border-radius:4px;font-size:10px;white-space:nowrap;max-width:90vw}
+#refTotals,#backupStatus{white-space:pre-line;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -276,20 +284,20 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
 </nav>
 </div>
 <div class="logo"><span class="mono-icon" aria-hidden="true">🚘</span></div>
-<div><h1>AutoSpotter</h1><p>Versie 8.10 · ScanSpotter · detectiemeldingen en leerfeedback</p></div>
+<div><h1>AutoSpotter</h1><p>Versie 8.12 · voertuigkaders · lokale herkenning · gegevenscontrole</p></div>
 </header>
 
 <section class="panel camera-workspace" id="cameraWorkspace">
-<div class="workspace-title"><h2 id="workspaceModeLabel">AutoSpotter</h2><span class="note">Camera · v8.10</span></div>
+<div class="workspace-title"><h2 id="workspaceModeLabel">AutoSpotter</h2><span class="note">Camera · v8.12</span></div>
 <div class="mode-switch"><button id="modeAuto" type="button" aria-pressed="true">AutoSpotter</button><button id="modeScan" type="button" aria-haspopup="dialog">ScanSpotter AI</button></div>
 <div class="note" id="scanModeHint" hidden>ScanSpotter heeft een eigen cameramodule.</div>
 <div id="cameraSourceControls"><label for="vehicleSource">Camerabron (beide modules)</label><select id="vehicleSource"><option value="">Automatisch · achtercamera</option></select><button class="secondary full" id="refreshVehicleSources" type="button">Camera’s vernieuwen</button><div class="note" id="cameraSourceStatus"></div></div>
 <div class="camera">
 <video id="video" autoplay muted playsinline></video>
-<div id="livePlateDetectionBox" hidden aria-hidden="true"></div><div id="cameraOverlay"></div>
+<div id="vehicleDetectionOverlay" hidden aria-hidden="true"></div><div id="livePlateDetectionBox" hidden aria-hidden="true"></div><div id="cameraOverlay"></div>
 <div class="placeholder" id="placeholder"><span class="mono-icon" aria-hidden="true">📸</span>Camera staat uit</div>
 </div>
-<div class="plate-zoom-quick"><label for="vehicleZoom">Digitale zoom</label><input id="vehicleZoom" type="range" min="1" max="3" step=".1" value="1" disabled><strong id="vehicleZoomValue">1.0×</strong></div>
+<div class="setting-row"><label for="vehicleOutline">Voertuigkaders bij live scannen</label><select id="vehicleOutline"><option value="circle">Cirkels</option><option value="rect">Vierkanten / rechthoeken</option><option value="off">Uit</option></select></div><div class="plate-zoom-quick"><label for="vehicleZoom">Digitale zoom</label><input id="vehicleZoom" type="range" min="1" max="3" step=".1" value="1" disabled><strong id="vehicleZoomValue">1.0×</strong></div>
 <div class="plate-zoom-quick"><label for="vehicleNativeZoom">Camerazoom</label><input id="vehicleNativeZoom" type="range" min="1" max="3" step=".1" value="1" disabled><strong id="vehicleNativeZoomValue">Camera uit</strong></div>
 <div id="autoRDWCard" class="recognition-card" hidden aria-live="polite">
  <img id="autoRDWImage" alt="Kenteken van de geanalyseerde opname">
@@ -321,7 +329,7 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
  </div>
  <div class="score" id="score" aria-label="Beeldovereenkomst">—</div>
 </div>
-<div class="setting-row"><label for="vehicleRecognitionMode">Merk/model herkennen</label><select id="vehicleRecognitionMode"><option value="primary">AI primair (aanbevolen)</option><option value="mixed">AI + lokale vergelijking</option><option value="local">Alleen lokaal</option></select><input id="liveCarAIEnabled" type="checkbox" checked hidden></div><p class="note" id="recognitionModeHelp">VehicleDINO eerst; lokale reserve alleen bij onzekerheid of AI-fout. Kentekencontrole blijft afzonderlijk.</p>
+<div class="setting-row"><label for="vehicleRecognitionMode">Merk/model herkennen</label><select id="vehicleRecognitionMode"><option value="primary">AI primair + lokale controle</option><option value="mixed">AI + lokale vergelijking</option><option value="local">Alleen lokaal</option></select><input id="liveCarAIEnabled" type="checkbox" checked hidden></div><p class="note" id="recognitionModeHelp">VehicleDINO en lokale referenties worden vergeleken; bij twijfel zie je beide voorstellen. Kentekencontrole blijft afzonderlijk.</p>
 <div class="setting-row"><label for="autoScanSpotter">Scanautoherkenning ook in AutoSpotter</label><input id="autoScanSpotter" type="checkbox"></div>
 <div class="setting-row"><label for="autoRDWEnabled">Leesbaar kenteken automatisch bij RDW opzoeken</label><input id="autoRDWEnabled" type="checkbox" checked></div>
 <div id="autoRDWNotice" class="note">Kenteken krijgt maximaal 2 seconden voorsprong. Daarna analyseert VehicleDINO het beeld, ook als RDW nog bezig is. Alleen een gevonden RDW-merk/model voor het actuele voertuig krijgt voorrang. Geen automatische goedkeuring.</div>
@@ -448,17 +456,17 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
  </div>
  <div id="folderLearning" hidden><section class="panel">
 <h2>AI-statistieken en leren</h2>
-<p class="note">De lokale classifier leert uit goedgekeurde beeldkenmerken. In AI primair wordt de lokale database alleen geraadpleegd bij onzekere of mislukte AI-herkenning. Een lokale bevestigingsvraag vereist een bruikbare getrainde laag, minimaal 75% op minstens vier interne testbeelden en voldoende overeenkomst. Dat is geen zekerheid in de praktijk.</p>
+<p class="note">De lokale classifier leert uit goedgekeurde beeldkenmerken. De lokale referenties worden altijd vergeleken. Ook onzekere kandidaten worden getoond, maar nooit automatisch goedgekeurd. Een lokale bevestigingsvraag vereist een bruikbare getrainde laag, minimaal 75% op minstens vier interne testbeelden en voldoende overeenkomst. Dat is geen zekerheid in de praktijk.</p>
 <div id="learnerStatus" class="status" aria-live="polite"></div>
 <div class="note" id="learnerNumbers" style="white-space:pre-line"></div>
 <button class="primary full" id="learnerTrainBtn" type="button">Lokale AI opnieuw trainen</button>
-<p class="note">Training vindt uitsluitend plaats als beide camera’s uit staan. De interne test is gebaseerd op apart gehouden referentiebeelden; kleine aantallen zijn geen bewijs van nauwkeurigheid in het verkeer.</p>
+<p class="note">Training vindt uitsluitend plaats als alle camera’s uit staan en andere AI-taken klaar zijn. De interne test is gebaseerd op apart gehouden referentiebeelden; kleine aantallen zijn geen bewijs van nauwkeurigheid in het verkeer.</p>
 <hr><h3>Goedgekeurde beoordelingen</h3><div id="learnerReviewStats" class="note"></div>
 </section></div>
  <div id="folderReferences" hidden><section class="panel">
 <h2><span class="mono-icon" aria-hidden="true">🧠</span> Referentiedatabase</h2>
 <p class="note">Oorspronkelijke foto's en goedgekeurde voorbeelden worden intern gebruikt. De foto's worden niet als decoratieve referentiefoto's getoond.</p>
-<div id="referenceCounts"></div>
+<div id="refTotals" class="note" aria-live="polite"></div><div id="referenceCounts"></div>
 <div class="favorite-box">
  <h3>Referenties controleren en herstellen</h3>
  <p class="note">Controleer de opgeslagen referenties en eerder definitief goedgekeurde foto's. Indien een goedgekeurd voorbeeld niet meer actief is en de beeldkenmerken nog aanwezig zijn, kan het worden teruggezet. Er worden geen bestaande gegevens gewist.</p>
@@ -623,7 +631,7 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
 <div class="status" id="settingsFolderStatus" aria-live="polite"></div>
 </section></div>
  <div id="folderScanSpotter" hidden><section class="panel camera-workspace">
- <div class="workspace-title"><h2>ScanSpotter AI</h2><span class="note">Zelfstandige module · v8.10</span></div>
+ <div class="workspace-title"><h2>ScanSpotter AI</h2><span class="note">Zelfstandige module · v8.12</span></div>
  <div class="note">Visuele herkenning van parkeerscan-dakcamera’s en afzonderlijke exacte matches met definitief goedgekeurde kentekens. Geen RDW of merk/modelanalyse in deze module.</div>
  <div class="camera" id="scanSoloCamera"><video id="scanSoloVideo" autoplay muted playsinline></video><div id="scanSoloPlaceholder" class="placeholder"><span>📷</span>Camera staat uit</div><div id="scanSoloBox" hidden aria-hidden="true"></div><div id="scanSoloDetectionNotice" role="alert" hidden><strong id="scanSoloDetectionTitle"></strong><span id="scanSoloDetectionText"></span></div></div>
  <div class="actions"><button id="scanSoloStart" class="primary" type="button">Camera starten</button><button id="scanSoloStop" class="danger" type="button" disabled>Camera stoppen</button><button id="scanSoloLive" class="blue" type="button" disabled>Live scannen</button><button id="scanSoloPause" class="secondary" type="button" disabled>Scan pauzeren</button></div>
@@ -644,7 +652,7 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
 <div class="setting-row"><label for="scanSoloThreshold">Modelscore voor sterke herkenning</label><strong id="scanSoloThresholdValue">80%</strong></div><input id="scanSoloThreshold" type="range" min="50" max="95" step="5" value="80"><p class="note">Vanaf 50% wordt om bevestiging gevraagd, onafhankelijk van de grens hierboven. Een modelscore is geen gekalibreerde kans. Het kader toont het onderzochte dakgebied, niet de exacte positie van een camera. Geen automatische training uit ongekaderde livefoto’s.</p></details>
  </section></div>
  <div id="folderKentisPot" hidden><section class="panel">
-<div class="workspace-title"><h2>KentisPot</h2><span class="note">Nederlands kenteken · v8.10</span></div>
+<div class="workspace-title"><h2>KentisPot</h2><span class="note">Nederlands kenteken · v8.12</span></div>
 <p class="note">Het groene kader verschijnt bij een detectie tijdens de scan. Richt op één kenteken en houd de camera kort stil: beide beelden worden vlak na elkaar vastgelegd. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
@@ -816,7 +824,14 @@ function catalogNames(){
  for(const [brand,models] of Object.entries(CATALOG))for(const modelName of models){if(modelName!=="Scane auto")names.push(brand+" "+modelName);}
  return [...new Set(names)].sort((a,b)=>a.localeCompare(b,"nl"));
 }
-function getCategories(){const names=new Set(catalogNames());references.forEach(r=>{if(r.name)names.add(r.name);});return [...names].sort((a,b)=>a.localeCompare(b,"nl"));}
+function canonicalVehicleName(name){
+ const value=String(name||"").trim().replace(/\s+/g," ");
+ if(/^audi\s+(?:audi\s+)?a3$/i.test(value))return "Audi A3";
+ if(/^mercedes(?:-benz)?\s+gle$/i.test(value))return "Mercedes-Benz GLE";
+ if(/^scane?\s*auto(?:s)?$/i.test(value))return "Scane auto";
+ return catalogNames().find(x=>x.toLowerCase()===value.toLowerCase())||value;
+}
+function getCategories(){const names=new Set(catalogNames());references.forEach(r=>{if(r.name)names.add(canonicalVehicleName(r.name));});return [...names].sort((a,b)=>a.localeCompare(b,"nl"));}
 function openDB(){
  return new Promise((resolve,reject)=>{
   const request=indexedDB.open("AutoSpotterDB",3);
@@ -909,11 +924,11 @@ async function loadModel(){
  catch(error){console.error(error);status("AI-model kon niet laden. Controleer internet en vernieuw de pagina.");}
 }
 async function showStoredReferences(){
- const saved=await storeAll("references");references=saved.filter(item=>item.features);
+ const saved=await storeAll("references");references=saved.filter(item=>vectorOK(item.features));
  await renderReferences(false);renderCategoryControls();
 }
 async function loadReferences(){
- let saved=await storeAll("references");references=saved.filter(item=>item.features);
+ let saved=await storeAll("references");references=saved.filter(item=>vectorOK(item.features));
  for(const item of INITIAL_REFERENCES){const id="original_"+item.file;if(references.some(r=>r.id===id))continue;try{const img=await loadImage(item.file),features=await extractFeatures(img),ref={id,name:item.name,features,source:"original"};await putItem("references",ref);references.push(ref);}catch(error){console.warn("Oorspronkelijke foto niet geladen:",item.file,error);}}
  await renderReferences();renderCategoryControls();
 }
@@ -927,8 +942,8 @@ function rankReferenceMatches(features,items){
  for(const ref of items){
   if(!ref.name||!ref.features)continue;
   const similarity=cosineSimilarity(features,ref.features);
-  if(!scores.has(ref.name))scores.set(ref.name,[]);
-  scores.get(ref.name).push(similarity);
+  const name=canonicalVehicleName(ref.name);if(!scores.has(name))scores.set(name,[]);
+  scores.get(name).push(similarity);
  }
  return [...scores].map(([name,values])=>{
   values.sort((a,b)=>b-a);const top=values.slice(0,3);
@@ -937,10 +952,11 @@ function rankReferenceMatches(features,items){
 }
 // Local supervised linear vehicle classifier. It learns weights on normalized
 // MobileNet features; no model weights or vehicle photos are uploaded.
-const LEARN_MIN=4,LEARN_MAX=24,LEARN_EPOCHS=12;
+const LEARN_MIN=4,LEARN_MAX=120,LEARN_EPOCHS=12;
 let vehicleLearners={full:null,crop:null},learnRevision=0,learnTimer=null,learnRunning=false,learnDirty=true,learnStatus="Wacht op referenties",learnSummary={};
+const cropTrainingAttempted=new Set();
 function similarApprovedRef(name,features){
- return references.some(r=>r.name===name&&r.features?.length===features?.length&&cosineSimilarity(r.features,features)>=.997);
+ return references.some(r=>canonicalVehicleName(r.name)===canonicalVehicleName(name)&&r.features?.length===features?.length&&cosineSimilarity(r.features,features)>=.997);
 }
 function vectorOK(v){return (Array.isArray(v)||ArrayBuffer.isView(v))&&v.length>=2&&v.length<=4096&&Array.from(v).every(Number.isFinite);}
 function signedDot(a,b){let sum=0;for(let i=0;i<a.length;i++)sum+=a[i]*b[i];return sum;}
@@ -954,10 +970,10 @@ function buildLearningGroups(items,key){
   if(!validManualModel(r.name)||!vectorOK(r[key])||r[key].length!==dim)continue;
   const v=Float32Array.from(r[key]),norm=Math.sqrt(signedDot(v,v));
   if(!norm)continue;for(let i=0;i<v.length;i++)v[i]/=norm;
-  const list=raw.get(r.name)||[];
+  const name=canonicalVehicleName(r.name),list=raw.get(name)||[];
   if(list.some(x=>signedDot(x,v)>=.997)){duplicates++;continue;}
   if(list.length<LEARN_MAX)list.push(v);
-  raw.set(r.name,list);
+  raw.set(name,list);
  }
  return {dim,duplicates,groups:[...raw].filter(([,v])=>v.length>=LEARN_MIN).map(([name,v])=>{
   const validation=[],train=[];
@@ -974,7 +990,7 @@ async function fitVehicleLearner(items,key,active=()=>true,pause=()=>new Promise
  const {dim,duplicates,groups}=buildLearningGroups(items,key),summary={classes:groups.length,duplicates,training:groups.reduce((n,g)=>n+g.train.length,0),validation:groups.reduce((n,g)=>n+g.validation.length,0),correct:0};
  if(groups.length<2)return {model:null,summary};
  const weights=groups.map(()=>new Float32Array(dim)),bias=new Float32Array(groups.length),names=groups.map(g=>g.name);
- const rounds=Math.min(16,Math.max(...groups.map(g=>g.train.length)));
+ const rounds=Math.min(120,Math.max(...groups.map(g=>g.train.length)));
  // Pairwise hinge-loss SGD, equal number of updates per class; use rotating
  // negative classes to keep training bounded on phones even for many labels.
  let steps=0;
@@ -1010,10 +1026,21 @@ function learnedLocalMatch(features,vehicleFeatures,legacy){
  const accepted=!!candidate&&learnedMargin>=.04&&candidate.score>=threshold&&supportGap>=MIN_MARGIN;
  return {...legacy,name:accepted?best.name:"Onbekende auto",bestName:best.name,score:candidate?.score||0,margin:supportGap,accepted,learned:true,learnedMargin,scoreSource:"Lokale classifier",vehicleFeatures};
 }
-function learningIdle(){return !roofTraining&&!refRecoveryBusy&&modelReady&&!soloStream&&!soloStarting&&!soloBusy&&!stream&&!plateStream&&!vehicleCameraStarting&&!plateStarting&&!internetRefBusy&&!plateLookupBusy&&!plateLabelSaving&&!plateScanBusy&&!livePlateBusy&&!extraCarJob&&!photoActionBusy&&!busy;}
+function learningBlockers(){
+ const reasons=[];
+ if(!modelReady)reasons.push("basis-AI nog niet geladen");
+ if(stream||vehicleCameraStarting)reasons.push("AutoSpotter-camera");
+ if(plateStream||plateStarting||plateScanBusy||livePlateBusy)reasons.push("KentisPot-camera of analyse");
+ if(soloStream||soloStarting||soloBusy||roofTraining)reasons.push("ScanSpotter-camera of training");
+ if(refRecoveryBusy||backupBusy)reasons.push("gegevensherstel");
+ if(internetRefBusy||plateLookupBusy||plateLabelSaving)reasons.push("internetopzoeking of opslag");
+ if(extraCarJob||photoActionBusy||busy)reasons.push("beeldanalyse");
+ return reasons;
+}
+function learningIdle(){return learningBlockers().length===0;}
 function renderLearningStatus(){
  $("learnerStatus").textContent=learnStatus;
- const lines=["full","crop"].map(key=>{const s=learnSummary[key];return s?(key==="full"?"Volledige foto's":"Voertuiguitsneden")+": "+s.classes+" modellen · "+s.training+" trainingsvoorbeelden · "+s.duplicates+" bijna-duplicaten overgeslagen · "+(s.validation?s.correct+"/"+s.validation+" interne testbeelden correct":"te weinig testbeelden")+(vehicleLearners[key]?" · actief":" · niet actief"):"";}).filter(Boolean);
+ const lines=["full","crop"].map(key=>{const s=learnSummary[key];return s?(key==="full"?"Volledige foto's":"Voertuiguitsneden")+": "+s.classes+" modellen · "+s.training+" trainingsvoorbeelden · "+s.duplicates+" bijna-duplicaten overgeslagen · "+(s.validation?s.correct+"/"+s.validation+" interne testbeelden correct":"te weinig testbeelden")+(vehicleLearners[key]?(vehicleLearners[key].validationRate>=.75&&s.validation>=4?" · actief voor bevestiging":" · alleen onzeker voorstel"):" · niet actief"):"";}).filter(Boolean);
  $("learnerNumbers").textContent=lines.join("\n")||"Nog geen getrainde laag.";
  $("learnerTrainBtn").disabled=learnRunning;
 }
@@ -1022,30 +1049,53 @@ function invalidateVehicleLearners(){
 }
 function scheduleVehicleLearning(){
  if(learnTimer!==null||learnRunning||!learnDirty)return;
- learnTimer=setTimeout(()=>{learnTimer=null;if(learningIdle())void trainVehicleLearning();},600);
+ learnTimer=setTimeout(()=>{learnTimer=null;if(learningIdle())void trainVehicleLearning();else if(learnDirty)scheduleVehicleLearning();},1600);
 }
 async function trainVehicleLearning(){
  if(learnRunning)return;
- if(!learningIdle()){learnStatus="Stop beide camera's om te trainen. Training volgt automatisch.";renderLearningStatus();return;}
+ if(!learningIdle()){learnStatus="Training wacht op: "+learningBlockers().join(", ")+". Zodra klaar volgt de training automatisch.";renderLearningStatus();scheduleVehicleLearning();return;}
  learnRunning=true;learnStatus="Lokale leerlaag wordt getraind…";renderLearningStatus();
  const revision=learnRevision,active=()=>revision===learnRevision&&learningIdle();
  try{
-  // Crop data is optional; older backups retain their original full-image vectors.
-  // Reuse a saved crop only when the camera is stopped and the approved item has one.
-  for(const ref of references.filter(r=>r.vehicleCrop&&!r.vehicleFeatures&&!isScanAutoLabel(r.name)).slice(0,20)){
+  // Rebuild local features only from an actual saved approved image or original asset.
+  // Limit work per pass and yield between photos to keep a mobile browser responsive.
+  const need=references.filter(r=>!r.vehicleFeatures&&!isScanAutoLabel(r.name)&&!cropTrainingAttempted.has(r.id));
+  if(need.length&&!vehicleDetector){prepareVehicleDetector();try{await vehicleDetectorLoading;}catch(_){}}
+  for(const ref of need.slice(0,12)){
    if(!active())return;
-   try{const vector=await extractFeatures(await loadImage(ref.vehicleCrop));if(!active())return;
-    const updated={...ref,vehicleFeatures:vector};await putItem("references",updated);
-    Object.assign(ref,updated);
+   cropTrainingAttempted.add(ref.id);
+   try{
+    let crop=ref.vehicleCrop;
+    if(!crop&&vehicleDetector){
+     let imageData=ref.data;
+     if(!imageData&&String(ref.id).startsWith("learned_")){
+      const approved=await getSavedItem("queue",String(ref.id).slice(8));
+      if(approved?.state==="approved"){crop=approved.vehicleCrop;imageData=approved.data;}
+     }
+     if(!imageData&&String(ref.id).startsWith("original_")){
+      const initial=INITIAL_REFERENCES.find(x=>"original_"+x.file===ref.id);
+      if(initial)imageData=initial.file;
+     }
+     if(!crop&&imageData)crop=await photoVehicleCrop(await loadImage(imageData));
+    }
+    if(!active()){cropTrainingAttempted.delete(ref.id);return;}
+    if(crop){
+     const vector=await extractFeatures(await loadImage(crop));
+     if(!active()){cropTrainingAttempted.delete(ref.id);return;}
+     const updated={...ref,vehicleFeatures:vector,vehicleCrop:crop};
+     await putItem("references",updated);Object.assign(ref,updated);
+    }
    }catch(error){console.warn("Uitsnede niet geanalyseerd",error);}
+   await new Promise(resolve=>setTimeout(resolve,0));
   }
   const full=await fitVehicleLearner(references,"features",active);if(!full||!active())return;
   const crop=await fitVehicleLearner(references,"vehicleFeatures",active);if(!crop||!active())return;
   vehicleLearners={full:full.model,crop:crop.model};learnSummary={full:full.summary,crop:crop.summary};
-  learnDirty=references.some(r=>r.vehicleCrop&&!r.vehicleFeatures&&!isScanAutoLabel(r.name));
-  learnStatus=(full.model||crop.model)?"Getrainde laag actief · controleer voorstellen zelf":"Nog onvoldoende gevarieerde voorbeelden of interne testscore te laag (min. 4 unieke voorbeelden per model, 2 modellen).";
- }catch(error){learnStatus="Training mislukt: "+error.message;learnDirty=true;}
- finally{learnRunning=false;renderLearningStatus();if(revision!==learnRevision&&learningIdle())scheduleVehicleLearning();}
+  learnDirty=references.some(r=>!r.vehicleFeatures&&!isScanAutoLabel(r.name)&&!cropTrainingAttempted.has(r.id));
+  const qualified=[full,crop].some(x=>x.model?.validationRate>=.75&&x.summary.validation>=4);
+  learnStatus=qualified?"Getrainde laag actief · controleer voorstellen zelf":(full.model||crop.model)?"Getrainde laag beschikbaar voor onzekere voorstellen; interne test nog onder 75% of te weinig testbeelden.":"Nog onvoldoende gevarieerde voorbeelden of interne testscore te laag (min. 4 unieke voorbeelden per model, 2 modellen).";
+ }catch(error){learnStatus="Training mislukt: "+error.message+". Probeer opnieuw nadat alle camera’s gesloten zijn.";learnDirty=false;}
+ finally{learnRunning=false;renderLearningStatus();if(revision!==learnRevision||learnDirty)scheduleVehicleLearning();}
 }
 async function renderLearningReviews(){
  if(!db)return;
@@ -1072,10 +1122,13 @@ async function photoVehicleCrop(source){
 }
 async function localMatchFromSource(source,vehicleCrop=null,features=null){
  features=features||await extractFeatures(source);
- const legacy=makeVehicleMatch(features,rankReferenceMatches(features,references.filter(r=>!isScanAutoLabel(r.name))));
+ const referenceRanking=rankReferenceMatches(features,references.filter(r=>!isScanAutoLabel(r.name)));
+ const legacy=makeVehicleMatch(features,referenceRanking);
  let vehicleFeatures=null;
  if(vehicleCrop&&vehicleLearners.crop)try{vehicleFeatures=await extractFeatures(await loadImage(vehicleCrop));}catch(error){console.warn(error);}
- return qualifiedLocalMatch({...learnedLocalMatch(features,vehicleFeatures,legacy),vehicleCrop,vehicleFeatures});
+ const learned=qualifiedLocalMatch({...learnedLocalMatch(features,vehicleFeatures,legacy),vehicleCrop,vehicleFeatures});
+ const local=learned.reserveQualified&&learned.accepted?learned:{...legacy,accepted:false,name:"Onbekende auto",vehicleCrop,vehicleFeatures,scoreSource:"Referentievoorstel"};
+ return {...local,referenceCandidate:legacy.bestName,referenceScore:legacy.score,referenceMargin:legacy.margin,referenceSupported:legacy.accepted,referenceRanking:referenceRanking.slice(0,3)};
 }
 async function findBestMatch(source){return localMatchFromSource(source,await photoVehicleCrop(source));}
 async function findLiveMatches(source,box,compareBrand=true){
@@ -1145,11 +1198,21 @@ function rejectScanAutoReview(){
  clearScanAutoReview();
  $("scanAutoStatus").textContent="Scanauto afgewezen. Deze foto wordt niet als scanauto opgeslagen.";
 }
-function showMatch(match){currentMatch=match;
- const primaryAI=(scanning&&liveCarAIEnabled()&&!liveCarAIFailed)||(previewKind==="manual"&&$("extraCarAuto").checked);
+function updatePrimaryOutline(match){
+ if(!scanning)return;
+ const outline=$("vehicleDetectionOverlay").querySelector(".primary-detection");
+ if(!outline)return;
+ const label=outline.querySelector("span");
+ if(!label||!validManualModel(match?.bestName))return;
+ label.textContent=(match.accepted?"Voorstel: ":"Mogelijk: ")+match.bestName;
+ outline.classList.toggle("confirmed-proposal",!!match.accepted);
+}
+function showMatch(match){currentMatch=match;updatePrimaryOutline(match);
+ const primaryAI=scanning&&liveCarAIEnabled()&&!liveCarAIFailed&&!vehicleMemoryBlocked;
  $("brandRecognitionCard").hidden=primaryAI;
- if(primaryAI)return;
-$("brandRecognitionCard").className="recognition-card"+(match.accepted?"":" uncertain");$("brandRecognitionIcon").textContent=match.accepted?vehicleIcon(match.name):"🚗";$("score").textContent=match.score+"%";$("bar").style.width=match.score+"%";$("resultName").textContent=match.accepted?"Lokaal: "+match.name:"Lokaal: onzeker";$("resultDetail").textContent=match.accepted?(match.learned?"Getrainde laag · ":"Lokale ")+"overeenkomst · marge: "+match.margin+" punten":match.bestName&&match.bestName!=="Geen voorbeelden"?"Lokaal: "+match.bestName+(match.margin===null?" · te weinig vergelijkingsklassen":" · onzeker"):"Geen lokale match";}
+ if(primaryAI&&liveCarResultEpoch===vehicleSceneEpoch)return;
+ $("brandRecognitionCard").hidden=false;
+$("brandRecognitionCard").className="recognition-card"+(match.accepted?"":" uncertain");$("brandRecognitionIcon").textContent=match.accepted?vehicleIcon(match.name):"🚗";$("score").textContent=match.score+"%";$("bar").style.width=match.score+"%";$("resultName").textContent=match.accepted?"Lokaal: "+match.name:validManualModel(match.bestName)?"Mogelijk (lokaal): "+match.bestName:"Lokaal: onzeker";$("resultDetail").textContent=match.accepted?(match.learned?"Getrainde laag · ":"Lokale ")+"overeenkomst · marge: "+match.margin+" punten":match.bestName&&match.bestName!=="Geen voorbeelden"?"Lokaal: "+match.bestName+(match.margin===null?" · te weinig vergelijkingsklassen":" · onzeker"):"Geen lokale match";}
 let vehicleZoom=1,vehicleZoomRevision=0,vehicleNativeZoomSupported=false,vehicleZoomBusy=false;
 function visibleVehicleCrop(w,h,ratio,zoom=1){
  let cw=w,ch=h;
@@ -1288,17 +1351,35 @@ function prepareVehicleDetector(){
   vehicleDetectorRetryAt=Date.now()+15000;console.warn("Voertuigdetector:",error);
  }).finally(()=>{if(vehicleDetectorLoading===attempt)vehicleDetectorLoading=null;});
 }
-function selectVehicleBox(predictions,w,h){
+function selectVehicleBoxes(predictions,w,h){
  return predictions.filter(p=>["car","truck","bus"].includes(p.class)&&p.score>=.40&&p.bbox?.length===4&&p.bbox.every(Number.isFinite))
   .map(p=>{const [x,y,bw,bh]=p.bbox;const x1=Math.max(0,x),y1=Math.max(0,y),x2=Math.min(w,x+bw),y2=Math.min(h,y+bh);
    return {x:x1/w,y:y1/h,w:(x2-x1)/w,h:(y2-y1)/h,kind:p.class,confidence:p.score};})
   .filter(b=>b.w>=.045&&b.h>=.035)
-  .sort((a,b)=>b.w*b.h*b.confidence-a.w*a.h*a.confidence)[0]||null;
+  .sort((a,b)=>b.w*b.h*b.confidence-a.w*a.h*a.confidence);
 }
-async function locateLiveVehicle(frame){
+function selectVehicleBox(predictions,w,h){return selectVehicleBoxes(predictions,w,h)[0]||null;}
+let vehicleOutlineTimer=null;
+function hideVehicleOutlines(){
+ clearTimeout(vehicleOutlineTimer);vehicleOutlineTimer=null;
+ const el=$("vehicleDetectionOverlay");el.hidden=true;el.replaceChildren();
+}
+function renderVehicleOutlines(boxes){
+ hideVehicleOutlines();
+ const mode=$("vehicleOutline").value;if(mode==="off"||!boxes.length||!scanning)return;
+ const el=$("vehicleDetectionOverlay");
+ boxes.slice(0,12).forEach((b,i)=>{
+  const d=document.createElement("div");d.className="vehicle-detection "+mode+(i===0?" primary-detection":"");
+  Object.assign(d.style,{left:b.x*100+"%",top:b.y*100+"%",width:b.w*100+"%",height:b.h*100+"%"});
+  if(i===0){const label=document.createElement("span");label.textContent="Voertuig · analyse";d.append(label);}
+  el.append(d);
+ });
+ el.hidden=false;vehicleOutlineTimer=setTimeout(hideVehicleOutlines,1400);
+}
+async function locateLiveVehicle(frame,all=false){
  const scale=Math.min(1,640/Math.max(frame.width,frame.height));
  const c=document.createElement("canvas");c.width=Math.max(1,Math.round(frame.width*scale));c.height=Math.max(1,Math.round(frame.height*scale));
- try{c.getContext("2d").drawImage(frame,0,0,c.width,c.height);return selectVehicleBox(await vehicleDetector.detect(c,15,.40),c.width,c.height);}
+ try{c.getContext("2d").drawImage(frame,0,0,c.width,c.height);const boxes=selectVehicleBoxes(await vehicleDetector.detect(c,15,.40),c.width,c.height);return all?boxes:boxes[0]||null;}
  finally{c.width=c.height=1;}
 }
 function boxOverlap(a,b){
@@ -1315,6 +1396,7 @@ function showVehicleSearching(label="Zoeken naar auto…",detail="Geen voertuig 
  $("scanAutoStatus").textContent=detail;clearLiveCarAIResult();
 }
 function resetVehicleScene(label,detail){
+ hideVehicleOutlines();
  if(vehicleSceneBox){vehicleSceneEpoch++;vehicleSceneBox=null;vehicleLastSeen=0;if(!liveCarAIFailed)liveCarAINext=0;resetScenePriority();}
  showVehicleSearching(label,detail);
 }
@@ -1342,7 +1424,9 @@ function cropVehiclePhoto(frame,box){
 // https://huggingface.co/wms2537/VehicleDINO
 const EXTRA_CAR_BASE="https://huggingface.co/wms2537/VehicleDINO/resolve/c6c01d077edd6bcd7a4f8b546d6788707ac86463/";
 const EXTRA_CAR_MODEL=EXTRA_CAR_BASE+"vehicledino_dinov2_int8.onnx";
-let extraCarJob=null,extraCarLabels=null;
+let extraCarJob=null,extraCarLabels=null,vehicleMemoryBlocked=false;
+function isVehicleMemoryError(e){return /out of memory|no available backend|memory access out of bounds|allocation failed/i.test(String(e?.message||e));}
+
 function extraCarStatus(message){$("extraCarStatus").textContent=message;}
 function extraCarActions(){
  $("extraCarBtn").disabled=!!extraCarJob||photoActionBusy||!currentPhoto||previewKind!=="manual"||scanning||!!plateStream||plateStarting||plateScanBusy||livePlateBusy||internetRefBusy;
@@ -1491,13 +1575,14 @@ async function runExtraCar(){
  if(extraCarJob)return;
  if(!extraCarAllowed()){extraCarStatus("Stop Live scannen en wacht tot de overige AI-taken klaar zijn; probeer daarna opnieuw.");return;}
  if(vehicleRecognitionMode()==="local")return;
- const job={photo:currentPhoto,match:previewMatch?.vehicleCrop?{vehicleCrop:previewMatch.vehicleCrop}:null,controller:new AbortController()};
+ const job={photo:currentPhoto,match:previewMatch?{...previewMatch}:null,controller:new AbortController()};
  extraCarJob=job;
  const signal=job.controller.signal,active=()=>extraCarJob===job&&!signal.aborted&&currentPhoto===job.photo&&!scanning;
  $("extraCarResults").replaceChildren();extraCarActions();extraCarStatus("Extra gratis AI laden · model circa 146 MB. Je kunt ondertussen bewaren of verwijderen.");
  let rows=[],modelError="";
  try{
   try{
+   if(vehicleMemoryBlocked)throw Error("VehicleDINO gepauzeerd wegens geheugentekort");
    const labels=await loadExtraCarLabels(signal);if(!active())return;
    // If the detector was still warming up when the photo was made, try the
    // same crop now on the saved photo (never recapture a later vehicle).
@@ -1513,14 +1598,14 @@ async function runExtraCar(){
    const output=await extraCarWorker(pixels,signal,()=>{if(active())extraCarStatus("Merk en model worden lokaal geanalyseerd...");});
    if(!active())return;
    rows=extraCandidateRows(output,labels).rows;
-  }catch(error){if(!active())return;modelError=error.message;console.warn("Extra automodel niet beschikbaar:",error);}
+  }catch(error){if(!active())return;modelError=error.message;if(isVehicleMemoryError(error))vehicleMemoryBlocked=true;console.warn("Extra automodel niet beschikbaar:",error);}
   // Alleen een generieke catalogusnaam of publieke modellabel wordt als zoekterm verstuurd.
   const aiTop=rows[0],mode=vehicleRecognitionMode();
-  if(mode==="mixed"||!strongVehicleAI(aiTop)){
-   try{job.match=await localMatchFromSource(await loadImage(job.photo),job.match?.vehicleCrop);}catch(error){console.warn("Lokale reserve niet beschikbaar",error);}
+  {
+   try{job.match=await localMatchFromSource(await loadImage(job.photo),job.match?.vehicleCrop,job.match?.features);}catch(error){console.warn("Lokale reserve niet beschikbaar",error);}
    if(!active())return;
   }
-  const local=catalogCandidate(job.match?.bestName||"");
+  const local=validManualModel(job.match?.bestName)?canonicalVehicleName(job.match.bestName):"";
   if(local&&!rows.some(row=>row.name===local))rows.push({name:local,source:"Lokaal"});
   if(!active())return;
   renderExtraCarRows(rows,job);
@@ -1529,7 +1614,7 @@ async function runExtraCar(){
   const decision=recognitionDecision(mode,aiTop,job.match);
   if(decision==="conflict"){
    $("manualPhotoGuess").textContent="Onzeker: AI en lokaal verschillen";
-   $("manualPhotoConfidence").textContent=aiTop.name+" · lokaal: "+job.match.name+". Kies zelf het juiste model.";
+   $("manualPhotoConfidence").textContent=aiTop.name+" · lokaal: "+(job.match.referenceSupported?job.match.referenceCandidate:job.match.bestName)+". Kies zelf het juiste model.";
   }else if(decision==="local"){
    previewMatch=job.match;
    $("manualPhotoGuess").textContent="Lokale reserve: "+job.match.name;
@@ -1544,11 +1629,12 @@ async function runExtraCar(){
    $("manualPhotoConfidence").textContent=Math.round(aiTop.score)+"% AI-modelscore"+(validManualModel(localName)?" · lokale kandidaat: "+localName+" ("+job.match.score+"%)":"")+". Kies het juiste model hieronder.";
   }
   if(decision==="uncertain"){
-   $("manualPhotoGuess").textContent=aiTop?"Mogelijk: "+aiTop.name:"Model nog niet zeker herkend";
-   $("manualPhotoConfidence").textContent=aiTop?Math.round(aiTop.score)+"% VehicleDINO-modelscore · onzeker; kies zelf het model.":"VehicleDINO gaf geen betrouwbaar model."+(modelError?" AI-fout: "+modelError:"");
+   $("manualPhotoGuess").textContent=local?"Mogelijk (lokaal): "+local:aiTop?"Mogelijk: "+aiTop.name:"Model nog niet zeker herkend";
+   $("manualPhotoConfidence").textContent=(local?job.match.score+"% lokale overeenkomst · onzeker. ":"")+(aiTop?"AI: "+aiTop.name+" · "+Math.round(aiTop.score)+"% modelscore. ":"")+(modelError?"VehicleDINO niet beschikbaar. ":"")+"Kies zelf het juiste model.";
   }
-  if(!rows.length){extraCarStatus("Lokale reserve klaar. Controleer het model.");return;}
+  if(!rows.length||vehicleMemoryBlocked){extraCarStatus(vehicleMemoryBlocked?"VehicleDINO gepauzeerd wegens geheugentekort. Lokale kandidaat beschikbaar indien gevonden.":"Lokale reserve klaar. Controleer het model.");return;}
   if(decision==="ai"&&mode==="primary"){extraCarStatus("VehicleDINO-voorstel klaar. Geen lokale of internetvergelijking nodig. Controleer het model.");return;}
+  if(!$("internetRefEnabled").checked){extraCarStatus("Lokale referenties en AI-voorstellen vergeleken. Controleer het model.");return;}
   extraCarStatus("Mogelijke modellen gevonden. Wikimedia Commons-foto's worden lokaal vergeleken...");
   let features=job.match?.features;
   if(!features)try{features=await extractFeatures(await loadImage(job.photo));}catch(_){}
@@ -1614,7 +1700,7 @@ function vehicleRecognitionMode(){const value=$("vehicleRecognitionMode")?.value
 function liveCarAIEnabled(){return vehicleRecognitionMode()!=="local";}
 function syncVehicleRecognitionMode(){
  const mode=vehicleRecognitionMode();$("liveCarAIEnabled").checked=$("extraCarAuto").checked=mode!=="local";
- $("recognitionModeHelp").textContent=mode==="primary"?"VehicleDINO eerst; lokale reserve alleen bij onzekerheid of AI-fout.":mode==="mixed"?"VehicleDINO én goedgekeurde lokale voorbeelden; verschil betekent onzeker.":"Alleen de lokale beeldclassifier. Kentekencontrole blijft afzonderlijk.";
+ $("recognitionModeHelp").textContent=mode==="primary"?"VehicleDINO en lokale referenties worden vergeleken; een sterk verschil blijft onzeker.":mode==="mixed"?"VehicleDINO én goedgekeurde lokale voorbeelden; een sterk verschil blijft onzeker.":"Alleen lokale referenties en leerlaag. Bij twijfel zie je een kandidaat.";
  $("extraCarBtn").hidden=mode==="local";
 }
 function qualifiedLocalMatch(match){
@@ -1625,16 +1711,17 @@ function qualifiedLocalMatch(match){
  return {...match,accepted:!!(qualified&&match.accepted),name:qualified&&match.accepted?match.name:"Onbekende auto",reserveQualified:qualified};
 }
 function strongVehicleAI(top){return !!(top&&Number.isFinite(top.score)&&top.score>=60&&validManualModel(top.name));}
-function localAgrees(match,top){return !!(match?.accepted&&top&&match.name.toLocaleLowerCase("nl")===top.name.toLocaleLowerCase("nl"));}
+function localAgrees(match,top){return !!(match?.accepted&&top&&canonicalVehicleName(match.name)===canonicalVehicleName(top.name));}
 function recognitionDecision(mode,top,local){
  const strong=strongVehicleAI(top),supported=!!local?.accepted;
- if(mode==="mixed"&&strong&&supported&&!localAgrees(local,top))return "conflict";
+ const referenceDisagrees=local?.referenceSupported&&canonicalVehicleName(local.referenceCandidate)!==canonicalVehicleName(top?.name);
+ if(mode!=="local"&&strong&&((supported&&!localAgrees(local,top))||referenceDisagrees))return "conflict";
  if(mode!=="local"&&strong)return "ai";
  return supported?"local":"uncertain";
 }
 function liveCarAIAvailable(){return scanning&&stream&&liveCarAIEnabled()&&!plateStream&&!plateStarting&&!plateScanBusy&&!extraCarJob&&!internetRefBusy&&!photoActionBusy&&(!currentPhoto||previewKind==="live");}
 async function maybeLiveCarAI(frame,localMatch,box,epoch,moving=false,capturedAt=Date.now()){
- if(sceneRDWBlocksBrand()||(frame&&sceneVisualWait())||!liveCarAIEnabled()||!liveCarAIAvailable()||liveCarAIJob||Date.now()<liveCarAINext)return;
+ if(vehicleMemoryBlocked||sceneRDWBlocksBrand()||(frame&&sceneVisualWait())||!liveCarAIEnabled()||!liveCarAIAvailable()||liveCarAIJob||Date.now()<liveCarAINext)return;
  const job={controller:new AbortController(),generation:vehicleCameraGeneration,stream};liveCarAIJob=job;
  let justPrepared=false,startedAt=Date.now();
  const active=()=>liveCarAIJob===job&&!job.controller.signal.aborted&&scanning&&stream===job.stream&&vehicleCameraGeneration===job.generation&&liveCarAIEnabled();
@@ -1658,7 +1745,7 @@ async function maybeLiveCarAI(frame,localMatch,box,epoch,moving=false,capturedAt
   if(!sameScene())return;
   const {rows,makes}=extraCandidateRows(raw,extraCarLabels);
   const top=rows[0],make=(makes||[])[0],mode=vehicleRecognitionMode();
-  if((mode==="mixed"||!strongVehicleAI(top))&&!localMatch){
+  if(!localMatch){
    try{localMatch=await localMatchFromSource(await loadImage(photo),vehicleCrop);}catch(error){console.warn("Lokale reserve niet beschikbaar",error);}
    if(!sameScene())return;
   }
@@ -1667,7 +1754,7 @@ async function maybeLiveCarAI(frame,localMatch,box,epoch,moving=false,capturedAt
   if(decision==="conflict"){
    dinoVoteEpoch=epoch;dinoVoteName="";dinoVoteCount=0;
    $("liveCarAIImage").src=vehicleCrop;$("liveCarAIImage").hidden=false;$("liveCarAIName").textContent="Onzeker: AI en lokaal verschillen";
-   $("liveCarAIDetail").textContent=top.name+" (AI "+Math.round(top.score)+"%) · "+localMatch.name+" (lokaal "+localMatch.score+"%)";$("liveCarAIResult").hidden=false;
+   $("liveCarAIDetail").textContent=top.name+" (AI "+Math.round(top.score)+"%) · "+(localMatch.referenceSupported?localMatch.referenceCandidate:localMatch.bestName)+" (lokaal "+(localMatch.referenceSupported?localMatch.referenceScore:localMatch.score)+"%)";$("liveCarAIResult").hidden=false;
    liveCarStatus("Geen bevestigingsvraag bij tegenstrijdige resultaten.");
   }else if(decision==="local"){
    $("liveCarAIImage").src=vehicleCrop;$("liveCarAIImage").hidden=false;$("liveCarAIName").textContent="Lokale reserve: "+localMatch.name;
@@ -1677,8 +1764,8 @@ async function maybeLiveCarAI(frame,localMatch,box,epoch,moving=false,capturedAt
   }else if(decision==="ai"){
    $("liveCarAIImage").src=vehicleCrop;$("liveCarAIImage").hidden=false;$("liveCarAIName").textContent=top.name;
    const localName=localMatch?.bestName||"";
-   const disagrees=localMatch?.accepted&&localName.toLocaleLowerCase("nl")!==top.name.toLocaleLowerCase("nl");
-   $("liveCarAIDetail").textContent=Math.round(top.score)+'% VehicleDINO · opname'+(localMatch?.accepted?' · lokaal: '+localName+(disagrees?' (verschilt)':' (zelfde)'):mode==='primary'?' · AI primair':' · geen betrouwbare lokale vergelijking');
+   const disagrees=validManualModel(localName)&&canonicalVehicleName(localName)!==canonicalVehicleName(top.name);
+   $("liveCarAIDetail").textContent=Math.round(top.score)+'% VehicleDINO · opname'+(validManualModel(localName)?" · lokaal: "+localName+" ("+localMatch.score+"% overeenkomst"+(localMatch.accepted?"":", onzeker")+")":" · geen lokale kandidaat");
    $("liveCarAIResult").hidden=false;liveCarStatus(disagrees?"AI en lokale herkenning verschillen voor dit beeld. Controleer het voorstel.":"Onafhankelijke AI: mogelijk voertuigmodel.");
    // AI is leidend voor bevestigingsvragen, maar gebruikt hetzelfde beeld en dezelfde
    // MobileNet-kenmerken voor een eventuele goedgekeurde lokale referentie.
@@ -1689,7 +1776,12 @@ async function maybeLiveCarAI(frame,localMatch,box,epoch,moving=false,capturedAt
    if(dinoVoteCount>=2){observeRepeatModel(top.name,moving);maybePromptBrand(proposal,()=>photo,epoch,capturedAt);}
   }else{
    dinoVoteEpoch=epoch;dinoVoteName="";dinoVoteCount=0;
-   if(make&&make.score>=60&&typeof make.label==="string"&&make.label.trim()&&!/^unknown$/i.test(make.label.trim())){
+   if(validManualModel(localMatch?.bestName)){
+    $("liveCarAIImage").src=vehicleCrop;$("liveCarAIImage").hidden=false;
+    $("liveCarAIName").textContent="Mogelijk (lokaal): "+localMatch.bestName;
+    $("liveCarAIDetail").textContent=localMatch.score+"% overeenkomst · onzeker"+(top?" · AI: "+top.name+" ("+Math.round(top.score)+"%)":"");
+    $("liveCarAIResult").hidden=false;
+   }else if(make&&make.score>=60&&typeof make.label==="string"&&make.label.trim()&&!/^unknown$/i.test(make.label.trim())){
     $("liveCarAIImage").src=vehicleCrop;$("liveCarAIImage").hidden=false;
     $("liveCarAIName").textContent="Merk: "+make.label;
     $("liveCarAIDetail").textContent=Math.round(make.score)+"% merkmodelscore · "+(top&&top.score>=20?"mogelijk "+top.name+" ("+Math.round(top.score)+"% modelscore)":"model onzeker");
@@ -1704,6 +1796,7 @@ async function maybeLiveCarAI(frame,localMatch,box,epoch,moving=false,capturedAt
   }
  }catch(error){if(active()){
   liveCarAI?.close();liveCarAI=null;liveCarAIFailed=true;liveCarAIFailures++;dinoVoteName="";dinoVoteCount=0;
+  if(isVehicleMemoryError(error)){vehicleMemoryBlocked=true;liveCarAINext=Infinity;clearLiveCarAIResult();liveCarStatus("VehicleDINO gepauzeerd wegens geheugentekort. Lokale herkenning blijft actief. Wijzig herkenningsmodus om opnieuw te proberen.");return;}
   const retryMs=Math.min(60000,10000*2**Math.min(3,liveCarAIFailures-1));
   liveCarAINext=Date.now()+retryMs;
   if(sameScene())showLiveCarAIState("VehicleDINO probeert opnieuw","Lokale reserve · "+Math.round(retryMs/1000)+" sec");
@@ -1739,8 +1832,8 @@ function chooseAutomaticPhotoModel(name,replaceAutomatic=false){
 function setManualPhotoGuess(match){
  const candidate=validManualModel(match?.bestName||"")?match.bestName:"";
  const accepted=!!match?.accepted&&validManualModel(match.name);
- $("manualPhotoGuess").textContent=$("extraCarAuto").checked?"Merk/modelanalyse wordt voorbereid…":accepted?match.name:"Auto nog niet zeker herkend";
- $("manualPhotoConfidence").textContent=$("extraCarAuto").checked?"VehicleDINO en eventueel RDW; lokale vergelijking is alleen een reserve.":accepted?match.score+"% overeenkomst met goedgekeurde referenties. Controleer het voorstel.":candidate?"Beste kandidaat: "+candidate+" · "+match.score+"% overeenkomst. Kies het juiste model.":"Geen bruikbare herkenning. Kies of vul zelf het model in.";
+ $("manualPhotoGuess").textContent=accepted?match.name:candidate?"Mogelijk (lokaal): "+candidate:"Auto nog niet zeker herkend";
+ $("manualPhotoConfidence").textContent=accepted?match.score+"% overeenkomst met goedgekeurde referenties. Controleer het voorstel.":candidate?"Beste kandidaat: "+candidate+" · "+match.score+"% overeenkomst. Kies het juiste model.":"Geen bruikbare herkenning. Kies of vul zelf het model in.";
  renderManualPhotoModels(accepted&&!$("extraCarAuto").checked?match.name:"");if(accepted&&!$("extraCarAuto").checked)manualAutoChoice=match.name;
 }
 function getManualPhotoName(){
@@ -1820,7 +1913,7 @@ function deleteCurrentPhoto(){
 }
 function hideFeedback(){$("pendingBrandTitle").textContent="Klopt deze herkenning?";$("feedback").hidden=true;$("correctBox").hidden=true;$("feedbackStatus").textContent="";$("newCategoryName").value="";pendingPhoto=null;pendingMatch=null;reviewPaused=false;}
 function setPending(photo,match){if(pendingPhoto)return;pendingPhoto=photo;pendingMatch=match;$("pendingBrandTitle").textContent="Klopt dit voertuig: "+(match.name||match.bestName||"voertuig")+(match.scoreSource==="VehicleDINO"?" (VehicleDINO)":"")+"?";$("feedback").hidden=false;$("correctBox").hidden=true;$("feedbackStatus").textContent="";if(scanning){reviewPaused=false;status("Live scan blijft actief · controleer dit actuele voertuig.");}}
-async function recognisePhoto(photo,ask=true){const img=await loadImage(photo),match=await findBestMatch(img);showMatch(match);if(ask&&match.accepted&&selectedCategories.has(match.name))setPending(photo,match);return match;}
+async function recognisePhoto(photo,ask=true){const img=await loadImage(photo),match=await findBestMatch(img);showMatch(match);if(ask&&match.accepted&&(selectedCategories.has(match.name)||[...selectedCategories].some(x=>canonicalVehicleName(x)===match.name)))setPending(photo,match);return match;}
 async function startCamera(){
  if(roofTraining){status("Wacht tot de dakcamera-training klaar is.");return;}
  if(refRecoveryBusy){status("Wacht tot referentieherstel klaar is.");return;}
@@ -1857,7 +1950,7 @@ async function takePhoto(){
  try{
   const photo=captureFrame();showPreview(photo);
   $("photoReviewStatus").textContent="Foto wordt geanalyseerd...";
-  const match=vehicleRecognitionMode()==="local"?await recognisePhoto(photo,false):null;
+  const match=await recognisePhoto(photo,false);
   previewMatch=match;setManualPhotoGuess(match);
   $("photoReviewStatus").textContent="Kies Bewaren of Verwijderen.";
   status($("extraCarAuto").checked||autoRDWEnabled()?"Foto vastgelegd · RDW/VehicleDINO wordt geprobeerd.":match?.accepted?"Merk/model voorgesteld. Controleer de herkenning.":"Foto geanalyseerd. Kies zelf een model als de herkenning onzeker is.");
@@ -1921,7 +2014,7 @@ function dismissReview(){
 }
 function maybePromptBrand(match,getPhoto,epoch=vehicleSceneEpoch,capturedAt=Date.now()){
  if(epoch!==vehicleSceneEpoch||Date.now()-capturedAt>BRAND_FRAME_MAX_MS||sceneRDWBlocksBrandPrompt())return;
- if(!scanning||pendingPhoto||currentPhoto||photoActionBusy||scanSpotterMode()||!match?.accepted||!selectedCategories.has(match.name))return;
+ if(!scanning||pendingPhoto||currentPhoto||photoActionBusy||scanSpotterMode()||!match?.accepted||!(selectedCategories.has(match.name)||[...selectedCategories].some(x=>canonicalVehicleName(x)===match.name)))return;
  const now=Date.now(),last=brandPromptTimes.get(match.name);
  if(last!==undefined&&now-last<20000)return;
  const photo=getPhoto();showPreview(photo,match,"live");setPending(photo,match);brandReviewScene={epoch,at:capturedAt};brandPromptTimes.set(match.name,now);notifyMatch(match);
@@ -1945,18 +2038,18 @@ async function scanLiveVehicleFrame(){
    return;
   }
   const frame=captureLiveVehicleFrame(),capturedAt=Date.now(),motionPair=captureRepeatMotion(frame);
-  let box;
-  try{box=await locateLiveVehicle(frame);}
+  let box,boxes;
+  try{boxes=await locateLiveVehicle(frame,true);box=boxes[0]||null;}
   catch(error){
    if(active()){vehicleDetector?.dispose();vehicleDetector=null;vehicleDetectorRetryAt=Date.now()+10000;resetVehicleScene("Voertuigdetector probeert opnieuw",String(error.message||error).slice(0,120));}
    return;
   }
   if(!active())return;
   if(!box||Date.now()-capturedAt>VEHICLE_STALE_MS){if(!box)repeatAbsent("model");resetVehicleScene();return;}
-  repeatPresent("model");const moving=relativeVehicleMotion(motionPair,box);reportRepeatMotion(moving);const changed=markVehicleScene(box);const epoch=vehicleSceneEpoch;
+  renderVehicleOutlines(boxes);repeatPresent("model");const moving=relativeVehicleMotion(motionPair,box);reportRepeatMotion(moving);const changed=markVehicleScene(box);const epoch=vehicleSceneEpoch;
   if(changed&&$("watchPlatesEnabled").checked)void scanLiveWatchedPlate();
   // De lokale kenmerken blijven gebaseerd op het oorspronkelijke hele beeld.
-  const matches=await findLiveMatches(frame,box,!sceneVisualWait()&&!sceneRDWBlocksBrand()&&(!liveCarAIEnabled()||liveCarAIFailed));
+  const matches=await findLiveMatches(frame,box,!sceneVisualWait()&&!sceneRDWBlocksBrand());
   if(!active()||epoch!==vehicleSceneEpoch)return;
   let photo=null;
   const getPhoto=()=>photo??(photo=frame.toDataURL("image/jpeg",.88));
@@ -1973,14 +2066,14 @@ async function scanLiveVehicleFrame(){
   if(match.accepted&&localVoteEpoch===epoch&&localVoteName===match.name)localVoteCount++;
   else{localVoteEpoch=epoch;localVoteName=match.accepted?match.name:"";localVoteCount=match.accepted?1:0;}
   if((!liveCarAIEnabled()||liveCarAIFailed)&&localVoteCount>=2&&match.accepted&&match.score>=75)observeRepeatModel(match.name,moving);
-  if((!liveCarAIEnabled()||liveCarAIFailed)&&localVoteCount>=2&&match.accepted&&!pendingPhoto&&!currentPhoto&&selectedCategories.has(match.name)){
+  if((!liveCarAIEnabled()||liveCarAIFailed)&&localVoteCount>=2&&match.accepted&&!pendingPhoto&&!currentPhoto&&(selectedCategories.has(match.name)||[...selectedCategories].some(x=>canonicalVehicleName(x)===match.name))){
    const proposal={...match,vehicleCrop:match.vehicleCrop||cropVehiclePhoto(frame,box)};
    maybePromptBrand(proposal,getPhoto,epoch,capturedAt);
   }
  }catch(error){if(scanning){resetVehicleScene("Zoeken naar auto…","Nieuwe voertuigscan wordt geprobeerd");status("Scanfout: "+error.message);}}finally{lastScanFinished=Date.now();busy=false;}
 }
 async function startLive(){
- if(!stream||scanning||!modelReady)return;stopExtraCar("Extra AI gestopt voor Live scannen.");vehicleLiveSession++;resetRepeatSession();scanning=true;lastScanAutoScene=-1;startRepeatMotion();resetVehicleScene("Zoeken naar auto…","Voertuigdetectie wordt voorbereid");prepareVehicleDetector();$("liveRecognitionPill").hidden=false;extraCarActions();reviewPaused=false;brandPromptTimes.clear();deadline=Date.now()+10*60*1000;$("liveBtn").disabled=true;status("Live scannen gestart.");if(liveCarAIEnabled()&&!liveCarAI)void maybeLiveCarAI(null,null,null,vehicleSceneEpoch);startLivePlateWatch();
+ if(!stream||scanning||!modelReady)return;stopExtraCar("Extra AI gestopt voor Live scannen.");vehicleLiveSession++;resetRepeatSession();scanning=true;lastScanAutoScene=-1;startRepeatMotion();resetVehicleScene("Zoeken naar auto…","Voertuigdetectie wordt voorbereid");prepareVehicleDetector();$("liveRecognitionPill").hidden=false;extraCarActions();reviewPaused=false;brandPromptTimes.clear();deadline=Date.now()+10*60*1000;$("liveBtn").disabled=true;status("Live scannen gestart.");startLivePlateWatch();
  lastScan=0;lastScanFinished=0;
  liveInterval=setInterval(scanLiveVehicleFrame,200);
  void scanLiveVehicleFrame();
@@ -1994,10 +2087,23 @@ async function enableNotifications(){
  catch(error){report("Meldingen instellen mislukt: "+error.message);}
 }
 function updateThreshold(){threshold=Number($("threshold").value);$("thresholdValue").textContent=threshold+"%";}
+function countReferenceReviews(){
+ return new Promise((resolve,reject)=>{
+  const counts={approved:0,duplicate:0,pending:0},tx=db.transaction("queue","readonly"),req=tx.objectStore("queue").openCursor();
+  req.onsuccess=()=>{const cursor=req.result;if(!cursor){resolve(counts);return;}const r=cursor.value;if(r.state==="approved"){counts.approved++;if(r.duplicate)counts.duplicate++;}else if(r.state==="pending")counts.pending++;cursor.continue();};
+  req.onerror=()=>reject(req.error);tx.onabort=()=>reject(tx.error||Error("Telling afgebroken"));
+ });
+}
+function getSavedItem(store,id){
+ return new Promise((resolve,reject)=>{const req=db.transaction(store,"readonly").objectStore(store).get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+}
 async function renderReferences(invalidate=true){
  if(invalidate)invalidateVehicleLearners();
  const categories=getCategories();$("referenceCounts").innerHTML="";
- for(const name of categories){const countValue=references.filter(r=>r.name===name).length;if(!countValue)continue;const row=document.createElement("div");row.className="ref-summary";const title=document.createElement("strong");title.textContent=name;const count=document.createElement("span");count.textContent=countValue+" voorbeelden";row.append(title,count);$("referenceCounts").append(row);}
+ const approved=await countReferenceReviews().catch(()=>({approved:"?",duplicate:"?",pending:"?"}));
+ $("refTotals").textContent=backupModeLabel()+" · "+references.length+" actieve referenties · "+approved.approved+" goedgekeurde beoordelingen · "+approved.duplicate+" goedgekeurde duplicaten · "+approved.pending+" wachtend. Gelijkwaardige naamvarianten worden gegroepeerd.";
+
+ for(const name of categories){const countValue=references.filter(r=>canonicalVehicleName(r.name)===name).length;if(!countValue)continue;const row=document.createElement("div");row.className="ref-summary";const title=document.createElement("strong");title.textContent=name;const count=document.createElement("span");count.textContent=countValue+" voorbeelden";row.append(title,count);$("referenceCounts").append(row);}
  if(!$("referenceCounts").children.length)$("referenceCounts").innerHTML='<div class="empty">Nog geen referentievoorbeelden.</div>';
  const online=references.filter(r=>r.internetPhoto);
  if(online.length){
@@ -2080,7 +2186,7 @@ function recoveryGroup(name){
  const value=String(name||"").trim();
  if(isScanAutoLabel(value))return "Scane auto";
  if(/^audi\s+a3$/i.test(value))return "Audi A3";
- return value;
+ return canonicalVehicleName(value);
 }
 function buildReferenceAudit(saved,queue){
  const existing=new Map(saved.filter(x=>x&&x.id).map(x=>[x.id,x]));
@@ -2141,15 +2247,57 @@ async function recoverApprovedReferences(){
   try{const [saved,queue]=await Promise.all([storeAll("references"),storeAll("queue")]);renderReferenceAudit(buildReferenceAudit(saved,queue));}catch(_){}
  }
 }
+let backupBusy=false;
+function backupModeLabel(){return (window.matchMedia?.("(display-mode: standalone)").matches||navigator.standalone)?"beginscherm":"browser";}
 async function downloadBackup(){
- try{$("backupStatus").textContent="Back-up wordt samengesteld...";const backup={app:"AutoSpotter",formatVersion:1,createdAt:new Date().toISOString(),references:await storeAll("references"),album:await storeAll("album"),queue:await storeAll("queue"),favorites:favoriteCategories,selectedCategories:[...selectedCategories],watchedPlates:[...watchedPlates],plateLabels:await storeAll("plateLabels")};const blob=new Blob([JSON.stringify(backup)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="autospotter-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);$("backupStatus").textContent="Back-up aangemaakt. Bewaar het bestand veilig.";}
- catch(error){console.error(error);$("backupStatus").textContent="Back-up maken mislukt: "+error.message;}
+ if(backupBusy)return;
+ try{
+  backupBusy=true;$("backupStatus").textContent="Back-up wordt samengesteld...";
+  const backup={app:"AutoSpotter",formatVersion:1,createdAt:new Date().toISOString(),source:backupModeLabel(),references:await storeAll("references"),album:await storeAll("album"),queue:await storeAll("queue"),favorites:favoriteCategories,selectedCategories:[...selectedCategories],watchedPlates:[...watchedPlates],plateLabels:await storeAll("plateLabels")};
+  const blob=new Blob([JSON.stringify(backup)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="autospotter-"+backup.source+"-"+backup.references.length+"refs-"+backup.createdAt.replace(/[:.]/g,"-")+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  $("backupStatus").textContent="Back-up aangeboden: "+backup.references.length+" referenties, "+backup.queue.length+" beoordelingen, "+backup.album.length+" albumfoto’s. Controleer of het bestand is opgeslagen.";
+ }catch(error){$("backupStatus").textContent="Back-up maken mislukt: "+error.message;}
+ finally{backupBusy=false;scheduleVehicleLearning();}
 }
 async function restoreBackup(){
- if(refRecoveryBusy){$("backupStatus").textContent="Wacht tot referentieherstel klaar is.";return;}
- const file=$("restoreFile").files[0];if(!file){$("backupStatus").textContent="Kies eerst een back-upbestand.";return;}if(!confirm("Back-upgegevens toevoegen aan deze AutoSpotter? Bestaande gegevens worden niet verwijderd."))return;
- try{$("backupStatus").textContent="Back-up wordt gelezen...";const parsed=JSON.parse(await file.text());if(parsed.app!=="AutoSpotter"||!parsed.formatVersion)throw new Error("Dit is geen geldige AutoSpotter-back-up.");for(const storeName of ["references","album","queue"]){const records=parsed[storeName];if(!Array.isArray(records))continue;for(const record of records)if(record&&record.id)await putItem(storeName,record);}if(Array.isArray(parsed.favorites)){favoriteCategories=[...new Set(parsed.favorites.filter(x=>typeof x==="string"))].slice(0,6);saveFavorites();}if(Array.isArray(parsed.selectedCategories)){selectedCategories=new Set(parsed.selectedCategories.filter(x=>typeof x==="string"));saveSelectedCategories();}if(Array.isArray(parsed.watchedPlates)){for(const p of parsed.watchedPlates){const key=normalizePlate(p);if(validWatchPlate(key)&&watchedPlates.size<50)watchedPlates.add(key);}saveWatchedPlates();renderWatchedPlates();}if(Array.isArray(parsed.plateLabels)){for(const record of parsed.plateLabels){const item=normalPlateLabel(record);if(item&&(plateLabels.has(item.id)||plateLabels.size<PLATE_LABEL_LIMIT)){await putItem("plateLabels",item);plateLabels.set(item.id,item);}}await loadPlateLabels();}references=(await storeAll("references")).filter(x=>x.features);await renderReferences();renderCategoryControls();await renderAlbum();await renderQueue();$("restoreFile").value="";$("backupStatus").textContent="Back-up teruggezet. Gegevens zijn toegevoegd.";}
- catch(error){console.error(error);$("backupStatus").textContent="Terugzetten mislukt: "+error.message;}
+ if(backupBusy||refRecoveryBusy||stream||plateStream||soloStream||learnRunning||reviewLocks.size){$("backupStatus").textContent="Stop alle camera’s en wacht tot training en beoordelingen klaar zijn.";return;}
+ const file=$("restoreFile").files[0];if(!file){$("backupStatus").textContent="Kies eerst een back-upbestand.";return;}
+ backupBusy=true;$("restoreBtn").disabled=true;$("backupBtn").disabled=true;
+ try{
+  $("backupStatus").textContent="Back-up wordt gelezen: "+file.name;
+  const parsed=JSON.parse(await file.text());
+  if(parsed.app!=="AutoSpotter"||parsed.formatVersion!==1||!Array.isArray(parsed.references)||!Array.isArray(parsed.queue)||!Array.isArray(parsed.album))throw Error("Geen geldige volledige AutoSpotter-back-up");
+  const valid=parsed.references.filter(r=>r&&typeof r.id==="string"&&typeof r.name==="string"&&vectorOK(r.features));
+  const invalid=parsed.references.length-valid.length;
+  if(!confirm(file.name+" bevat "+valid.length+" bruikbare referenties en "+parsed.queue.length+" beoordelingen. Toevoegen zonder bestaande records te overschrijven?")){$("backupStatus").textContent="Terugzetten geannuleerd. Geen wijzigingen.";return;}
+  const stores=["references","queue","album","plateLabels"],incoming={references:valid,queue:parsed.queue,album:parsed.album,plateLabels:(Array.isArray(parsed.plateLabels)?parsed.plateLabels:[]).map(normalPlateLabel).filter(Boolean)};
+  let counts={references:0,queue:0,album:0,plateLabels:0};
+  // One transaction; existing IDs are preserved and duplicate imports are idempotent.
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(stores,"readwrite");
+   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||Error("Import mislukt"));tx.onabort=()=>reject(tx.error||Error("Import afgebroken"));
+   for(const name of stores){
+    const store=tx.objectStore(name),req=store.getAllKeys();
+    req.onsuccess=()=>{
+     const ids=new Set(req.result);
+     for(const item of incoming[name]){
+      if(!item||typeof item.id!=="string"||!item.id||ids.has(item.id))continue;
+      if(name==="plateLabels"&&ids.size>=PLATE_LABEL_LIMIT)break;
+      try{store.add(item);ids.add(item.id);counts[name]++;}catch(e){try{tx.abort();}catch(_){}reject(e);return;}
+     }
+    };
+   }
+  });
+  // Keep current preferences; add imported choices without removing existing user data.
+  if(Array.isArray(parsed.selectedCategories)){for(const x of parsed.selectedCategories)if(typeof x==="string")selectedCategories.add(x);saveSelectedCategories();}
+  if(Array.isArray(parsed.favorites)){favoriteCategories=[...new Set([...favoriteCategories,...parsed.favorites.filter(x=>typeof x==="string")])].slice(0,6);saveFavorites();}
+  if(Array.isArray(parsed.watchedPlates)){for(const p of parsed.watchedPlates){const key=normalizePlate(p);if(validWatchPlate(key)&&watchedPlates.size<50)watchedPlates.add(key);}saveWatchedPlates();renderWatchedPlates();}
+  await loadPlateLabels();references=(await storeAll("references")).filter(x=>vectorOK(x.features));await renderReferences();renderCategoryControls();await renderAlbum();await renderQueue();
+  $("restoreFile").value="";
+  $("backupStatus").textContent="Back-up teruggezet: "+file.name+"\n"+counts.references+" nieuwe referenties · "+(valid.length-counts.references)+" bestaande of dubbele ID’s · "+invalid+" onbruikbare records overgeslagen.\nNu "+references.length+" actieve referenties. "+counts.queue+" beoordelingen en "+counts.album+" albumfoto’s toegevoegd.";
+ }catch(error){$("backupStatus").textContent="Terugzetten mislukt: "+error.message;}
+ finally{backupBusy=false;$("restoreBtn").disabled=false;$("backupBtn").disabled=false;scheduleVehicleLearning();}
 }
  /* KentisPot: RF-DETR kentekendetectie, lokaal OCR en RDW. */
 const PLATE_MODEL_URL="https://huggingface.co/Rickkosse/rfdetr_licences_plate_detector/resolve/main/rfdetr-large.onnx";
@@ -4800,16 +4948,18 @@ try{$("autoRDWEnabled").checked=localStorage.getItem("autospotter_auto_rdw")!=="
 $("autoRDWEnabled").onchange=()=>{try{localStorage.setItem("autospotter_auto_rdw",$("autoRDWEnabled").checked?"1":"0");}catch(_){}if(!$("autoRDWEnabled").checked){stopAutoRDWLive();if(!sceneRDW?.confirmed)clearSceneRDW();stopPhotoRDW();}};
 $("vehicleRecognitionMode").onchange=()=>{
  try{localStorage.setItem("autospotter_recognition_mode",vehicleRecognitionMode());}catch(_){}
- syncVehicleRecognitionMode();stopLiveCarAI();stopExtraCar("Herkenningsmodus gewijzigd.");vehicleLiveSession++;vehicleSceneEpoch++;resetVehicleScene("Zoeken naar auto…","Herkenningsmodus gewijzigd");
+ vehicleMemoryBlocked=false;syncVehicleRecognitionMode();stopLiveCarAI();stopExtraCar("Herkenningsmodus gewijzigd.");vehicleLiveSession++;vehicleSceneEpoch++;resetVehicleScene("Zoeken naar auto…","Herkenningsmodus gewijzigd");
  if(extraCarAllowed()&&currentPhoto!==photoRDWResult?.photo){
   const photo=currentPhoto;
   if(vehicleRecognitionMode()!=="local")void runExtraCar();
-  else void (async()=>{try{const match=await findBestMatch(await loadImage(photo));if(currentPhoto===photo&&vehicleRecognitionMode()==="local"){previewMatch=match;$("manualPhotoGuess").textContent=match.accepted?match.name:"Lokale herkenning onzeker";$("manualPhotoConfidence").textContent=match.score+"% overeenkomst. Kies zelf het model.";}}catch(error){extraCarStatus(error.message);}})();
+  else void (async()=>{try{const match=await findBestMatch(await loadImage(photo));if(currentPhoto===photo&&vehicleRecognitionMode()==="local"){previewMatch=match;$("manualPhotoGuess").textContent=match.accepted?match.name:validManualModel(match.bestName)?"Mogelijk (lokaal): "+match.bestName:"Lokale herkenning onzeker";$("manualPhotoConfidence").textContent=match.score+"% overeenkomst. Kies zelf het model.";}}catch(error){extraCarStatus(error.message);}})();
  }
 };
 
 $("threshold").oninput=updateThreshold;$("notificationBtn").onclick=enableNotifications;$("yesBtn").onclick=answerYes;$("noBtn").onclick=answerNo;$("correctBtn").onclick=confirmCorrection;$("dismissBtn").onclick=dismissReview;
-$("learnerTrainBtn").onclick=()=>{learnDirty=true;void trainVehicleLearning();};
+try{const savedOutline=localStorage.getItem("autospotter_outline");if(["circle","rect","off"].includes(savedOutline))$("vehicleOutline").value=savedOutline;}catch(_){}
+$("vehicleOutline").onchange=()=>{hideVehicleOutlines();try{localStorage.setItem("autospotter_outline",$("vehicleOutline").value);}catch(_){}};
+$("learnerTrainBtn").onclick=()=>{cropTrainingAttempted.clear();learnDirty=true;void trainVehicleLearning();};
 $("addReferenceBtn").onclick=addReference;$("deleteAlbumBtn").onclick=deleteAllAlbum;$("backupBtn").onclick=downloadBackup;$("restoreBtn").onclick=restoreBackup;
 $("plateReviewEdit").oninput=()=>{$("plateConfirmNumber").textContent=$("plateReviewEdit").value.toUpperCase();fillPlateLabelFields("plate",$("plateReviewEdit").value);};
 $("plateApproveBtn").onclick=approvePlateReview;
