@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#060606">
 <title>AutoSpotter</title>
-<!-- Test 8.27: robuuste live-scan planning en zichtbare status, met behoud van oudere gegevens en modules. -->
+<!-- Test 8.28: robuuste live-scan planning en zichtbare status, met behoud van oudere gegevens en modules. -->
 <!-- Test 8.12: based on GitHub 8.10 (c3e43aa5); actual detector outlines, local reference proposals and disagreement handling, memory guard, training diagnostics, additive atomic backup import. No cloud sync, unchanged IndexedDB schema. -->
 <style>
 :root{
@@ -218,7 +218,7 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
 #folderKentisPot:has(#plateResult:not([hidden])):has(#plateStopBtn:disabled) .plate-frame{height:80px}#plateReadyStatus,#fastOCRStatus{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.camera-workspace .status{overflow-wrap:anywhere}#cameraWorkspace .camera #cameraOverlay .recognition-card .result-icon{flex-shrink:0}
 
 
-/* v8.27: onzekere kandidaat blijft ook in de compacte camera-overlay zichtbaar. */
+/* v8.28: onzekere kandidaat blijft ook in de compacte camera-overlay zichtbaar. */
 .camera-workspace .camera #cameraOverlay #brandRecognitionCard.uncertain .result-detail{display:block;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.15;margin:1px 0 0}
 .camera-workspace .camera #cameraOverlay #liveCarAIResult{border-color:var(--accent);background:#102418ee}
 .camera-workspace .camera #cameraOverlay #liveCarAIResult .result-name{color:var(--accent);font-weight:800}
@@ -264,12 +264,12 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
 .vehicle-detection.primary-detection{border-color:#f6cb59}.vehicle-detection.primary-detection.confirmed-proposal{border-color:#4ade80}
 .vehicle-detection span{position:absolute;left:50%;top:0;transform:translate(-50%,-20%);background:#101820e8;color:#fff;padding:3px 6px;border-radius:4px;font-size:10px;white-space:nowrap;max-width:90vw}
 #refTotals,#backupStatus{white-space:pre-line;overflow-wrap:anywhere}
-/* 8.27: beoordeling verandert het camerabeeld niet tijdens scannen. */
+/* 8.28: beoordeling verandert het camerabeeld niet tijdens scannen. */
 #cameraWorkspace:has(#liveRecognitionPill:not([hidden])) .camera{height:clamp(150px,34dvh,350px)}
 @media (max-height:740px){#cameraWorkspace:has(#liveRecognitionPill:not([hidden])) .camera{height:clamp(130px,32dvh,240px)}}
 @media (min-width:600px){#cameraWorkspace:has(#liveRecognitionPill:not([hidden])) .camera{height:clamp(240px,44dvh,480px)}}
 
-/* 8.27: consistent compact workspace, no duplicated camera controls. */
+/* 8.28: consistent compact workspace, no duplicated camera controls. */
 :root{--panel:#111615;--panel2:#1b2220;--border:#2b3632;--accent:#50e795;--text:#eef3f1;--muted:#a3b2ac}
 body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{padding:6px 0 12px;text-align:left}header h1{font-size:23px;margin:0;letter-spacing:-.7px}header p{font-size:11px;margin-top:3px}.logo{width:39px;height:39px;border-radius:12px;font-size:21px}
 .panel{padding:12px;margin-bottom:10px;border-radius:15px}.workspace-title{margin:0 0 9px}.workspace-title h2,h2{font-size:16px;letter-spacing:-.2px;margin:0 0 9px}.note{font-size:12px;line-height:1.4;margin:6px 0}.setting-row{gap:8px;margin:8px 0}.setting-row label{font-size:12px}.setting-row select{max-width:64%}button{min-height:42px;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:650}select,input[type=text],input[type=search]{padding:9px;font-size:16px;min-height:40px;border-radius:9px}.actions{gap:7px;margin-top:8px}.status{margin-top:7px;min-height:0;font-size:12px}.status:empty,.note:empty{display:none}.timer{margin:5px 0;font-size:12px}.compact-options{margin:7px 0;padding:8px 10px}.compact-options summary{font-size:13px}.ref-summary{padding:10px;margin:5px 0}.feedback{padding:10px;margin:9px 0}.folder-menu{border-radius:13px;padding:7px}.folder-menu button{min-height:43px}.folder-menu .menu-section{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:7px 8px 2px}.folder-menu .folder-icon{width:29px;height:29px}.folder-dialog{background:#090d0c}.module-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 12px}.module-links button{background:#19221e;border:1px solid #324139;text-align:left;color:var(--text);min-height:46px}.module-links button span{display:block;color:var(--muted);font-size:11px;font-weight:400}.roof-stage{margin:8px 0;background:#050807;border-radius:11px;overflow:hidden}.roof-stage canvas{display:block;width:100%;height:auto;touch-action:none}.roof-stage canvas[hidden]{display:none}.roof-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.roof-row button{flex:1}.roof-list{display:grid;gap:7px}.roof-list button{text-align:left}.roof-photo-card{padding:10px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;margin:8px 0}.roof-photo-card img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#050807;border-radius:8px}.roof-photo-card h3{margin:5px 0}.roof-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.roof-counts div{padding:10px 6px;border:1px solid var(--border);border-radius:9px;background:var(--panel2);text-align:center;font-size:11px;color:var(--muted)}.roof-counts strong{display:block;font-size:20px;color:var(--text)}#scanSoloBox[data-level="review"]{border:1px dashed #9ac8b5;box-shadow:none}#scanSoloBox[data-level="strong"]{border:2px solid #50e795}#scanSoloCamera{height:clamp(170px,35dvh,350px);aspect-ratio:auto}#roofBuilderTitle{overflow-wrap:anywhere}
@@ -295,7 +295,31 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 #folderScanSpotter .panel{margin-top:0}
 #folderScanSpotter #scanSoloCamera{height:clamp(150px,34dvh,350px)}
 @media(min-width:600px){#folderScanSpotter #scanSoloCamera{height:clamp(240px,44dvh,480px)}}
-.solo-quick-settings{padding:5px 10px;margin:8px 0;background:#19221e;border:1px solid #304038;border-radius:11px}.solo-quick-settings .setting-row{margin:5px 0}.solo-quick-settings select{min-width:135px}.solo-quick-settings input[type=checkbox]{width:22px;height:22px;flex-shrink:0}#scanSoloLiveBadge{position:absolute;top:8px;right:8px;z-index:6;border:1px solid #50e79566;border-radius:20px;background:#10251eea;color:#70f2ac;padding:4px 8px;font-size:11px;font-weight:750;pointer-events:none}#scanSoloLiveBadge[hidden]{display:none}#scanSoloHealth{color:#74d7a1;font-weight:600;min-height:17px}#scanSoloWakeStatus{font-size:11px}</style>
+.solo-quick-settings{padding:5px 10px;margin:8px 0;background:#19221e;border:1px solid #304038;border-radius:11px}.solo-quick-settings .setting-row{margin:5px 0}.solo-quick-settings select{min-width:135px}.solo-quick-settings input[type=checkbox]{width:22px;height:22px;flex-shrink:0}#scanSoloLiveBadge{position:absolute;top:8px;right:8px;z-index:6;border:1px solid #50e79566;border-radius:20px;background:#10251eea;color:#70f2ac;padding:4px 8px;font-size:11px;font-weight:750;pointer-events:none}#scanSoloLiveBadge[hidden]{display:none}#scanSoloHealth{color:#74d7a1;font-weight:600;min-height:17px}#scanSoloWakeStatus{font-size:11px}
+/* 8.28: calm camera workspace, contextual help instead of long visible notes. */
+.info-fold{margin:4px 0;max-width:100%;border:0;background:transparent;padding:0}
+.info-fold[hidden]{display:none!important}
+.info-fold>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;max-width:100%;cursor:pointer;color:#a6bcb0;font-size:12px;line-height:1.35;padding:5px 8px;min-height:34px;border-radius:8px;border:1px solid #2d3b34;background:#151e19;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+.info-fold>summary::-webkit-details-marker{display:none}
+.info-fold>summary::marker{content:""}
+.info-fold>summary:focus-visible{outline:2px solid #50e795;outline-offset:2px}
+.info-fold>summary::after{content:"⌄";font-size:13px;margin-left:2px;color:#8da69a}
+.info-fold[open]>summary::after{content:"⌃"}
+.info-fold .info-icon{display:inline-grid;place-items:center;flex:0 0 17px;width:17px;height:17px;border-radius:50%;border:1px solid #6f9480;font-size:11px;font-weight:750;color:#a9d8bd}
+.info-fold .info-detail{padding:7px 10px 6px;border-left:2px solid #34463b;margin:3px 0 5px 8px}
+.info-fold .info-detail>.note,.info-fold .info-detail>.status{font-size:12px;line-height:1.5;text-align:left;margin:2px 0 5px;max-height:none;overflow:visible;display:block;white-space:normal}
+.info-fold .info-detail>.note[hidden],.info-fold .info-detail>.status[hidden]{display:none!important}
+.info-fold[data-tone="error"]>summary{border-color:#7b484a;background:#3a2526;color:#ffb5b7}
+.info-fold[data-tone="error"] .info-icon{border-color:#e88687;color:#ffb5b7}
+.info-fold[data-tone="warning"]>summary{border-color:#6a5730;background:#292417;color:#f5d992}
+.info-fold[data-tone="success"]>summary{border-color:#345d43;color:#77e9aa}
+.info-fold.info-static>summary{background:#121916;border-color:#27352d;min-height:32px}
+.info-fold .info-label{min-width:0}
+#homeCommonWarning{margin:4px 0;color:#ffb5b7;font-size:12px;line-height:1.35}
+#homeCommonWarning[hidden]{display:none!important}
+#scanSoloHealth,#liveHealthStatus{font-size:12px;line-height:1.35}
+#scanSoloLiveBadge{font-size:11px}
+</style>
 </head>
 <body>
 <main>
@@ -316,13 +340,13 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 </nav>
 </div>
 <div class="logo"><span class="mono-icon" aria-hidden="true">🚘</span></div>
-<div><h1>AutoSpotter</h1><p>Versie 8.27 · Live herkenning</p></div>
+<div><h1>AutoSpotter</h1><p>Versie 8.28 · Live herkenning</p></div>
 </header>
 
 <div id="homeModuleNav" class="panel" aria-label="Cameramodule">
-<div class="workspace-title"><h2 id="workspaceModeLabel">AutoSpotter</h2><span class="note">Camera · v8.27</span></div>
+<div class="workspace-title"><h2 id="workspaceModeLabel">AutoSpotter</h2><span class="note">Camera · v8.28</span></div>
 <div class="mode-switch" role="group" aria-label="Hoofdweergave"><button id="modeAuto" type="button" aria-pressed="true" aria-controls="cameraWorkspace">AutoSpotter</button><button id="modeScan" type="button" aria-pressed="false" aria-controls="folderScanSpotter">ScanSpotter AI</button></div>
-<div class="note" id="scanModeHint" hidden>ScanSpotter · dakcamera-herkenning</div>
+<div class="note" id="scanModeHint" hidden>ScanSpotter · dakcamera-herkenning</div><div id="homeCommonWarning" role="status" hidden></div>
 </div>
 <section class="panel camera-workspace" id="cameraWorkspace">
 <div class="setting-row"><label for="performanceMode">Prestatiemodus</label><select id="performanceMode"><option value="fast">Snel · lokale AI</option><option value="balanced" selected>Gebalanceerd (aanbevolen)</option><option value="extended">Uitgebreide AI</option></select></div>
@@ -732,7 +756,7 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 <div class="panel"><h2>Trainingsset</h2><p id="roofBuilderCounts" class="note"></p><button id="roofBuilderExport" class="primary" disabled>Trainingsbestand downloaden</button> <p class="small muted">Opgeslagen voorbeelden blijven lokaal bewaard. Exporteer desgewenst een kopie. De huidige ScanSpotter-import vereist ten minste 3 positieve en 8 negatieve bruikbare voorbeelden. Zelfs bij voldoende goedgekeurde foto's kunnen er nog afbeeldingen afvallen als de voertuigdetector de auto niet vindt. Gebruik een foto van één volledig voertuig; alleen een losse camera is niet genoeg. Bewaar dit bestand als privé trainingsmateriaal met bronvermelding.</p><div id="roofBuilderList" class="roof-list"></div></div>
 </div><div id="folderRoofPending" hidden><section class="panel"><div class="roof-counts" id="roofPendingStats"></div><p class="note">Controleer de markering en het label. Alleen na definitieve goedkeuring telt het voorbeeld mee.</p><div id="roofPendingList"></div></section></div><div id="folderRoofRefs" hidden><section class="panel"><div class="roof-counts" id="roofRefsStats"></div><p class="note">Deze database is uitsluitend voor ScanSpotter. De ingebouwde voorbeelden en lokaal goedgekeurde foto’s blijven apart van automerken.</p><div id="roofRefsList"></div></section></div>
  <div id="folderKentisPot" hidden><section class="panel">
-<div class="workspace-title"><h2>KentisPot</h2><span class="note">Nederlands kenteken · v8.27</span></div>
+<div class="workspace-title"><h2>KentisPot</h2><span class="note">Nederlands kenteken · v8.28</span></div>
 <p class="note">Het groene kader verschijnt bij een detectie tijdens de scan. Richt op één kenteken. Eén beeld volstaat bij een sterke exacte lezing; anders volgt een tweede beeld. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
@@ -1141,7 +1165,7 @@ async function loadReferences(){
 function isScanAutoLabel(name){
  return /^(scanauto|scaneauto|scanautos)$/.test(String(name||"").toLowerCase().replace(/[^a-z]/g,""));
 }
-function scanAutoSelected(){return false;} // 8.27: dakcamera-herkenning uitsluitend in ScanSpotter.
+function scanAutoSelected(){return false;} // 8.28: dakcamera-herkenning uitsluitend in ScanSpotter.
 function rankReferenceMatches(features,items,key="features"){
  const scores=new Map();
  for(const ref of items){
@@ -5897,6 +5921,93 @@ refreshFolderCounts();syncFolderPlateStatus();
 let spotterMode='auto',compactReviewChoice='',compactLayoutReady=false,resumeLiveAfterPhoto=null;
 const compactReviewIds={brand:'feedback',scan:'scanAutoReviewBox',plate:'livePlateReviewBox',photo:'photoReview',alert:'livePlateAlert'};
 function scanSpotterMode(){return spotterMode==='scan';}
+
+// Quiet UI: move only explanatory copy behind a disclosure, not editable fields,
+// result data, safety actions or continuous scan counters. Original IDs stay intact.
+function infoSummary(kind,text){
+ const value=String(text||"").trim(),lower=value.toLocaleLowerCase("nl");
+ if(!value)return {label:"Info",tone:""};
+ if(/ai-model kon niet laden|beeld-ai kon niet laden|ai-beeldmodel.*niet.*laden|model.*kon niet.*laden/.test(lower))return {label:"AI-model niet geladen",tone:"error"};
+ if(/lokale database kon niet|database.*mislukt|opslag.*mislukt|bewaren mislukt/.test(lower))return {label:"Opslag of database controleren",tone:"error"};
+ if(/camera.*onderbroken|camera.*kon niet|camera.*mislukt|cameratoegang.*geweigerd|camera is gestopt|cameraverbinding.*verbroken|camerastream.*beëindigd|camera vereist https/.test(lower))return {label:"Camera onderbroken / niet beschikbaar",tone:"error"};
+ if(/mislukt|niet gelukt|fout:|foutmelding|niet beschikbaar|out of memory|afgebroken|niet afgerond/.test(lower))return {label:"Probleem · "+value.split(/[.!·]/)[0].slice(0,58),tone:"error"};
+ if(/herstelmodus|lichte testmodus|vorige live-sessie eindigde/.test(lower))return {label:"Herstelmodus · details",tone:"warning"};
+ if(kind==="mode"){
+  if(/kenteken\/rdw|kenteken\/rdw/.test(lower))return {label:"Beeld + kenteken/RDW",tone:""};
+  if(/staat uit/.test(lower))return {label:"Kenteken/RDW uit",tone:"warning"};
+  return {label:"Herkenningsmodus",tone:""};
+ }
+ if(kind==="wake")return {label:/scherm blijft aan/.test(lower)?"Scherm-aan actief":"Scherm-aan · info",tone:/scherm blijft aan/.test(lower)?"success":""};
+ if(kind==="previous")return {label:"Vorige sessie",tone:""};
+ if(kind==="motion")return {label:"Bewegingscontrole",tone:""};
+ if(kind==="source")return {label:"Camerabron · info",tone:""};
+ if(kind==="cameraQuality")return {label:"Cameraresolutie",tone:""};
+ if(kind==="credit")return {label:"Bron & licentie",tone:""};
+ if(kind==="hint")return {label:"Hoe markeren?",tone:""};
+ if(kind==="ocr")return {label:"OCR-status",tone:""};
+ if(/foto bewaard|foto.*opgeslagen|goedgekeurd|opgeslagen/.test(lower))return {label:"Opgeslagen · details",tone:"success"};
+ if(/stop eerst|stop camera|bewaar of verwijder eerst|kies eerst/.test(lower))return {label:value.split(/[.!·]/)[0].slice(0,76),tone:"warning"};
+ if(/wacht|wordt geladen|wordt voorbereid|laden…|trainen|training bezig/.test(lower))return {label:"Wachten · AI/status",tone:"warning"};
+ if(/kies|controleer|stop eerst|probeer|bewaar|verwijder/.test(lower))return {label:value.split(/[.!·]/)[0].slice(0,76),tone:"warning"};
+ if(/camera actief|camera staat uit|camera uit|live scannen gestart|live scan gestart|klaar voor gebruik/.test(lower))return {label:value.split(/[.!·]/)[0].slice(0,55),tone:"success"};
+ return {label:kind==="solo"?"ScanSpotter-status":"Status · info",tone:""};
+}
+function makeInfoFold(label,nodes,{staticHelp=false,tone=""}={}){
+ if(!nodes.length)return null;
+ const first=nodes[0],parent=first.parentNode;if(!parent)return null;
+ const d=document.createElement("details");d.className="info-fold"+(staticHelp?" info-static":"");d.dataset.tone=tone;
+ const head=document.createElement("summary"),icon=document.createElement("span"),text=document.createElement("span"),body=document.createElement("div");
+ icon.className="info-icon";icon.textContent="?";icon.setAttribute("aria-hidden","true");text.className="info-label";text.textContent=label;body.className="info-detail";
+ head.append(icon,text);d.append(head,body);parent.insertBefore(d,first);for(const n of nodes)body.append(n);
+ return {details:d,text,body};
+}
+function foldDynamicInfo(id,kind){
+ const node=$(id);if(!node||node.dataset.infoFolded)return;
+ const view=makeInfoFold("Info",[node]);if(!view)return;node.dataset.infoFolded="true";
+ const sync=()=>{
+  const text=node.textContent.trim(),summary=infoSummary(kind,text);
+  view.details.hidden=node.hidden||!text;
+  if(view.text.textContent!==summary.label)view.text.textContent=summary.label;
+  if(view.details.dataset.tone!==summary.tone)view.details.dataset.tone=summary.tone;
+  // Also surface startup model/database failures when ScanSpotter is the visible module.
+  if(id==="status"){const shared=$("homeCommonWarning");if(shared){const critical=/AI-model niet geladen|Opslag of database controleren/.test(summary.label)&&summary.tone==="error";shared.hidden=!critical||!scanSpotterMode();shared.textContent=critical?summary.label+" · open AutoSpotter voor details.":"";}}
+ };
+ new MutationObserver(sync).observe(node,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+ sync();return sync;
+}
+function staticInfoLabel(text){
+ const t=text.toLocaleLowerCase("nl");
+ if(/back-up.*eerst|maak eerst een back-up/.test(t))return {label:"Back-up eerst",tone:"warning"};
+ if(/modelscore|gekalibreerde kans|drempel|grens instellen/.test(t))return {label:"Over modelscore",tone:""};
+ if(/stop alle camera|training vindt|training en gewichten/.test(t))return {label:"Training · camera’s uit",tone:""};
+ if(/licentie|bronfoto|wikimedia/.test(t))return {label:"Bronnen & gebruik",tone:""};
+ if(/goedkeuring|goedgekeurde|wachtende/.test(t))return {label:"Goedkeuren & leren",tone:""};
+ if(/kenteken|ocr|rdw/.test(t))return {label:"Kentekeninformatie",tone:""};
+ if(/camerabeeld|camera|scan/.test(t))return {label:"Scaninformatie",tone:""};
+ return {label:"Uitleg",tone:""};
+}
+function initQuietInfo(){
+ if(document.body.dataset.quietInfo==="1")return;document.body.dataset.quietInfo="1";
+ // Static, text-only notes: keep guidance on the same screen, collapsed by default.
+ const selected=[...document.querySelectorAll("p.note:not([id]),div.note:not([id])")].filter(n=>n.textContent.trim().length>28&&!n.querySelector("[id],button,input,select,textarea,a,details,summary,video,canvas,img")&&!n.closest(".info-fold"));
+ const grouped=new Set();
+ for(const node of selected){
+  if(grouped.has(node)||!node.parentNode)continue;
+  const siblings=[node];let next=node.nextElementSibling;
+  while(next&&selected.includes(next)&&!grouped.has(next)){siblings.push(next);next=next.nextElementSibling;}
+  for(const item of siblings)grouped.add(item);
+  const label=staticInfoLabel(siblings.map(n=>n.textContent).join(" "));
+  makeInfoFold(label.label,siblings,{staticHelp:true,tone:label.tone});
+ }
+ // Dynamic details: terse summary for errors or current settings. Scan health, counters,
+ // confirmation questions, progress bars and form feedback deliberately stay visible.
+ const kinds={status:"status",liveModeStatus:"mode",liveWakeStatus:"wake",livePreviousStatus:"previous",repeatMotionStatus:"motion",cameraSourceStatus:"source",scanSoloStatus:"solo",scanSoloWakeStatus:"wake",plateCameraQuality:"cameraQuality",plateReadyStatus:"status",fastOCRStatus:"ocr",roofBuilderCredit:"credit",roofBuilderHint:"hint"};
+ let syncStatus=null;
+ for(const [id,kind] of Object.entries(kinds)){const sync=foldDynamicInfo(id,kind);if(id==="status")syncStatus=sync;}
+ const metrics=[$("scanSoloStats"),$("scanSoloFrameStatus")].filter(Boolean);if(metrics.length)makeInfoFold("Prestatiemetingen",metrics);
+ if(syncStatus&&$("cameraWorkspace"))new MutationObserver(syncStatus).observe($("cameraWorkspace"),{attributes:true,attributeFilter:["hidden"]});
+}
+
 function refreshScanHome(){
  if(!scanSpotterMode()||$("folderDialog").open)return;
  if(modelReady&&!stream&&!plateStream&&!soloStream&&!featureTask&&!roofTraining)prepareVehicleDetector();
@@ -6117,6 +6228,7 @@ $("internetRefEnabled").onchange=()=>{
 };
 try{$("internetRefEnabled").checked=localStorage.getItem("autospotter_internet_refs")!=="0";}catch(_){}
 configureRepeatSettings();
+initQuietInfo();
 updateInternetControls();
 updateThreshold();loadFavorites();loadSelectedCategories();loadWatchedPlates();renderWatchedPlates();
 (async()=>{
