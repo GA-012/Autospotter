@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#060606">
 <title>AutoSpotter</title>
-<!-- Test 8.28: robuuste live-scan planning en zichtbare status, met behoud van oudere gegevens en modules. -->
+<!-- Test 8.30: robuuste live-scan planning en zichtbare status, met behoud van oudere gegevens en modules. -->
 <!-- Test 8.12: based on GitHub 8.10 (c3e43aa5); actual detector outlines, local reference proposals and disagreement handling, memory guard, training diagnostics, additive atomic backup import. No cloud sync, unchanged IndexedDB schema. -->
 <style>
 :root{
@@ -218,7 +218,7 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
 #folderKentisPot:has(#plateResult:not([hidden])):has(#plateStopBtn:disabled) .plate-frame{height:80px}#plateReadyStatus,#fastOCRStatus{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.camera-workspace .status{overflow-wrap:anywhere}#cameraWorkspace .camera #cameraOverlay .recognition-card .result-icon{flex-shrink:0}
 
 
-/* v8.28: onzekere kandidaat blijft ook in de compacte camera-overlay zichtbaar. */
+/* v8.30: onzekere kandidaat blijft ook in de compacte camera-overlay zichtbaar. */
 .camera-workspace .camera #cameraOverlay #brandRecognitionCard.uncertain .result-detail{display:block;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.15;margin:1px 0 0}
 .camera-workspace .camera #cameraOverlay #liveCarAIResult{border-color:var(--accent);background:#102418ee}
 .camera-workspace .camera #cameraOverlay #liveCarAIResult .result-name{color:var(--accent);font-weight:800}
@@ -264,12 +264,12 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
 .vehicle-detection.primary-detection{border-color:#f6cb59}.vehicle-detection.primary-detection.confirmed-proposal{border-color:#4ade80}
 .vehicle-detection span{position:absolute;left:50%;top:0;transform:translate(-50%,-20%);background:#101820e8;color:#fff;padding:3px 6px;border-radius:4px;font-size:10px;white-space:nowrap;max-width:90vw}
 #refTotals,#backupStatus{white-space:pre-line;overflow-wrap:anywhere}
-/* 8.28: beoordeling verandert het camerabeeld niet tijdens scannen. */
+/* 8.30: beoordeling verandert het camerabeeld niet tijdens scannen. */
 #cameraWorkspace:has(#liveRecognitionPill:not([hidden])) .camera{height:clamp(150px,34dvh,350px)}
 @media (max-height:740px){#cameraWorkspace:has(#liveRecognitionPill:not([hidden])) .camera{height:clamp(130px,32dvh,240px)}}
 @media (min-width:600px){#cameraWorkspace:has(#liveRecognitionPill:not([hidden])) .camera{height:clamp(240px,44dvh,480px)}}
 
-/* 8.28: consistent compact workspace, no duplicated camera controls. */
+/* 8.30: consistent compact workspace, no duplicated camera controls. */
 :root{--panel:#111615;--panel2:#1b2220;--border:#2b3632;--accent:#50e795;--text:#eef3f1;--muted:#a3b2ac}
 body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{padding:6px 0 12px;text-align:left}header h1{font-size:23px;margin:0;letter-spacing:-.7px}header p{font-size:11px;margin-top:3px}.logo{width:39px;height:39px;border-radius:12px;font-size:21px}
 .panel{padding:12px;margin-bottom:10px;border-radius:15px}.workspace-title{margin:0 0 9px}.workspace-title h2,h2{font-size:16px;letter-spacing:-.2px;margin:0 0 9px}.note{font-size:12px;line-height:1.4;margin:6px 0}.setting-row{gap:8px;margin:8px 0}.setting-row label{font-size:12px}.setting-row select{max-width:64%}button{min-height:42px;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:650}select,input[type=text],input[type=search]{padding:9px;font-size:16px;min-height:40px;border-radius:9px}.actions{gap:7px;margin-top:8px}.status{margin-top:7px;min-height:0;font-size:12px}.status:empty,.note:empty{display:none}.timer{margin:5px 0;font-size:12px}.compact-options{margin:7px 0;padding:8px 10px}.compact-options summary{font-size:13px}.ref-summary{padding:10px;margin:5px 0}.feedback{padding:10px;margin:9px 0}.folder-menu{border-radius:13px;padding:7px}.folder-menu button{min-height:43px}.folder-menu .menu-section{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:7px 8px 2px}.folder-menu .folder-icon{width:29px;height:29px}.folder-dialog{background:#090d0c}.module-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 12px}.module-links button{background:#19221e;border:1px solid #324139;text-align:left;color:var(--text);min-height:46px}.module-links button span{display:block;color:var(--muted);font-size:11px;font-weight:400}.roof-stage{margin:8px 0;background:#050807;border-radius:11px;overflow:hidden}.roof-stage canvas{display:block;width:100%;height:auto;touch-action:none}.roof-stage canvas[hidden]{display:none}.roof-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.roof-row button{flex:1}.roof-list{display:grid;gap:7px}.roof-list button{text-align:left}.roof-photo-card{padding:10px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;margin:8px 0}.roof-photo-card img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#050807;border-radius:8px}.roof-photo-card h3{margin:5px 0}.roof-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.roof-counts div{padding:10px 6px;border:1px solid var(--border);border-radius:9px;background:var(--panel2);text-align:center;font-size:11px;color:var(--muted)}.roof-counts strong{display:block;font-size:20px;color:var(--text)}#scanSoloBox[data-level="review"]{border:1px dashed #9ac8b5;box-shadow:none}#scanSoloBox[data-level="strong"]{border:2px solid #50e795}#scanSoloCamera{height:clamp(170px,35dvh,350px);aspect-ratio:auto}#roofBuilderTitle{overflow-wrap:anywhere}
@@ -296,7 +296,7 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 #folderScanSpotter #scanSoloCamera{height:clamp(150px,34dvh,350px)}
 @media(min-width:600px){#folderScanSpotter #scanSoloCamera{height:clamp(240px,44dvh,480px)}}
 .solo-quick-settings{padding:5px 10px;margin:8px 0;background:#19221e;border:1px solid #304038;border-radius:11px}.solo-quick-settings .setting-row{margin:5px 0}.solo-quick-settings select{min-width:135px}.solo-quick-settings input[type=checkbox]{width:22px;height:22px;flex-shrink:0}#scanSoloLiveBadge{position:absolute;top:8px;right:8px;z-index:6;border:1px solid #50e79566;border-radius:20px;background:#10251eea;color:#70f2ac;padding:4px 8px;font-size:11px;font-weight:750;pointer-events:none}#scanSoloLiveBadge[hidden]{display:none}#scanSoloHealth{color:#74d7a1;font-weight:600;min-height:17px}#scanSoloWakeStatus{font-size:11px}
-/* 8.28: calm camera workspace, contextual help instead of long visible notes. */
+/* 8.30: calm camera workspace, contextual help instead of long visible notes. */
 .info-fold{margin:4px 0;max-width:100%;border:0;background:transparent;padding:0}
 .info-fold[hidden]{display:none!important}
 .info-fold>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;max-width:100%;cursor:pointer;color:#a6bcb0;font-size:12px;line-height:1.35;padding:5px 8px;min-height:34px;border-radius:8px;border:1px solid #2d3b34;background:#151e19;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
@@ -340,11 +340,11 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 </nav>
 </div>
 <div class="logo"><span class="mono-icon" aria-hidden="true">🚘</span></div>
-<div><h1>AutoSpotter</h1><p>Versie 8.28 · Live herkenning</p></div>
+<div><h1>AutoSpotter</h1><p>Versie 8.30 · Live herkenning</p></div>
 </header>
 
 <div id="homeModuleNav" class="panel" aria-label="Cameramodule">
-<div class="workspace-title"><h2 id="workspaceModeLabel">AutoSpotter</h2><span class="note">Camera · v8.28</span></div>
+<div class="workspace-title"><h2 id="workspaceModeLabel">AutoSpotter</h2><span class="note">Camera · v8.30</span></div>
 <div class="mode-switch" role="group" aria-label="Hoofdweergave"><button id="modeAuto" type="button" aria-pressed="true" aria-controls="cameraWorkspace">AutoSpotter</button><button id="modeScan" type="button" aria-pressed="false" aria-controls="folderScanSpotter">ScanSpotter AI</button></div>
 <div class="note" id="scanModeHint" hidden>ScanSpotter · dakcamera-herkenning</div><div id="homeCommonWarning" role="status" hidden></div>
 </div>
@@ -756,7 +756,7 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 <div class="panel"><h2>Trainingsset</h2><p id="roofBuilderCounts" class="note"></p><button id="roofBuilderExport" class="primary" disabled>Trainingsbestand downloaden</button> <p class="small muted">Opgeslagen voorbeelden blijven lokaal bewaard. Exporteer desgewenst een kopie. De huidige ScanSpotter-import vereist ten minste 3 positieve en 8 negatieve bruikbare voorbeelden. Zelfs bij voldoende goedgekeurde foto's kunnen er nog afbeeldingen afvallen als de voertuigdetector de auto niet vindt. Gebruik een foto van één volledig voertuig; alleen een losse camera is niet genoeg. Bewaar dit bestand als privé trainingsmateriaal met bronvermelding.</p><div id="roofBuilderList" class="roof-list"></div></div>
 </div><div id="folderRoofPending" hidden><section class="panel"><div class="roof-counts" id="roofPendingStats"></div><p class="note">Controleer de markering en het label. Alleen na definitieve goedkeuring telt het voorbeeld mee.</p><div id="roofPendingList"></div></section></div><div id="folderRoofRefs" hidden><section class="panel"><div class="roof-counts" id="roofRefsStats"></div><p class="note">Deze database is uitsluitend voor ScanSpotter. De ingebouwde voorbeelden en lokaal goedgekeurde foto’s blijven apart van automerken.</p><div id="roofRefsList"></div></section></div>
  <div id="folderKentisPot" hidden><section class="panel">
-<div class="workspace-title"><h2>KentisPot</h2><span class="note">Nederlands kenteken · v8.28</span></div>
+<div class="workspace-title"><h2>KentisPot</h2><span class="note">Nederlands kenteken · v8.30</span></div>
 <p class="note">Het groene kader verschijnt bij een detectie tijdens de scan. Richt op één kenteken. Eén beeld volstaat bij een sterke exacte lezing; anders volgt een tweede beeld. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
@@ -949,7 +949,7 @@ function updateLiveHealth(now=Date.now()){
  else if(vehicleDetectorLate||featureTaskLate)note="AI-taak duurt te lang · geen dubbele analyse. Herlaad als dit aanhoudt.";
  else if(performanceCycleActive&&now-performanceCycleAt>12000)note="AI-analyse vertraagd · wacht op afronding.";
  else if(plateModelLoading||ocrModelLoading||fastOcrLoading)note="Actief · kenteken-AI wordt voorbereid.";
- else if(livePlateBusy)note="Actief · kentekenanalyse.";
+ else if(livePlateBusy)note="Actief · lokale kentekencontrole.";
  else if(liveCarAIJob)note="Actief · merk/model-AI.";
  else if(!lastCompletedCycleAt)note="Actief · eerste scan wordt voorbereid.";
  else note="Actief · laatste scancyclus "+Math.max(0,Math.floor((now-lastCompletedCycleAt)/1000))+" s geleden.";
@@ -958,7 +958,7 @@ function updateLiveHealth(now=Date.now()){
  if(!document.hidden)void requestLiveWake();
 }
 function updatePerformanceSettings(){
- const desc={fast:"RDW eerst indien actief; anders lokale herkenning. Geen automatische VehicleDINO-analyse. Kentekencontrole blijft mogelijk wanneer ingeschakeld.",balanced:"Lokaal voorstel direct. RDW vervangt dit bij een betrouwbaar kenteken. VehicleDINO live alleen wanneer kentekenherkenning uit staat, om geheugen te sparen.",extended:"Meer diepgaande AI-analyse. Kan op een iPhone voor geheugentekort zorgen. Gebruik alleen na een stabiele test."};
+ const desc={fast:"Direct lokale beeldherkenning. RDW vervangt het voorstel bij een betrouwbaar kenteken van hetzelfde voertuig. Geen automatische VehicleDINO-analyse.",balanced:"Lokaal voorstel direct. RDW vervangt dit bij een betrouwbaar kenteken van hetzelfde voertuig. Zonder leesbaar kenteken blijft beeldherkenning actief. VehicleDINO live alleen wanneer kentekenherkenning uit staat, om geheugen te sparen.",extended:"Meer diepgaande AI-analyse. Kan op een iPhone voor geheugentekort zorgen. Gebruik alleen na een stabiele test."};
  $("performanceHelp").textContent=desc[performanceMode];
  perfMessage(perfPreset().label+" · scanfrequentie wordt aangepast aan de werkelijke belasting.");
 }
@@ -976,8 +976,17 @@ function shouldAutoPhotoAI(match){
  return true;
 }
 function livePlateDue(now=Date.now()){return liveOCRAllowed()&&now>=nextLivePlateAt&&now>=plateMemoryRetryAt;}
+// Recheck presence quickly without starting OCR or RDW on empty frames.
+// Adapt the interval to actual detector cost; the scheduler still yields to image recognition.
+function livePlatePresenceDelay(ms,unreadable=false){
+ const elapsed=Number.isFinite(ms)?Math.max(0,ms):0;
+ return Math.round(Math.max(unreadable?2200:1500,Math.min(unreadable?4500:3500,elapsed*1.5)));
+}
 function maybeScheduleLivePlate(){
  if(!scanning||document.hidden||!stream||!livePlateDue()||busy||livePlateBusy||plateScanBusy||extraCarJob||liveCarAIJob||vehicleDetectorLoading||vehicleDetectorPending||featureTask||photoActionBusy||mainPlateTask||plateModelLoading||ocrModelLoading||fastOcrLoading||!vehicleSceneBox||Date.now()-vehicleLastSeen>VEHICLE_STALE_MS)return;
+ // Give every new scene and each completed plate attempt a local image turn.
+ // A confirmed RDW result already identifies this scene; it needs no local turn.
+ if(!sceneRDWReady()&&(lastLocalEpoch!==vehicleSceneEpoch||liveBrandTurn))return;
  liveBrandTurn=false;lastLivePlateAttemptAt=Date.now();nextLivePlateAt=lastLivePlateAttemptAt+perfPreset().plate;
  void scanLiveWatchedPlate();
 }
@@ -1165,7 +1174,7 @@ async function loadReferences(){
 function isScanAutoLabel(name){
  return /^(scanauto|scaneauto|scanautos)$/.test(String(name||"").toLowerCase().replace(/[^a-z]/g,""));
 }
-function scanAutoSelected(){return false;} // 8.28: dakcamera-herkenning uitsluitend in ScanSpotter.
+function scanAutoSelected(){return false;} // 8.30: dakcamera-herkenning uitsluitend in ScanSpotter.
 function rankReferenceMatches(features,items,key="features"){
  const scores=new Map();
  for(const ref of items){
@@ -1671,7 +1680,11 @@ function showSceneRDW(context,plate,vehicle=null,confirmed=false){
  const startedAt=sceneRDW?.plate===plate&&sceneRDW.pending?sceneRDW.startedAt:Date.now();
  sceneRDW={context,plate,name,model:vehicle?rdwCategory(vehicle):"",pending:!vehicle,confirmed,startedAt};
  dismissStaleBrandReview();if(name){if(liveCarAIJob)stopLiveCarAI();clearLiveCarAIResult();renderSceneRDW();}
- else if(sceneVisualWait()){showVehicleSearching("RDW zoekt voertuig…","Kenteken gelezen · beeldherkenning als reserve");}
+ else if(!currentMatch){
+  // A pending query must never erase a usable visual proposal.
+  $("resultName").textContent="Voertuig · analyse";
+  $("resultDetail").textContent="Kenteken gelezen · RDW wordt geraadpleegd";
+ }
  return true;
 }
 function renderSceneRDW(){
@@ -1803,7 +1816,7 @@ function markVehicleScene(box,now=Date.now(),boxes=[box],frame=null){
  if(changed){
   vehicleSceneEpoch++;resetScenePriority();setPrimaryVehicleLabel("Voertuig · analyse");
   if(rdwPriorityEnabled()&&now>=plateMemoryRetryAt){
-   prioritizeLivePlate(now);showVehicleSearching("Kenteken zoeken…","RDW eerst · beeldherkenning als reserve");
+   prioritizeLivePlate(now);showVehicleSearching("Voertuig · analyse","Beeldherkenning · RDW bij leesbaar kenteken");
   }else{
    showVehicleSearching("Voertuig gedetecteerd","Nieuw voertuig wordt vergeleken");
    if(liveCarAIEnabled())showLiveCarAIState("Voertuig gedetecteerd","Merk/model analyseren");
@@ -2521,8 +2534,7 @@ async function scanLiveVehicleFrame(){
    if(!box)repeatAbsent("model");resetVehicleScene();return;
   }
   renderVehicleOutlines(boxes);repeatPresent("model");const moving=relativeVehicleMotion(motionPair,box);reportRepeatMotion(moving);const changed=markVehicleScene(box,Date.now(),boxes,frame);const epoch=vehicleSceneEpoch;
-  if(sharedLivePlateAt&&Date.now()-sharedLivePlateAt<=1500)sharedLivePlateContext={...sceneContext(sharedLivePlateAt),verifiedFrame:true};
-  else if(!livePlateBusy&&!liveCarAIJob&&livePlateDue()&&Date.now()-capturedAt<=1500){
+  if(!(sharedLivePlateAt&&Date.now()-sharedLivePlateAt<=1500&&currentSceneContext(sharedLivePlateContext))&&!livePlateBusy&&!liveCarAIJob&&livePlateDue()&&Date.now()-capturedAt<=1500){
    livePlateFrame.width=frame.width;livePlateFrame.height=frame.height;livePlateFrame.getContext("2d").drawImage(frame,0,0);
    sharedLivePlateAt=capturedAt;sharedLivePlateContext={...sceneContext(),at:capturedAt,verifiedFrame:true};
   }
@@ -2542,7 +2554,7 @@ async function scanLiveVehicleFrame(){
    if(!active()||epoch!==vehicleSceneEpoch)return;
    $("liveReferenceStatus").textContent="Lokale vergelijking tijdelijk niet beschikbaar: "+String(error.message||error).slice(0,120);
    matches={brand:null,scanAuto:null};
-   if(!sceneRDWReady()&&!sceneVisualWait()&&!currentMatch){$("resultName").textContent="Voertuig gedetecteerd";$("resultDetail").textContent="Beeldherkenning tijdelijk niet beschikbaar · nieuwe poging volgt";}
+   if(!sceneRDWReady()&&!currentMatch){$("resultName").textContent="Voertuig gedetecteerd";$("resultDetail").textContent="Beeldherkenning tijdelijk niet beschikbaar · nieuwe poging volgt";}
   }
   if(!active()||epoch!==vehicleSceneEpoch)return;
   let photo=null;
@@ -2550,12 +2562,14 @@ async function scanLiveVehicleFrame(){
   updateScanAutoResult(getPhoto,matches.scanAuto,Date.now(),epoch);
   const match=matches.brand;
   if(sceneRDWReady()){dismissStaleBrandReview();clearLiveCarAIResult();renderSceneRDW();if(sceneRDW.model)observeRepeatModel(sceneRDW.model,moving);return;}
-  if(sceneVisualWait()&&!match){$("resultName").textContent=sceneRDW?.pending?"RDW zoekt voertuig…":"Kenteken zoeken…";$("resultDetail").textContent="RDW onderweg · beeldherkenning blijft actief";return;}
+  if(!match){
+   if(!currentMatch){$("resultName").textContent="Voertuig · model onbekend";$("resultDetail").textContent=sceneRDW?.pending?"Kenteken gelezen · RDW wordt geraadpleegd":"Geen betrouwbaar beeldvoorstel · nieuwe analyse volgt";}
+  }
   // VehicleDINO is onafhankelijk van de lokaal goedgekeurde voorbeeldfoto’s.
   const requestDino=shouldRunLiveDino(match);
   if(requestDino&&(Date.now()>=liveCarAINext))void maybeLiveCarAI(frame,match,box,epoch,moving,capturedAt);
   else if(liveCarAIEnabled()&&!vehicleMemoryBlocked){
-   liveCarStatus(performanceMode==="fast"?"Snel · lokale AI. Uitgebreide AI is beschikbaar bij een gemaakte foto.":performanceMode==="balanced"?"Gebalanceerd · RDW eerst indien actief; zware merk-AI niet tegelijk met kentekencontrole.":"Zware AI wacht op een andere taak.");
+   liveCarStatus(performanceMode==="fast"?"Snel · lokale AI. Uitgebreide AI is beschikbaar bij een gemaakte foto.":performanceMode==="balanced"?"Gebalanceerd · beeldherkenning actief; RDW bij betrouwbaar kenteken. Zware merk-AI niet tegelijk met kentekencontrole.":"Zware AI wacht op een andere taak.");
    if(liveCarResultEpoch!==epoch)$("liveCarAIResult").hidden=true;
   }
   liveBrandTurn=false;
@@ -4743,14 +4757,21 @@ async function scanLiveWatchedPlate(){
   markLivePhase(plateDetectorSession?"Kentekendetector analyse":"Kentekendetector laden");
   const session=await getPlateDetector(performanceMode!=="extended");if(!active())return;
   const worker=ocrWorker; // Use FastPlateOCR first; no OCR setup at all if no plate.
-  $("livePlateStatus").textContent="Kentekencontrole: kenteken zoeken in camerabeeld...";
+  $("livePlateStatus").textContent="Lokale detector zoekt een kenteken · nog geen RDW-opzoeking…";
   const sameSnapshot=sharedLivePlateContext&&Date.now()-sharedLivePlateAt<=1500&&currentSceneContext(sharedLivePlateContext);
   let context=sameSnapshot?sharedLivePlateContext:null;
   if(!sameSnapshot){if(!captureVisibleLivePlateFrame())return;context=sceneContext();}
   sharedLivePlateContext=null;sharedLivePlateAt=0;
   const plateStarted=performance.now();
   const boxes=await detectPlate(session,livePlateFrame);timingRecord("Kentekendetectie",plateStarted);if(!active())return;
-  if(!boxes.length){if(!scenePlateChecked&&currentSceneContext(context))nextLivePlateAt=Math.min(nextLivePlateAt,Date.now()+1800);noteScenePlateRead(context,"");if(!currentSceneContext(context))stopAutoRDWLive();$("livePlateStatus").textContent="Kentekencontrole actief · geen kenteken in beeld.";return;}
+  const detectorMs=performance.now()-plateStarted;
+  if(!boxes.length){
+   // No visible plate: continue checking promptly, locally only.
+   if(currentSceneContext(context))nextLivePlateAt=Date.now()+livePlatePresenceDelay(detectorMs);
+   noteScenePlateRead(context,"");
+   if(!currentSceneContext(context))stopAutoRDWLive();
+   $("livePlateStatus").textContent="Geen kenteken in beeld · lokale detector blijft actief · geen RDW-opzoeking.";return;
+  }
   // Verify geometry on the actual plate frame when the lightweight detector is free.
   if(!sameSnapshot&&context&&currentSceneContext(context)&&vehicleDetector&&!vehicleDetectorPending){
    try{
@@ -4761,7 +4782,12 @@ async function scanLiveWatchedPlate(){
    }catch(error){context=null;if(!active())return;}
   }
   const primaryPlate=currentSceneContext(context)&&(sameSnapshot||context?.verifiedFrame)?choosePrimaryPlate(context,boxes,livePlateFrame):null;
-  const selectedPlate=primaryPlate||boxes[0];showLivePlateBox(selectedPlate,livePlateFrame);
+  if(!primaryPlate){
+   if(currentSceneContext(context))nextLivePlateAt=Date.now()+livePlatePresenceDelay(detectorMs);
+   noteScenePlateRead(context,"");
+   $("livePlateStatus").textContent="Geen kenteken bij dit voertuig · lokale detector blijft actief.";return;
+  }
+  const selectedPlate=primaryPlate;showLivePlateBox(selectedPlate,livePlateFrame);
   $("livePlateStatus").textContent="Kenteken gedetecteerd · tekens worden gelezen...";
   // Eén duidelijkste kenteken per live cyclus, alleen lokale vergelijking met eigen lijst.
   const crop=plateFrameForOCR(livePlateFrame,selectedPlate,true,false);
@@ -4770,7 +4796,11 @@ async function scanLiveWatchedPlate(){
   const candidate=result.candidate,detected=selectedPlate;
   const linked=primaryPlate&&currentSceneContext(context)?context:null;
   noteScenePlateRead(context,linked?candidate:"");
-  if(!plateLookupBusy)void offerAutoRDW(result,livePlateFrame,detected,active,linked);
+  const readable=linked&&preciseRDWReading(result,75);
+  // Only an actual, geometrically linked and sufficiently readable plate enters RDW voting.
+  // offerAutoRDW still requires one strong or two matching moderate readings before fetch.
+  if(readable&&!plateLookupBusy)void offerAutoRDW(result,livePlateFrame,detected,active,linked);
+  if(!readable&&linked)nextLivePlateAt=Date.now()+livePlatePresenceDelay(performance.now()-ocrStarted+detectorMs,true);
   if(linked&&rdwPriorityEnabled()&&preciseRDWReading(result,75)&&!preciseRDWReading(result)&&!autoRDWJob&&!sceneRDWReady())prioritizeLivePlate();
   let vehiclePhoto=null;
   if(linked&&!livePlateReview){const v=linked.vehicleBox;if(v.x>.015&&v.y>.015&&v.x+v.w<.985&&v.y+v.h<.985&&v.w>.18&&v.h>.12)try{vehiclePhoto=cropVehiclePhoto(livePlateFrame,v);}catch(error){console.warn(error);}}
@@ -4832,7 +4862,7 @@ function displayAutoRDWCard(photo,name,detail){
  autoRDWTimer=setTimeout(hideAutoRDWCard,9000);
 }
 async function offerAutoRDW(reading,frame,box,active,context=null){
- if(!autoRDWEnabled()||!active())return;
+ if(!autoRDWEnabled()||!active()||(scanning&&!currentSceneContext(context)))return;
  const plate=liveAutoPlateCandidate(reading);
  if(!plate){
   // A single unreadable frame must not cancel a reliable lookup for the same vehicle.
@@ -6253,3 +6283,4 @@ window.addEventListener("pagehide",()=>{stopSoloCamera();if(fastOCRSession){fast
 </script>
 </body>
 </html>
+
