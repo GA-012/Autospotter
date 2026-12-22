@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#060606">
 <title>AutoSpotter</title>
-<!-- Test 8.36: robuuste live-scan planning en zichtbare status, met behoud van oudere gegevens en modules. -->
+<!-- Test 8.37.1: robuuste live-scan planning en zichtbare status, met behoud van oudere gegevens en modules. -->
 <!-- Test 8.12: based on GitHub 8.10 (c3e43aa5); actual detector outlines, local reference proposals and disagreement handling, memory guard, training diagnostics, additive atomic backup import. No cloud sync, unchanged IndexedDB schema. -->
 <style>
 :root{
@@ -218,7 +218,7 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
 #folderKentisPot:has(#plateResult:not([hidden])):has(#plateStopBtn:disabled) .plate-frame{height:80px}#plateReadyStatus,#fastOCRStatus{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.camera-workspace .status{overflow-wrap:anywhere}#cameraWorkspace .camera #cameraOverlay .recognition-card .result-icon{flex-shrink:0}
 
 
-/* v8.36: onzekere kandidaat blijft ook in de compacte camera-overlay zichtbaar. */
+/* v8.37.1: onzekere kandidaat blijft ook in de compacte camera-overlay zichtbaar. */
 .camera-workspace .camera #cameraOverlay #brandRecognitionCard.uncertain .result-detail{display:block;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.15;margin:1px 0 0}
 .camera-workspace .camera #cameraOverlay #liveCarAIResult{border-color:var(--accent);background:#102418ee}
 .camera-workspace .camera #cameraOverlay #liveCarAIResult .result-name{color:var(--accent);font-weight:800}
@@ -264,12 +264,12 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
 .vehicle-detection.primary-detection{border-color:#f6cb59}.vehicle-detection.primary-detection.confirmed-proposal{border-color:#4ade80}
 .vehicle-detection span{position:absolute;left:50%;top:0;transform:translate(-50%,-20%);background:#101820e8;color:#fff;padding:3px 6px;border-radius:4px;font-size:10px;white-space:nowrap;max-width:90vw}
 #refTotals,#backupStatus{white-space:pre-line;overflow-wrap:anywhere}
-/* 8.36: beoordeling verandert het camerabeeld niet tijdens scannen. */
+/* 8.37.1: beoordeling verandert het camerabeeld niet tijdens scannen. */
 #cameraWorkspace:has(#liveRecognitionPill:not([hidden])) .camera{height:clamp(150px,34dvh,350px)}
 @media (max-height:740px){#cameraWorkspace:has(#liveRecognitionPill:not([hidden])) .camera{height:clamp(130px,32dvh,240px)}}
 @media (min-width:600px){#cameraWorkspace:has(#liveRecognitionPill:not([hidden])) .camera{height:clamp(240px,44dvh,480px)}}
 
-/* 8.36: consistent compact workspace, no duplicated camera controls. */
+/* 8.37.1: consistent compact workspace, no duplicated camera controls. */
 :root{--panel:#111615;--panel2:#1b2220;--border:#2b3632;--accent:#50e795;--text:#eef3f1;--muted:#a3b2ac}
 body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{padding:6px 0 12px;text-align:left}header h1{font-size:23px;margin:0;letter-spacing:-.7px}header p{font-size:11px;margin-top:3px}.logo{width:39px;height:39px;border-radius:12px;font-size:21px}
 .panel{padding:12px;margin-bottom:10px;border-radius:15px}.workspace-title{margin:0 0 9px}.workspace-title h2,h2{font-size:16px;letter-spacing:-.2px;margin:0 0 9px}.note{font-size:12px;line-height:1.4;margin:6px 0}.setting-row{gap:8px;margin:8px 0}.setting-row label{font-size:12px}.setting-row select{max-width:64%}button{min-height:42px;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:650}select,input[type=text],input[type=search]{padding:9px;font-size:16px;min-height:40px;border-radius:9px}.actions{gap:7px;margin-top:8px}.status{margin-top:7px;min-height:0;font-size:12px}.status:empty,.note:empty{display:none}.timer{margin:5px 0;font-size:12px}.compact-options{margin:7px 0;padding:8px 10px}.compact-options summary{font-size:13px}.ref-summary{padding:10px;margin:5px 0}.feedback{padding:10px;margin:9px 0}.folder-menu{border-radius:13px;padding:7px}.folder-menu button{min-height:43px}.folder-menu .menu-section{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:7px 8px 2px}.folder-menu .folder-icon{width:29px;height:29px}.folder-dialog{background:#090d0c}.module-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 12px}.module-links button{background:#19221e;border:1px solid #324139;text-align:left;color:var(--text);min-height:46px}.module-links button span{display:block;color:var(--muted);font-size:11px;font-weight:400}.roof-stage{margin:8px 0;background:#050807;border-radius:11px;overflow:hidden}.roof-stage canvas{display:block;width:100%;height:auto;touch-action:none}.roof-stage canvas[hidden]{display:none}.roof-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.roof-row button{flex:1}.roof-list{display:grid;gap:7px}.roof-list button{text-align:left}.roof-photo-card{padding:10px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;margin:8px 0}.roof-photo-card img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#050807;border-radius:8px}.roof-photo-card h3{margin:5px 0}.roof-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.roof-counts div{padding:10px 6px;border:1px solid var(--border);border-radius:9px;background:var(--panel2);text-align:center;font-size:11px;color:var(--muted)}.roof-counts strong{display:block;font-size:20px;color:var(--text)}#scanSoloBox[data-level="review"]{border:1px dashed #9ac8b5;box-shadow:none}#scanSoloBox[data-level="strong"]{border:2px solid #50e795}#scanSoloCamera{height:clamp(170px,35dvh,350px);aspect-ratio:auto}#roofBuilderTitle{overflow-wrap:anywhere}
@@ -296,7 +296,7 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 #folderScanSpotter #scanSoloCamera{height:clamp(150px,34dvh,350px)}
 @media(min-width:600px){#folderScanSpotter #scanSoloCamera{height:clamp(240px,44dvh,480px)}}
 .solo-quick-settings{padding:5px 10px;margin:8px 0;background:#19221e;border:1px solid #304038;border-radius:11px}.solo-quick-settings .setting-row{margin:5px 0}.solo-quick-settings select{min-width:135px}.solo-quick-settings input[type=checkbox]{width:22px;height:22px;flex-shrink:0}#scanSoloLiveBadge{position:absolute;top:8px;right:8px;z-index:6;border:1px solid #50e79566;border-radius:20px;background:#10251eea;color:#70f2ac;padding:4px 8px;font-size:11px;font-weight:750;pointer-events:none}#scanSoloLiveBadge[hidden]{display:none}#scanSoloHealth{color:#74d7a1;font-weight:600;min-height:17px}#scanSoloWakeStatus{font-size:11px}
-/* 8.36: calm camera workspace, contextual help instead of long visible notes. */
+/* 8.37.1: calm camera workspace, contextual help instead of long visible notes. */
 .info-fold{margin:4px 0;max-width:100%;border:0;background:transparent;padding:0}
 .info-fold[hidden]{display:none!important}
 .info-fold>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;max-width:100%;cursor:pointer;color:#a6bcb0;font-size:12px;line-height:1.35;padding:5px 8px;min-height:34px;border-radius:8px;border:1px solid #2d3b34;background:#151e19;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
@@ -358,11 +358,11 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 </nav>
 </div>
 <div class="logo"><span class="mono-icon" aria-hidden="true">🚘</span></div>
-<div><h1>AutoSpotter</h1><p>Versie 8.36 · Live herkenning</p></div>
+<div><h1>AutoSpotter</h1><p>Versie 8.37.1 · Live herkenning</p></div>
 </header>
 
 <div id="homeModuleNav" class="panel" aria-label="Cameramodule">
-<div class="workspace-title"><h2 id="workspaceModeLabel">AutoSpotter</h2><button id="viewModeToggle" class="secondary" type="button" aria-pressed="false">Beheerweergave</button><span class="note">v8.36</span></div>
+<div class="workspace-title"><h2 id="workspaceModeLabel">AutoSpotter</h2><button id="viewModeToggle" class="secondary" type="button" aria-pressed="false">Beheerweergave</button><span class="note">v8.37.1</span></div>
 <div class="mode-switch" role="group" aria-label="Hoofdweergave"><button id="modeAuto" type="button" aria-pressed="true" aria-controls="cameraWorkspace">AutoSpotter</button><button id="modeScan" type="button" aria-pressed="false" aria-controls="folderScanSpotter">ScanSpotter AI</button></div>
 <details id="macLiveBox" class="status" hidden><summary id="macAIIndicator">○ AI uit</summary><span id="macLiveState"></span><div id="macLastResult"></div><button id="macQueueLink" type="button" class="secondary full">AI-wachtrij openen</button></details><div class="note" id="scanModeHint" hidden>ScanSpotter · dakcamera-herkenning</div><div id="homeCommonWarning" role="status" hidden></div>
 </div>
@@ -373,7 +373,7 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 <div id="cameraSourceControls"><label for="vehicleSource">Camerabron (beide modules)</label><select id="vehicleSource"><option value="">Automatisch · achtercamera</option></select><button class="secondary full" id="refreshVehicleSources" type="button">Camera’s vernieuwen</button><div class="note" id="cameraSourceStatus"></div></div>
 <div class="camera">
 <video id="video" autoplay muted playsinline></video>
-<div id="vehicleDetectionOverlay" hidden aria-hidden="true"></div><div id="livePlateDetectionBox" hidden aria-hidden="true"></div><div id="cameraOverlay"></div>
+<div id="vehicleDetectionOverlay" hidden aria-hidden="true"></div><div id="livePlateDetectionBox" hidden aria-hidden="true"></div><div id="cameraOverlay"></div><div id="logoLiveHint" hidden role="status" style="position:absolute;top:8px;left:8px;z-index:7;max-width:70%;padding:5px 8px;border-radius:8px;background:#102418ed;border:1px solid #4edc8a;color:#c6ffe0;font-size:12px;pointer-events:none"></div>
 <div class="placeholder" id="placeholder"><span class="mono-icon" aria-hidden="true">📸</span>Camera staat uit</div>
 </div>
 <div class="setting-row"><label for="vehicleOutline">Voertuigkaders bij live scannen</label><select id="vehicleOutline"><option value="circle">Cirkels</option><option value="rect">Vierkanten / rechthoeken</option><option value="off">Uit</option></select></div><div class="plate-zoom-quick"><label for="vehicleZoom">Digitale zoom</label><input id="vehicleZoom" type="range" min="1" max="3" step=".1" value="1" disabled><strong id="vehicleZoomValue">1.0×</strong></div>
@@ -473,7 +473,7 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
  <div id="manualPhotoFields" hidden>
   <h3>Welke auto is dit?</h3>
   <div id="manualPhotoGuess" class="result-name" aria-live="polite"></div>
-  <p id="manualPhotoConfidence" class="note"></p>
+  <p id="manualPhotoConfidence" class="note"></p><p id="logoPhotoHint" class="note" hidden></p>
   <div class="favorite-box">
    <button class="blue full" id="extraCarBtn" type="button">Uitgebreid gratis herkennen</button>
    <button class="danger full" id="extraCarCancelBtn" type="button" hidden>Extra herkenning stoppen</button>
@@ -746,7 +746,15 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 <div class="note" id="watchPlateStatus" aria-live="polite"></div>
 </section></div>
  <div id="folderSettings" hidden><section class="panel">
-<h2><span class="mono-icon" aria-hidden="true">⚙️</span> Instellingen</h2>
+<h2><span class="mono-icon" aria-hidden="true">⚙️</span> Instellingen</h2><div class="favorite-box" id="logoSettings">
+<h3>Merklogo-herkenning (test)</h3>
+<div class="setting-row"><label for="logoEnabled">Snelle logo-voorstellen bij Live scannen en Foto maken</label><input id="logoEnabled" type="checkbox"></div>
+<p class="note" id="logoCounts">Database laden…</p>
+<p class="note">Logo’s geven alleen een voorlopig merk. Model en RDW blijven onafhankelijk. Gebruik bij voorkeur duidelijke, bijgesneden foto’s van echte auto-emblemen.</p>
+<label for="logoFile">Merkenlogo-bestand of logo-back-up</label><input id="logoFile" type="file" accept=".json,application/json"><button type="button" class="primary full" id="logoImport">Merkenlogo’s toevoegen</button>
+<button type="button" class="secondary full" id="logoDownload" disabled>Alle ontbrekende logo’s ophalen</button>
+<label for="logoBrand">Merk van eigen embleemfoto</label><select id="logoBrand"></select><input id="logoOwnFile" type="file" accept="image/png,image/jpeg,image/webp"><button type="button" class="secondary full" id="logoOwnAdd">Eigen logo-uitsnede opslaan</button>
+<button type="button" class="secondary full" id="logoExport">Alle logo’s back-uppen</button><p class="note" id="logoStatus" role="status"></p></div>
 <div class="favorite-box"><h3>Geheugenbeheer</h3><button class="secondary full" type="button" id="releaseMemoryBtn">Ongebruikte AI-modellen vrijgeven</button><p class="note" id="releaseMemoryStatus" aria-live="polite">Stop alle camera’s en wacht tot analyses en training klaar zijn. Foto’s, instellingen en referenties worden niet gewist.</p></div>
 <div class="favorite-box" id="repeatSettings">
 <h3>Herhalingsmeldingen per module</h3>
@@ -797,7 +805,7 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 <div class="panel"><h2>Trainingsset</h2><p id="roofBuilderCounts" class="note"></p><button id="roofBuilderExport" class="primary" disabled>Trainingsbestand downloaden</button> <p class="small muted">Opgeslagen voorbeelden blijven lokaal bewaard. Exporteer desgewenst een kopie. De huidige ScanSpotter-import vereist ten minste 3 positieve en 8 negatieve bruikbare voorbeelden. Zelfs bij voldoende goedgekeurde foto's kunnen er nog afbeeldingen afvallen als de voertuigdetector de auto niet vindt. Volledige voertuigen en close-ups kunnen als afzonderlijke voorbeelden worden opgeslagen. Gebruik bij een positieve foto een nauwkeurige markering. Bewaar dit bestand als privé trainingsmateriaal met bronvermelding.</p><div id="roofBuilderList" class="roof-list"></div></div>
 </div><div id="folderRoofPending" hidden><section class="panel"><div class="roof-counts" id="roofPendingStats"></div><p class="note">Controleer de markering en het label. Alleen na definitieve goedkeuring telt het voorbeeld mee.</p><div id="roofPendingList"></div></section></div><div id="folderRoofRefs" hidden><section class="panel"><div class="roof-counts" id="roofRefsStats"></div><p class="note">Alle opgeslagen dakfoto’s: goedgekeurd, wachtend, concept, afgewezen en duplicaten. Alleen geschikte goedgekeurde voorbeelden worden getraind.</p><div id="roofRefsList"></div></section></div>
  <div id="folderKentisPot" hidden><section class="panel">
-<div class="workspace-title"><h2>KentisPot</h2><span class="note">Nederlands kenteken · v8.36</span></div>
+<div class="workspace-title"><h2>KentisPot</h2><span class="note">Nederlands kenteken · v8.37.1</span></div>
 <p class="note">Het groene kader verschijnt bij een detectie tijdens de scan. Richt op één kenteken. Eén beeld volstaat bij een sterke exacte lezing; anders volgt een tweede beeld. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
@@ -1215,7 +1223,7 @@ async function loadReferences(){
 function isScanAutoLabel(name){
  return /^(scanauto|scaneauto|scanautos)$/.test(String(name||"").toLowerCase().replace(/[^a-z]/g,""));
 }
-function scanAutoSelected(){return false;} // 8.36: dakcamera-herkenning uitsluitend in ScanSpotter.
+function scanAutoSelected(){return false;} // 8.37.1: dakcamera-herkenning uitsluitend in ScanSpotter.
 function rankReferenceMatches(features,items,key="features"){
  const scores=new Map();
  for(const ref of items){
@@ -1495,7 +1503,7 @@ async function localMatchFromSource(source,vehicleCrop=null,features=null,prepar
  timingRecord("Referenties",started);
  return {...local,referenceCandidate:legacy.bestName,referenceScore:legacy.score,referenceMargin:legacy.margin,referenceSupported:legacy.accepted,referenceRanking:comparison.ranking.slice(0,3),referenceSource:comparison.source,referenceConflict:comparison.conflict,referenceCounts:{full:brandRefs.filter(r=>r.features).length,crop:brandRefs.filter(r=>r.vehicleFeatures).length}};
 }
-async function findBestMatch(source){return localMatchFromSource(source,await photoVehicleCrop(source));}
+async function findBestMatch(source,onCrop=null){const crop=await photoVehicleCrop(source);if(onCrop&&crop){try{await onCrop(crop);}catch(e){console.warn("Logo-voorstel niet beschikbaar",e);}}return localMatchFromSource(source,crop);}
 async function findLiveMatches(source,box,compareBrand=true){
  if(!compareBrand)return {brand:null,scanAuto:null};
  const started=performance.now(),features=await extractFeatures(source);
@@ -1584,7 +1592,7 @@ function updatePrimaryOutline(match){
  setPrimaryVehicleLabel((match.accepted?"Voorstel: ":"Mogelijk: ")+match.bestName,match.accepted?"accepted":"");
 }
 function showMatch(match){
- currentMatch=match;
+ currentMatch=match;if(match?.accepted&&scanning)$("logoLiveHint").hidden=true;
  const primaryAI=scanning&&liveCarAIEnabled()&&!liveCarAIFailed&&!vehicleMemoryBlocked&&performanceMode!=="fast";
  if(primaryAI&&liveCarResultEpoch===vehicleSceneEpoch&&Date.now()-liveCarResultAt<=12000){$("brandRecognitionCard").hidden=true;return;}
  if(scanning&&!liveLocalSupported(match)){
@@ -1731,6 +1739,7 @@ function showSceneRDW(context,plate,vehicle=null,confirmed=false){
  return true;
 }
 function renderSceneRDW(){
+ logoReset();
  if(!sceneRDWReady())return;
  const details=$("liveSceneRDWDetails");if(details)details.hidden=false;
  $("brandRecognitionCard").hidden=false;$("brandRecognitionCard").className="recognition-card"+(sceneRDW.confirmed?"":" uncertain");
@@ -1833,6 +1842,7 @@ function showVehicleSearching(label="Zoeken naar auto…",detail="Geen voertuig 
  $("scanAutoStatus").textContent=detail;clearLiveCarAIResult();
 }
 function resetVehicleScene(label,detail){
+ logoReset();
  vehicleSceneSignature=null;hideVehicleOutlines();
  if(vehicleSceneBox){vehicleSceneEpoch++;vehicleSceneBox=null;sceneVehicleBoxes=[];vehicleLastSeen=0;resetScenePriority();}
  showVehicleSearching(label,detail);
@@ -2196,7 +2206,7 @@ async function maybeLiveCarAI(frame,localMatch,box,epoch,moving=false,capturedAt
    const vote="local:"+localMatch.name;if(dinoVoteEpoch===epoch&&dinoVoteName===vote)dinoVoteCount++;else{dinoVoteEpoch=epoch;dinoVoteName=vote;dinoVoteCount=1;}
    if(dinoVoteCount>=2){observeRepeatModel(localMatch.name,moving);maybePromptBrand({...localMatch,vehicleCrop},()=>photo,epoch,capturedAt);}
   }else if(decision==="ai"){
-   $("liveCarAIImage").src=vehicleCrop;$("liveCarAIImage").hidden=false;$("liveCarAIName").textContent=top.name;setPrimaryVehicleLabel("AI: "+top.name);
+   $("logoLiveHint").hidden=true;$("liveCarAIImage").src=vehicleCrop;$("liveCarAIImage").hidden=false;$("liveCarAIName").textContent=top.name;setPrimaryVehicleLabel("AI: "+top.name);
    const localName=localMatch?.bestName||"";
    const disagrees=validManualModel(localName)&&canonicalVehicleName(localName)!==canonicalVehicleName(top.name);
    $("liveCarAIDetail").textContent=Math.round(top.score)+'% VehicleDINO · opname'+(validManualModel(localName)?" · lokaal: "+localName+" ("+localMatch.score+"% overeenkomst"+(localMatch.accepted?"":", onzeker")+")":" · geen lokale kandidaat");
@@ -2312,7 +2322,7 @@ function updatePhotoActions(){
  extraCarActions();
 }
 function showPreview(photo,match=null,kind="manual"){
- currentPhoto=photo;previewMatch=match;previewKind=kind;
+ currentPhoto=photo;previewMatch=match;previewKind=kind;$("logoPhotoHint").hidden=true;$("logoPhotoHint").textContent="";
  $("preview").src=photo;$("preview").hidden=false;$("preview").style.display="block";
  $("photoReview").hidden=false;$("photoReviewStatus").textContent="";
  $("manualPhotoFields").hidden=kind!=="manual";
@@ -2328,7 +2338,7 @@ function clearPhotoPreview(photo=currentPhoto){
  if(photo!==currentPhoto)return;
  if(previewKind==="manual"){manualDraftToken="";void extraWrite("drafts",{id:"manual"},true).catch(e=>console.warn("Concept wissen",e));}
  stopPhotoRDW();resetExtraCar();
- currentPhoto=null;previewMatch=null;previewKind=null;
+ currentPhoto=null;previewMatch=null;previewKind=null;$("logoPhotoHint").hidden=true;$("logoPhotoHint").textContent="";
  $("preview").hidden=true;$("preview").style.display="none";$("preview").removeAttribute("src");
  $("photoReview").hidden=true;$("photoReviewStatus").textContent="";$("manualPhotoFields").hidden=true;$("manualPhotoSearch").value="";$("manualPhotoCustom").value="";$("manualPhotoModel").value="";$("manualPhotoTrain").checked=false;
  // Het handmatige fotobuffer is niet nodig na de keuze.
@@ -2362,7 +2372,7 @@ function deleteCurrentPhoto(){
 }
 function hideFeedback(){preserveStoppedBrand=false;$("pendingBrandTitle").textContent="Klopt deze herkenning?";$("feedback").hidden=true;$("correctBox").hidden=true;$("feedbackStatus").textContent="";$("newCategoryName").value="";pendingPhoto=null;pendingMatch=null;reviewPaused=false;}
 function setPending(photo,match){if(pendingPhoto)return;pendingPhoto=photo;pendingMatch=match;$("pendingBrandTitle").textContent="Klopt dit voertuig: "+(match.name||match.bestName||"voertuig")+(match.scoreSource==="VehicleDINO"?" (VehicleDINO)":"")+"?";$("feedback").hidden=false;$("correctBox").hidden=true;$("feedbackStatus").textContent="";if(scanning){reviewPaused=false;status("Live scan blijft actief · controleer dit actuele voertuig.");}}
-async function recognisePhoto(photo,ask=true){const img=await loadImage(photo),match=await findBestMatch(img);showMatch(match);if(ask&&match.accepted&&(selectedCategories.has(match.name)||[...selectedCategories].some(x=>canonicalVehicleName(x)===match.name)))setPending(photo,match);return match;}
+async function recognisePhoto(photo,ask=true){const img=await loadImage(photo),match=await findBestMatch(img,crop=>logoManualPhoto(crop,photo));showMatch(match);if(ask&&match.accepted&&(selectedCategories.has(match.name)||[...selectedCategories].some(x=>canonicalVehicleName(x)===match.name)))setPending(photo,match);return match;}
 function watchLiveCameraTrack(fresh,generation){
  const track=fresh.getVideoTracks()[0];if(!track)return;
  track.addEventListener?.("ended",()=>{
@@ -2410,7 +2420,7 @@ async function startCamera(){
  }catch(error){if(generation===vehicleCameraGeneration){console.error(error);stopCamera();status("Camera kon niet starten: "+error.message);}}
  finally{vehicleCameraStarting=false;cameraSourceState();if(!stream)$("startBtn").disabled=false;}
 }
- function stopLive(reason="Live scannen gestopt."){const wasScanning=scanning;scanning=false;releaseLiveWake();if(wasScanning)writeLiveHealth("gestopt",reason);performanceLoopToken++;cancelPerformanceWatchdog();stopRepeatMotion();resetRepeatSession();vehicleLiveSession++;resetVehicleScene("Zoeken naar auto…","Live scannen staat uit");stopLiveCarAI();$("liveRecognitionPill").hidden=true;$("scanAutoRecognitionCard").hidden=true;extraCarActions();$("scanAutoStatus").textContent="";stopLivePlateWatch();if(liveInterval)clearTimeout(liveInterval);if(clockInterval)clearInterval(clockInterval);liveInterval=null;clockInterval=null;$("timer").textContent="";$("liveBtn").disabled=!stream||!analysisReady();}
+ function stopLive(reason="Live scannen gestopt."){logoReset();const wasScanning=scanning;scanning=false;releaseLiveWake();if(wasScanning)writeLiveHealth("gestopt",reason);performanceLoopToken++;cancelPerformanceWatchdog();stopRepeatMotion();resetRepeatSession();vehicleLiveSession++;resetVehicleScene("Zoeken naar auto…","Live scannen staat uit");stopLiveCarAI();$("liveRecognitionPill").hidden=true;$("scanAutoRecognitionCard").hidden=true;extraCarActions();$("scanAutoStatus").textContent="";stopLivePlateWatch();if(liveInterval)clearTimeout(liveInterval);if(clockInterval)clearInterval(clockInterval);liveInterval=null;clockInterval=null;$("timer").textContent="";$("liveBtn").disabled=!stream||!analysisReady();}
 function idleModelReleaseSafe(){
  return !featureTask&&!mainPlateTask&&!mainPlateLoadTask&&!vehicleDetectorLoadTask&&!ocrInitPending&&!memoryReleaseBusy&&!plateModelLoading&&!ocrModelLoading&&!fastOcrLoading&&!stream&&!soloStream&&!plateStream&&!scanning&&!vehicleCameraStarting&&!soloStarting&&!plateStarting&&!busy&&!soloBusy&&!livePlateBusy&&!plateScanBusy&&!extraCarJob&&!liveCarAIJob&&!photoRDWJob&&!photoActionBusy&&!roofTraining&&!learnRunning&&!internetRefBusy&&!refRecoveryBusy&&!backupBusy&&!vehicleDetectorPending&&!vehicleDetectorLoading&&!plateLookupBusy&&!roofLinkBusy;
 }
@@ -2509,6 +2519,145 @@ function maybePromptBrand(match,getPhoto,epoch=vehicleSceneEpoch,capturedAt=Date
  if(last!==undefined&&now-last<20000)return;
  const photo=getPhoto();showPreview(photo,match,"live");setPending(photo,match);brandReviewScene={epoch,at:capturedAt};brandPromptTimes.set(match.name,now);notifyMatch(match);
 }
+// Independent experimental local emblem matcher; never authorises model/plate decisions.
+let logoDBPromise=null, logoRows=[],logoTemplates=[],logoEnabled=false,logoBusy=false,logoEpoch=-1,logoVote="",logoHits=0,logoAt=0,logoSeen=0,logoCanvas=null;
+function logoOpen(){
+ if(!logoDBPromise)logoDBPromise=new Promise((resolve,reject)=>{
+  const req=indexedDB.open("AutoSpotterLogoDB",1);
+  req.onupgradeneeded=()=>req.result.createObjectStore("logos",{keyPath:"id"});
+  req.onsuccess=()=>{const d=req.result;d.onversionchange=()=>{d.close();logoDBPromise=null;};resolve(d);};req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error("Logodatabase geblokkeerd"));
+ }).catch(e=>{logoDBPromise=null;throw e;});
+ return logoDBPromise;
+}
+async function logoRead(){const d=await logoOpen();return new Promise((resolve,reject)=>{const t=d.transaction("logos","readonly"),r=t.objectStore("logos").getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error);});}
+async function logoWrite(rows){const d=await logoOpen();return new Promise((resolve,reject)=>{const t=d.transaction("logos","readwrite"),s=t.objectStore("logos");for(const r of rows)s.put(r);t.oncomplete=resolve;t.onerror=t.onabort=()=>reject(t.error||Error("Opslag afgebroken"));});}
+const LOGO_DIM=32, LOGO_VECTOR=128;
+function logoSignature(p,w=LOGO_DIM,h=LOGO_DIM){
+ const gray=new Float32Array(w*h),out=new Float32Array(LOGO_VECTOR);let power=0;
+ for(let i=0;i<gray.length;i++)gray[i]=.299*p[i*4]+.587*p[i*4+1]+.114*p[i*4+2];
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,dx=gray[i+1]-gray[i-1],dy=gray[i+w]-gray[i-w],v=Math.hypot(dx,dy);if(v<8)continue;let a=Math.atan2(dy,dx);if(a<0)a+=Math.PI;if(a>=Math.PI)a-=Math.PI;const bin=Math.min(7,Math.floor(a/Math.PI*8)),cell=Math.min(3,Math.floor(y/h*4))*4+Math.min(3,Math.floor(x/w*4));out[cell*8+bin]+=v;power+=v;}
+ if(power<2400)return null;
+ // Square root compresses strong background edges and unsigned orientation tolerates contrast reversal.
+ let norm=0;for(let i=0;i<out.length;i++){out[i]=Math.sqrt(out[i]);norm+=out[i]*out[i];}
+ norm=Math.sqrt(norm)||1;return Array.from(out,x=>x/norm);
+}
+function logoVectorOK(v){return Array.isArray(v)&&v.length===LOGO_VECTOR&&v.every(x=>Number.isFinite(x)&&x>=0&&x<=1)&&Math.abs(v.reduce((a,x)=>a+x*x,0)-1)<.05;}
+function logoRank(v,templates){
+ if(!v)return null;const byBrand=new Map();
+ for(const r of templates){let score=0;for(let i=0;i<LOGO_VECTOR;i++)score+=v[i]*r.sig[i];const old=byBrand.get(r.slug);if(!old||score>old.score)byBrand.set(r.slug,{name:r.name,slug:r.slug,score});}
+ const sorted=[...byBrand.values()].sort((a,b)=>b.score-a.score);return sorted.length>=4&&sorted[0].score>=.91&&sorted[0].score-sorted[1].score>=.065?sorted[0]:null;
+}
+function logoDataOK(d){return typeof d==="string"&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(d)&&d.length<=3000000;}
+function logoSafeURL(u,slug){return u==="https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/thumb/"+slug+".png";}
+function logoCtx(){if(!logoCanvas){logoCanvas=document.createElement("canvas");logoCanvas.width=logoCanvas.height=LOGO_DIM;}return logoCanvas.getContext("2d",{willReadFrequently:true});}
+function logoSample(im,x,y,w,h){const c=logoCtx();c.fillStyle="#fff";c.fillRect(0,0,LOGO_DIM,LOGO_DIM);c.drawImage(im,x,y,w,h,0,0,LOGO_DIM,LOGO_DIM);return logoSignature(c.getImageData(0,0,LOGO_DIM,LOGO_DIM).data);}
+async function logoPrepare(data){
+ const im=await loadImage(data);if(im.naturalWidth*im.naturalHeight>16000000)throw Error("Afbeelding te groot");
+ // Trim transparent/solid border of graphic assets before building a second reference.
+ const t=document.createElement("canvas");t.width=t.height=96;const c=t.getContext("2d",{willReadFrequently:true});c.drawImage(im,0,0,96,96);
+ const p=c.getImageData(0,0,96,96).data,bg=[p[0],p[1],p[2]],alpha=p[3];let x0=96,y0=96,x1=-1,y1=-1;
+ for(let y=0;y<96;y++)for(let x=0;x<96;x++){const i=(y*96+x)*4;const fg=alpha<32?p[i+3]>64:p[i+3]>64&&Math.abs(p[i]-bg[0])+Math.abs(p[i+1]-bg[1])+Math.abs(p[i+2]-bg[2])>75;if(fg){x0=Math.min(x,x0);x1=Math.max(x,x1);y0=Math.min(y,y0);y1=Math.max(y,y1);}}
+ let out=[logoSample(im,0,0,im.naturalWidth,im.naturalHeight)];
+ if(x1-x0>12&&y1-y0>12){x0=Math.max(0,x0-4);y0=Math.max(0,y0-4);x1=Math.min(96,x1+5);y1=Math.min(96,y1+5);out.push(logoSample(im,x0*im.naturalWidth/96,y0*im.naturalHeight/96,(x1-x0)*im.naturalWidth/96,(y1-y0)*im.naturalHeight/96));}
+ t.width=t.height=1;return out.filter(logoVectorOK);
+}
+function logoStatus(s){$("logoStatus").textContent=s;}
+function logoNoCamera(){return !stream&&!soloStream&&!plateStream&&!scanning&&!roofTraining&&!learnRunning&&!logoBusy;}
+function logoRefreshUI(){
+ const main=logoRows.filter(r=>!r.custom),ready=main.filter(r=>r.sigs?.some(logoVectorOK)).length,custom=logoRows.filter(r=>r.custom).length;
+ $("logoCounts").textContent=main.length+" merken · "+ready+" logo’s voorbereid · "+custom+" eigen embleemfoto’s";
+ $("logoDownload").disabled=!main.some(r=>!r.data&&logoSafeURL(r.url,r.slug));
+ const select=$("logoBrand"),old=select.value;select.replaceChildren();for(const r of main.slice().sort((a,b)=>a.name.localeCompare(b.name,"nl"))){const o=document.createElement("option");o.value=r.slug;o.textContent=r.name+(r.data?" ✓":"");select.append(o);}if(main.some(r=>r.slug===old))select.value=old;
+ $("logoOwnAdd").disabled=!main.length;
+}
+async function logoReload(){logoRows=await logoRead();logoTemplates=logoRows.flatMap(r=>(r.sigs||[]).filter(logoVectorOK).map(sig=>({name:r.name,slug:r.slug,sig}))).slice(0,2000);logoRefreshUI();}
+function logoReset(){logoEpoch=-1;logoVote="";logoHits=0;logoAt=0;logoSeen=0;$("logoLiveHint").hidden=true;}
+function logoSearch(frame,box){
+ if(box.w*frame.width<115||box.h*frame.height<65)return null;
+ let strongest=null,conflict=false;
+ try{
+  // Restrict search to compact central badge regions of the primary vehicle. No network or AI worker.
+  for(const yy of [.40,.54,.67,.78])for(const scale of [.12,.20,.29]){
+   const w=box.w*scale,h=w*frame.width/frame.height*.72,x=box.x+box.w*.5-w*.5,y=box.y+box.h*yy-h*.5;
+   if(x<box.x||y<box.y||x+w>box.x+box.w||y+h>box.y+box.h||w*frame.width<20||h*frame.height<14)continue;
+   const hit=logoRank(logoSample(frame,x*frame.width,y*frame.height,w*frame.width,h*frame.height),logoTemplates);if(!hit)continue;
+   if(!strongest||hit.score>strongest.score){if(strongest&&strongest.slug!==hit.slug&&hit.score-strongest.score<.035)conflict=true;strongest=hit;}
+   else if(hit.slug!==strongest.slug&&strongest.score-hit.score<.035)conflict=true;
+  }
+ }catch(e){return null;}
+ return strongest&&!conflict?strongest:null;
+}
+async function logoManualPhoto(crop,photo){
+ if(!logoEnabled||logoBusy||logoTemplates.length<4||currentPhoto!==photo||previewKind!=="manual")return;
+ const img=await loadImage(crop);
+ if(currentPhoto!==photo||previewKind!=="manual")return;
+ // A single still has no temporal corroboration: require a higher match score.
+ const hit=logoSearch(img,{x:.075,y:.075,w:.85,h:.85});
+ if(hit&&hit.score>=.94){const el=$("logoPhotoHint");el.textContent="Logo · mogelijk "+hit.name+" (controleer het model)";el.hidden=false;}
+}
+function logoTick(frame,box,epoch){
+ if(!logoEnabled||logoBusy||logoTemplates.length<4||!scanning||sceneRDWReady()||currentMatch?.accepted||(liveCarResultEpoch===epoch&&Date.now()-liveCarResultAt<12000&&!$("liveCarAIResult").hidden)){logoReset();return;}
+ if(logoEpoch!==epoch){logoReset();logoEpoch=epoch;}
+ const now=Date.now();if(now-logoSeen>3000)$("logoLiveHint").hidden=true;
+ if(now-logoAt<850)return;logoAt=now;
+ const strongest=logoSearch(frame,box);
+ if(!strongest){logoVote="";logoHits=0;$("logoLiveHint").hidden=true;return;}
+ if(logoVote===strongest.slug)logoHits++;else{logoVote=strongest.slug;logoHits=1;$("logoLiveHint").hidden=true;}
+ if(logoHits>=2){logoSeen=now;$("logoLiveHint").textContent="Logo · mogelijk "+strongest.name;$("logoLiveHint").hidden=false;}
+}
+async function logoImport(){
+ const f=$("logoFile").files[0];if(!f||!logoNoCamera())return logoStatus("Stop de camera’s en wacht op training.");
+ if(f.size>100*1024*1024)return logoStatus("Bestand te groot.");
+ if(!confirm("Logo’s lokaal voor privéherkenning gebruiken? Controleer of je de afbeeldingen mag gebruiken."))return;
+ logoBusy=true;
+ try{
+  const a=JSON.parse(await f.text());if(a.app!=="AutoSpotterLogoCatalog"||a.version!==1||!Array.isArray(a.items)||a.items.length>1500)throw Error("Ongeldig logobestand");
+  const existing=new Map((await logoRead()).map(r=>[r.id,r]));let n=0,images=0;
+  for(const item of a.items){
+   if(!item||typeof item.name!=="string"||item.name.length>100||!/^[a-z0-9][a-z0-9-]{0,80}$/.test(item.slug))continue;
+   const custom=item.custom===true,id=custom&&/^own:[a-f0-9]{64}$/.test(item.id)?item.id:item.slug;if(custom&&id===item.slug)continue;
+   const old=existing.get(id);if(old?.data)continue;const row={id,name:item.name,slug:item.slug,custom,url:logoSafeURL(item.url,item.slug)?item.url:"",source:String(item.source||"").slice(0,500)};
+   if(logoDataOK(item.data)){try{row.sigs=await logoPrepare(item.data);row.data=item.data;images++;}catch(e){if(custom)continue;}}
+   await logoWrite([row]);existing.set(id,row);n++;if(n%10===0)logoStatus(n+" records opgeslagen · "+images+" afbeeldingen");
+  }
+  await logoReload();logoStatus(n+" nieuwe records · "+images+" afbeeldingen opgeslagen. Bestaande logo’s behouden.");$("logoFile").value="";
+ }catch(e){logoStatus("Import niet voltooid: "+e.message);}finally{logoBusy=false;}
+}
+let logoDownloadRunning=false,logoDownloadCancel=false;
+async function logoDownload(){
+ if(logoDownloadRunning){logoDownloadCancel=true;logoStatus("Ophalen wordt gestopt; reeds opgeslagen logo’s blijven behouden.");return;}
+ if(!logoNoCamera())return logoStatus("Stop alle camera’s en wacht op training.");
+ if(!confirm("Haal ontbrekende logo’s op van de openbare catalogus. Gebruik alleen indien toegestaan. Dit kan enkele minuten duren."))return;
+ logoBusy=true;logoDownloadRunning=true;logoDownloadCancel=false;$("logoDownload").textContent="Ophalen stoppen";let done=0,failed=0,next=0;
+ try{
+  const rows=logoRows.filter(r=>!r.data&&logoSafeURL(r.url,r.slug));
+  const worker=async()=>{while(!logoDownloadCancel&&!stream&&!soloStream&&!plateStream&&next<rows.length){
+   const row=rows[next++];try{
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);let resp,blob;
+    try{resp=await fetch(row.url,{signal:controller.signal,credentials:"omit",referrerPolicy:"no-referrer"});if(!resp.ok)throw Error("HTTP "+resp.status);blob=await resp.blob();}finally{clearTimeout(timer);}
+    if(blob.size>2000000||blob.type!=="image/png")throw Error("Ongeldig bestand");
+    const data=await fileToData(blob);if(!logoDataOK(data))throw Error("Ongeldig logo");
+    await logoWrite([{...row,data,sigs:await logoPrepare(data)}]);done++;
+   }catch(e){failed++;}
+   logoStatus(done+" opgeslagen · "+failed+" niet opgehaald · "+(done+failed)+"/"+rows.length);
+  }};
+  await Promise.all([worker(),worker(),worker(),worker()]);await logoReload();logoStatus(done+" toegevoegd · "+failed+" mislukt · "+(rows.length-done)+" nog ontbrekend. "+(logoDownloadCancel?"Gestopt.":""));
+ }catch(e){logoStatus(e.message);}finally{logoBusy=false;logoDownloadRunning=false;$("logoDownload").textContent="Alle ontbrekende logo’s ophalen";}
+}
+async function logoAddOwn(){
+ const brand=logoRows.find(r=>!r.custom&&r.slug===$("logoBrand").value),f=$("logoOwnFile").files[0];if(!logoNoCamera()||!brand||!f)return logoStatus("Kies een merk en een bijgesneden embleemfoto; sluit de camera.");
+ if(!confirm("Bevestig dat deze uitsnede het gekozen merk toont en privé gebruikt mag worden."))return;
+ logoBusy=true;try{if(f.size>2000000)throw Error("Maximaal 2 MB; snijd de foto bij tot het embleem.");const data=await fileToData(f);if(!logoDataOK(data))throw Error("Gebruik JPEG, PNG of WebP.");const bits=await crypto.subtle.digest("SHA-256",await f.arrayBuffer()),id="own:"+Array.from(new Uint8Array(bits),x=>x.toString(16).padStart(2,"0")).join("");if(logoRows.some(r=>r.id===id))throw Error("Deze foto is al opgeslagen.");const sigs=await logoPrepare(data);if(!sigs.length)throw Error("Geen voldoende duidelijke beeldkenmerken.");await logoWrite([{id,slug:brand.slug,name:brand.name,custom:true,source:"Eigen goedgekeurde embleemuitsnede",data,sigs}]);await logoReload();logoStatus("Embleemfoto opgeslagen.");$("logoOwnFile").value="";}catch(e){logoStatus(e.message);}finally{logoBusy=false;}
+}
+async function logoExport(){
+ try{const items=(await logoRead()).map(({sigs,...r})=>r),url=URL.createObjectURL(new Blob([JSON.stringify({app:"AutoSpotterLogoCatalog",version:1,items})],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="AutoSpotter-merkenlogos-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),120000);}catch(e){logoStatus(e.message);}
+}
+function logoInit(){
+ try{logoEnabled=localStorage.getItem("autoSpotterLogoEnabled")==="1";}catch(e){}
+ $("logoEnabled").checked=logoEnabled;$("logoEnabled").onchange=()=>{logoEnabled=$("logoEnabled").checked;try{localStorage.setItem("autoSpotterLogoEnabled",logoEnabled?"1":"0");}catch(e){}logoReset();};
+ $("logoImport").onclick=()=>void logoImport();$("logoDownload").onclick=()=>void logoDownload();$("logoOwnAdd").onclick=()=>void logoAddOwn();$("logoExport").onclick=()=>void logoExport();void logoReload().catch(e=>logoStatus("Logo-opslag niet beschikbaar: "+e.message));
+}
+
 async function scanLiveVehicleFrame(){
  if(!scanning||!stream||document.hidden)return;
  const entrySession=vehicleLiveSession,entryStream=stream;
@@ -2551,7 +2700,7 @@ async function scanLiveVehicleFrame(){
    if(!box&&vehicleSceneBox&&briefDetectionGap(Date.now(),vehicleLastSeen)){perfMessage("Voertuig tijdelijk uit beeld · nieuwe detectie volgt.");return;}
    if(!box)repeatAbsent("model");resetVehicleScene();return;
   }
-  renderVehicleOutlines(boxes);repeatPresent("model");const moving=relativeVehicleMotion(motionPair,box);reportRepeatMotion(moving);const changed=markVehicleScene(box,Date.now(),boxes,frame);const epoch=vehicleSceneEpoch;
+  renderVehicleOutlines(boxes);repeatPresent("model");const moving=relativeVehicleMotion(motionPair,box);reportRepeatMotion(moving);const changed=markVehicleScene(box,Date.now(),boxes,frame);const epoch=vehicleSceneEpoch;logoTick(frame,box,epoch);
   if(sceneRDWReady()){const t=macAI.tracks.find(x=>x.index===0&&x.epoch===epoch);if(t){t.known=true;delete t.image;}}
   macAITrack(frame,boxes,epoch,capturedAt);
   if(!(sharedLivePlateAt&&Date.now()-sharedLivePlateAt<=1500&&currentSceneContext(sharedLivePlateContext))&&!livePlateBusy&&!liveCarAIJob&&livePlateDue()&&Date.now()-capturedAt<=1500){
@@ -6055,7 +6204,7 @@ refreshFolderCounts();syncFolderPlateStatus();
 let spotterMode='auto',compactReviewChoice='',compactLayoutReady=false,resumeLiveAfterPhoto=null;
 const compactReviewIds={brand:'feedback',scan:'scanAutoReviewBox',plate:'livePlateReviewBox',photo:'photoReview',alert:'livePlateAlert'};
 function scanSpotterMode(){return spotterMode==='scan';}
-// 8.36: optional MacBook analysis. All requests are opt-in, authenticated,
+// 8.37.1: optional MacBook analysis. All requests are opt-in, authenticated,
 // isolated from the local scan loop and never used as training approvals.
 const macAI={base:"",token:"",enabled:false,auto:false,roof:false,connecting:false,uploading:false,checking:false,generation:0,jobs:[],uncertain:new Map(),events:[],answer:"",next:0,tracks:[],serial:0,skipped:0,session:-1,chat:[],chatSignature:"",chatNotice:""};
 const MAC_CAP=8;
@@ -6270,7 +6419,7 @@ function macAIStatusCategory(text){
  return "";
 }
 function macAIDiagnosis(){
- return {versie:"8.36",module:scanSpotterMode()?"ScanSpotter":"AutoSpotter",camera:!!stream,live:!!scanning,scanSpotterCamera:!!soloStream,scanSpotterLive:!!soloRunning,prestatiemodus:performanceMode,duur:liveDuration,kaders:$("vehicleOutline")?.value||"",kentekenActief:liveOCRAllowed(),rdwActief:autoRDWEnabled(),beeldmodelKlaar:!!modelReady,referenties:Array.isArray(references)?references.length:0,metingen:Object.fromEntries(Object.entries(liveTimings).map(([k,v])=>[k,v.ms])),macAnalyse:macAIPending().length,gebeurtenissen:macAI.events.slice(-20).map(e=>({type:e.kind,leeftijdSec:Math.round((Date.now()-e.at)/1000)}))};
+ return {versie:"8.37.1",module:scanSpotterMode()?"ScanSpotter":"AutoSpotter",camera:!!stream,live:!!scanning,scanSpotterCamera:!!soloStream,scanSpotterLive:!!soloRunning,prestatiemodus:performanceMode,duur:liveDuration,kaders:$("vehicleOutline")?.value||"",kentekenActief:liveOCRAllowed(),rdwActief:autoRDWEnabled(),beeldmodelKlaar:!!modelReady,referenties:Array.isArray(references)?references.length:0,metingen:Object.fromEntries(Object.entries(liveTimings).map(([k,v])=>[k,v.ms])),macAnalyse:macAIPending().length,gebeurtenissen:macAI.events.slice(-20).map(e=>({type:e.kind,leeftijdSec:Math.round((Date.now()-e.at)/1000)}))};
 }
 function macAISetStatus(message){$("macStatus").textContent=message;}
 function macAISettingOptions(){
@@ -6653,6 +6802,8 @@ document.addEventListener("visibilitychange",()=>{
 window.addEventListener("pageshow",()=>{deferredInternetSuspended=false;});
 showPreviousLiveHealth();renderLiveModeStatus();
 window.addEventListener("pagehide",()=>{stopSoloCamera();if(fastOCRSession){fastOCRSession.api.close();fastOCRSession=null;fastOCRPromise=null;}stopExtraCar();deferredInternetSuspended=true;stopInternetReferences();stopCamera("Pagina verlaten of herladen.");stopPlateCamera();if(ocrWorker){ocrWorker.terminate().catch(()=>{});ocrWorker=null;ocrWorkerPromise=null;}});
+
+logoInit();
 </script>
 </body>
 </html>
