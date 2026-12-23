@@ -287,7 +287,7 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 #homeModuleNav{padding:9px 11px;margin:0 0 9px;position:sticky;top:0;z-index:10;background:#111615f5}
 #homeModuleNav .workspace-title{margin:0 0 6px}
 #homeModuleNav .workspace-title h2{margin:0;font-size:15px}
-#homeModuleNav .mode-switch{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#homeModuleNav .mode-switch,#kentisMainNav{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px} #homeModuleNav .mode-switch button,#kentisMainNav button{min-width:0;padding:9px 2px;font-size:clamp(10px,3vw,12px);white-space:nowrap} #kentisMainNav{margin-bottom:8px} #kentisViewToggle{min-height:32px;font-size:11px;padding:5px 8px} #folderKentisPot .workspace-title{flex-wrap:wrap}
 #homeModuleNav .mode-switch button[aria-pressed="true"]{background:#193b29;border:1px solid #50e795;color:#6af0aa}
 #homeModuleNav .mode-switch button[aria-pressed="false"]{background:#1b2220;border:1px solid #34413b;color:#b9c9c1}
 #homeModuleNav #scanModeHint{margin:4px 0 0;font-size:11px}
@@ -379,7 +379,6 @@ body[data-view="admin"] #folderScanSpotter .module-links{display:grid}
 <div class="folder-nav" id="folderNav">
 <button id="folderMenuToggle" class="folder-toggle" type="button" aria-label="Mappen openen" aria-controls="folderMenu" aria-expanded="false">⋮</button>
 <nav id="folderMenu" class="folder-menu" aria-label="Mappen" hidden><div class="menu-section">Modules</div>
-<button type="button" data-folder="kentispot"><span class="folder-icon" aria-hidden="true"><span class="mono-icon">🔎</span></span><span>KentisPot</span></button>
 <button type="button" data-folder="scanspotter"><span class="folder-icon" aria-hidden="true">📷</span><span>ScanSpotter AI</span></button>
 <button type="button" data-folder="macai"><span class="folder-icon" aria-hidden="true">💻</span><span>MacBook AI & assistent</span></button><div class="menu-section">Gegevens en leren</div><button type="button" data-folder="references"><span class="folder-icon" aria-hidden="true"><span class="mono-icon">🧠</span></span><span>Referentiedatabase</span></button>
 <button type="button" data-folder="photos"><span class="folder-icon" aria-hidden="true"><span class="mono-icon">🖼️</span></span><span>Wachtende foto's</span><span id="photoFolderCount" class="folder-count">0</span></button>
@@ -392,12 +391,12 @@ body[data-view="admin"] #folderScanSpotter .module-links{display:grid}
 </nav>
 </div>
 <div class="logo"><span class="mono-icon" aria-hidden="true">🚘</span></div>
-<div><h1>AutoSpotter</h1><p>Versie 8.38.1f kentekenherstel · Live herkenning</p></div>
+<div><h1>AutoSpotter</h1><p>Versie 8.38.1g · Hoofdnavigatie en back-upcontrole</p></div>
 </header>
 
 <div id="homeModuleNav" class="panel" aria-label="Cameramodule">
-<div class="workspace-title"><h2 id="workspaceModeLabel">AutoSpotter</h2><button id="viewModeToggle" class="secondary" type="button" aria-pressed="false">Beheerweergave</button><span class="note">v8.38.1f</span></div>
-<div class="mode-switch" role="group" aria-label="Hoofdweergave"><button id="modeAuto" type="button" aria-pressed="true" aria-controls="cameraWorkspace">AutoSpotter</button><button id="modeScan" type="button" aria-pressed="false" aria-controls="folderScanSpotter">ScanSpotter AI</button></div>
+<div class="workspace-title"><h2 id="workspaceModeLabel">AutoSpotter</h2><button id="viewModeToggle" class="secondary" type="button" aria-pressed="false">Beheerweergave</button><span class="note">v8.38.1g</span></div>
+<div class="mode-switch" role="group" aria-label="Hoofdweergave"><button id="modeAuto" type="button" aria-pressed="true" aria-controls="cameraWorkspace">AutoSpotter</button><button id="modeScan" type="button" aria-pressed="false" aria-controls="folderScanSpotter">ScanSpotter</button><button id="modeKentis" type="button" aria-pressed="false" aria-controls="folderKentisPot">KentisPot</button></div>
 <details id="macLiveBox" class="status" hidden><summary id="macAIIndicator">○ AI uit</summary><span id="macLiveState"></span><div id="macLastResult"></div><button id="macQueueLink" type="button" class="secondary full">AI-wachtrij openen</button></details><div class="note" id="scanModeHint" hidden>ScanSpotter · dakcamera-herkenning</div><div id="homeCommonWarning" role="status" hidden></div>
 </div>
 <section class="panel camera-workspace" id="cameraWorkspace">
@@ -839,7 +838,8 @@ body[data-view="admin"] #folderScanSpotter .module-links{display:grid}
 <div class="panel"><h2>Trainingsset</h2><p id="roofBuilderCounts" class="note"></p><button id="roofBuilderExport" class="primary" disabled>Trainingsbestand downloaden</button> <p class="small muted">Opgeslagen voorbeelden blijven lokaal bewaard. Exporteer desgewenst een kopie. De huidige ScanSpotter-import vereist ten minste 3 positieve en 8 negatieve bruikbare voorbeelden. Zelfs bij voldoende goedgekeurde foto's kunnen er nog afbeeldingen afvallen als de voertuigdetector de auto niet vindt. Volledige voertuigen en close-ups kunnen als afzonderlijke voorbeelden worden opgeslagen. Gebruik bij een positieve foto een nauwkeurige markering. Bewaar dit bestand als privé trainingsmateriaal met bronvermelding.</p><div id="roofBuilderList" class="roof-list"></div></div>
 </div><div id="folderRoofPending" hidden><section class="panel"><div class="roof-counts" id="roofPendingStats"></div><p class="note">Controleer de markering en het label. Alleen na definitieve goedkeuring telt het voorbeeld mee.</p><div id="roofPendingList"></div></section></div><div id="folderRoofRefs" hidden><section class="panel"><div class="roof-counts" id="roofRefsStats"></div><p class="note">Alle opgeslagen dakfoto’s: goedgekeurd, wachtend, concept, afgewezen en duplicaten. Alleen geschikte goedgekeurde voorbeelden worden getraind.</p><div id="roofRefsList"></div></section></div>
  <div id="folderKentisPot" hidden><section class="panel">
-<div class="workspace-title"><h2>KentisPot</h2><span class="note">Nederlands kenteken · v8.38.1f</span></div>
+<div id="kentisMainNav" class="mode-switch" role="group" aria-label="Hoofdweergave"><button id="kentisToAuto" type="button" aria-pressed="false">AutoSpotter</button><button id="kentisToScan" type="button" aria-pressed="false">ScanSpotter</button><button type="button" aria-pressed="true">KentisPot</button></div>
+<div class="workspace-title"><h2>KentisPot</h2><button id="kentisViewToggle" class="secondary" type="button" aria-pressed="false">Beheerweergave</button><span class="note">Nederlands kenteken · v8.38.1g</span></div>
 <p class="note">Het groene kader verschijnt bij een detectie tijdens de scan. Richt op één kenteken. Eén beeld volstaat bij een sterke exacte lezing; anders volgt een tweede beeld. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
@@ -3188,8 +3188,10 @@ async function recoverApprovedReferences(){
 }
 let backupBusy=false;
 function backupModeLabel(){return (window.matchMedia?.("(display-mode: standalone)").matches||navigator.standalone)?"beginscherm":"browser";}
+let backupStorageReady=false;
 async function downloadBackup(){
  if(backupBusy)return;
+ if(!db||!backupStorageReady){$("backupStatus").textContent="Database wordt nog geladen. Wacht tot de opgeslagen gegevens beschikbaar zijn en probeer opnieuw.";return;}
  try{
   backupBusy=true;$("backupStatus").textContent="Back-up wordt samengesteld...";
   const backup={app:"AutoSpotter",formatVersion:1,createdAt:new Date().toISOString(),source:backupModeLabel(),references:await storeAll("references"),album:await storeAll("album"),queue:await storeAll("queue"),favorites:favoriteCategories,selectedCategories:[...selectedCategories],watchedPlates:[...watchedPlates],disabledWatchPlates:[...disabledWatchPlates],plateLabels:await storeAll("plateLabels"),roofPhotos:await extraAll("roofPhotos"),drafts:(await extraAll("drafts")).filter(x=>x.id==="manual")};
@@ -6184,6 +6186,7 @@ function displayFolder(name,scrollTop=0){
  if(activeFolder==="roofbuilder"&&name!=="roofbuilder")window.__roofBuilderCancel();
  const leavingPhotos=activeFolder==="photos"&&name!=="photos";
  activeFolder=name;
+ $("modeKentis").setAttribute("aria-pressed",String(name==="kentispot"));
  if(name==="macai")macAIRefresh();
  if(leavingPhotos){scheduleReviewRefresh();scheduleVehicleLearning();scheduleDeferredInternetReferences();}
  if(db&&name==="photos")void renderQueue().catch(e=>status("Wachtrij laden mislukt: "+e.message));
@@ -6213,7 +6216,7 @@ function openFolder(name){
 function closeFolder(){
  if(activeFolder==="roofbuilder")window.__roofBuilderCancel();
  if(activeFolder==="kentispot"&&(plateStream||plateStarting||kentisMonitoring))stopPlateCamera();
- folderHistory=[];activeFolder=null;folderReturnToMenu=false;scheduleReviewRefresh();scheduleVehicleLearning();scheduleDeferredInternetReferences();
+ folderHistory=[];activeFolder=null;folderReturnToMenu=false;$("modeKentis").setAttribute("aria-pressed","false");scheduleReviewRefresh();scheduleVehicleLearning();scheduleDeferredInternetReferences();
  toggleFolderMenu(false);
  if($("folderDialog").open)$("folderDialog").close();compactUpdateReviews();if(scanSpotterMode())refreshScanHome();
 }
@@ -6511,7 +6514,7 @@ function macAIStatusCategory(text){
  return "";
 }
 function macAIDiagnosis(){
- return {versie:"8.38.1f",module:scanSpotterMode()?"ScanSpotter":"AutoSpotter",camera:!!stream,live:!!scanning,scanSpotterCamera:!!soloStream,scanSpotterLive:!!soloRunning,prestatiemodus:performanceMode,duur:liveDuration,kaders:$("vehicleOutline")?.value||"",kentekenActief:liveOCRAllowed(),rdwActief:autoRDWEnabled(),beeldmodelKlaar:!!modelReady,referenties:Array.isArray(references)?references.length:0,metingen:Object.fromEntries(Object.entries(liveTimings).map(([k,v])=>[k,v.ms])),macAnalyse:macAIPending().length,gebeurtenissen:macAI.events.slice(-20).map(e=>({type:e.kind,leeftijdSec:Math.round((Date.now()-e.at)/1000)}))};
+ return {versie:"8.38.1g",module:scanSpotterMode()?"ScanSpotter":"AutoSpotter",camera:!!stream,live:!!scanning,scanSpotterCamera:!!soloStream,scanSpotterLive:!!soloRunning,prestatiemodus:performanceMode,duur:liveDuration,kaders:$("vehicleOutline")?.value||"",kentekenActief:liveOCRAllowed(),rdwActief:autoRDWEnabled(),beeldmodelKlaar:!!modelReady,referenties:Array.isArray(references)?references.length:0,metingen:Object.fromEntries(Object.entries(liveTimings).map(([k,v])=>[k,v.ms])),macAnalyse:macAIPending().length,gebeurtenissen:macAI.events.slice(-20).map(e=>({type:e.kind,leeftijdSec:Math.round((Date.now()-e.at)/1000)}))};
 }
 function macAISetStatus(message){$("macStatus").textContent=message;}
 function macAISettingOptions(){
@@ -6735,7 +6738,12 @@ function initCompactLayout(){
  const rdwControls=document.createElement('div');rdwControls.className='rdw-quick-search';
  $('plateStatus').before(rdwControls);rdwControls.append(manualLabel,$('plateManual'),$('plateLookupBtn'));
  $('plateStatus').after($('plateResult'));
- compactDetails('Meer KentisPot-instellingen en internetfoto’s',[$('kentisAlertsLink'),...extra],plate);
+ const kentisOptions=compactDetails('Meer KentisPot-instellingen en internetfoto’s',[$('kentisAlertsLink'),...extra],plate);
+ const kentisToggle=$('kentisViewToggle');let kentisAdmin=false;
+ kentisToggle.onclick=()=>{kentisAdmin=!kentisAdmin;kentisOptions.open=kentisAdmin;kentisToggle.textContent=kentisAdmin?'Compacte weergave':'Beheerweergave';kentisToggle.setAttribute('aria-pressed',String(kentisAdmin));};
+ $('modeKentis').onclick=()=>openFolder('kentispot');
+ $('kentisToAuto').onclick=()=>{closeFolder();setSpotterMode('auto');};
+ $('kentisToScan').onclick=()=>{closeFolder();setSpotterMode('scan');};
  $('plateInlineReview').append($('plateConfirmBox'));
  // Keep editable advanced options and results inside their current camera module.
  $('modeAuto').onclick=()=>setSpotterMode('auto');$('modeScan').onclick=()=>setSpotterMode('scan');$('quickKentis').onclick=()=>openFolder('kentispot');
@@ -6878,7 +6886,7 @@ $("plateLabelSearch").oninput=renderPlateLabels;
 updateInternetControls();
 updateThreshold();loadFavorites();loadSelectedCategories();loadWatchedPlates();renderWatchedPlates();
 (async()=>{
- try{const modelTask=loadModel();await withDeadline(openDB(),15000,"Lokale database reageert niet");await restoreManualDraft();if(currentPhoto&&previewKind==="manual"&&scanSpotterMode())setSpotterMode("auto");void refreshRoofData().then(()=>{window.__roofBuilderRefresh(roofDataRows);scheduleRoofDataTraining();if(roofStartupReady)scheduleRoofBuiltin();}).catch(console.warn);await showStoredReferences();await loadPlateLabels();try{if(navigator.storage?.persist){const persistent=await navigator.storage.persist();console.log("Persistente opslag aangevraagd:",persistent);}}catch(e){console.warn("Persistente opslag niet beschikbaar:",e);}
+ try{const modelTask=loadModel();await withDeadline(openDB(),15000,"Lokale database reageert niet");await restoreManualDraft();if(currentPhoto&&previewKind==="manual"&&scanSpotterMode())setSpotterMode("auto");void refreshRoofData().then(()=>{window.__roofBuilderRefresh(roofDataRows);scheduleRoofDataTraining();if(roofStartupReady)scheduleRoofBuiltin();}).catch(console.warn);await showStoredReferences();await loadPlateLabels();backupStorageReady=true;try{if(navigator.storage?.persist){const persistent=await navigator.storage.persist();console.log("Persistente opslag aangevraagd:",persistent);}}catch(e){console.warn("Persistente opslag niet beschikbaar:",e);}
   roofStartupReady=true;await modelTask;if(modelReady)await loadReferences();
   referencesReady=true;await restoreVehicleLearners();refreshCameraReadiness();
   if(!stream&&modelReady)status("AutoSpotter is klaar voor gebruik.");else if(!modelReady)status("AI-model niet geladen. Controleer internet en vernieuw de pagina.");
