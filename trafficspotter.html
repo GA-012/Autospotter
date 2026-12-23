@@ -1,3 +1,1721 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TrafficSpotter 1.0 Alpha</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>*{box-sizing:border-box}body{margin:0;background:#101917;color:#eef6f1;font:16px system-ui}main{max-width:850px;margin:auto;padding:16px 16px 100px}header,nav,.row{display:flex;align-items:center;gap:10px;justify-content:space-between}h1{font-size:26px;margin:12px 0}em{color:#4ade80;font-style:normal}small,p{color:#aabdb5}button,a,input,select{font:inherit}button,a{color:inherit;background:#253730;border:1px solid #40564c;border-radius:12px;padding:12px;text-decoration:none;cursor:pointer}button.active{color:#4ade80;border-color:#4ade80}#map{height:48vh;min-height:260px;border-radius:15px;margin:12px 0;background:#253730}section{border:1px solid #40564c;border-radius:15px;padding:14px;margin:12px 0}nav{position:fixed;bottom:0;left:0;right:0;background:#15231e;padding:8px 4px max(8px,env(safe-area-inset-bottom));z-index:1000;justify-content:center}nav button{font-size:12px;padding:10px 5px;flex:1;max-width:150px}label{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #30443a}input[type=checkbox]{accent-color:#4ade80;width:20px}input[type=range]{width:100%;accent-color:#4ade80}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid button{min-height:65px} [hidden]{display:none!important}</style></head><body><main><header><a href="./index.html">‹ AutoSpotter</a><button id="gps">◎ GPS</button></header><h1>Traffic<em>Spotter</em></h1><small>Verkeer · Navigatie · Veiligheid | 1.0 Alpha</small><p id="status" role="status">Geen live incidentbron aangesloten.</p><div id="map"></div><section id="panel"></section></main><nav id="nav"></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
-const cats=['🚓 Politie','🚒 Brandweer','🚑 Ambulance','📸 Flitsers','⚠️ Ongevallen','🚗 Files','🚧 Wegwerkzaamheden','⛔ Afsluitingen','↪️ Omleidingen','🚨 Gevaar'];const tabs=['Kaart','Navigatie','Melden','P2000','Veiligheid','Filters'];let settings={radius:2,sound:true,filters:cats.slice()};try{Object.assign(settings,JSON.parse(localStorage.getItem('trafficspotter.settings.v1')||'{}'))}catch(e){}const save=()=>{try{localStorage.setItem('trafficspotter.settings.v1',JSON.stringify(settings))}catch(e){}};let map,marker,circle,position;const status=document.querySelector('#status'),panel=document.querySelector('#panel');if(window.L){map=L.map('map').setView([51.92,4.48],12);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map)}else status.textContent='Kaartbibliotheek niet geladen.';function draw(){if(!map||!position)return;if(marker)marker.remove();if(circle)circle.remove();marker=L.marker(position).addTo(map).bindPopup('Jouw locatie');circle=L.circle(position,{radius:settings.radius*1000,color:'#22c55e'}).addTo(map)}document.querySelector('#gps').onclick=()=>{if(!navigator.geolocation){status.textContent='GPS niet beschikbaar';return}status.textContent='GPS wordt opgehaald…';navigator.geolocation.getCurrentPosition(p=>{position=[p.coords.latitude,p.coords.longitude];draw();if(map)map.setView(position,14);status.textContent='GPS actief voor deze locatiebepaling. Geen live incidentbron.'},e=>status.textContent='GPS niet beschikbaar: '+e.message,{enableHighAccuracy:true,timeout:15000})};function show(tab){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.textContent===tab));document.querySelector('#map').hidden=!['Kaart','Navigatie'].includes(tab);if(map&&!document.querySelector('#map').hidden)setTimeout(()=>map.invalidateSize(),0);panel.replaceChildren();let h=document.createElement('h2');h.textContent=tab;panel.append(h);const info=t=>{let p=document.createElement('p');p.textContent=t;panel.append(p)};if(tab==='Filters'){let l=document.createElement('label');l.textContent='Meldingsstraal: '+settings.radius+' km';panel.append(l);let r=document.createElement('input');r.type='range';r.min=.5;r.max=10;r.step=.5;r.value=settings.radius;r.oninput=()=>{settings.radius=+r.value;l.textContent='Meldingsstraal: '+r.value+' km';save();draw()};panel.append(r);['Sirenegeluiden',...cats].forEach((c,i)=>{let l=document.createElement('label');l.textContent=c;let x=document.createElement('input');x.type='checkbox';x.checked=i?settings.filters.includes(c):settings.sound;x.onchange=()=>{if(i)settings.filters=x.checked?[...settings.filters,c]:settings.filters.filter(v=>v!==c);else settings.sound=x.checked;save()};l.append(x);panel.append(l)});info('Instellingen worden lokaal bewaard. Geluidsmeldingen zijn nog niet aangesloten.')}else if(tab==='Melden'){let g=document.createElement('div');g.className='grid';cats.forEach(c=>{let b=document.createElement('button');b.textContent=c;b.onclick=()=>{status.textContent=c+' geselecteerd. Geen melding verstuurd: server ontbreekt.'};g.append(b)});panel.append(g);info('Community-database nog niet aangesloten.')}else if(tab==='P2000')info('P2000 Live: databron en hergebruikvoorwaarden nog te controleren. Geen actuele meldingen.');else if(tab==='Veiligheid')info('Meldingsgebied: '+settings.radius+' km. Nog geen live veiligheidsmeldingen. Volg altijd officiële instructies.');else if(tab==='Navigatie')info('Routeberekening en gesproken aanwijzingen volgen in een latere versie.');else info('Gebruik GPS om je locatie en meldingsgebied op de kaart te zien. Incidenten worden pas getoond na aansluiting van een betrouwbare bron.')};tabs.forEach(t=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>show(t);document.querySelector('#nav').append(b)});show('Kaart');
-</script></body></html>
+<!DOCTYPE html>
+<html lang="nl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TrafficSpotter" />
+  <meta name="theme-color" content="#0B0D0F" />
+  <title>TrafficSpotter 1.0.2 — Verkeer · Navigatie · Veiligheid</title>
+
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <style>
+    :root {
+      --bg: #0B0D0F;
+      --surface: #14171A;
+      --surface-elevated: #1C2024;
+      --surface-hover: #23282D;
+      --border: #262B31;
+      --text: #F2F4F7;
+      --text-muted: #98A2B3;
+      --accent: #22C55E;
+      --accent-dim: rgba(34, 197, 94, 0.14);
+      --accent-strong: #16A34A;
+      --warn: #F59E0B;
+      --warn-dim: rgba(245, 158, 11, 0.14);
+      --danger: #EF4444;
+      --danger-dim: rgba(239, 68, 68, 0.14);
+      --info: #3B82F6;
+      --info-dim: rgba(59, 130, 246, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --nav-height: 64px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #F3F5F7;
+      --surface: #FFFFFF;
+      --surface-elevated: #F8FAFC;
+      --surface-hover: #EEF2F6;
+      --border: #D9E0E6;
+      --text: #101828;
+      --text-muted: #475467;
+      --accent: #16A34A;
+      --accent-dim: rgba(22, 163, 74, 0.12);
+      --accent-strong: #15803D;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+      padding-top: var(--safe-top);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+    }
+
+    /* Compact Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px 6px;
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .brand-title .green {
+      color: var(--accent);
+    }
+
+    .version-badge {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 6px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Sub-header: Back link & GPS status */
+    .subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px 8px;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .back-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 6px 3px 2px;
+      border-radius: 6px;
+    }
+
+    .back-link:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .gps-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .gps-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warn);
+    }
+
+    .gps-pill.active {
+      color: var(--accent);
+      border-color: rgba(34, 197, 94, 0.35);
+      background: var(--accent-dim);
+    }
+
+    .gps-pill.active .gps-dot {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .gps-pill.error {
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.35);
+      background: var(--danger-dim);
+    }
+
+    .gps-pill.error .gps-dot {
+      background: var(--danger);
+    }
+
+    /* Search Bar */
+    .search-wrap {
+      padding: 0 12px 8px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0 10px;
+      height: 36px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-bar input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+
+    .search-results {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: 40px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      z-index: 900;
+      max-height: 200px;
+      overflow-y: auto;
+      display: none;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+
+    .search-result-item {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-result-item:hover {
+      background: var(--surface-hover);
+    }
+
+    /* Main Scroll / Split Workspace */
+    .main-area {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 0 12px 10px;
+      gap: 10px;
+    }
+
+    @media (orientation: landscape) and (min-width: 700px) {
+      .main-area {
+        flex-direction: row;
+        overflow: hidden;
+      }
+      .map-card {
+        flex: 1.25;
+        height: 100% !important;
+        min-height: 260px !important;
+      }
+      .side-panel {
+        flex: 1;
+        overflow-y: auto;
+        padding-right: 2px;
+      }
+    }
+
+    /* Map Card */
+    .map-card {
+      position: relative;
+      width: 100%;
+      height: 44dvh;
+      min-height: 230px;
+      max-height: 420px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0F1317;
+      flex-shrink: 0;
+    }
+
+    #map {
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      background: #0F1317;
+    }
+
+    .map-badge-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 500;
+      background: rgba(11, 13, 15, 0.86);
+      color: #F2F4F7;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .map-controls-right {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .map-fab {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(11, 13, 15, 0.86);
+      color: #F2F4F7;
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .section-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Compact Alert Rows */
+    .alert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .alert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    .alert-card.prio-high {
+      border-left: 3px solid var(--danger);
+    }
+
+    .alert-card.prio-warn {
+      border-left: 3px solid var(--warn);
+    }
+
+    .alert-card.prio-info {
+      border-left: 3px solid var(--accent);
+    }
+
+    .alert-row {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .alert-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      background: var(--surface-elevated);
+    }
+
+    .alert-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .alert-title {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .alert-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .alert-chevron {
+      color: var(--text-muted);
+      font-size: 12px;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .alert-card.expanded .alert-chevron {
+      transform: rotate(180deg);
+    }
+
+    .alert-details {
+      display: none;
+      padding: 0 10px 10px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-elevated);
+      font-size: 12px;
+    }
+
+    .alert-card.expanded .alert-details {
+      display: block;
+    }
+
+    .alert-desc {
+      margin: 8px 0;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .safety-box {
+      background: var(--warn-dim);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 9px;
+      margin: 8px 0;
+      font-size: 11.5px;
+    }
+
+    .alert-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #052E16;
+    }
+
+    .btn-warn {
+      background: var(--warn-dim);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--warn);
+    }
+
+    /* Collapsible Connection Info */
+    .accordion {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .accordion-head {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .accordion-body {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 8px 12px;
+      font-size: 11.5px;
+    }
+
+    .accordion.open .accordion-body {
+      display: block;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .status-row:last-child {
+      border-bottom: none;
+    }
+
+    .badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--accent-dim); color: var(--accent); }
+    .badge-warn { background: var(--warn-dim); color: var(--warn); }
+    .badge-err { background: var(--danger-dim); color: var(--danger); }
+    .badge-info { background: var(--info-dim); color: var(--info); }
+
+    /* Bottom Navigation: 6 compact buttons */
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + var(--safe-bottom));
+      flex-shrink: 0;
+      gap: 2px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px 2px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .nav-btn svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    /* Sheet / Modal for tabs & settings */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.58);
+      z-index: 1200;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 78dvh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .sheet-body {
+      padding: 12px 14px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .field-label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .input, select, textarea {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 8px 10px;
+      font-size: 13px;
+      width: 100%;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .toggle-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Leaflet marker overrides */
+    .ts-marker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+      font-size: 14px;
+      width: 28px !important;
+      height: 28px !important;
+    }
+
+    .ts-gps-dot {
+      width: 14px !important;
+      height: 14px !important;
+      border-radius: 50%;
+      background: #3B82F6;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.25);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-title">
+          <span><span class="green">Traffic</span>Spotter</span>
+          <span class="version-badge">1.0.2</span>
+        </div>
+        <div class="brand-sub">Verkeer · Navigatie · Veiligheid</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnTheme" title="Dag- / nachtmodus" aria-label="Dag- of nachtmodus wisselen">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn" id="btnSettings" title="Instellingen" aria-label="Instellingen openen">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Subbar: AutoSpotter back link & real GPS pill -->
+    <div class="subbar">
+      <a class="back-link" href="./index.html">‹ AutoSpotter</a>
+      <div class="gps-pill" id="gpsPill">
+        <span class="gps-dot"></span>
+        <span id="gpsText">GPS zoeken…</span>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-wrap">
+      <div class="search-bar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);flex-shrink:0"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" placeholder="Zoek een adres of bestemming" autocomplete="off" />
+        <button class="search-btn" id="btnSearch" type="button">Zoek</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <!-- Map Card -->
+      <section class="map-card" aria-label="Interactieve kaart">
+        <div id="map"></div>
+        <div class="map-badge-top" id="radiusBadge">Straal: 2 km</div>
+        <div class="map-controls-right">
+          <button class="map-fab" id="btnCenterGps" title="Centreer op GPS" aria-label="Centreer op GPS">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+          </button>
+          <button class="map-fab" id="btnRefresh" title="Ververs live bronnen" aria-label="Ververs live bronnen">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Side Panel / Alert List -->
+      <div class="side-panel">
+        <div class="section-head">
+          <h2 class="section-title">Meldingen in de buurt</h2>
+          <span class="section-meta" id="alertCount">0 actief</span>
+        </div>
+
+        <div class="alert-list" id="alertList">
+          <div class="empty-state">
+            Nog geen live meldingen ontvangen binnen je ingestelde straal. Er worden geen fictieve meldingen getoond.
+          </div>
+        </div>
+
+        <!-- Expandable Technical / Connection Info -->
+        <div class="accordion" id="connAccordion">
+          <button class="accordion-head" type="button" id="connToggle">
+            <span>Verbindingsinformatie</span>
+            <span id="connChevron">⌄</span>
+          </button>
+          <div class="accordion-body" id="connBody">
+            <div class="status-row"><span>GPS / Locatie</span><span class="badge badge-warn" id="stGps">Wachten…</span></div>
+            <div class="status-row"><span>P2000.network API</span><span class="badge badge-warn" id="stP2000">Niet verbonden</span></div>
+            <div class="status-row"><span>NDW Verkeersdata</span><span class="badge badge-warn" id="stNdw">Niet verbonden</span></div>
+            <div class="status-row"><span>HartslagNu-koppeling</span><span class="badge badge-info" id="stHartslag">Officiële API vereist</span></div>
+            <div class="status-row"><span>Nominatim Geocoding</span><span class="badge badge-ok" id="stGeo">Gereed</span></div>
+            <div class="status-row"><span>Gebruikersmeldingen DB</span><span class="badge badge-info" id="stDb">Lokaal (localStorage)</span></div>
+            <div class="status-row"><span>Audio / Spraak</span><span class="badge badge-ok" id="stAudio">Gereed</span></div>
+            <div class="status-row"><span>iOS achtergrondmelding</span><span class="badge badge-warn">Beperkt in Safari/PWA</span></div>
+            <div style="margin-top:8px;color:var(--text-muted);font-size:11px;" id="connLog">
+              Laatste controle: nog niet uitgevoerd.
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation: 6 compact buttons -->
+    <nav class="bottom-nav" aria-label="Hoofdnavigatie">
+      <button class="nav-btn active" data-tab="kaart" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+        <span>Kaart</span>
+      </button>
+      <button class="nav-btn" data-tab="navigatie" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        <span>Navigatie</span>
+      </button>
+      <button class="nav-btn" data-tab="melden" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        <span>Melden</span>
+      </button>
+      <button class="nav-btn" data-tab="p2000" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+        <span>P2000</span>
+      </button>
+      <button class="nav-btn" data-tab="veiligheid" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Veiligheid</span>
+      </button>
+      <button class="nav-btn" data-tab="filters" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        <span>Filters</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Bottom Sheet for Navigation / Report / P2000 / Safety / Filters / Settings -->
+  <div class="sheet-backdrop" id="sheetBackdrop">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-header">
+        <span id="sheetTitle">Paneel</span>
+        <button class="icon-btn" id="btnCloseSheet" aria-label="Sluit paneel" style="width:28px;height:28px;">✕</button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* -----------------------------
+         STATE & PERSISTENT SETTINGS
+      ----------------------------- */
+      const STORAGE_KEY_SETTINGS = "ts_102_settings";
+      const STORAGE_KEY_DISMISSED = "ts_102_dismissed";
+      const STORAGE_KEY_USER_REPORTS = "ts_102_user_reports";
+
+      const defaultSettings = {
+        theme: "dark",
+        radiusKm: 2,
+        audioEnabled: true,
+        speechEnabled: false,
+        pollIntervalSec: 30,
+        p2000Endpoint: "https://p2000.network/api/v1/alerts", // Aanpasbaar in Instellingen (CORS/proxy)
+        ndwEndpoint: "", // Optionele eigen proxy naar NDW open data
+        filters: {
+          politie: true,
+          brandweer: true,
+          ambulance: true,
+          ongeval: true,
+          werkzaamheden: true,
+          afsluiting: true,
+          file: true,
+          gebruiker: true
+        }
+      };
+
+      let settings = loadJSON(STORAGE_KEY_SETTINGS, defaultSettings);
+      settings.filters = { ...defaultSettings.filters, ...(settings.filters || {}) };
+      let dismissedIds = new Set(loadJSON(STORAGE_KEY_DISMISSED, []));
+      let userReports = loadJSON(STORAGE_KEY_USER_REPORTS, []);
+      let allAlerts = []; // Centraal alert-register (geen fictieve meldingen!)
+      let seenAudioIds = new Set();
+      let expandedId = null;
+
+      let gps = {
+        lat: null,
+        lng: null,
+        accuracy: null,
+        active: false,
+        error: null
+      };
+
+      let map, tileLayer, gpsMarker, radiusCircle, markersLayer;
+      let pollTimer = null;
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+          console.warn("Opslag niet beschikbaar:", e);
+        }
+      }
+
+      /* -----------------------------
+         THEME (DAG- / NACHTMODUS)
+      ----------------------------- */
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        settings.theme = theme;
+        saveJSON(STORAGE_KEY_SETTINGS, settings);
+        if (map && tileLayer) {
+          const url = theme === "dark"
+            ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+            : "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
+          tileLayer.setUrl(url);
+        }
+      }
+
+      document.getElementById("btnTheme").addEventListener("click", () => {
+        applyTheme(settings.theme === "dark" ? "light" : "dark");
+      });
+
+      /* -----------------------------
+         MAP INITIALIZATION (LEAFLET)
+      ----------------------------- */
+      function initMap() {
+        // Neutraal startpunt Nederland tot echte GPS beschikbaar is
+        map = L.map("map", {
+          zoomControl: false,
+          attributionControl: false
+        }).setView([51.9244, 4.4777], 12);
+
+        const tileUrl = settings.theme === "dark"
+          ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+          : "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
+
+        tileLayer = L.tileLayer(tileUrl, {
+          maxZoom: 19,
+          subdomains: "abcd"
+        }).addTo(map);
+
+        markersLayer = L.layerGroup().addTo(map);
+        updateRadiusBadge();
+      }
+
+      function updateRadiusBadge() {
+        document.getElementById("radiusBadge").textContent = `Straal: ${settings.radiusKm} km`;
+      }
+
+      function updateGpsOnMap() {
+        if (!map || gps.lat == null || gps.lng == null) return;
+        const pos = [gps.lat, gps.lng];
+
+        if (!gpsMarker) {
+          const icon = L.divIcon({ className: "ts-gps-dot", iconSize: [14, 14] });
+          gpsMarker = L.marker(pos, { icon }).addTo(map);
+          map.setView(pos, 13);
+        } else {
+          gpsMarker.setLatLng(pos);
+        }
+
+        const radiusMeters = settings.radiusKm * 1000;
+        if (!radiusCircle) {
+          radiusCircle = L.circle(pos, {
+            radius: radiusMeters,
+            color: "#22C55E",
+            weight: 2,
+            dashArray: "6, 6",
+            fillColor: "#22C55E",
+            fillOpacity: 0.08
+          }).addTo(map);
+        } else {
+          radiusCircle.setLatLng(pos);
+          radiusCircle.setRadius(radiusMeters);
+        }
+      }
+
+      /* -----------------------------
+         HAVERSINE DISTANCE (KM)
+      ----------------------------- */
+      function haversineKm(lat1, lon1, lat2, lon2) {
+        if ([lat1, lon1, lat2, lon2].some(v => typeof v !== "number" || Number.isNaN(v))) return null;
+        const R = 6371;
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLon = (lon2 - lon1) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) ** 2 +
+                  Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                  Math.sin(dLon / 2) ** 2;
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      function formatDistance(km) {
+        if (km == null) return "Afstand onbekend";
+        return km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1).replace(".", ",")} km`;
+      }
+
+      /* -----------------------------
+         REAL GEOLOCATION
+      ----------------------------- */
+      function startGps() {
+        const pill = document.getElementById("gpsPill");
+        const text = document.getElementById("gpsText");
+        const stGps = document.getElementById("stGps");
+
+        if (!("geolocation" in navigator)) {
+          pill.className = "gps-pill error";
+          text.textContent = "GPS niet ondersteund";
+          stGps.className = "badge badge-err";
+          stGps.textContent = "Niet beschikbaar";
+          return;
+        }
+
+        navigator.geolocation.watchPosition(
+          (pos) => {
+            gps.lat = pos.coords.latitude;
+            gps.lng = pos.coords.longitude;
+            gps.accuracy = Math.round(pos.coords.accuracy);
+            gps.active = true;
+            gps.error = null;
+
+            pill.className = "gps-pill active";
+            text.textContent = `GPS actief (±${gps.accuracy}m)`;
+            stGps.className = "badge badge-ok";
+            stGps.textContent = `Actief (±${gps.accuracy}m)`;
+
+            updateGpsOnMap();
+            processAndRender();
+          },
+          (err) => {
+            gps.active = false;
+            gps.error = err.message;
+            pill.className = "gps-pill error";
+            text.textContent = "GPS geweigerd/fout";
+            stGps.className = "badge badge-err";
+            stGps.textContent = err.code === 1 ? "Geweigerd" : "Fout";
+          },
+          { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 }
+        );
+      }
+
+      document.getElementById("btnCenterGps").addEventListener("click", () => {
+        if (gps.lat != null && gps.lng != null) {
+          map.setView([gps.lat, gps.lng], 14);
+        } else {
+          startGps();
+        }
+      });
+
+      /* -----------------------------
+         AUDIO & SPEECH ALERTS
+      ----------------------------- */
+      function playServiceTone(category) {
+        if (!settings.audioEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          // Verschillende korte tonen per hulpdienst
+          const freqs = {
+            politie: [660, 880],
+            brandweer: [440, 440],
+            ambulance: [784, 587],
+            ongeval: [520, 620],
+            werkzaamheden: [340, 390],
+            afsluiting: [300, 350],
+            file: [380, 380],
+            gebruiker: [550, 660]
+          };
+          const pattern = freqs[category] || [500, 500];
+          osc.type = category === "brandweer" ? "square" : "sine";
+          osc.frequency.setValueAtTime(pattern[0], ctx.currentTime);
+          osc.frequency.setValueAtTime(pattern[1], ctx.currentTime + 0.14);
+
+          gain.gain.setValueAtTime(0.06, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.32);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.34);
+        } catch (e) {
+          console.warn("Audio geblokkeerd door browser:", e);
+        }
+      }
+
+      function speakAlert(text) {
+        if (!settings.speechEnabled || !("speechSynthesis" in window)) return;
+        try {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "nl-NL";
+          u.rate = 1.05;
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          console.warn("Spraak niet beschikbaar:", e);
+        }
+      }
+
+      /* -----------------------------
+         CENTRAL ALERT PROCESSING
+      ----------------------------- */
+      function normalizeCategory(text, rawCat) {
+        const s = `${rawCat || ""} ${text || ""}`.toLowerCase();
+        if (s.includes("brand") || s.includes("brw") || s.includes("p 1 br")) return "brandweer";
+        if (s.includes("ambu") || s.includes("a1 ") || s.includes("a2 ") || s.includes("reanimatie")) return "ambulance";
+        if (s.includes("politie") || s.includes("pol")) return "politie";
+        if (s.includes("ongeval") || s.includes("aanrijding")) return "ongeval";
+        if (s.includes("werkzaam")) return "werkzaamheden";
+        if (s.includes("afsluit") || s.includes("omleid")) return "afsluiting";
+        if (s.includes("file") || s.includes("vertraging")) return "file";
+        return "gebruiker";
+      }
+
+      function getCategoryMeta(cat) {
+        const mapMeta = {
+          politie: { label: "Politiemelding", icon: "🚓", color: "#3B82F6", prio: "prio-warn" },
+          brandweer: { label: "Brandmelding", icon: "🚒", color: "#EF4444", prio: "prio-high" },
+          ambulance: { label: "Ambulancemelding", icon: "🚑", color: "#F59E0B", prio: "prio-high" },
+          ongeval: { label: "Verkeersongeval", icon: "⚠️", color: "#EF4444", prio: "prio-high" },
+          werkzaamheden: { label: "Wegwerkzaamheden", icon: "🚧", color: "#F59E0B", prio: "prio-warn" },
+          afsluiting: { label: "Wegafsluiting", icon: "⛔", color: "#EF4444", prio: "prio-high" },
+          file: { label: "File / vertraging", icon: "🚗", color: "#F59E0B", prio: "prio-warn" },
+          gebruiker: { label: "Gebruikersmelding", icon: "📍", color: "#22C55E", prio: "prio-info" }
+        };
+        return mapMeta[cat] || mapMeta.gebruiker;
+      }
+
+      function getSafetyAdvice(cat) {
+        const advice = {
+          brandweer: "Blijf buiten de rook en geef hulpdiensten de ruimte. Volg aanwijzingen van brandweer/politie.",
+          ambulance: "Houd rijstroken en toegangswegen vrij voor hulpdiensten.",
+          politie: "Volg aanwijzingen van de politie. Vermijd het afgezette gebied.",
+          ongeval: "Matig snelheid, houd afstand en gebruik indien mogelijk een alternatieve route.",
+          werkzaamheden: "Let op gewijzigde verkeerssituatie en snelheidsbeperking.",
+          afsluiting: "Volg de aangegeven omleidingen en plan een alternatieve route.",
+          file: "Wees voorbereid op plotseling remmend verkeer.",
+          gebruiker: "Door gebruiker gemeld. Blijf alert op de werkelijke situatie ter plaatse."
+        };
+        return advice[cat] || "Blijf alert en volg de lokale verkeersregels.";
+      }
+
+      function mergeAlerts(incoming) {
+        const byId = new Map(allAlerts.map(a => [a.id, a]));
+        for (const item of incoming) {
+          if (!item || !item.id) continue;
+          byId.set(item.id, item);
+        }
+        allAlerts = Array.from(byId.values()).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      }
+
+      function processAndRender() {
+        // Combineer externe/live meldingen met lokaal opgeslagen gebruikersmeldingen
+        mergeAlerts(userReports);
+
+        // Filter & afstand berekenen
+        const visible = allAlerts
+          .filter(a => !dismissedIds.has(a.id))
+          .filter(a => settings.filters[a.category] !== false)
+          .map(a => {
+            const distKm = (gps.lat != null && a.lat != null)
+              ? haversineKm(gps.lat, gps.lng, a.lat, a.lng)
+              : null;
+            return { ...a, distKm };
+          })
+          .filter(a => distKmInRadius(a.distKm));
+
+        visible.sort((a, b) => (a.distKm ?? 9999) - (b.distKm ?? 9999));
+
+        // Audio / spraak alleen voor nieuwe meldingen binnen straal
+        for (const a of visible) {
+          if (!seenAudioIds.has(a.id)) {
+            seenAudioIds.add(a.id);
+            if (a.source !== "gebruiker") {
+              playServiceTone(a.category);
+              const meta = getCategoryMeta(a.category);
+              speakAlert(`${meta.label} op ${formatDistance(a.distKm)}.`);
+            }
+          }
+        }
+
+        renderAlertList(visible);
+        renderMapMarkers(visible);
+      }
+
+      function distKmInRadius(distKm) {
+        if (distKm == null) return true; // Toon als geen GPS bekend is zodat gebruiker melding ziet
+        return distKm <= settings.radiusKm;
+      }
+
+      function renderMapMarkers(alerts) {
+        if (!markersLayer) return;
+        markersLayer.clearLayers();
+
+        for (const a of alerts) {
+          if (a.lat == null || a.lng == null) continue;
+          const meta = getCategoryMeta(a.category);
+          const icon = L.divIcon({
+            className: "ts-marker",
+            html: `<span style="background:${meta.color};width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;">${meta.icon}</span>`,
+            iconSize: [28, 28]
+          });
+          const marker = L.marker([a.lat, a.lng], { icon });
+          marker.on("click", () => {
+            expandedId = a.id;
+            processAndRender();
+          });
+          markersLayer.addLayer(marker);
+        }
+      }
+
+      function renderAlertList(alerts) {
+        const list = document.getElementById("alertList");
+        const count = document.getElementById("alertCount");
+        count.textContent = `${alerts.length} actief`;
+
+        if (alerts.length === 0) {
+          list.innerHTML = `<div class="empty-state">Nog geen live meldingen ontvangen binnen ${settings.radiusKm} km. Er worden geen fictieve meldingen getoond.</div>`;
+          return;
+        }
+
+        list.innerHTML = alerts.map(a => {
+          const meta = getCategoryMeta(a.category);
+          const expanded = expandedId === a.id ? "expanded" : "";
+          const timeStr = a.timestamp
+            ? new Date(a.timestamp).toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit" })
+            : "—";
+          const routeUrl = (a.lat != null && a.lng != null)
+            ? `https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lng}`
+            : null;
+          const showHelpBtn = a.officialResponderCall === true; // NOOIT uitsluitend op basis van P2000!
+
+          return `
+            <article class="alert-card ${meta.prio} ${expanded}" data-id="${escapeHtml(a.id)}">
+              <button class="alert-row" type="button" onclick="window.__tsToggle('${escapeHtml(a.id)}')">
+                <span class="alert-icon">${meta.icon}</span>
+                <span class="alert-main">
+                  <div class="alert-title">${escapeHtml(a.title || meta.label)}</div>
+                  <div class="alert-sub">${formatDistance(a.distKm)} · ${timeStr} · ${escapeHtml(a.source || "Bron")}</div>
+                </span>
+                <span class="alert-chevron">⌄</span>
+              </button>
+              <div class="alert-details">
+                <div class="alert-desc">${escapeHtml(a.description || "Geen aanvullende meldingstekst ontvangen.")}</div>
+                <div class="safety-box"><strong>Veiligheidsinstructie:</strong> ${escapeHtml(getSafetyAdvice(a.category))}</div>
+                <div class="alert-actions">
+                  ${showHelpBtn ? `<button class="btn btn-primary" type="button" onclick="window.__tsHelp('${escapeHtml(a.id)}')">Hulp bieden</button>` : ""}
+                  ${routeUrl ? `<a class="btn btn-warn" href="${routeUrl}" target="_blank" rel="noopener">Alternatieve route</a>` : ""}
+                  <button class="btn" type="button" onclick="window.__tsDismiss('${escapeHtml(a.id)}')">Gezien</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      window.__tsToggle = (id) => {
+        expandedId = expandedId === id ? null : id;
+        processAndRender();
+      };
+
+      window.__tsDismiss = (id) => {
+        dismissedIds.add(id);
+        saveJSON(STORAGE_KEY_DISMISSED, Array.from(dismissedIds));
+        processAndRender();
+      };
+
+      window.__tsHelp = (id) => {
+        alert("Let op: hulpverleningsnavigatie wordt in TrafficSpotter 1.0.2 uitsluitend geactiveerd bij een officiële, geverifieerde burgerhulpverleningsoproep (zoals via een geautoriseerde HartslagNu-koppeling).");
+      };
+
+      function escapeHtml(str) {
+        return String(str || "").replace(/[&<>"']/g, m => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      /* -----------------------------
+         LIVE DATA FETCHERS (NO FAKE DATA)
+      ----------------------------- */
+      async function fetchP2000() {
+        const badge = document.getElementById("stP2000");
+        const endpoint = (settings.p2000Endpoint || "").trim();
+        if (!endpoint) {
+          badge.className = "badge badge-warn";
+          badge.textContent = "Geen endpoint";
+          return;
+        }
+
+        try {
+          const res = await fetch(endpoint, { method: "GET", headers: { "Accept": "application/json" } });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const items = Array.isArray(data) ? data : (data.alerts || data.items || data.data || []);
+
+          const mapped = items.map(item => {
+            const text = item.message || item.title || item.description || "";
+            const cat = normalizeCategory(text, item.service || item.category);
+            return {
+              id: `p2000-${item.id || item.guid || hashString(text + (item.timestamp || ""))}`,
+              category: cat,
+              title: item.title || getCategoryMeta(cat).label,
+              description: text,
+              lat: typeof item.lat === "number" ? item.lat : (typeof item.latitude === "number" ? item.latitude : null),
+              lng: typeof item.lng === "number" ? item.lng : (typeof item.longitude === "number" ? item.longitude : null),
+              timestamp: item.timestamp ? new Date(item.timestamp).getTime() : Date.now(),
+              source: "P2000",
+              officialResponderCall: false // Veiligheidsregel: nooit enkel op P2000!
+            };
+          });
+
+          mergeAlerts(mapped);
+          badge.className = "badge badge-ok";
+          badge.textContent = `Actief (${mapped.length})`;
+        } catch (err) {
+          badge.className = "badge badge-err";
+          badge.textContent = "CORS / API-fout";
+          logConn(`P2000 fout (${endpoint}): ${err.message}. Controleer API-toegang, CORS of stel een eigen proxy in bij Instellingen.`);
+        }
+      }
+
+      async function fetchNdw() {
+        const badge = document.getElementById("stNdw");
+        const endpoint = (settings.ndwEndpoint || "").trim();
+        if (!endpoint) {
+          badge.className = "badge badge-info";
+          badge.textContent = "Proxy vereist";
+          return;
+        }
+        try {
+          const res = await fetch(endpoint, { headers: { "Accept": "application/json" } });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const items = Array.isArray(data) ? data : (data.items || data.incidents || []);
+          const mapped = items.map(item => {
+            const text = item.description || item.title || "";
+            const cat = normalizeCategory(text, item.type);
+            return {
+              id: `ndw-${item.id || hashString(text)}`,
+              category: cat,
+              title: item.title || getCategoryMeta(cat).label,
+              description: text,
+              lat: typeof item.lat === "number" ? item.lat : null,
+              lng: typeof item.lng === "number" ? item.lng : null,
+              timestamp: item.timestamp ? new Date(item.timestamp).getTime() : Date.now(),
+              source: "NDW",
+              officialResponderCall: false
+            };
+          });
+          mergeAlerts(mapped);
+          badge.className = "badge badge-ok";
+          badge.textContent = `Actief (${mapped.length})`;
+        } catch (err) {
+          badge.className = "badge badge-err";
+          badge.textContent = "CORS / Fout";
+          logConn(`NDW fout: ${err.message}`);
+        }
+      }
+
+      function hashString(str) {
+        let h = 0;
+        for (let i = 0; i < str.length; i++) h = ((h << 5) - h) + str.charCodeAt(i) | 0;
+        return Math.abs(h).toString(36);
+      }
+
+      function logConn(msg) {
+        const now = new Date().toLocaleTimeString("nl-NL");
+        document.getElementById("connLog").textContent = `[${now}] ${msg}`;
+      }
+
+      async function refreshAll() {
+        logConn("Live bronnen controleren…");
+        await Promise.allSettled([fetchP2000(), fetchNdw()]);
+        processAndRender();
+      }
+
+      document.getElementById("btnRefresh").addEventListener("click", refreshAll);
+
+      /* -----------------------------
+         ADDRESS SEARCH (NOMINATIM)
+      ----------------------------- */
+      async function searchAddress() {
+        const q = document.getElementById("searchInput").value.trim();
+        const box = document.getElementById("searchResults");
+        if (!q) { box.style.display = "none"; return; }
+        try {
+          const url = `https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=nl&q=${encodeURIComponent(q)}`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const results = await res.json();
+          if (!results.length) {
+            box.innerHTML = `<div class="search-result-item">Geen resultaten gevonden.</div>`;
+          } else {
+            box.innerHTML = results.map(r =>
+              `<div class="search-result-item" data-lat="${r.lat}" data-lon="${r.lon}">${escapeHtml(r.display_name)}</div>`
+            ).join("");
+            box.querySelectorAll("[data-lat]").forEach(el => {
+              el.addEventListener("click", () => {
+                const lat = parseFloat(el.dataset.lat);
+                const lon = parseFloat(el.dataset.lon);
+                map.setView([lat, lon], 15);
+                box.style.display = "none";
+                document.getElementById("searchInput").value = el.textContent;
+              });
+            });
+          }
+          box.style.display = "block";
+        } catch (err) {
+          document.getElementById("stGeo").className = "badge badge-err";
+          document.getElementById("stGeo").textContent = "Fout";
+          box.innerHTML = `<div class="search-result-item">Zoeken mislukt: ${escapeHtml(err.message)}</div>`;
+          box.style.display = "block";
+        }
+      }
+
+      document.getElementById("btnSearch").addEventListener("click", searchAddress);
+      document.getElementById("searchInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") searchAddress();
+      });
+
+      /* -----------------------------
+         CONNECTION ACCORDION
+      ----------------------------- */
+      document.getElementById("connToggle").addEventListener("click", () => {
+        const acc = document.getElementById("connAccordion");
+        acc.classList.toggle("open");
+        document.getElementById("connChevron").textContent = acc.classList.contains("open") ? "⌃" : "⌄";
+      });
+
+      /* -----------------------------
+         SHEETS / NAVIGATION TABS
+      ----------------------------- */
+      const backdrop = document.getElementById("sheetBackdrop");
+      const sheetTitle = document.getElementById("sheetTitle");
+      const sheetBody = document.getElementById("sheetBody");
+
+      function openSheet(title, html) {
+        sheetTitle.textContent = title;
+        sheetBody.innerHTML = html;
+        backdrop.classList.add("open");
+      }
+
+      function closeSheet() {
+        backdrop.classList.remove("open");
+      }
+
+      document.getElementById("btnCloseSheet").addEventListener("click", closeSheet);
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeSheet(); });
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const tab = btn.dataset.tab;
+          if (tab === "kaart") { closeSheet(); return; }
+          if (tab === "navigatie") openNavSheet();
+          if (tab === "melden") openReportSheet();
+          if (tab === "p2000") openP2000Sheet();
+          if (tab === "veiligheid") openSafetySheet();
+          if (tab === "filters") openFiltersSheet();
+        });
+      });
+
+      document.getElementById("btnSettings").addEventListener("click", openSettingsSheet);
+
+      function openNavSheet() {
+        openSheet("Navigatie & Routeplanning", `
+          <div class="field-label">
+            Bestemming
+            <input class="input" id="navDest" placeholder="Bijv. Rotterdam Centraal" />
+          </div>
+          <div class="alert-actions">
+            <button class="btn btn-primary" type="button" id="btnOpenMaps">Open route in Kaarten</button>
+          </div>
+          <p style="font-size:11.5px;color:var(--text-muted);margin:4px 0 0;">
+            Voor live omleidingen en veilige alternatieve routes op de kaart is een actieve NDW-proxy of routingsleutel nodig.
+          </p>
+        `);
+        document.getElementById("btnOpenMaps").addEventListener("click", () => {
+          const dest = document.getElementById("navDest").value.trim();
+          if (!dest) return;
+          const origin = (gps.lat != null && gps.lng != null) ? `&origin=${gps.lat},${gps.lng}` : "";
+          window.open(`https://www.google.com/maps/dir/?api=1${origin}&destination=${encodeURIComponent(dest)}`, "_blank", "noopener");
+        });
+      }
+
+      function openReportSheet() {
+        openSheet("Nieuwe verkeersmelding", `
+          <div class="field-label">
+            Categorie
+            <select id="repCat">
+              <option value="ongeval">Verkeersongeval</option>
+              <option value="werkzaamheden">Wegwerkzaamheden</option>
+              <option value="afsluiting">Wegafsluiting</option>
+              <option value="file">File / vertraging</option>
+              <option value="gebruiker">Overig gevaar</option>
+            </select>
+          </div>
+          <div class="field-label">
+            Omschrijving
+            <textarea id="repDesc" rows="3" placeholder="Korte, duidelijke beschrijving"></textarea>
+          </div>
+          <button class="btn btn-primary" type="button" id="btnSaveReport">Melding opslaan</button>
+          <p style="font-size:11px;color:var(--text-muted);margin:0;">
+            Opslag vindt momenteel lokaal plaats in <code>localStorage</code>. Het JSON-formaat is voorbereid op een toekomstige gedeelde database.
+          </p>
+        `);
+        document.getElementById("btnSaveReport").addEventListener("click", () => {
+          const cat = document.getElementById("repCat").value;
+          const desc = document.getElementById("repDesc").value.trim();
+          if (!desc) return;
+          const report = {
+            id: `usr-${Date.now()}`,
+            category: cat,
+            title: getCategoryMeta(cat).label,
+            description: desc,
+            lat: gps.lat,
+            lng: gps.lng,
+            timestamp: Date.now(),
+            source: "gebruiker",
+            officialResponderCall: false
+          };
+          userReports.unshift(report);
+          saveJSON(STORAGE_KEY_USER_REPORTS, userReports);
+          closeSheet();
+          processAndRender();
+        });
+      }
+
+      function openP2000Sheet() {
+        openSheet("P2000 Live instellingen", `
+          <div style="font-size:12px;color:var(--text-muted);">
+            Endpoint voor <code>p2000.network</code> of je eigen CORS-proxy. Er worden geen fictieve P2000-meldingen ingevoegd.
+          </div>
+          <div class="field-label">
+            API / Proxy URL
+            <input class="input" id="p2kUrl" value="${escapeHtml(settings.p2000Endpoint)}" />
+          </div>
+          <div class="alert-actions">
+            <button class="btn btn-primary" type="button" id="btnSaveP2k">Opslaan & testen</button>
+          </div>
+        `);
+        document.getElementById("btnSaveP2k").addEventListener("click", () => {
+          settings.p2000Endpoint = document.getElementById("p2kUrl").value.trim();
+          saveJSON(STORAGE_KEY_SETTINGS, settings);
+          closeSheet();
+          refreshAll();
+        });
+      }
+
+      function openSafetySheet() {
+        openSheet("Veiligheid & Hulpverlening", `
+          <div class="safety-box">
+            <strong>Belangrijk:</strong> Hulpverleningsnavigatie naar een reanimatie/AED wordt <strong>nooit</strong> uitsluitend op basis van P2000 geactiveerd.
+          </div>
+          <div style="font-size:12.5px;">
+            <strong>HartslagNu-koppeling:</strong> HartslagNu biedt geen openbare browser-API voor derden. Voor officiële burgerhulpverleningsoproepen is een geautoriseerde koppeling/overeenkomst vereist.
+          </div>
+          <div style="font-size:12.5px;">
+            <strong>iOS achtergrondbeperkingen:</strong> Safari en webapps op het beginscherm beperken achtergrondtimers en live audio zodra het scherm vergrendeld is. Voor continue alarmering op iPhone zijn native push-notificaties nodig.
+          </div>
+        `);
+      }
+
+      function openFiltersSheet() {
+        const items = [
+          ["politie", "🚓 Politie"],
+          ["brandweer", "🚒 Brandweer"],
+          ["ambulance", "🚑 Ambulance"],
+          ["ongeval", "⚠️ Verkeersongevallen"],
+          ["werkzaamheden", "🚧 Wegwerkzaamheden"],
+          ["afsluiting", "⛔ Wegafsluitingen"],
+          ["file", "🚗 Files / vertraging"],
+          ["gebruiker", "📍 Gebruikersmeldingen"]
+        ];
+        openSheet("Filters per categorie", items.map(([k, label]) => `
+          <label class="toggle-row">
+            <span>${label}</span>
+            <input type="checkbox" data-filter="${k}" ${settings.filters[k] ? "checked" : ""} />
+          </label>
+        `).join(""));
+        sheetBody.querySelectorAll("[data-filter]").forEach(chk => {
+          chk.addEventListener("change", () => {
+            settings.filters[chk.dataset.filter] = chk.checked;
+            saveJSON(STORAGE_KEY_SETTINGS, settings);
+            processAndRender();
+          });
+        });
+      }
+
+      function openSettingsSheet() {
+        openSheet("Instellingen", `
+          <div class="field-label">
+            Meldingsstraal: <strong id="lblRad">${settings.radiusKm} km</strong>
+            <input type="range" id="rngRadius" min="0.5" max="25" step="0.5" value="${settings.radiusKm}" />
+          </div>
+          <label class="toggle-row">
+            <span>Waarschuwingsgeluiden per hulpdienst</span>
+            <input type="checkbox" id="chkAudio" ${settings.audioEnabled ? "checked" : ""} />
+          </label>
+          <label class="toggle-row">
+            <span>Gesproken waarschuwingen (NL)</span>
+            <input type="checkbox" id="chkSpeech" ${settings.speechEnabled ? "checked" : ""} />
+          </label>
+          <div class="field-label">
+            NDW proxy-URL (optioneel)
+            <input class="input" id="inpNdw" placeholder="https://..." value="${escapeHtml(settings.ndwEndpoint)}" />
+          </div>
+          <button class="btn" type="button" id="btnResetDismissed">Herstel 'Gezien' meldingen</button>
+        `);
+        document.getElementById("rngRadius").addEventListener("input", (e) => {
+          settings.radiusKm = parseFloat(e.target.value);
+          document.getElementById("lblRad").textContent = `${settings.radiusKm} km`;
+          saveJSON(STORAGE_KEY_SETTINGS, settings);
+          updateRadiusBadge();
+          updateGpsOnMap();
+          processAndRender();
+        });
+        document.getElementById("chkAudio").addEventListener("change", (e) => {
+          settings.audioEnabled = e.target.checked;
+          saveJSON(STORAGE_KEY_SETTINGS, settings);
+        });
+        document.getElementById("chkSpeech").addEventListener("change", (e) => {
+          settings.speechEnabled = e.target.checked;
+          saveJSON(STORAGE_KEY_SETTINGS, settings);
+        });
+        document.getElementById("inpNdw").addEventListener("change", (e) => {
+          settings.ndwEndpoint = e.target.value.trim();
+          saveJSON(STORAGE_KEY_SETTINGS, settings);
+        });
+        document.getElementById("btnResetDismissed").addEventListener("click", () => {
+          dismissedIds.clear();
+          saveJSON(STORAGE_KEY_DISMISSED, []);
+          processAndRender();
+          closeSheet();
+        });
+      }
+
+      /* -----------------------------
+         BOOTSTRAP
+      ----------------------------- */
+      applyTheme(settings.theme);
+      initMap();
+      startGps();
+      refreshAll();
+
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(refreshAll, settings.pollIntervalSec * 1000);
+    })();
+  </script>
+</body>
+</html>
