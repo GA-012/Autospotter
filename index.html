@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#060606">
 <title>AutoSpotter</title>
-<!-- Test 8.37.4: robuuste live-scan planning en zichtbare status, met behoud van oudere gegevens en modules. -->
+<!-- Test 8.38.0: robuuste live-scan planning en zichtbare status, met behoud van oudere gegevens en modules. -->
 <!-- Test 8.12: based on GitHub 8.10 (c3e43aa5); actual detector outlines, local reference proposals and disagreement handling, memory guard, training diagnostics, additive atomic backup import. No cloud sync, unchanged IndexedDB schema. -->
 <style>
 :root{
@@ -218,7 +218,7 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
 #folderKentisPot:has(#plateResult:not([hidden])):has(#plateStopBtn:disabled) .plate-frame{height:80px}#plateReadyStatus,#fastOCRStatus{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.camera-workspace .status{overflow-wrap:anywhere}#cameraWorkspace .camera #cameraOverlay .recognition-card .result-icon{flex-shrink:0}
 
 
-/* v8.37.4: onzekere kandidaat blijft ook in de compacte camera-overlay zichtbaar. */
+/* v8.38.0: onzekere kandidaat blijft ook in de compacte camera-overlay zichtbaar. */
 .camera-workspace .camera #cameraOverlay #brandRecognitionCard.uncertain .result-detail{display:block;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.15;margin:1px 0 0}
 .camera-workspace .camera #cameraOverlay #liveCarAIResult{border-color:var(--accent);background:#102418ee}
 .camera-workspace .camera #cameraOverlay #liveCarAIResult .result-name{color:var(--accent);font-weight:800}
@@ -264,12 +264,12 @@ body{padding:10px 10px max(16px,env(safe-area-inset-bottom))}main{max-width:680p
 .vehicle-detection.primary-detection{border-color:#f6cb59}.vehicle-detection.primary-detection.confirmed-proposal{border-color:#4ade80}
 .vehicle-detection span{position:absolute;left:50%;top:0;transform:translate(-50%,-20%);background:#101820e8;color:#fff;padding:3px 6px;border-radius:4px;font-size:10px;white-space:nowrap;max-width:90vw}
 #refTotals,#backupStatus{white-space:pre-line;overflow-wrap:anywhere}
-/* 8.37.4: beoordeling verandert het camerabeeld niet tijdens scannen. */
+/* 8.38.0: beoordeling verandert het camerabeeld niet tijdens scannen. */
 #cameraWorkspace:has(#liveRecognitionPill:not([hidden])) .camera{height:clamp(150px,34dvh,350px)}
 @media (max-height:740px){#cameraWorkspace:has(#liveRecognitionPill:not([hidden])) .camera{height:clamp(130px,32dvh,240px)}}
 @media (min-width:600px){#cameraWorkspace:has(#liveRecognitionPill:not([hidden])) .camera{height:clamp(240px,44dvh,480px)}}
 
-/* 8.37.4: consistent compact workspace, no duplicated camera controls. */
+/* 8.38.0: consistent compact workspace, no duplicated camera controls. */
 :root{--panel:#111615;--panel2:#1b2220;--border:#2b3632;--accent:#50e795;--text:#eef3f1;--muted:#a3b2ac}
 body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{padding:6px 0 12px;text-align:left}header h1{font-size:23px;margin:0;letter-spacing:-.7px}header p{font-size:11px;margin-top:3px}.logo{width:39px;height:39px;border-radius:12px;font-size:21px}
 .panel{padding:12px;margin-bottom:10px;border-radius:15px}.workspace-title{margin:0 0 9px}.workspace-title h2,h2{font-size:16px;letter-spacing:-.2px;margin:0 0 9px}.note{font-size:12px;line-height:1.4;margin:6px 0}.setting-row{gap:8px;margin:8px 0}.setting-row label{font-size:12px}.setting-row select{max-width:64%}button{min-height:42px;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:650}select,input[type=text],input[type=search]{padding:9px;font-size:16px;min-height:40px;border-radius:9px}.actions{gap:7px;margin-top:8px}.status{margin-top:7px;min-height:0;font-size:12px}.status:empty,.note:empty{display:none}.timer{margin:5px 0;font-size:12px}.compact-options{margin:7px 0;padding:8px 10px}.compact-options summary{font-size:13px}.ref-summary{padding:10px;margin:5px 0}.feedback{padding:10px;margin:9px 0}.folder-menu{border-radius:13px;padding:7px}.folder-menu button{min-height:43px}.folder-menu .menu-section{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:7px 8px 2px}.folder-menu .folder-icon{width:29px;height:29px}.folder-dialog{background:#090d0c}.module-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 12px}.module-links button{background:#19221e;border:1px solid #324139;text-align:left;color:var(--text);min-height:46px}.module-links button span{display:block;color:var(--muted);font-size:11px;font-weight:400}.roof-stage{margin:8px 0;background:#050807;border-radius:11px;overflow:hidden}.roof-stage canvas{display:block;width:100%;height:auto;touch-action:none}.roof-stage canvas[hidden]{display:none}.roof-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.roof-row button{flex:1}.roof-list{display:grid;gap:7px}.roof-list button{text-align:left}.roof-photo-card{padding:10px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;margin:8px 0}.roof-photo-card img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#050807;border-radius:8px}.roof-photo-card h3{margin:5px 0}.roof-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.roof-counts div{padding:10px 6px;border:1px solid var(--border);border-radius:9px;background:var(--panel2);text-align:center;font-size:11px;color:var(--muted)}.roof-counts strong{display:block;font-size:20px;color:var(--text)}#scanSoloBox[data-level="review"]{border:1px dashed #9ac8b5;box-shadow:none}#scanSoloBox[data-level="strong"]{border:2px solid #50e795}#scanSoloCamera{height:clamp(170px,35dvh,350px);aspect-ratio:auto}#roofBuilderTitle{overflow-wrap:anywhere}
@@ -296,7 +296,7 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 #folderScanSpotter #scanSoloCamera{height:clamp(150px,34dvh,350px)}
 @media(min-width:600px){#folderScanSpotter #scanSoloCamera{height:clamp(240px,44dvh,480px)}}
 .solo-quick-settings{padding:5px 10px;margin:8px 0;background:#19221e;border:1px solid #304038;border-radius:11px}.solo-quick-settings .setting-row{margin:5px 0}.solo-quick-settings select{min-width:135px}.solo-quick-settings input[type=checkbox]{width:22px;height:22px;flex-shrink:0}#scanSoloLiveBadge{position:absolute;top:8px;right:8px;z-index:6;border:1px solid #50e79566;border-radius:20px;background:#10251eea;color:#70f2ac;padding:4px 8px;font-size:11px;font-weight:750;pointer-events:none}#scanSoloLiveBadge[hidden]{display:none}#scanSoloHealth{color:#74d7a1;font-weight:600;min-height:17px}#scanSoloWakeStatus{font-size:11px}
-/* 8.37.4: calm camera workspace, contextual help instead of long visible notes. */
+/* 8.38.0: calm camera workspace, contextual help instead of long visible notes. */
 .info-fold{margin:4px 0;max-width:100%;border:0;background:transparent;padding:0}
 .info-fold[hidden]{display:none!important}
 .info-fold>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;max-width:100%;cursor:pointer;color:#a6bcb0;font-size:12px;line-height:1.35;padding:5px 8px;min-height:34px;border-radius:8px;border:1px solid #2d3b34;background:#151e19;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
@@ -337,7 +337,7 @@ body{padding:10px 10px 28px;background:#090d0c}main{max-width:780px}header{paddi
 #folderMenu>button>.folder-count{top:8px;right:8px}
 #folderMenu>button[data-folder="macai"]{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;min-height:49px;gap:10px}
 @media(max-width:350px){#folderMenu>button{font-size:12px;padding:7px 8px;min-height:72px}#folderMenu>button[data-folder="macai"]{min-height:47px}}
-#macAIIndicator{display:inline-block;font-size:12px;color:var(--muted);cursor:pointer}#macAIIndicator[data-state=ready]{color:var(--accent)}#macAIIndicator[data-state=working]{color:#ffcf61}#macTestSend[data-state=ready]:not(:disabled){background:var(--accent);color:#082218}#macTestSend[data-state=working]{background:#634d21;color:#ffdf91}#viewModeToggle{margin-left:auto;font-size:11px;min-height:32px;padding:5px 8px}#macLiveBox{margin:3px 0 0}#plateLabelSearch{width:100%;margin:6px 0}#macQueueStatus{font-size:13px;color:var(--muted)}body[data-view=compact] #workspaceModeLabel{font-size:15px}body[data-view=compact] #homeModuleNav{padding:9px}body[data-view=compact] #viewInfo:not([open]){margin:4px 0}#viewInfo .info-fold{margin:4px 0}/* 8.37.4: preview and detector use the same centered cover crop. */
+#macAIIndicator{display:inline-block;font-size:12px;color:var(--muted);cursor:pointer}#macAIIndicator[data-state=ready]{color:var(--accent)}#macAIIndicator[data-state=working]{color:#ffcf61}#macTestSend[data-state=ready]:not(:disabled){background:var(--accent);color:#082218}#macTestSend[data-state=working]{background:#634d21;color:#ffdf91}#viewModeToggle{margin-left:auto;font-size:11px;min-height:32px;padding:5px 8px}#macLiveBox{margin:3px 0 0}#plateLabelSearch{width:100%;margin:6px 0}#macQueueStatus{font-size:13px;color:var(--muted)}body[data-view=compact] #workspaceModeLabel{font-size:15px}body[data-view=compact] #homeModuleNav{padding:9px}body[data-view=compact] #viewInfo:not([open]){margin:4px 0}#viewInfo .info-fold{margin:4px 0}/* 8.38.0: preview and detector use the same centered cover crop. */
 #folderScanSpotter #scanSoloCamera,#cameraWorkspace .camera{height:clamp(260px,49dvh,520px);overflow:hidden;position:relative}
 #scanSoloCamera video,#cameraWorkspace video{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important}
 #scanSoloVehicleOverlay{overflow:hidden;position:absolute;inset:0;pointer-events:none}
@@ -354,6 +354,17 @@ body.monitor374 {overflow:hidden!important}
 #monitor374 .monitorBar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;padding:8px;box-sizing:border-box;color:white}
 #monitor374 button{min-height:44px;width:auto!important;padding:8px 14px}
 #monitor374 .monitorText{color:#86efac;text-align:center;padding:4px;min-height:24px}
+
+/* AutoSpotter monitor: selectors must survive moving the camera out of its workspace. */
+#monitor374[data-module="auto"] .camera{position:relative!important;display:block!important;flex:0 0 auto!important;width:100%!important;max-width:100%!important;overflow:hidden!important;min-width:0!important}
+#monitor374[data-module="auto"] #video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important}
+#monitor374[data-module="auto"] #cameraOverlay{position:absolute!important;left:7px;right:7px;bottom:7px;display:grid;gap:4px;pointer-events:none;z-index:3;min-width:0;max-height:40%;overflow:hidden}
+#monitor374[data-module="auto"] #cameraOverlay .recognition-card{background:#101710df;border-color:#48714c;min-width:0;max-width:100%;margin:0}
+#monitor374[data-module="auto"] #cameraOverlay .recognition-info{min-width:0;overflow:hidden}
+#monitor374[data-module="auto"] #cameraOverlay .result-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#monitor374[data-module="auto"] #cameraOverlay .recognition-head h3{display:none}
+#monitor374[data-module="auto"] #cameraOverlay .recognition-card img{width:32px!important;height:28px!important}
+#monitor374[data-module="auto"] .monitorText{max-width:100%;overflow-wrap:anywhere;max-height:48px;overflow:hidden}
 </style></head>
 <body>
 <main>
@@ -374,11 +385,11 @@ body.monitor374 {overflow:hidden!important}
 </nav>
 </div>
 <div class="logo"><span class="mono-icon" aria-hidden="true">🚘</span></div>
-<div><h1>AutoSpotter</h1><p>Versie 8.37.4 · Live herkenning</p></div>
+<div><h1>AutoSpotter</h1><p>Versie 8.38.0 · Live herkenning</p></div>
 </header>
 
 <div id="homeModuleNav" class="panel" aria-label="Cameramodule">
-<div class="workspace-title"><h2 id="workspaceModeLabel">AutoSpotter</h2><button id="viewModeToggle" class="secondary" type="button" aria-pressed="false">Beheerweergave</button><span class="note">v8.37.4</span></div>
+<div class="workspace-title"><h2 id="workspaceModeLabel">AutoSpotter</h2><button id="viewModeToggle" class="secondary" type="button" aria-pressed="false">Beheerweergave</button><span class="note">v8.38.0</span></div>
 <div class="mode-switch" role="group" aria-label="Hoofdweergave"><button id="modeAuto" type="button" aria-pressed="true" aria-controls="cameraWorkspace">AutoSpotter</button><button id="modeScan" type="button" aria-pressed="false" aria-controls="folderScanSpotter">ScanSpotter AI</button></div>
 <details id="macLiveBox" class="status" hidden><summary id="macAIIndicator">○ AI uit</summary><span id="macLiveState"></span><div id="macLastResult"></div><button id="macQueueLink" type="button" class="secondary full">AI-wachtrij openen</button></details><div class="note" id="scanModeHint" hidden>ScanSpotter · dakcamera-herkenning</div><div id="homeCommonWarning" role="status" hidden></div>
 </div>
@@ -803,7 +814,7 @@ body.monitor374 {overflow:hidden!important}
 <div class="panel"><h3>Eigen foto's toevoegen</h3><label for="roofLocalFiles">Kies een of meer foto's (JPEG, PNG, WebP)</label><input id="roofLocalFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple>
 <button id="roofLocalImport" class="primary full" type="button">Foto's opslaan om te markeren</button>
 <label for="roofArchiveFile">Privé fotobestand of eerdere fotoback-up</label><input id="roofArchiveFile" type="file" accept=".json,application/json"><button id="roofArchiveImport" class="secondary full" type="button">Fotobestand toevoegen</button>
-<p id="roofArchiveStatus" role="status" class="note">Foto's worden lokaal opgeslagen vóór het markeren. Bestaande foto's blijven behouden.</p>
+<p id="roofArchiveStatus" role="status" class="note">Dakreferenties worden geladen… Bestaande foto’s blijven behouden.</p>
 <button id="roofArchiveExport" class="secondary full" type="button">Alle dakfoto's en beoordelingen back-uppen</button>
 <p class="note">Bewaar een privé back-up buiten de app. Browsergegevens wissen of een andere browser gebruiken kan lokale opslag onbereikbaar maken.</p></div>
 <p class="note">Markeer de camera's van eigen foto's of haal een toegestane openbare bronfoto op. Alleen definitief goedgekeurde voorbeelden worden getraind.</p>
@@ -821,7 +832,7 @@ body.monitor374 {overflow:hidden!important}
 <div class="panel"><h2>Trainingsset</h2><p id="roofBuilderCounts" class="note"></p><button id="roofBuilderExport" class="primary" disabled>Trainingsbestand downloaden</button> <p class="small muted">Opgeslagen voorbeelden blijven lokaal bewaard. Exporteer desgewenst een kopie. De huidige ScanSpotter-import vereist ten minste 3 positieve en 8 negatieve bruikbare voorbeelden. Zelfs bij voldoende goedgekeurde foto's kunnen er nog afbeeldingen afvallen als de voertuigdetector de auto niet vindt. Volledige voertuigen en close-ups kunnen als afzonderlijke voorbeelden worden opgeslagen. Gebruik bij een positieve foto een nauwkeurige markering. Bewaar dit bestand als privé trainingsmateriaal met bronvermelding.</p><div id="roofBuilderList" class="roof-list"></div></div>
 </div><div id="folderRoofPending" hidden><section class="panel"><div class="roof-counts" id="roofPendingStats"></div><p class="note">Controleer de markering en het label. Alleen na definitieve goedkeuring telt het voorbeeld mee.</p><div id="roofPendingList"></div></section></div><div id="folderRoofRefs" hidden><section class="panel"><div class="roof-counts" id="roofRefsStats"></div><p class="note">Alle opgeslagen dakfoto’s: goedgekeurd, wachtend, concept, afgewezen en duplicaten. Alleen geschikte goedgekeurde voorbeelden worden getraind.</p><div id="roofRefsList"></div></section></div>
  <div id="folderKentisPot" hidden><section class="panel">
-<div class="workspace-title"><h2>KentisPot</h2><span class="note">Nederlands kenteken · v8.37.4</span></div>
+<div class="workspace-title"><h2>KentisPot</h2><span class="note">Nederlands kenteken · v8.38.0</span></div>
 <p class="note">Het groene kader verschijnt bij een detectie tijdens de scan. Richt op één kenteken. Eén beeld volstaat bij een sterke exacte lezing; anders volgt een tweede beeld. Controleer daarna het gelezen kenteken op de foto. Pas na Akkoord wordt de camera uitgezet en worden de RDW-gegevens opgezocht.</p>
 <div class="plate-frame">
 <video id="plateVideo" autoplay muted playsinline></video>
@@ -1239,10 +1250,14 @@ async function loadReferences(){
 function isScanAutoLabel(name){
  return /^(scanauto|scaneauto|scanautos)$/.test(String(name||"").toLowerCase().replace(/[^a-z]/g,""));
 }
-function scanAutoSelected(){return false;} // 8.37.4: dakcamera-herkenning uitsluitend in ScanSpotter.
+function scanAutoSelected(){return false;} // 8.38.0: dakcamera-herkenning uitsluitend in ScanSpotter.
 function rankReferenceMatches(features,items,key="features"){
  const scores=new Map();
- for(const ref of items){
+ const groups=new Map();
+ for(const ref of items){if(!ref.name||!ref[key]||ref[key].length!==features?.length)continue;const n=canonicalVehicleName(ref.name);if(!groups.has(n))groups.set(n,[]);groups.get(n).push(ref);}
+ const eligible=[...groups.values()];const cap=Math.min(8,...eligible.map(g=>g.length));
+ const balanced=eligible.flatMap(g=>{g.sort((a,b)=>String(a.id).localeCompare(String(b.id)));return Array.from({length:cap},(_,i)=>g[Math.floor((i+.5)*g.length/cap)]);});
+ for(const ref of balanced){
   if(!ref.name||!ref[key]||ref[key].length!==features?.length)continue;
   const similarity=cosineSimilarity(features,ref[key]);
   const name=canonicalVehicleName(ref.name);if(!scores.has(name))scores.set(name,[]);
@@ -1419,7 +1434,7 @@ function invalidateVehicleLearners(){
 }
 function scheduleVehicleLearning(){
  if(document.hidden||!modelReady||!learningCacheReady||!referencesReady||learnTimer!==null||learnRunning||!learnDirty||activeFolder==="photos")return;
- learnTimer=setTimeout(()=>{learnTimer=null;if(learningIdle())void trainVehicleLearning();else if(learnDirty)scheduleVehicleLearning();},2500);
+ learnTimer=setTimeout(()=>{learnTimer=null;if(learningIdle())void trainVehicleLearning();else if(learnDirty)scheduleVehicleLearning();},stream||soloStream||plateStream?10000:2500);
 }
 async function trainVehicleLearning(){
  if(learnRunning)return;
@@ -2210,7 +2225,8 @@ async function maybeLiveCarAI(frame,localMatch,box,epoch,moving=false,capturedAt
    if(!sameScene())return;
   }
   clearLiveCarAIResult();liveCarResultEpoch=epoch;liveCarResultAt=Date.now();$("brandRecognitionCard").hidden=true;
-  const decision=recognitionDecision(mode,top,localMatch);
+  const decision=top&&logoConflict38(top.name,epoch)?"logo-conflict":recognitionDecision(mode,top,localMatch);
+  if(decision==="logo-conflict"){dinoVoteCount=0;setPrimaryVehicleLabel("Voertuig");liveCarStatus("Merk-AI en embleem verschillen · geen model bevestigd.");return;}
   if(decision==="conflict"){
    dinoVoteEpoch=epoch;dinoVoteName="";dinoVoteCount=0;
    $("liveCarAIImage").src=vehicleCrop;$("liveCarAIImage").hidden=false;$("liveCarAIName").textContent="Mogelijk (AI): "+top.name+" · verschil met lokaal";setPrimaryVehicleLabel("Mogelijk: "+top.name);
@@ -2589,6 +2605,8 @@ function logoRefreshUI(){
  $("logoOwnAdd").disabled=!main.length;
 }
 async function logoReload(){logoRows=await logoRead();logoTemplates=logoRows.flatMap(r=>(r.sigs||[]).filter(logoVectorOK).map(sig=>({name:r.name,slug:r.slug,sig})));logoRefreshUI();}
+function logoBrandKey38(name){return String(name||"").toLowerCase().replace(/[^a-z0-9]/g,"").replace(/^mercedesbenz$/, "mercedes").replace(/^vw$/, "volkswagen");}
+function logoConflict38(name,epoch){const hit=logoLastHit;if(!hit?.vehicleBound||hit.epoch!==epoch||Date.now()-hit.at>2500)return false;const model=logoBrandKey38(name),brand=logoBrandKey38(hit.name);const known=["volkswagen","audi","mercedes","bmw","toyota","renault","peugeot","volvo","ford","opel","skoda","seat","kia","hyundai","nissan","honda","mazda","fiat","citroen","tesla","landrover","porsche"];const detected=known.find(k=>model.startsWith(k));return !!(detected&&known.includes(brand)&&detected!==brand);}
 function logoReset(){clearTimeout(logoRingTimer);$("logoScanRing").hidden=true;logoLastHit=null;logoEpoch=-1;logoVote="";logoHits=0;logoAt=0;logoSeen=0;$("logoLiveHint").hidden=true;}
 function logoSearch(frame,box=null){
  const W=frame.naturalWidth||frame.width,H=frame.naturalHeight||frame.height;
@@ -2600,7 +2618,7 @@ function logoSearch(frame,box=null){
   const w=region.w*scale,h=w*W/H,x=region.x+region.w*xx-w/2,y=region.y+region.h*yy-h/2;
   if(x>=region.x&&y>=region.y&&x+w<=region.x+region.w&&y+h<=region.y+region.h&&w*W>=20&&h*H>=20)candidates.push({x,y,w,h});
  }
- try{for(const r of candidates){const hit=logoRank(logoSample(frame,r.x*W,r.y*H,r.w*W,r.h*H),logoTemplates);if(hit&&(!best||hit.score>best.score))best={...hit,region:r};}
+ try{for(const r of candidates){const hit=logoRank(logoSample(frame,r.x*W,r.y*H,r.w*W,r.h*H),logoTemplates);if(hit&&(!best||((hit.score>=.91&&hit.margin>=.065)?1:0)>((best.score>=.91&&best.margin>=.065)?1:0)||(((hit.score>=.91&&hit.margin>=.065)?1:0)===((best.score>=.91&&best.margin>=.065)?1:0)&&hit.score+hit.margin*.35>best.score+best.margin*.35)))best={...hit,region:r};}
  logoDiagnostic=best?best.name+" · score "+Math.round(best.score*100)+"% · marge "+Math.round(best.margin*100)+" pt":"Geen bruikbare beeldkenmerken";
  return best;
  }catch(e){logoDiagnostic="Logoscan fout: "+e.message;console.warn(logoDiagnostic,e);return null;}
@@ -2614,13 +2632,13 @@ async function logoManualPhoto(crop,photo){
 }
 function logoTick(frame,box,epoch){
  if(!logoEnabled||logoBusy||!scanning)return;
- const now=Date.now();if(now-logoLastScan<2200)return;logoLastScan=now;
+ const now=Date.now();if(now-logoLastScan<900||livePlateBusy||liveCarAIJob||featureTask)return;logoLastScan=now;
  const el=$("logoLiveHint");el.hidden=false;
  if(logoTemplates.length<4){el.textContent="Logo’s laden of onvoldoende referenties";return;}
  if(logoEpoch!==epoch){logoVote="";logoHits=0;logoEpoch=epoch;}
  const hit=logoSearch(frame,box);const qualified=hit&&hit.score>=.91&&hit.margin>=.065;
  if(qualified){if(logoVote===hit.slug)logoHits++;else{logoVote=hit.slug;logoHits=1;}}else{logoVote="";logoHits=0;}
- const confirmed=qualified&&logoHits>=2;logoLastHit=confirmed?hit:null;logoDraw(confirmed?hit:null,confirmed);
+ const confirmed=qualified&&logoHits>=2;logoLastHit=confirmed?{...hit,epoch,at:now,vehicleBound:!!box}:null;logoDraw(confirmed?hit:null,confirmed);
  el.hidden=!confirmed;el.textContent=confirmed?"Logo · mogelijk "+hit.name:"";
 }
 async function logoImport(){
@@ -2748,7 +2766,8 @@ async function scanLiveVehicleFrame(){
   let photo=null;
   const getPhoto=()=>photo??(photo=frame.toDataURL("image/jpeg",.88));
   updateScanAutoResult(getPhoto,matches.scanAuto,Date.now(),epoch);
-  const match=matches.brand;
+  let match=matches.brand;
+  if(match&&logoConflict38(match.bestName,epoch)){match={...match,accepted:false,name:"Onbekende auto",referenceConflict:true,reserveQualified:false};$("liveReferenceStatus").textContent+=" · conflict met embleem";}
   maybeMacVision(frame,box,match,epoch);
   if(sceneRDWReady()){dismissStaleBrandReview();clearLiveCarAIResult();renderSceneRDW();if(sceneRDW.model)observeRepeatModel(sceneRDW.model,moving);return;}
   if(!match){
@@ -5389,7 +5408,7 @@ let roofAutoTimer=null,roofAutoAttempted=false,soloQueuedLive=false,roofStartupR
 const ROOF_FEEDBACK_KEY="scanspotter_roof_feedback_v1",ROOF_FEEDBACK_LIMIT=200;
 let roofFeedback=[],roofFeedbackTimer=null;
 function roofFeedbackCount(){return roofFeedback.length;}
-function renderRoofFeedback(){const el=$("roofFeedbackStatus");if(el)el.textContent="Leerfeedback: "+roofApprovedRows().length+" eigen goedgekeurde dakfoto’s · "+roofFeedbackCount()+" oudere leerfeedback"+(roofFeedbackDirty()?" · wacht op training.":".");}
+function renderRoofFeedback(){const el=$("roofFeedbackStatus");if(el)el.textContent=roofDataLoadState!=="ready"?(roofDataLoadState==="error"?"Dakreferenties laden mislukt; opnieuw openen om te proberen.":"Eigen dakreferenties worden geladen…"):"Leerfeedback: "+roofApprovedRows().length+" eigen goedgekeurde dakfoto’s · "+roofFeedbackCount()+" oudere leerfeedback"+(roofFeedbackDirty()?" · wacht op training.":".");}
 function roofFeedbackDirty(){return roofFeedback.length>0&&roofClassifier?.source!=="file"&&(Number(roofClassifier?.feedbackCount)||0)!==roofFeedback.length;}
 function loadRoofFeedback(){
  try{const saved=JSON.parse(localStorage.getItem(ROOF_FEEDBACK_KEY)||"[]");if(Array.isArray(saved))roofFeedback=saved.filter(x=>x&&(x.y===0||x.y===1)&&vectorOK(x.f)).slice(0,ROOF_FEEDBACK_LIMIT);}catch(error){console.warn("Dakfeedback kon niet worden geladen",error);}
@@ -5842,6 +5861,7 @@ async function scanSoloFrame(mediaTime){
 
 // Navigation only: vehicle camera stays on Home; KentisPot has its own folder.
 
+let roofDataLoadState="loading",roofDataRefreshToken=0;
 let roofDataDB=null,roofDataOpening=null,roofDataRows=[],roofDataTimer=null,roofDataBusy=false;
 function openRoofData(){
  if(roofDataDB)return Promise.resolve(roofDataDB);
@@ -5857,14 +5877,18 @@ async function extraWrite(name,item,remove=false){const d=await openRoofData();r
 function validRoofData(x){return !!(x&&typeof x.id==="string"&&x.id&&typeof x.group==="string"&&["positive","normal","hard"].includes(x.label)&&["draft","pending","approved","rejected","archived"].includes(x.state)&&x.rights===true&&typeof x.data==="string"&&/^data:image\/(jpeg|png|webp);base64,/.test(x.data)&&x.data.length<12*1024*1024&&(x.state==="draft"||x.label!=="positive"||Array.isArray(x.boxes)&&x.boxes.some(b=>b&&[b.x,b.y,b.w,b.h].every(Number.isFinite)&&b.x>=0&&b.y>=0&&b.w>0&&b.h>0&&b.x+b.w<=1.001&&b.y+b.h<=1.001)));}
 function roofApprovedRows(){const seen=new Set();return roofDataRows.filter(x=>{if(x.state!=="approved"||x.duplicate||!validRoofData(x)||seen.has(x.group))return false;seen.add(x.group);return true;});}
 function roofDataSignature(){return roofApprovedRows().map(x=>x.id+":"+x.label+":"+String(x.reviewedAt||"")).sort().join("|");}
-function roofDataDirty(){return !!roofApprovedRows().length&&roofClassifier?.roofDataSignature!==roofDataSignature();}
+function roofDataDirty(){return roofDataLoadState==="ready"&&!!roofApprovedRows().length&&roofClassifier?.roofDataSignature!==roofDataSignature();}
 async function refreshRoofData(){
- const raw=await extraAll("roofPhotos");roofDataRows=raw.filter(validRoofData);renderRoofFeedback();
+ const token=++roofDataRefreshToken;let raw;
+ try{raw=await extraAll("roofPhotos");}catch(error){if(token===roofDataRefreshToken){roofDataLoadState="error";renderRoofFeedback();$("roofArchiveStatus").textContent="Dakdatabase niet geladen; bestaande gegevens niet gewist. Open opnieuw om te herstellen.";if(activeFolder==="roofpending"||activeFolder==="roofrefs")renderRoofData();}throw error;}
+ if(token!==roofDataRefreshToken)return;
+ roofDataRows=raw.filter(validRoofData);roofDataLoadState="ready";renderRoofFeedback();
  $("roofArchiveStatus").textContent="Lokale opslag: "+raw.length+" foto-items · "+roofDataRows.length+" bruikbaar · "+(raw.length-roofDataRows.length)+" niet weergegeven. Back-up bevat ook niet-weergegeven items.";
  $("roofPendingCount").textContent=roofDataRows.filter(x=>["pending","draft"].includes(x.state)).length+" te beoordelen / markeren";
  if(activeFolder==="roofpending"||activeFolder==="roofrefs")renderRoofData();
 }
 function renderRoofData(){
+ if(roofDataLoadState!=="ready"){for(const id of ["roofPendingStats","roofRefsStats","roofPendingList","roofRefsList"])$(id).textContent=roofDataLoadState==="error"?"Database niet geladen. Open opnieuw om te proberen.":"Dakreferenties laden…";return;}
  const pending=roofDataRows.filter(x=>["pending","draft"].includes(x.state)),approved=roofApprovedRows();
  const stats=[["Opgeslagen",roofDataRows.length],["Wachtend",pending.length],["Dakcamera",approved.filter(x=>x.label==="positive").length],["Tegenvoorbeeld",approved.filter(x=>x.label!=="positive").length]];
  for(const id of ["roofPendingStats","roofRefsStats"]){const host=$(id);host.replaceChildren();for(const [label,n] of stats){const d=document.createElement("div"),v=document.createElement("strong");v.textContent=n;d.append(v,document.createTextNode(label));host.append(d);}}
@@ -5915,6 +5939,18 @@ async function persistManualDraft(photo){manualDraftToken=uid();try{await extraW
 async function restoreManualDraft(){try{const draft=(await extraAll("drafts")).find(x=>x.id==="manual");if(!draft||currentPhoto||!/^data:image\/jpeg;base64,/.test(draft.photo))return;if(draft.token&&await getSavedItem("album","draft_album_"+draft.token)){await extraWrite("drafts",{id:"manual"},true);return;}manualDraftToken=typeof draft.token==="string"?draft.token:uid();showPreview(draft.photo,null,"manual");setManualPhotoGuess(null);$("photoReviewStatus").textContent="Niet-afgeronde foto hersteld · kies merk/model en bewaar.";}catch(e){console.warn("Concept herstellen",e);}}
 
 
+// Optional repository archive. Only explicitly approved, publishable reference photos.
+let fixedRoofAttempt=null;
+async function loadFixedRoofReferences(){
+ if(fixedRoofAttempt)return fixedRoofAttempt;
+ fixedRoofAttempt=(async()=>{
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+  try{const response=await fetch("dakcamera-referenties/referenties.json",{signal:controller.signal,cache:"no-cache"});if(response.status===404)return 0;if(!response.ok)throw Error("HTTP "+response.status);
+   const doc=await response.json();if(doc.app!=="ScanSpotterPrivateArchive"||doc.version!==1||!Array.isArray(doc.items)||doc.items.length>500)throw Error("Ongeldig vast dakarchief");
+   const rows=doc.items.filter(x=>validRoofData(x)&&x.state==="approved");let added=0;for(let i=0;i<rows.length;i+=4)added+=await roofArchiveAdd(rows.slice(i,i+4));return added;
+  }finally{clearTimeout(timer);}
+ })().catch(e=>{console.warn("Vaste dakreferenties niet geladen:",e);return 0;});return fixedRoofAttempt;
+}
 async function roofArchiveAdd(rows){
  const d=await openRoofData();return new Promise((resolve,reject)=>{
   const tx=d.transaction("roofPhotos","readwrite"),store=tx.objectStore("roofPhotos"),keys=store.getAllKeys();let count=0;
@@ -6221,7 +6257,7 @@ refreshFolderCounts();syncFolderPlateStatus();
 let spotterMode='auto',compactReviewChoice='',compactLayoutReady=false,resumeLiveAfterPhoto=null;
 const compactReviewIds={brand:'feedback',scan:'scanAutoReviewBox',plate:'livePlateReviewBox',photo:'photoReview',alert:'livePlateAlert'};
 function scanSpotterMode(){return spotterMode==='scan';}
-// 8.37.4: optional MacBook analysis. All requests are opt-in, authenticated,
+// 8.38.0: optional MacBook analysis. All requests are opt-in, authenticated,
 // isolated from the local scan loop and never used as training approvals.
 const macAI={base:"",token:"",enabled:false,auto:false,roof:false,connecting:false,uploading:false,checking:false,generation:0,jobs:[],uncertain:new Map(),events:[],answer:"",next:0,tracks:[],serial:0,skipped:0,session:-1,chat:[],chatSignature:"",chatNotice:""};
 const MAC_CAP=8;
@@ -6335,8 +6371,8 @@ function macAIFlushTracks(now,primaryChecked){
  if(!macAI.enabled||!macAI.auto||liveSafeActive()||macAI.uploading||!macAIHasRoom("vision")||Date.now()<macAI.next)return;
  const t=macAI.tracks.find(t=>!t.sent&&!t.known&&t.image&&((t.departed)||(t.index!==0&&now-t.created>=250)||(t.index===0&&(primaryChecked||now-t.created>1600))));
  if(!t)return;
- t.sent=true;const image=t.image;delete t.image;
- void macAIRequest("vision",{image},"live");
+ t.sent=true;const image=t.image;
+ void macAIRequest("vision",{image},"live").then(ok=>{if(ok)delete t.image;else t.sent=false;}).catch(()=>{t.sent=false;});
 }
 function maybeMacVision(frame,box,match,epoch){
  const t=macAI.tracks.find(x=>x.index===0&&x.epoch===epoch);
@@ -6345,7 +6381,7 @@ function maybeMacVision(frame,box,match,epoch){
 }
 function maybeMacRoof(frame,track,score){
  if(!macAI.enabled||!macAI.roof||!soloRunning||document.hidden||track.macSent||!macAIHasRoom("roof")||macAI.uploading||score!==null&&score<45)return;
- try{if(macAIQuality(frame,track.box)<3)return;const image=macAICrop(frame,track.box,true);if(!image)return;track.macSent=true;void macAIRequest("roof",{image},"roof");}catch(_){}
+ try{if(macAIQuality(frame,track.box)<3)return;const image=macAICrop(frame,track.box,true);if(!image)return;track.macSent=true;void macAIRequest("roof",{image},"roof").then(ok=>{if(!ok)track.macSent=false;}).catch(()=>{track.macSent=false;});}catch(_){}
 }
 function macChatHistory(){
  const history=[];let remaining=1600;
@@ -6436,7 +6472,7 @@ function macAIStatusCategory(text){
  return "";
 }
 function macAIDiagnosis(){
- return {versie:"8.37.4",module:scanSpotterMode()?"ScanSpotter":"AutoSpotter",camera:!!stream,live:!!scanning,scanSpotterCamera:!!soloStream,scanSpotterLive:!!soloRunning,prestatiemodus:performanceMode,duur:liveDuration,kaders:$("vehicleOutline")?.value||"",kentekenActief:liveOCRAllowed(),rdwActief:autoRDWEnabled(),beeldmodelKlaar:!!modelReady,referenties:Array.isArray(references)?references.length:0,metingen:Object.fromEntries(Object.entries(liveTimings).map(([k,v])=>[k,v.ms])),macAnalyse:macAIPending().length,gebeurtenissen:macAI.events.slice(-20).map(e=>({type:e.kind,leeftijdSec:Math.round((Date.now()-e.at)/1000)}))};
+ return {versie:"8.38.0",module:scanSpotterMode()?"ScanSpotter":"AutoSpotter",camera:!!stream,live:!!scanning,scanSpotterCamera:!!soloStream,scanSpotterLive:!!soloRunning,prestatiemodus:performanceMode,duur:liveDuration,kaders:$("vehicleOutline")?.value||"",kentekenActief:liveOCRAllowed(),rdwActief:autoRDWEnabled(),beeldmodelKlaar:!!modelReady,referenties:Array.isArray(references)?references.length:0,metingen:Object.fromEntries(Object.entries(liveTimings).map(([k,v])=>[k,v.ms])),macAnalyse:macAIPending().length,gebeurtenissen:macAI.events.slice(-20).map(e=>({type:e.kind,leeftijdSec:Math.round((Date.now()-e.at)/1000)}))};
 }
 function macAISetStatus(message){$("macStatus").textContent=message;}
 function macAISettingOptions(){
@@ -6801,11 +6837,11 @@ $("plateLabelSearch").oninput=renderPlateLabels;
 updateInternetControls();
 updateThreshold();loadFavorites();loadSelectedCategories();loadWatchedPlates();renderWatchedPlates();
 (async()=>{
- try{const modelTask=loadModel();await openDB();await restoreManualDraft();if(currentPhoto&&previewKind==="manual"&&scanSpotterMode())setSpotterMode("auto");void refreshRoofData().then(()=>{window.__roofBuilderRefresh(roofDataRows);scheduleRoofDataTraining();}).catch(console.warn);await showStoredReferences();await loadPlateLabels();try{if(navigator.storage?.persist){const persistent=await navigator.storage.persist();console.log("Persistente opslag aangevraagd:",persistent);}}catch(e){console.warn("Persistente opslag niet beschikbaar:",e);}
+ try{const modelTask=loadModel();await openDB();await restoreManualDraft();if(currentPhoto&&previewKind==="manual"&&scanSpotterMode())setSpotterMode("auto");await refreshRoofData().then(()=>{window.__roofBuilderRefresh(roofDataRows);scheduleRoofDataTraining();}).catch(console.warn);await showStoredReferences();await loadPlateLabels();try{if(navigator.storage?.persist){const persistent=await navigator.storage.persist();console.log("Persistente opslag aangevraagd:",persistent);}}catch(e){console.warn("Persistente opslag niet beschikbaar:",e);}
   await modelTask;if(modelReady)await loadReferences();
   referencesReady=true;await restoreVehicleLearners();refreshCameraReadiness();
   if(!stream&&modelReady)status("AutoSpotter is klaar voor gebruik.");
-  roofStartupReady=true;scheduleRoofDataTraining();if(scanSpotterMode())refreshScanHome();else scheduleRoofBuiltin();
+  roofStartupReady=true;void loadFixedRoofReferences().then(async n=>{if(n){await refreshRoofData();window.__roofBuilderRefresh(roofDataRows);scheduleRoofDataTraining();}}).catch(console.warn);scheduleRoofDataTraining();if(scanSpotterMode())refreshScanHome();else scheduleRoofBuiltin();
   void renderReferences(false).then(renderCategoryControls).catch(console.warn);
   void renderAlbum().catch(console.warn);void renderQueue().catch(console.warn);
  }catch(error){console.error(error);status("Lokale database kon niet worden geopend: "+error.message);}
@@ -6826,7 +6862,7 @@ function closeMonitor374(){if(!monitor374)return;const m=monitor374;monitor374=n
 function openMonitor374(solo){
  closeMonitor374();const camera=solo?$("scanSoloCamera"):video.parentElement;const v=solo?$("scanSoloVideo"):video;
  const anchor=document.createComment("camera position");camera.before(anchor);
- const root=document.createElement("div");root.id="monitor374";root.setAttribute("role","region");root.setAttribute("aria-label","Live cameramonitor");
+ const root=document.createElement("div");root.id="monitor374";root.dataset.module=solo?"solo":"auto";root.setAttribute("role","region");root.setAttribute("aria-label","Live cameramonitor");
  const bar=document.createElement("div");bar.className="monitorBar";const text=document.createElement("div");text.className="monitorText";text.setAttribute("role","status");
  function button(label,fn){const b=document.createElement("button");b.type="button";b.className="secondary";b.textContent=label;b.onclick=fn;bar.append(b);}
  button("Terug",()=>{closeMonitor374();});button("Pauze",()=>solo?pauseSoloLive():stopLive());button("Stop",()=>solo?stopSoloCamera():stopCamera());
