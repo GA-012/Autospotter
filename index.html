@@ -392,7 +392,7 @@ body[data-view="admin"] #folderScanSpotter .module-links{display:grid}
 </nav>
 </div>
 <div class="logo"><span class="mono-icon" aria-hidden="true">🚘</span></div>
-<div><h1>AutoSpotter</h1><p>Versie 8.38.1g.2-zoom kentekenherstel · Live herkenning</p></div>
+<div><h1>AutoSpotter</h1><p>Versie 8.38.1g.3 · Snellere live kentekenherkenning</p></div>
 </header>
 
 <div id="homeModuleNav" class="panel" aria-label="Cameramodule">
@@ -1065,7 +1065,7 @@ function livePlateDue(now=Date.now()){return liveOCRAllowed()&&now>=nextLivePlat
 // Adapt the interval to actual detector cost; the scheduler still yields to image recognition.
 function livePlatePresenceDelay(ms,unreadable=false){
  const elapsed=Number.isFinite(ms)?Math.max(0,ms):0;
- return Math.round(Math.max(unreadable?2200:1500,Math.min(unreadable?4500:3500,elapsed*1.5)));
+ return Math.round(Math.max(unreadable?2200:850,Math.min(unreadable?4500:2500,elapsed*1.25)));
 }
 function maybeScheduleLivePlate(){
  if(!scanning||document.hidden||!stream||!livePlateDue()||busy||livePlateBusy||plateScanBusy||extraCarJob||liveCarAIJob||vehicleDetectorLoading||vehicleDetectorPending||featureTask||photoActionBusy||mainPlateTask||plateModelLoading||ocrModelLoading||fastOcrLoading )return;
@@ -1759,7 +1759,7 @@ function sceneVisualWait(now=Date.now()){
 function sceneRDWBlocksBrandPrompt(){return sceneRDWReady()||sceneVisualWait();}
 function prioritizeLivePlate(now=Date.now()){
  if(!rdwPriorityEnabled()||now<plateMemoryRetryAt)return;
- nextLivePlateAt=Math.min(nextLivePlateAt,Math.max(now,lastLivePlateAttemptAt+900));
+ nextLivePlateAt=Math.min(nextLivePlateAt,Math.max(now,lastLivePlateAttemptAt+500));
 }
 function showSceneRDW(context,plate,vehicle=null,confirmed=false){
  if(!currentSceneContext(context))return false;
@@ -2772,6 +2772,12 @@ async function scanLiveVehicleFrame(){
    sharedLivePlateAt=capturedAt;sharedLivePlateContext={...sceneContext(),at:capturedAt,verifiedFrame:true};
   }
   if(sceneRDWReady())renderSceneRDW();
+  // Live only: give a fresh verified plate frame priority before expensive brand inference.
+  // The existing scheduler starts OCR after this cycle releases its busy flag.
+  // Preserve a local brand turn after each completed plate attempt.
+  if(!liveBrandTurn&&sharedLivePlateContext&&currentSceneContext(sharedLivePlateContext)&&livePlateDue()&&!livePlateBusy&&!liveCarAIJob&&!extraCarJob&&!plateScanBusy&&!plateModelLoading&&!ocrModelLoading&&!fastOcrLoading&&!featureTask&&!mainPlateTask){
+   perfMessage("Kenteken eerst · merkherkenning volgt.");return;
+  }
   // Only lightweight detection continues during a heavy worker task; no overlapping feature inference.
   if(livePlateBusy||liveCarAIJob||extraCarJob||plateScanBusy||plateModelLoading||ocrModelLoading||fastOcrLoading){
    perfMessage(perfPreset().label+" · voertuigkaders actief; wacht op lopende AI-analyse.");return;
@@ -4765,7 +4771,7 @@ function startLivePlateWatch(){
  if(liveSafeActive()){$("livePlateStatus").textContent="Lichte testmodus: kenteken-AI tijdelijk uit.";return;}
  if(liveOCRAllowed())$("livePlateStatus").textContent="Kentekenlezer actief voor RDW-merk/model.";
  if(!liveOCRAllowed())return;
- liveBrandTurn=false;sharedLivePlateContext=null;sharedLivePlateAt=0;lastLivePlateAttemptAt=0;nextLivePlateAt=Date.now()+1000; // New detected vehicle advances the first check.
+ liveBrandTurn=false;sharedLivePlateContext=null;sharedLivePlateAt=0;lastLivePlateAttemptAt=0;nextLivePlateAt=Date.now()+300; // Earlier first live plate check.
 }
 // Alleen lokaliseren in de gewone cameravoorvertoning; geen OCR, foto-opslag of RDW.
 function startPreviewPlateWatch(){
@@ -6573,7 +6579,7 @@ function macAIStatusCategory(text){
  return "";
 }
 function macAIDiagnosis(){
- return {versie:"8.38.1g.2-zoom",module:scanSpotterMode()?"ScanSpotter":"AutoSpotter",camera:!!stream,live:!!scanning,scanSpotterCamera:!!soloStream,scanSpotterLive:!!soloRunning,prestatiemodus:performanceMode,duur:liveDuration,kaders:$("vehicleOutline")?.value||"",kentekenActief:liveOCRAllowed(),rdwActief:autoRDWEnabled(),beeldmodelKlaar:!!modelReady,referenties:Array.isArray(references)?references.length:0,metingen:Object.fromEntries(Object.entries(liveTimings).map(([k,v])=>[k,v.ms])),macAnalyse:macAIPending().length,gebeurtenissen:macAI.events.slice(-20).map(e=>({type:e.kind,leeftijdSec:Math.round((Date.now()-e.at)/1000)}))};
+ return {versie:"8.38.1g.3",module:scanSpotterMode()?"ScanSpotter":"AutoSpotter",camera:!!stream,live:!!scanning,scanSpotterCamera:!!soloStream,scanSpotterLive:!!soloRunning,prestatiemodus:performanceMode,duur:liveDuration,kaders:$("vehicleOutline")?.value||"",kentekenActief:liveOCRAllowed(),rdwActief:autoRDWEnabled(),beeldmodelKlaar:!!modelReady,referenties:Array.isArray(references)?references.length:0,metingen:Object.fromEntries(Object.entries(liveTimings).map(([k,v])=>[k,v.ms])),macAnalyse:macAIPending().length,gebeurtenissen:macAI.events.slice(-20).map(e=>({type:e.kind,leeftijdSec:Math.round((Date.now()-e.at)/1000)}))};
 }
 function macAISetStatus(message){$("macStatus").textContent=message;}
 function macAISettingOptions(){
