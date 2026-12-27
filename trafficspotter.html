@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d0f"><title>TrafficSpotter 1.0.20 Beta 5.3.1</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d0f"><title>TrafficSpotter 1.0.20 Beta 5.3.2</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
 :root{--bg:#0b0d0f;--surface:#14171a;--text:#f2f4f7;--muted:#98a2b3;--border:#30363d;--green:#22c55e}html.light{--bg:#f3f5f7;--surface:white;--text:#101828;--muted:#475467;--border:#d9e0e6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui}main{padding: max(8px,env(safe-area-inset-top)) 12px 90px;max-width:1100px;margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:21px;margin:4px 0}em{color:var(--green);font-style:normal}small,summary,p{color:var(--muted)}button,input,a{font:inherit}button,a.btn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;text-decoration:none;cursor:pointer}a{color:var(--green)}input{min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px;font-size:16px}input[type=range]{width:100%;accent-color:var(--green)}input[type=checkbox]{accent-color:var(--green)}#map{height:42dvh;min-height:210px;border-radius:12px;background:var(--surface);margin:8px 0}section,details{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px;margin:6px 0}summary{cursor:pointer;overflow-wrap:anywhere}summary strong{color:var(--text)}nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:6px 4px max(6px,env(safe-area-inset-bottom));background:var(--surface);z-index:1000}nav button{font-size:10px;min-width:0;padding:7px 1px}nav button span{display:block;font-size:18px}nav button.active{color:var(--green);border-color:var(--green)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.grid button{min-width:0;overflow-wrap:anywhere;min-height:60px}.grid span{display:block;font-size:22px}label{display:flex;justify-content:space-between;gap:8px;padding:8px 0}#search{flex:1;width:100%}.note{font-size:12px;color:var(--muted)}.warning{border-left:3px solid #f59e0b} [hidden]{display:none!important}@media(orientation:landscape) and (min-width:720px){.workspace{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}#map{height:65dvh;position:sticky;top:8px}} 
 .incident-icon{font-size:23px;background:#fff;border:2px solid #f59e0b;border-radius:50%;text-align:center;line-height:28px}
 #mapWrap{position:relative;isolation:isolate}#map{height:65dvh;min-height:300px;margin:6px 0}#map .leaflet-tile-pane{filter:brightness(.68) saturate(.65)}html.light #map .leaflet-tile-pane{filter:none}#navInstruction{font-size:clamp(22px,5vw,36px);color:var(--green)}#navStats{font-size:16px;color:var(--text);font-weight:600}#compassEdge{position:absolute;inset:0;pointer-events:none;z-index:500;overflow:hidden;border-radius:12px}#compassRay{position:absolute;inset:0;width:100%;height:100%}#compassInfo{position:absolute;bottom:25px;left:8px;max-width:85%;background:#101714e8;color:white;padding:8px;border-radius:8px;z-index:501;pointer-events:none}#mapTools{position:absolute;right:8px;top:8px;z-index:501;display:grid;gap:6px}#speedHud{position:absolute;left:8px;bottom:85px;z-index:501;background:#101714;color:white;border:2px solid #22c55e;border-radius:50%;width:65px;height:65px;display:grid;place-content:center;text-align:center;font-size:20px;font-weight:bold}#speedHud small{font-size:11px}dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;width:min(92vw,480px);max-height:80dvh;padding:18px}dialog::backdrop{background:#0009}dialog button{min-height:44px}dialog .row button{flex:1}.primary{background:#15803d!important;color:white!important}body[data-tab="Navigatie"] #map{height:60dvh} @media(orientation:landscape) and (min-width:720px){#map{height:70dvh} .workspace{grid-template-columns:1.6fr 1fr}} 
@@ -50,7 +50,7 @@ body:is([data-tab="Kaart"],[data-tab="Navigatie"]) #helpAlerts{top:calc(230px + 
 .priorityPin.urgent{--halo526:#f59e0b;--haloSoft526:#f59e0b55;box-shadow:0 0 0 5px var(--haloSoft526),0 0 16px 5px var(--halo526)!important;animation:none!important;overflow:visible!important}
 .priorityPin.urgent.medical{--halo526:#fbbf24;--haloSoft526:#fbbf2455}.priorityPin.urgent.fire{--halo526:#ef4444;--haloSoft526:#ef444455}.priorityPin.urgent.police{--halo526:#60a5fa;--haloSoft526:#60a5fa55}
 </style><style>.countCell524{min-width:0!important;cursor:pointer;touch-action:manipulation}.countCell524[aria-pressed="false"]{filter:grayscale(1)}#serviceGrid524{grid-template-columns:repeat(3,minmax(0,1fr))!important}</style><style>.iconBadge53{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex-shrink:0;border-radius:50%;background:color-mix(in srgb,currentColor 13%,transparent)}.iconBadge53 svg{display:block;flex-shrink:0}.refreshIcon53{display:inline-flex;align-items:center;gap:5px}.refreshIcon53 svg{width:16px;height:16px}.countCell524[aria-pressed="false"] strong,.countCell524[aria-pressed="false"] span{color:#9ca3af!important}</style></head>
-<body><main><header><div><h1>Traffic<em>Spotter</em> <small>1.0.20 Beta 5.3.1</small></h1><small>Verkeer · Navigatie · Veiligheid · Nieuws · SamenHelpen</small></div><button id="settings16" aria-label="Instellingen">⚙</button><button id="theme">🌓</button></header><div class="row"><a href="./index.html">‹ AutoSpotter</a><button id="gps">◎ GPS starten</button></div><p class="note" id="gpsStatus">GPS nog niet actief</p><div class="row"><input id="search" placeholder="Adres of bestemming"><button id="find">Zoek</button></div><div id="results"></div><div class="workspace"><div><section id="navHud" hidden><strong id="navInstruction" aria-live="polite"></strong><p id="navStats"></p><div class="row"><button id="previewStart527" class="primary" hidden>Start navigatie</button><button id="navFollow">Volgen aan</button><button id="navStop">Stop navigatie</button></div></section><div id="mapWrap"><div id="map"></div><div id="vectorMap" hidden></div><div id="compassEdge" hidden><svg id="compassRay" viewBox="0 0 100 100" preserveAspectRatio="none"><line id="edgeGlow" x1="50" y1="1" x2="50" y2="1" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><circle id="edgeDot" cx="50" cy="2" r="2" fill="#22c55e"/></svg></div><div id="compassInfo" hidden></div><div id="trafficNotice" hidden></div><div id="mapTools"><button id="layersButton" aria-label="Kaartfilters">☷</button><button id="centerMap" aria-label="Centreer GPS">◎</button><button id="zoomPlus" aria-label="Inzoomen">+</button><button id="zoomMinus" aria-label="Uitzoomen">−</button><button id="view3d" aria-label="Wissel kaartperspectief">3D</button><button id="compassEnable" aria-label="Kompas instellen">🧭</button></div><div id="speedHud" hidden><span id="speedValue">—</span><small>km/u</small></div></div><div class="row"><small id="radiusText"></small><button id="refresh">↻ Ververs</button></div><section id="serviceCounts524" hidden><strong>Actuele meldingen</strong><div class="countGrid524" id="serviceGrid524"></div><small id="serviceStatus524"></small></section></div><div><section id="panel"></section><div id="helpAlerts"></div><div id="alerts"></div><details><summary>Verbindingsinformatie</summary><p id="pstatus">P2000: laden…</p><p id="mapstatus">Kaart: laden</p><p id="ndwStatus">NDW: nog niet geladen</p><p>HartslagNu: officiële koppeling ontbreekt</p><p>Gebruikersmeldingen: lokaal of expliciet online via Community</p><p>iOS: achtergrondmeldingen niet gegarandeerd</p></details></div></div></main><dialog id="incidentDialog"><div id="incidentBody"></div><div class="row" id="incidentActions"></div></dialog><dialog id="layerDialog"></dialog><nav id="nav"></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<body><main><header><div><h1>Traffic<em>Spotter</em> <small>1.0.20 Beta 5.3.2</small></h1><small>Verkeer · Navigatie · Veiligheid · Nieuws · SamenHelpen</small></div><button id="settings16" aria-label="Instellingen">⚙</button><button id="theme">🌓</button></header><div class="row"><a href="./index.html">‹ AutoSpotter</a><button id="gps">◎ GPS starten</button></div><p class="note" id="gpsStatus">GPS nog niet actief</p><div class="row"><input id="search" placeholder="Adres of bestemming"><button id="find">Zoek</button></div><div id="results"></div><div class="workspace"><div><section id="navHud" hidden><strong id="navInstruction" aria-live="polite"></strong><p id="navStats"></p><div class="row"><button id="previewStart527" class="primary" hidden>Start navigatie</button><button id="navFollow">Volgen aan</button><button id="navStop">Stop navigatie</button></div></section><div id="mapWrap"><div id="map"></div><div id="vectorMap" hidden></div><div id="compassEdge" hidden><svg id="compassRay" viewBox="0 0 100 100" preserveAspectRatio="none"><line id="edgeGlow" x1="50" y1="1" x2="50" y2="1" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><circle id="edgeDot" cx="50" cy="2" r="2" fill="#22c55e"/></svg></div><div id="compassInfo" hidden></div><div id="trafficNotice" hidden></div><div id="mapTools"><button id="layersButton" aria-label="Kaartfilters">☷</button><button id="centerMap" aria-label="Centreer GPS">◎</button><button id="zoomPlus" aria-label="Inzoomen">+</button><button id="zoomMinus" aria-label="Uitzoomen">−</button><button id="view3d" aria-label="Wissel kaartperspectief">3D</button><button id="compassEnable" aria-label="Kompas instellen">🧭</button></div><div id="speedHud" hidden><span id="speedValue">—</span><small>km/u</small></div></div><div class="row"><small id="radiusText"></small><button id="refresh">↻ Ververs</button></div><section id="serviceCounts524" hidden><strong>Actuele meldingen</strong><div class="countGrid524" id="serviceGrid524"></div><small id="serviceStatus524"></small></section></div><div><section id="panel"></section><div id="helpAlerts"></div><div id="alerts"></div><details><summary>Verbindingsinformatie</summary><p id="pstatus">P2000: laden…</p><p id="mapstatus">Kaart: laden</p><p id="ndwStatus">NDW: nog niet geladen</p><p>HartslagNu: officiële koppeling ontbreekt</p><p>Gebruikersmeldingen: lokaal of expliciet online via Community</p><p>iOS: achtergrondmeldingen niet gegarandeerd</p></details></div></div></main><dialog id="incidentDialog"><div id="incidentBody"></div><div class="row" id="incidentActions"></div></dialog><dialog id="layerDialog"></dialog><nav id="nav"></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 'use strict';const $=id=>document.getElementById(id),cats=['🚓 Controle','🚓 Politie','🚒 Brandweer','🚑 Ambulance','📸 Flitsers','⚠️ Ongevallen','🚗 Files','🚧 Wegwerkzaamheden','⛔ Afsluitingen','↪️ Omleidingen','🚨 Gevaar','🔧 Pech','❄️ Gladheid','📦 Voorwerp op weg','🌫️ Slecht zicht','🌊 Wateroverlast','🌉 Brugopening','🚦 Defect verkeerslicht','🕳️ Wegdek'];const key='trafficspotter.settings.v1';function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}let s={helpAlarm:true,helpSound:true,helpSpeech:false,helpRadius:2,helpVolume:80,radius:2,sound:true,speech:false,theme:'dark',filters:cats.slice(),...load(key,{})};s.radius=Math.max(.5,Math.min(25,Number(s.radius)||2));if(!Array.isArray(s.filters))s.filters=cats.slice();if(!s.migration9){s.filters.push('🚓 Controle');s.migration9=true;store(key,s);}let reports=load('trafficspotter.reports.v1',[]),dismissed=new Set(load('trafficspotter.dismissed.v1',[])),heard=new Set(),feed=[],pos=null,fixTime=0,watch=null,busy=false,lastFetch=0,tab='Kaart',map,tiles,marker,circle,pins,audio,destination='',feedOk=false,scope='Landelijk',region='';const save=()=>store(key,s);function el(tag,text,parent){let x=document.createElement(tag);if(text!=null)x.textContent=text;if(parent)parent.append(x);return x}
 function btn(text,parent,fn){let b=el('button',text,parent);b.onclick=fn;return b}
@@ -77,8 +77,8 @@ async function refresh(){
  if(!s.p2000&&!s.nearby)return;feed=[...new Map([...feed,...received].filter(x=>{const t=messageEpoch(x.time);return Number.isFinite(t)?t>=cutoff&&t<=Date.now()+60000:received.some(y=>y.id===x.id);}).map(x=>[x.id,x])).values()];feedOk=received.length>0||complete||feed.length>0;const counts=['Ambulance','Brandweer','Politie'].map(c=>feed.filter(x=>x.category.endsWith(' '+c)).length);$('pstatus').textContent='P2000: '+feed.length+' · Ambulance '+counts[0]+' · Brandweer '+counts[1]+' · Politie '+counts[2]+' · '+(complete?'bronvenster opgehaald':'dekking niet bevestigd: '+(reason||'paginalimiet'))+' · '+new Date().toLocaleTimeString('nl-NL');render();
 }
 $('refresh').onclick=()=>{unlock();refresh()};function visible(){
- const all=[...(feedOk?feed:[]),...reports.filter(a=>Date.now()-a.ts<3600000),...ndwItems,...cloudRows.filter(a=>a.expires>Date.now())];
- const list=[...new Map(all.map(a=>[a.id,a])).values()].filter(a=>!dismissed.has(a.id)&&s.filters.includes(a.category)&&(a.category!=='📸 Flitsers'||['Kaart','Navigatie','P2000','Melden'].includes(tab))&&(a.source!=='NDW'||['Kaart','Navigatie','Melden','P2000'].includes(tab))).map(a=>({...a,dist:fresh()&&Number.isFinite(a.lat)&&Number.isFinite(a.lng)?distance(pos,[a.lat,a.lng]):null}));
+ const all=[...(feedOk?feed:[]),...reports.filter(a=>Date.now()-a.ts<3600000),...ndwActiveItems(),...cloudRows.filter(a=>a.expires>Date.now())];
+ const list=[...new Map(all.map(a=>[a.id,a])).values()].filter(a=>!dismissed.has(a.id)&&s.filters.includes(a.category)&&(a.category!=='📸 Flitsers'||['Kaart','Navigatie','P2000','Melden'].includes(tab))&&(a.source!=='NDW'||['Kaart','Navigatie','Melden','P2000'].includes(tab))).map(a=>({...a,dist:fresh()&&Number.isFinite(a.lat)&&Number.isFinite(a.lng)?((a.source==='NDW')?ndwDistance(a,pos):distance(pos,[a.lat,a.lng])):null}));
  list.sort((a,b)=>Number(priority(b))-Number(priority(a)));if(!s.p2000){for(let i=list.length-1;i>=0;i--)if(list[i].source==='P2000'&&(!s.nearby||list[i].dist===null||list[i].dist>s.radius))list.splice(i,1);}if(['Kaart','Navigatie'].includes(tab)){if(s.mapScope22==='Landelijk')return list;if(!fresh())return [];return list.filter(a=>a.dist!==null&&a.dist<=(s.mapScope22==='Regionaal'?50:s.radius));}
  return tab==='P2000'&&scope!=='In de buurt'?(scope==='Regio'&&region.trim()?list.filter(a=>[a.city,a.address,a.description].some(v=>String(v||'').toLowerCase().includes(region.trim().toLowerCase()))):list):list.filter(a=>a.dist!==null&&a.dist<=s.radius).sort((a,b)=>Number(priority(b))-Number(priority(a))||a.dist-b.dist);
 }
@@ -147,7 +147,7 @@ function initVector(){if(!window.maplibregl||!map)return;try{
  vector.on('error',()=>{if(!vectorReady){$('vectorMap').hidden=true;$('mapstatus').textContent='Vectorkaart niet beschikbaar · reservekaart actief'}});
  vector.on('click',e=>{if(tab==='Melden'){reportPoint=[e.lngLat.lat,e.lngLat.lng];$('panel').classList.remove('picking19');if($('reportLoc'))$('reportLoc').textContent='Gekozen locatie: '+reportPoint.map(x=>x.toFixed(5)).join(', ');}});
  }catch(e){$('vectorMap').hidden=true;$('mapstatus').textContent='Reservekaart actief: '+e.message;}}
-function styleVector(){if(!vectorReady)return;let dark=s.theme!=='light';for(const l of vector.getStyle().layers){try{let id=l.id.toLowerCase();if(l.type==='background')vector.setPaintProperty(l.id,'background-color',dark?'#101814':'#f3f5f2');if(l.type==='fill')vector.setPaintProperty(l.id,'fill-color',dark?(id.includes('water')?'#172d35':id.includes('building')?'#26332c':'#18251e'):(id.includes('water')?'#b8dce9':'#e3e9df'));if(l.type==='line')vector.setPaintProperty(l.id,'line-color',dark?(id.includes('road')||id.includes('highway')?'#526158':'#34443b'):'#a5ada6');if(l.type==='symbol'&&l.layout?.['text-field']){vector.setPaintProperty(l.id,'text-color',dark?'#c3d0c8':'#34443b');vector.setPaintProperty(l.id,'text-halo-color',dark?'#101814':'#f3f5f2');}}catch{}}}
+function styleVector(){if(!vectorReady)return;let dark=s.theme!=='light';for(const l of vector.getStyle().layers){if(l.id==='ndwLine532')continue;try{let id=l.id.toLowerCase();if(l.type==='background')vector.setPaintProperty(l.id,'background-color',dark?'#101814':'#f3f5f2');if(l.type==='fill')vector.setPaintProperty(l.id,'fill-color',dark?(id.includes('water')?'#172d35':id.includes('building')?'#26332c':'#18251e'):(id.includes('water')?'#b8dce9':'#e3e9df'));if(l.type==='line')vector.setPaintProperty(l.id,'line-color',dark?(id.includes('road')||id.includes('highway')?'#526158':'#34443b'):'#a5ada6');if(l.type==='symbol'&&l.layout?.['text-field']){vector.setPaintProperty(l.id,'text-color',dark?'#c3d0c8':'#34443b');vector.setPaintProperty(l.id,'text-halo-color',dark?'#101814':'#f3f5f2');}}catch{}}}
 function syncVector(){if(!vectorReady)return;let active=!preview527&&!!routeTarget&&['Kaart','Navigatie'].includes(tab);let tilt=view3d===null?(active&&activeMode==='Auto'):view3d;let coords=routeTarget?remainingCoords4():[];let data={type:'FeatureCollection',features:coords.length>1?[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:coords}}]:[]};if(!vector.getSource('trafficRoute')){vector.addSource('trafficRoute',{type:'geojson',data});vector.addLayer({id:'trafficRouteGlow',type:'line',source:'trafficRoute',paint:{'line-color':'#14532d','line-width':12}});vector.addLayer({id:'trafficRouteLine',type:'line',source:'trafficRoute',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#22c55e','line-width':6}});}else vector.getSource('trafficRoute').setData(data);
  if(pos){if(!vectorPosition){let n=document.createElement('div');n.className='vectorPosition';vectorPosition=new maplibregl.Marker({element:n}).setLngLat([pos[1],pos[0]]).addTo(vector);}else vectorPosition.setLngLat([pos[1],pos[0]]);if(active&&routeFollow&&fresh()){let speed=(gpsSpeed||0)*3.6;if(cameraChanged4())vector.easeTo({center:[pos[1],pos[0]],pitch:tilt?58:0,bearing:heading4(),zoom: manualZoom5??(s.autoZoom5===false?vector.getZoom():speed>80?15:speed>40?16:17),offset:[0,Math.min(110,vector.getContainer().clientHeight*.23)],duration:650});}}else if(vectorPosition){vectorPosition.remove();vectorPosition=null;}
  syncRadius52();$('view3d').textContent=tilt?'2D':'3D';}
@@ -174,22 +174,148 @@ function extraSafety(p){let d=safetySection(p,'🏠 Mijn veiligheidslocaties');e
 const oldShow15=show;show=function(t){oldShow15(t);let p=$('panel');if(t==='Veiligheid')extraSafety(p);if(t==='Melden')togetherPanel(p);if(t==='Filters'){let d=safetySection(p,'Abonnementen · ontwikkelvoorstel');for(let x of ['Free · gratis','Plus · € 3,99 per maand','Family · € 6,99 per maand','Journalist Pro · € 9,99 per maand','Business · vanaf € 19,99 per maand'])el('p',x,d);el('small','Nog geen abonnementen of betalingen actief.',d)}};
 
 
-// 1.0.17: independent traffic layer; no credentials or unofficial proxies.
+// Beta 5.3.2: existing NDW layer reads the central Supabase GeoJSON cache.
 let ndwItems=[],ndwBusy=false,ndwLast=0,ndwController=null;
-const ndwUrl='https://opendata.ndw.nu/actueel_beeld.xml.gz';
+let ndwSnapshot=null,ndwError='';
+const ndwUrl='https://dpseklzjkcvezzdrqzhz.supabase.co/functions/v1/ndw-read';
+// Publishable key is intentionally public. Never put a secret key here.
+const ndwPublicKey='sb_publishable_jFt_y0Bt8Spa5RlnFtyKAg_ACOH2QLZ';
+const ndwRefreshMs=60000,ndwWarnMs=180000,ndwHideMs=900000;
 s.ndw=s.ndw!==false;
 function ndwStatus(t){$('ndwStatus').textContent='NDW: '+t;let n=$('ndwDialogStatus');if(n)n.textContent=$('ndwStatus').textContent;}
-function xmlNodes(n,name){return [...n.getElementsByTagNameNS('*',name)]}
-function xmlValue(n,name){return xmlNodes(n,name)[0]?.textContent?.trim()||''}
-function parseNDW(text){let doc=new DOMParser().parseFromString(text,'application/xml');if(doc.querySelector('parsererror'))throw Error('Ongeldig XML');let out=[];for(let r of xmlNodes(doc,'situationRecord')){let type=r.getAttributeNS('http://www.w3.org/2001/XMLSchema-instance','type')||r.getAttribute('xsi:type')||'';let raw=type+' '+['accidentType','abnormalTrafficType','roadworksType','roadOrCarriagewayOrLaneManagementType','obstructionType','weatherRelatedRoadConditionType','vehicleObstructionType','generalObstructionType','poorEnvironmentType'].map(k=>xmlValue(r,k)).join(' ');let cat=/accident/i.test(raw)?'⚠️ Ongevallen':/closure|closed|roadClosed/i.test(raw)?'⛔ Afsluitingen':/roadwork|construction|maintenance/i.test(raw)?'🚧 Wegwerkzaamheden':/traffic|queue|congestion/i.test(raw)?'🚗 Files':/vehicleObstruction|brokenDown/i.test(raw)?'🔧 Pech':/obstruction/i.test(raw)?'📦 Voorwerp op weg':/ice|snow|slipper/i.test(raw)?'❄️ Gladheid':'🚨 Gevaar';let end=Date.parse(xmlValue(r,'overallEndTime'));if(Number.isFinite(end)&&end<Date.now())continue;let start=Date.parse(xmlValue(r,'overallStartTime'));if(Number.isFinite(start)&&start>Date.now())continue;let point=xmlNodes(r,'pointCoordinates')[0]||xmlNodes(r,'coordinates')[0]||r;let lat=Number(xmlValue(point,'latitude')),lng=Number(xmlValue(point,'longitude'));if(!(lat>=50&&lat<=54&&lng>=3&&lng<=8))continue;let id=r.getAttribute('id')||[lat,lng,cat].join(':');out.push({id:'ndw-'+id,category:cat,title:cat,description:'NDW situatiebericht · '+raw.trim().slice(0,180),lat,lng,source:'NDW',time:xmlValue(r,'situationRecordVersionTime'),ts:Date.now()});}return [...new Map(out.map(a=>[a.id,a])).values()];}
-async function refreshNDW(force=false){if(!s.ndw||document.hidden||!['Kaart','Navigatie','Melden','P2000'].includes(tab)){return}if(ndwBusy||(!force&&Date.now()-ndwLast<60000))return;ndwBusy=true;ndwLast=Date.now();let c=new AbortController();ndwController=c;let timer=setTimeout(()=>c.abort(),18000);ndwStatus('ophalen…');try{let res=await fetch(ndwUrl,{signal:c.signal,cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);let bytes=new Uint8Array(await res.arrayBuffer());let text;if(bytes[0]===31&&bytes[1]===139){if(!window.DecompressionStream)throw Error('gzip niet ondersteund');text=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}else{text=new TextDecoder().decode(bytes)}let items=parseNDW(text);if(!s.ndw||c.signal.aborted)return;ndwItems=items;ndwStatus(items.length+' berichten met kaartcoördinaten · '+new Date().toLocaleTimeString('nl-NL'));}catch(e){ndwItems=[];ndwStatus(s.ndw?'Ophalen mislukt: '+e.message+' · geen live NDW-data. Serverkoppeling vereist indien CORS blokkeert.':'uitgeschakeld');}finally{clearTimeout(timer);ndwBusy=false;ndwController=null;render();}}
+function ndwTimestamp(v){return typeof v==='string'&&v.trim()?Date.parse(v):NaN;}
+function ndwPoint(c){return Array.isArray(c)&&c.length>=2&&typeof c[0]==='number'&&typeof c[1]==='number'&&Number.isFinite(c[0])&&Number.isFinite(c[1])&&Math.abs(c[0])<=180&&Math.abs(c[1])<=90;}
+function ndwGeometries(g){
+ if(!g||typeof g!=='object')return [];
+ if(g.type==='Point'&&ndwPoint(g.coordinates))return [{type:'Point',coordinates:g.coordinates.slice(0,2)}];
+ if(g.type==='LineString'&&Array.isArray(g.coordinates)&&g.coordinates.length>=2&&g.coordinates.every(ndwPoint))return [{type:'LineString',coordinates:g.coordinates.map(c=>c.slice(0,2))}];
+ if(g.type==='GeometryCollection'&&Array.isArray(g.geometries))return g.geometries.flatMap(ndwGeometries);
+ return [];
+}
+const ndwKinds={
+ accident:'⚠️ Ongevallen',road_closure:'⛔ Afsluitingen',lane_closure:'⛔ Afsluitingen',
+ breakdown:'🔧 Pech',speed_restriction:'🚨 Gevaar',roadworks:'🚧 Wegwerkzaamheden',
+ traffic:'🚗 Files',obstruction:'📦 Voorwerp op weg',other:'🚨 Gevaar'
+};
+const ndwLabels={accident:'Ongeval',road_closure:'Wegafsluiting',lane_closure:'Rijstrookafsluiting',breakdown:'Pechgeval',speed_restriction:'Tijdelijke snelheidsbeperking',roadworks:'Wegwerkzaamheden',traffic:'Afwijkend verkeer / file',obstruction:'Obstakel op de weg',other:'Verkeersmelding'};
+function parseNDW(data){
+ if(!data||data.success!==true||data.type!=='FeatureCollection'||data.source!=='NDW'||!Array.isArray(data.features)||!Number.isInteger(data.mapped_records)||data.mapped_records!==data.features.length)throw Error('Onverwacht NDW-antwoord');
+ const published=ndwTimestamp(data.publication_time),updated=ndwTimestamp(data.updated_at);
+ if(!Number.isFinite(published)||!Number.isFinite(updated)||published>Date.now()+120000||updated>Date.now()+120000)throw Error('Ongeldige NDW-updatetijd');
+ const out=new Map();let recognised=0;
+ for(const f of data.features){
+  const p=f?.properties;
+  if(f?.type!=='Feature'||!p||p.source!=='NDW'||typeof f.id!=='string'||!f.id.trim())continue;
+  const geometries=ndwGeometries(f.geometry);
+  if(!geometries.length)continue;
+  const line=geometries.find(g=>g.type==='LineString');
+  const representative=geometries.find(g=>g.type==='Point')?.coordinates||line?.coordinates[Math.floor(line.coordinates.length/2)];
+  const kind=Object.hasOwn(ndwKinds,p.category)?p.category:'other';
+  const cat=ndwKinds[kind];
+  const label=ndwLabels[kind];
+  const speed=typeof p.speed_limit==='number'&&Number.isFinite(p.speed_limit)&&p.speed_limit>0?' · '+p.speed_limit+' km/u':'';
+  const description=[label+speed,typeof p.description==='string'?p.description.trim():null, p.cause==='roadMaintenance'?'Oorzaak: wegwerkzaamheden':null].filter(Boolean).join(' · ');
+  const start=ndwTimestamp(p.start_time),end=ndwTimestamp(p.end_time);
+  // Preserve missing dates as unknown, but do not display malformed supplied dates.
+  if((p.start_time!=null&&!Number.isFinite(start))||(p.end_time!=null&&!Number.isFinite(end)))continue;
+  recognised++;
+  const validity=String(p.validity_status??'');
+  if(validity==='suspended')continue;
+  const id='ndw-'+f.id;
+  const item={id,category:cat,title:cat.split(' ')[0]+' '+label+speed,description,lat:representative[1],lng:representative[0],source:'NDW',time:typeof p.updated_at==='string'?p.updated_at:'',ts:updated,ndwKind:kind,ndwGeometries:geometries,ndwStart:start,ndwEnd:end,ndwSeverity:typeof p.severity==='string'?p.severity:null};
+  const old=out.get(id);
+  if(!old||(ndwTimestamp(item.time)||0)>=(ndwTimestamp(old.time)||0))out.set(id,item);
+ }
+ if(data.features.length&&!recognised)throw Error('Geen bruikbare NDW-records in het antwoord');
+ return {items:[...out.values()],published,updated,status:data.status};
+}
+function ndwAge(now=Date.now()){return ndwSnapshot?Math.max(0,now-ndwSnapshot.published,now-ndwSnapshot.updated):Infinity;}
+function ndwIsStale(now=Date.now()){return !!ndwSnapshot&&(!!ndwError||ndwSnapshot.status!=='ok'||ndwAge(now)>ndwWarnMs);}
+function ndwActiveItems(now=Date.now()){
+ if(!s.ndw||!ndwSnapshot||ndwAge(now)>ndwHideMs)return [];
+ const stale=ndwIsStale(now);
+ return ndwItems.filter(a=>(!Number.isFinite(a.ndwStart)||a.ndwStart<=now)&&(!Number.isFinite(a.ndwEnd)||a.ndwEnd>now)).map(a=>stale?{...a,description:'Mogelijk verouderd · '+a.description}:a);
+}
+function ndwReadStatus(){
+ if(!s.ndw)return 'uitgeschakeld';
+ if(!ndwSnapshot)return ndwBusy?'ophalen…':ndwError?'Niet beschikbaar · '+ndwError:'nog niet geladen';
+ if(ndwAge()>ndwHideMs)return 'Verouderd · kaartmeldingen tijdelijk verborgen';
+ const time=new Date(ndwSnapshot.published).toLocaleTimeString('nl-NL');
+ return ndwActiveItems().length+' meldingen in geldig tijdvenster · bron '+time+(ndwIsStale()?' · mogelijk verouderd':ndwBusy?' · ophalen…':' · online');
+}
+function ndwDistance(a,p){
+ let nearest=Infinity;
+ for(const g of a.ndwGeometries||[]){
+  if(g.type==='Point'){nearest=Math.min(nearest,distance(p,[g.coordinates[1],g.coordinates[0]]));continue;}
+  const scale=Math.cos(p[0]*Math.PI/180),coords=g.coordinates;
+  for(let i=1;i<coords.length;i++){
+   const x=(coords[i-1][0]-p[1])*scale,y=coords[i-1][1]-p[0],u=(coords[i][0]-coords[i-1][0])*scale,v=coords[i][1]-coords[i-1][1];
+   const t=Math.max(0,Math.min(1,-(x*u+y*v)/(u*u+v*v||1)));
+   nearest=Math.min(nearest,111.195*Math.hypot(x+t*u,y+t*v));
+  }
+ }
+ return Number.isFinite(nearest)?nearest:distance(p,[a.lat,a.lng]);
+}
+async function refreshNDW(force=false){
+ if(!s.ndw||document.hidden||!['Kaart','Navigatie','Melden','P2000'].includes(tab))return;
+ if(ndwBusy||Date.now()-ndwLast<(force?5000:ndwRefreshMs))return;
+ ndwBusy=true;ndwLast=Date.now();
+ const c=new AbortController();ndwController=c;
+ const timer=setTimeout(()=>c.abort(),18000);
+ ndwStatus(ndwReadStatus());
+ try{
+  const res=await fetch(ndwUrl,{method:'GET',signal:c.signal,cache:'no-store',headers:{apikey:ndwPublicKey,Accept:'application/json'}});
+  if(!res.ok)throw Error('HTTP '+res.status);
+  const next=parseNDW(await res.json());
+  if(!s.ndw||c.signal.aborted||document.hidden)return;
+  // Do not replace a newer snapshot with an older NDW publication.
+  if(ndwSnapshot&&next.published<ndwSnapshot.published)throw Error('Oudere bronpublicatie');
+  ndwItems=next.items;ndwSnapshot=next;ndwError='';
+ }catch(e){
+  if(s.ndw&&!document.hidden)ndwError=c.signal.aborted?'Verbinding onderbroken':String(e?.message||'Ophalen mislukt');
+ }finally{
+  clearTimeout(timer);ndwBusy=false;ndwController=null;
+  ndwStatus(ndwReadStatus());render();
+ }
+}
+function ndwLineColor(a){
+ return a.ndwKind==='road_closure'||a.ndwKind==='lane_closure'||a.ndwKind==='accident'?'#ef4444':a.ndwKind==='roadworks'?'#f59e0b':'#fbbf24';
+}
+function ndwLineFeatures(){
+ return visible().filter(a=>a.source==='NDW').flatMap(a=>a.ndwGeometries.filter(g=>g.type==='LineString').map(g=>({type:'Feature',geometry:g,properties:{record_id:a.id,color:ndwLineColor(a),opacity:ndwIsStale() ? .4 : .85}})));
+}
+let ndwLeafletLines=null,ndwLeafletSignature='',ndwVectorSignature='';
+function syncNDWLeaflet(){
+ if(!map||!window.L)return;
+ const features=ndwLineFeatures(),signature=JSON.stringify(features);
+ if(signature===ndwLeafletSignature)return;
+ if(ndwLeafletLines){ndwLeafletLines.remove();ndwLeafletLines=null;}
+ if(features.length)ndwLeafletLines=L.geoJSON({type:'FeatureCollection',features},{
+  style:f=>({color:f.properties.color,weight:5,opacity:f.properties.opacity,dashArray:'6 4'}),
+  onEachFeature:(f,layer)=>layer.on('click',()=>{if(tab==='Melden')return;const a=ndwActiveItems().find(x=>x.id===f.properties.record_id);if(a)helpInfo(a);})
+ }).addTo(map);
+ ndwLeafletSignature=signature;
+}
+function syncNDWVector(){
+ if(!vectorReady||document.hidden)return;
+ const features=ndwLineFeatures(),signature=JSON.stringify(features);
+ const data={type:'FeatureCollection',features};
+ try{
+  if(!vector.getSource('ndwLines532')){
+   vector.addSource('ndwLines532',{type:'geojson',data});
+   vector.addLayer({id:'ndwLine532',type:'line',source:'ndwLines532',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['get','color'],'line-opacity':['get','opacity'],'line-width':4,'line-dasharray':[2,1.3]}},vector.getLayer('trafficRouteGlow')?'trafficRouteGlow':undefined);
+   vector.on('click','ndwLine532',e=>{if(tab==='Melden')return;const a=ndwActiveItems().find(x=>x.id===e.features?.[0]?.properties?.record_id);if(a)helpInfo(a);});
+  }else if(signature!==ndwVectorSignature)vector.getSource('ndwLines532').setData(data);
+  ndwVectorSignature=signature;
+ }catch(e){console.warn('NDW-kaartlijn:',e.message);}
+}
 function openLayers(full=false){let d=$('layerDialog');d.replaceChildren();let row=el('div',null,d);row.className='row';el('strong',full?'Instellingen':'Kaartfilters',row);btn('✕',row,()=>d.close());if(full){let oldTab=tab; // reuse settings controls without changing the current map or route
  modulePanel(d);safetyCheck(d,'Automatisch zoomen',s.autoZoom5!==false,v=>{s.autoZoom5=v;manualZoom5=null;cameraKey4='';save();syncVector()});btn('Automatisch zoomniveau herstellen',d,()=>{manualZoom5=null;s.autoZoom5=true;save();cameraKey4='';syncVector()});safetyCheck(d,'Kompaslicht',s.compass!==false,v=>{s.compass=v;save();updateCompass()});let range=el('input',null,d);range.type='range';range.min='.15';range.max='1';range.step='.05';range.value=s.glowStrength??.8;range.setAttribute('aria-label','Kompaslicht sterkte');range.oninput=()=>{s.glowStrength=+range.value;save();updateCompass()};let gs=el('label','Grootte kompaslicht',d),gr=el('input',null,gs);gr.type='range';gr.min='100';gr.max='280';gr.value=s.glowSize4??190;gr.oninput=()=>{s.glowSize4=+gr.value;save();glowSize4()};for(let [label,k] of [['Geluid','sound'],['Gesproken waarschuwingen','speech'],['Hulpverleningsalarm','helpAlarm'],['Alarmgeluid','helpSound'],['Gesproken hulpwaarschuwing','helpSpeech']])safetyCheck(d,label,s[k],v=>{s[k]=v;save();unlock();if(!s.helpAlarm)$('helpAlerts').replaceChildren();render()});for(let [label,k,min,max,step] of [['Meldingsstraal (km)','radius',.5,25,.5],['Hulpstraal (km)','helpRadius',.5,25,.5],['Alarmvolume (%)','helpVolume',0,100,5]]){let l=el('p',label+': '+s[k],d),r=el('input',null,d);r.type='range';r.min=min;r.max=max;r.step=step;r.value=s[k];r.oninput=()=>{s[k]=+r.value;l.textContent=label+': '+s[k];save();draw();render()}}btn('Herstel Gezien',d,()=>{dismissed.clear();store('trafficspotter.dismissed.v1',[]);render()});let a=safetySection(d,'Abonnementen · voorstel');for(let t of ['Free · gratis','Plus · € 3,99','Family · € 6,99','Journalist Pro · € 9,99','Business · vanaf € 19,99'])el('p',t,a);el('small','Geen betalingen actief.',a);}
- el('h3','Kaartlagen',d);for(let cat of cats)filterRow22(d,cat);el('h3','DataHub',d);safetyCheck(d,'NDW / Rijkswaterstaat verkeersinformatie',s.ndw,v=>{s.ndw=v;save();if(!v){ndwController?.abort();ndwItems=[];ndwStatus('uitgeschakeld');render()}else refreshNDW(true)});let st=el('p',$('ndwStatus').textContent,d);st.id='ndwDialogStatus';btn('Ververs NDW',d,()=>refreshNDW(true));safetyLink(d,'NDW openbare bron','https://opendata.ndw.nu/');el('p','Range, KNMI en overige partners: geen actieve koppeling. Flitsers: alleen lokale meldingen, geen externe feed.',d);if(!d.open)d.showModal();}
+ el('h3','Kaartlagen',d);for(let cat of cats)filterRow22(d,cat);el('h3','DataHub',d);safetyCheck(d,'NDW / Rijkswaterstaat verkeersinformatie',s.ndw,v=>{s.ndw=v;save();if(!v){ndwController?.abort();ndwItems=[];ndwSnapshot=null;ndwError='';ndwLast=0;ndwStatus('uitgeschakeld');render()}else refreshNDW(true)});let st=el('p',$('ndwStatus').textContent,d);st.id='ndwDialogStatus';btn('Ververs NDW',d,()=>refreshNDW(true));safetyLink(d,'NDW openbare bron','https://opendata.ndw.nu/');el('p','Range, KNMI en overige partners: geen actieve koppeling. Flitsers: alleen lokale meldingen, geen externe feed.',d);if(!d.open)d.showModal();}
 $('layersButton').onclick=()=>openLayers(false);$('settings16').onclick=()=>openLayers(true);
 const show16=show;show=function(t){show16(t);refreshNDW();};
-const render16=render;render=function(){render16();let n=$('trafficNotice');let hits=[];if(routeTarget&&fresh()&&['Kaart','Navigatie'].includes(tab)&&s.ndw){let near=routeCoords.filter((_,i)=>i%Math.max(1,Math.floor(routeCoords.length/250))===0);hits=ndwItems.filter(a=>s.filters.includes(a.category)&&distance(pos,[a.lat,a.lng])<5&&near.some(c=>distance([c[1],c[0]],[a.lat,a.lng])<.15));}n.hidden=!hits.length;n.textContent=hits.length?'NDW: '+hits.length+' verkeersmeldingen nabij route · controleer situatie':'';};
-$('refresh').addEventListener('click',()=>refreshNDW(true));setInterval(()=>refreshNDW(),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshNDW()});
+const render16=render;render=function(){render16();syncNDWLeaflet();ndwStatus(ndwReadStatus());let n=$('trafficNotice');let hits=[];const mapTab=['Kaart','Navigatie'].includes(tab);if(routeTarget&&fresh()&&mapTab&&s.ndw){let near=routeCoords.filter((_,i)=>i%Math.max(1,Math.floor(routeCoords.length/250))===0);hits=ndwActiveItems().filter(a=>!dismissed.has(a.id)&&s.filters.includes(a.category)&&ndwDistance(a,pos)<5&&near.some(c=>ndwDistance(a,[c[1],c[0]])<.15));}const unavailable=mapTab&&s.ndw&&(!ndwSnapshot&&!!ndwError||ndwAge()>ndwHideMs&&!!ndwSnapshot);const stale=mapTab&&s.ndw&&ndwIsStale();n.hidden=!(hits.length||unavailable||stale);n.textContent=unavailable?'NDW tijdelijk niet beschikbaar · controleer officiële verkeersinfo':hits.length?'NDW: '+hits.length+' verkeersmeldingen nabij route'+(stale?' · mogelijk verouderd':' · controleer situatie'):stale?'NDW: mogelijk verouderde verkeersinformatie':'';};
+$('refresh').addEventListener('click',()=>refreshNDW(true));setInterval(()=>refreshNDW(),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshNDW()});window.addEventListener('online',()=>refreshNDW(true));window.addEventListener('pageshow',()=>refreshNDW());
 
 // Community test: explicit online submissions only; no migration of local drafts.
 const authPrefs6=(()=>{try{return JSON.parse(localStorage.getItem('trafficspotter.auth.preferences.v1')||'{}')}catch{return {}}})();
@@ -425,12 +551,24 @@ const resume531=()=>{if(!document.hidden&&cloudUser)cloudRefresh();};window.addE
 
 // Foreground-only map rendering and community subscriptions.
 const syncVector531=syncVector;syncVector=function(){if(!document.hidden)return syncVector531();};
-const syncMarkers531=syncVectorMarkers;syncVectorMarkers=function(){if(!document.hidden)return syncMarkers531();};
+const syncMarkers531=syncVectorMarkers;syncVectorMarkers=function(){if(!document.hidden){syncMarkers531();syncNDWVector();}};
 const orientation531=orientation; // existing listeners call updateCompass dynamically
 const compass531=updateCompass;updateCompass=function(){if(!document.hidden)return compass531();};
 function pause531(){sessionValid531=false;updateAccountStatus531();if(vectorReady)vector.stop();if(ndwController)ndwController.abort();if(cloudChannel){const c=cloudChannel;cloudChannel=null;cloud.removeChannel(c);}}
 function foreground531(){if(document.hidden)return;if(cloudUser&&cloud&&!cloudChannel){cloudChannel=cloud.channel('community531').on('postgres_changes',{event:'*',schema:'public',table:'traffic_reports'},()=>cloudRefresh()).on('postgres_changes',{event:'*',schema:'public',table:'help_requests'},()=>cloudRefresh()).on('postgres_changes',{event:'*',schema:'public',table:'help_offers'},()=>cloudRefresh()).subscribe();}cloudRefresh();}
 document.addEventListener('visibilitychange',()=>document.hidden?pause531():foreground531());window.addEventListener('pagehide',pause531);window.addEventListener('pageshow',foreground531);window.addEventListener('offline',()=>{sessionValid531=false;updateAccountStatus531();});
+
+// NDW detail information only; existing service and community dialogs remain unchanged.
+const helpInfo532=helpInfo;helpInfo=function(a){
+ if(a.source!=='NDW')return helpInfo532(a);
+ const current=ndwActiveItems().find(x=>x.id===a.id);
+ if(!current)return;
+ helpInfo532(current);
+ const p=$('incidentBody');
+ if(Number.isFinite(current.ndwStart))el('p','Geldig vanaf: '+new Date(current.ndwStart).toLocaleString('nl-NL'),p);
+ if(Number.isFinite(current.ndwEnd))el('p','Geldig tot: '+new Date(current.ndwEnd).toLocaleString('nl-NL'),p);
+ if(ndwSnapshot)el('small','NDW-publicatie: '+new Date(ndwSnapshot.published).toLocaleString('nl-NL')+' · gegevens bij openen',p);
+};
 
 </script>
 </body>
