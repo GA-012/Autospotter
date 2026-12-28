@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d0f"><title>TrafficSpotter 1.0.20 Beta 5.4.13</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d0f"><title>TrafficSpotter 1.0.20 Beta 5.4.14</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
 :root{--bg:#0b0d0f;--surface:#14171a;--text:#f2f4f7;--muted:#98a2b3;--border:#30363d;--green:#22c55e}html.light{--bg:#f3f5f7;--surface:white;--text:#101828;--muted:#475467;--border:#d9e0e6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui}main{padding: max(8px,env(safe-area-inset-top)) 12px 90px;max-width:1100px;margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:21px;margin:4px 0}em{color:var(--green);font-style:normal}small,summary,p{color:var(--muted)}button,input,a{font:inherit}button,a.btn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;text-decoration:none;cursor:pointer}a{color:var(--green)}input{min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px;font-size:16px}input[type=range]{width:100%;accent-color:var(--green)}input[type=checkbox]{accent-color:var(--green)}#map{height:42dvh;min-height:210px;border-radius:12px;background:var(--surface);margin:8px 0}section,details{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px;margin:6px 0}summary{cursor:pointer;overflow-wrap:anywhere}summary strong{color:var(--text)}nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:6px 4px max(6px,env(safe-area-inset-bottom));background:var(--surface);z-index:1000}nav button{font-size:10px;min-width:0;padding:7px 1px}nav button span{display:block;font-size:18px}nav button.active{color:var(--green);border-color:var(--green)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.grid button{min-width:0;overflow-wrap:anywhere;min-height:60px}.grid span{display:block;font-size:22px}label{display:flex;justify-content:space-between;gap:8px;padding:8px 0}#search{flex:1;width:100%}.note{font-size:12px;color:var(--muted)}.warning{border-left:3px solid #f59e0b} [hidden]{display:none!important}@media(orientation:landscape) and (min-width:720px){.workspace{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}#map{height:65dvh;position:sticky;top:8px}} 
 .incident-icon{font-size:23px;background:#fff;border:2px solid #f59e0b;border-radius:50%;text-align:center;line-height:28px}
 #mapWrap{position:relative;isolation:isolate}#map{height:65dvh;min-height:300px;margin:6px 0}#map .leaflet-tile-pane{filter:brightness(.68) saturate(.65)}html.light #map .leaflet-tile-pane{filter:none}#navInstruction{font-size:clamp(22px,5vw,36px);color:var(--green)}#navStats{font-size:16px;color:var(--text);font-weight:600}#compassEdge{position:absolute;inset:0;pointer-events:none;z-index:500;overflow:hidden;border-radius:12px}#compassRay{position:absolute;inset:0;width:100%;height:100%}#compassInfo{position:absolute;bottom:25px;left:8px;max-width:85%;background:#101714e8;color:white;padding:8px;border-radius:8px;z-index:501;pointer-events:none}#mapTools{position:absolute;right:8px;top:8px;z-index:501;display:grid;gap:6px}#speedHud{position:absolute;left:8px;bottom:85px;z-index:501;background:#101714;color:white;border:2px solid #22c55e;border-radius:50%;width:65px;height:65px;display:grid;place-content:center;text-align:center;font-size:20px;font-weight:bold}#speedHud small{font-size:11px}dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;width:min(92vw,480px);max-height:80dvh;padding:18px}dialog::backdrop{background:#0009}dialog button{min-height:44px}dialog .row button{flex:1}.primary{background:#15803d!important;color:white!important}body[data-tab="Navigatie"] #map{height:60dvh} @media(orientation:landscape) and (min-width:720px){#map{height:70dvh} .workspace{grid-template-columns:1.6fr 1fr}} 
@@ -270,7 +270,7 @@ html:not(.light) .reviewGold544{color:#fbbf24!important}
 .helpPanel549.jobPromptOpen548>*:not(.jobPrompt548){display:none!important}
 </style>
 </head>
-<body><main><header><div><h1>Traffic<em>Spotter</em> <small>1.0.20 Beta 5.4.13</small></h1><small>Verkeer · Navigatie · Veiligheid · Nieuws · SamenHelpen</small></div><button id="settings16" aria-label="Instellingen">⚙</button><button id="theme">🌓</button></header><div class="row"><a href="./index.html">‹ AutoSpotter</a><button id="gps">◎ GPS starten</button></div><p class="note" id="gpsStatus">GPS nog niet actief</p><div class="row"><input id="search" placeholder="Adres of bestemming"><button id="find">Zoek</button></div><div id="results"></div><div class="workspace"><div><div id="mapWrap"><div id="map"></div><div id="vectorMap" hidden></div><div id="compassEdge" hidden><svg id="compassRay" viewBox="0 0 100 100" preserveAspectRatio="none"><line id="edgeGlow" x1="50" y1="1" x2="50" y2="1" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><circle id="edgeDot" cx="50" cy="2" r="2" fill="#22c55e"/></svg></div><div id="compassInfo" hidden></div><div id="trafficNotice" hidden></div><div id="mapTools"><button id="layersButton" aria-label="Kaartfilters">☷</button><button id="centerMap" aria-label="Centreer GPS">◎</button><button id="zoomPlus" aria-label="Inzoomen">+</button><button id="zoomMinus" aria-label="Uitzoomen">−</button><button id="view3d" aria-label="Wissel kaartperspectief">3D</button><button id="compassEnable" aria-label="Kompas instellen">🧭</button><button id="navNDW535" hidden type="button" aria-label="NDW-meldingsiconen tonen of verbergen; verkeerslijnen blijven zichtbaar" aria-pressed="true">NDW</button></div><div id="speedHud" hidden><span id="speedValue">—</span><small>km/u</small></div></div><div class="row"><small id="radiusText"></small><button id="refresh">↻ Ververs</button></div><section id="serviceCounts524" hidden><strong>Actuele meldingen</strong><div class="countGrid524" id="serviceGrid524"></div><small id="serviceStatus524"></small></section></div><div><section id="panel"></section><div id="helpAlerts"></div><div id="alerts"></div><details><summary>Verbindingsinformatie</summary><p id="pstatus">P2000: laden…</p><p id="mapstatus">Kaart: laden</p><p id="ndwStatus">NDW: nog niet geladen</p><p>HartslagNu: officiële koppeling ontbreekt</p><p>Gebruikersmeldingen: lokaal of expliciet online via Community</p><p>iOS: achtergrondmeldingen niet gegarandeerd</p></details></div></div></main><section id="navHud" hidden><strong id="navInstruction" aria-live="polite"></strong><p id="navStats"></p><small id="navGps535" hidden aria-live="polite"></small><div class="row"><button id="previewStart527" class="primary" hidden>Start navigatie</button><button id="navFollow" type="button" aria-pressed="true">Volgen aan</button><button id="navStop" type="button">Stop navigatie</button></div></section><dialog id="incidentDialog"><div id="incidentBody"></div><div class="row" id="incidentActions"></div></dialog><dialog id="layerDialog"></dialog><nav id="nav"></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<body><main><header><div><h1>Traffic<em>Spotter</em> <small>1.0.20 Beta 5.4.14</small></h1><small>Verkeer · Navigatie · Veiligheid · Nieuws · SamenHelpen</small></div><button id="settings16" aria-label="Instellingen">⚙</button><button id="theme">🌓</button></header><div class="row"><a href="./index.html">‹ AutoSpotter</a><button id="gps">◎ GPS starten</button></div><p class="note" id="gpsStatus">GPS nog niet actief</p><div class="row"><input id="search" placeholder="Adres of bestemming"><button id="find">Zoek</button></div><div id="results"></div><div class="workspace"><div><div id="mapWrap"><div id="map"></div><div id="vectorMap" hidden></div><div id="compassEdge" hidden><svg id="compassRay" viewBox="0 0 100 100" preserveAspectRatio="none"><line id="edgeGlow" x1="50" y1="1" x2="50" y2="1" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><circle id="edgeDot" cx="50" cy="2" r="2" fill="#22c55e"/></svg></div><div id="compassInfo" hidden></div><div id="trafficNotice" hidden></div><div id="mapTools"><button id="layersButton" aria-label="Kaartfilters">☷</button><button id="centerMap" aria-label="Centreer GPS">◎</button><button id="zoomPlus" aria-label="Inzoomen">+</button><button id="zoomMinus" aria-label="Uitzoomen">−</button><button id="view3d" aria-label="Wissel kaartperspectief">3D</button><button id="compassEnable" aria-label="Kompas instellen">🧭</button><button id="navNDW535" hidden type="button" aria-label="NDW-meldingsiconen tonen of verbergen; verkeerslijnen blijven zichtbaar" aria-pressed="true">NDW</button></div><div id="speedHud" hidden><span id="speedValue">—</span><small>km/u</small></div></div><div class="row"><small id="radiusText"></small><button id="refresh">↻ Ververs</button></div><section id="serviceCounts524" hidden><strong>Actuele meldingen</strong><div class="countGrid524" id="serviceGrid524"></div><small id="serviceStatus524"></small></section></div><div><section id="panel"></section><div id="helpAlerts"></div><div id="alerts"></div><details><summary>Verbindingsinformatie</summary><p id="pstatus">P2000: laden…</p><p id="mapstatus">Kaart: laden</p><p id="ndwStatus">NDW: nog niet geladen</p><p>HartslagNu: officiële koppeling ontbreekt</p><p>Gebruikersmeldingen: lokaal of expliciet online via Community</p><p>iOS: achtergrondmeldingen niet gegarandeerd</p></details></div></div></main><section id="navHud" hidden><strong id="navInstruction" aria-live="polite"></strong><p id="navStats"></p><small id="navGps535" hidden aria-live="polite"></small><div class="row"><button id="previewStart527" class="primary" hidden>Start navigatie</button><button id="navFollow" type="button" aria-pressed="true">Volgen aan</button><button id="navStop" type="button">Stop navigatie</button></div></section><dialog id="incidentDialog"><div id="incidentBody"></div><div class="row" id="incidentActions"></div></dialog><dialog id="layerDialog"></dialog><nav id="nav"></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 'use strict';const $=id=>document.getElementById(id),cats=['🚓 Controle','🚓 Politie','🚒 Brandweer','🚑 Ambulance','📸 Flitsers','⚠️ Ongevallen','🚗 Files','🚧 Wegwerkzaamheden','⛔ Afsluitingen','↪️ Omleidingen','🚨 Gevaar','🔧 Pech','❄️ Gladheid','📦 Voorwerp op weg','🌫️ Slecht zicht','🌊 Wateroverlast','🌉 Brugopening','🚦 Defect verkeerslicht','🕳️ Wegdek'];const key='trafficspotter.settings.v1';function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}}let s={helpAlarm:true,helpSound:true,helpSpeech:false,helpRadius:2,helpVolume:80,radius:2,sound:true,speech:false,theme:'dark',filters:cats.slice(),...load(key,{})};s.radius=Math.max(.5,Math.min(25,Number(s.radius)||2));if(!Array.isArray(s.filters))s.filters=cats.slice();if(!s.migration9){s.filters.push('🚓 Controle');s.migration9=true;store(key,s);}let reports=load('trafficspotter.reports.v1',[]),dismissed=new Set(load('trafficspotter.dismissed.v1',[])),heard=new Set(),feed=[],pos=null,fixTime=0,watch=null,busy=false,lastFetch=0,tab='Kaart',map,tiles,marker,circle,pins,audio,destination='',feedOk=false,scope='Landelijk',region='';const save=()=>store(key,s);function el(tag,text,parent){let x=document.createElement(tag);if(text!=null)x.textContent=text;if(parent)parent.append(x);return x}
 function btn(text,parent,fn){let b=el('button',text,parent);b.onclick=fn;return b}
@@ -1047,6 +1047,31 @@ function showReview544(p,r){
  if(Array.isArray(choices)&&choices.length)el('p',choices.join(' · '),p);
  if(r.comment)el('p',r.comment,p);
 }
+let reviewStateSerial5414=0;const reviewListeners5414=new Set();
+async function readLegacyReview5414(id,uid){
+ if(cloudUser?.id!==uid)throw Error('Account gewijzigd.');
+ const rows=checkedResult(await cloud.from('ts_reviews').select('stars,comment').eq('request_id',id).eq('author',uid).limit(1));
+ if(cloudUser?.id!==uid)throw Error('Account gewijzigd.');
+ if(!Array.isArray(rows))throw Error('Beoordeling kon niet betrouwbaar worden geladen.');
+ return rows.length?validReview544({saved:true,...rows[0],choices:[]}):{saved:false};
+}
+function duplicateReview5414(e){return e?.code==='23505'||(/duplicate key/i.test(String(e?.message||e))&&/ts_reviews_pkey/i.test(String(e?.message||e)));}
+function paintAccountReviewReminder5414(uid,n){
+ if(typeof cloudDialog==='undefined'||cloudUser?.id!==uid)return;
+ const act=$('activeCount547');if(!act?.isConnected)return;
+ let reminder=$('reviewReminder547');
+ if(!reminder&&Number.isInteger(n)&&n>0){reminder=btn('Beoordeling achterlaten',cloudDialog,()=>b4History('unreviewed'));reminder.id='reviewReminder547';cloudDialog.insertBefore(reminder,act.parentElement.parentElement.nextSibling);}
+ if(reminder){reminder.hidden=n===0;reminder.textContent=n===null?'Beoordelingen bekijken':'Beoordeling achterlaten ('+n+')';}
+}
+async function refreshAccountReviewCount5414(uid){
+ if(typeof cloudDialog==='undefined'||!cloudDialog.open||cloudUser?.id!==uid)return;
+ const serial=reviewStateSerial5414;
+ const history=await Promise.allSettled([cloud.from('ts_history').select('request_id,requester,helper').or('requester.eq.'+uid+',helper.eq.'+uid),cloud.from('ts_reviews').select('request_id').eq('author',uid)]);
+ if(cloudUser?.id!==uid||serial!==reviewStateSerial5414)return;
+ let n=null;
+ if(history.every(x=>x.status==='fulfilled'&&!x.value.error&&Array.isArray(x.value.data))){const reviewed=new Set(history[1].value.data.map(r=>r.request_id));n=new Set(history[0].value.data.filter(r=>(r.requester===uid||r.helper===uid)&&!reviewed.has(r.request_id)).map(r=>r.request_id)).size;}
+ paintAccountReviewReminder5414(uid,n);
+}
 function reviewForm544(parent,{id,role,uid,active,onDirty=()=>{},onSaved=()=>{},legacy=false,existing=null}){
  const wrap=el('section',null,parent);wrap.className='reviewCard544';
  let working=false,stars=0,emotion=null,choices=new Set(),comment='';
@@ -1054,9 +1079,13 @@ function reviewForm544(parent,{id,role,uid,active,onDirty=()=>{},onSaved=()=>{},
  const title=el('h3',role==='requester'?'Beoordeel je helper':'Beoordeel de hulpvrager',wrap);
  const status=el('p','Beoordeling ophalen…',wrap);status.setAttribute('role','status');
  const form=el('div',null,wrap);
- function saved(v){
-  form.replaceChildren();status.textContent='✓ Jouw beoordeling is opgeslagen';status.className='jobStatus543';
-  showReview544(form,v);onSaved(v);
+ function saved(v,confirmedWrite=false){
+  if(cloudUser?.id!==uid)return;
+  reviewStateSerial5414++;
+  if(live()){form.replaceChildren();status.textContent='✓ Jouw beoordeling is opgeslagen';status.className='jobStatus543';showReview544(form,v);}
+  // Reconcile the owning list even if this form was removed while the request was in flight.
+  onSaved(v);
+  if(confirmedWrite){for(const listener of reviewListeners5414){try{listener(id,uid,v);}catch{}}void refreshAccountReviewCount5414(uid).catch(()=>{});}
  }
  function paint(){
   form.replaceChildren();status.textContent='';status.className='';
@@ -1091,15 +1120,16 @@ function reviewForm544(parent,{id,role,uid,active,onDirty=()=>{},onSaved=()=>{},
    try{
     await helperSession539(uid);if(!live())return;
     if(legacy){
-     checkedResult(await cloud.rpc('ts_review',{p_id:id,p_stars:stars,p_comment:comment.trim()}));
-     // Read back; a successful RPC without a stored row is not a success.
-     const rows=checkedResult(await cloud.from('ts_reviews').select('stars,comment').eq('request_id',id).eq('author',uid).limit(1));
-     if(!rows?.length)throw Error('Opslag nog niet bevestigd. Ververs de geschiedenis.');
-     if(live())saved({saved:true,...rows[0],choices:[]});
+     // A second tab/device may already have saved the review since this form opened.
+     let v=await readLegacyReview5414(id,uid);if(v.saved){saved(v,true);return;}if(!live())return;
+     try{checkedResult(await cloud.rpc('ts_review',{p_id:id,p_stars:stars,p_comment:comment.trim()}));}
+     catch(e){if(!duplicateReview5414(e))throw e;v=await readLegacyReview5414(id,uid);if(!v.saved)throw Error('Er bestaat al een beoordeling, maar deze kon niet worden opgehaald. Ververs het overzicht.');saved(v,true);return;}
+     // Only show the actual record; never overwrite or fabricate a review after an ambiguous response.
+     v=await readLegacyReview5414(id,uid);if(!v.saved)throw Error('Opslag nog niet bevestigd. Ververs het overzicht.');saved(v,true);
     }else{
      const v=validReview544(checkedResult(await cloud.rpc('ts_review544_submit',{p_id:id,p_stars:stars,p_emotion:emotion,p_choices:[...choices],p_comment:comment.trim()})));
      if(!v.saved)throw Error('Opslag nog niet bevestigd. Probeer opnieuw.');
-     if(live())saved(v);
+     saved(v,true);
     }
    }catch(e){if(live())status.textContent='Niet gelukt: '+jobError543(e);}
    finally{working=false;if(live()&&submit.isConnected)sync();}
@@ -1122,7 +1152,7 @@ function reviewForm544(parent,{id,role,uid,active,onDirty=()=>{},onSaved=()=>{},
   if(working||!live())return;working=true;form.replaceChildren();status.textContent='Beoordeling ophalen…';
   try{
    await helperSession539(uid);if(!live())return;
-   const v=legacy?(existing?{saved:true,...existing,choices:[]}: {saved:false}):validReview544(checkedResult(await cloud.rpc('ts_review544_get',{p_id:id})));
+   const v=legacy?await readLegacyReview5414(id,uid):validReview544(checkedResult(await cloud.rpc('ts_review544_get',{p_id:id})));
    if(!live())return;working=false;if(v.saved)saved(v);else paint();
   }catch(e){if(live()){status.textContent='Niet gelukt: '+jobError543(e);btn('Opnieuw laden',form,load);}}
   finally{working=false;}
@@ -1133,40 +1163,58 @@ async function b4History(initial='all'){
  const uid=cloudUser?.id,d=ownJobDialog543('Afgeronde hulp',uid);if(!uid)return;
  const status=el('p','Geschiedenis ophalen…',d);status.setAttribute('role','status');
  const filters=el('div',null,d);filters.className='jobActions543';
- const list=el('div',null,d);let view=initial,rows=[],reviews=[],direct=[],busy=false;
+ const feedback=el('p','',d);feedback.setAttribute('role','status');const list=el('div',null,d);let view=initial,rows=[],reviews=[],direct=[],busy=false,localRevision=0;const recentReviews=new Map();
  const leave=next=>reviewExit548(d,uid,next);
  const close=()=>leave(()=>d.close());d.requestClose548=close;
  const cross=d.querySelector('.row button');if(cross)cross.onclick=close;
  d.addEventListener('cancel',e=>{e.preventDefault();close();});
- const tabs={};for(const [key,label] of [['all','Alles'],['helper','Hulp gegeven'],['requester','Hulp gekregen'],['unreviewed','Nog te beoordelen']])tabs[key]=btn(label,filters,()=>leave(()=>{view=key;paint()}));
- function paint(){
-  list.replaceChildren();for(const [k,b] of Object.entries(tabs)){b.classList.toggle('picked544',k===view);b.setAttribute('aria-pressed',String(k===view));}
-  const filtered=rows.filter(r=>view==='all'||(view==='unreviewed'?!reviews.some(v=>v.request_id===r.request_id):view==='helper'?r.helper===uid:r.requester===uid));
-  status.textContent=filtered.length?filtered.length+' afgeronde opdracht(en)':view==='unreviewed'?'Geen openstaande beoordelingen.':'Geen afgeronde hulp in dit overzicht.';
-  for(const r of filtered){
-   const role=r.requester===uid?'requester':'helper',j=direct.find(x=>x.id===r.request_id&&x.phase==='completed');
-   const p=el('section',null,list);p.className='jobCard543';el('strong',j?.message||helpKinds[r.category]||r.category,p);
-   el('small',(role==='helper'?'Hulp gegeven':'Hulp gekregen')+' · '+new Date(r.completed_at).toLocaleString('nl-NL'),p);
-   if(j?.peer_name)el('small',j.peer_name,p);
-   const existing=reviews.find(v=>v.request_id===r.request_id);
-   if(existing){el('small','Jouw beoordeling',p);showReview544(p,existing);}
-   else el('small','Je kunt nog een beoordeling achterlaten.',p);
-   if(j){btn(existing?'Bekijk afgeronde opdracht':'Bekijk opdracht & beoordeel',p,()=>openJob543(j,d,'archive')).className='primary';}
-   else {
-    if(r.source544==='direct')el('small','Opdrachtdetails niet beschikbaar.',p);
-    else {el('small','Eerder geregistreerde hulp',p);btn('Profiel bekijken',p,()=>b4Profile(role==='requester'?r.helper:r.requester));}
-    if(!existing){const b=btn('Beoordelen',p,()=>{b.remove();reviewForm544(p,{id:r.request_id,role,uid,active:()=>jobLive543(d,uid),legacy:r.source544!=='direct',onDirty:()=>dirty52.add(d),onSaved:()=>dirty52.delete(d)});});b.className='primary';}
-   }
+ const labels={all:'Alles',helper:'Hulp gegeven',requester:'Hulp gekregen',unreviewed:'Nog te beoordelen'};
+ const tabs={};for(const [key,label] of Object.entries(labels))tabs[key]=btn(label,filters,()=>leave(()=>{view=key;paint()}));
+ const hasReview=id=>reviews.some(v=>v.request_id===id&&v.author===uid);
+ function filtered(k){return rows.filter(r=>k==='all'||(k==='unreviewed'?!hasReview(r.request_id):k==='helper'?r.helper===uid:r.requester===uid));}
+ function paintSummary(){
+  for(const [k,b] of Object.entries(tabs)){b.classList.toggle('picked544',k===view);b.setAttribute('aria-pressed',String(k===view));b.textContent=labels[k]+' ('+filtered(k).length+')';}
+  const n=filtered(view).length;status.textContent=n?(view==='unreviewed'?n+' nog te beoordelen':n+' afgeronde opdracht(en)'):view==='unreviewed'?'Geen openstaande beoordelingen.':'Geen afgeronde hulp in dit overzicht.';
+ }
+ function rememberReview(r,v){
+  if(!jobLive543(d,uid))return;
+  const stored={request_id:r.request_id,author:uid,stars:v.stars,comment:v.comment||'',emotion544:v.emotion??v.emotion544??null,choices544:v.choices??v.choices544??[]};
+  recentReviews.set(r.request_id,{record:stored,revision:++localRevision});reviews=reviews.filter(x=>x.request_id!==r.request_id||x.author!==uid);reviews.push(stored);
+  dirty52.delete(d);feedback.textContent='✓ Jouw beoordeling is opgeslagen';
+  const card=Array.from(list.children).find(p=>p.dataset.historyId5414===r.request_id);
+  if(card){if(view==='unreviewed')card.remove();else paintCard(rows.find(x=>x.request_id===r.request_id)||r,card);}
+  if(rows.length||!busy){paintSummary();paintAccountReviewReminder5414(uid,filtered('unreviewed').length);}
+ }
+ const reviewListener=(id,author,v)=>{if(author===uid&&jobLive543(d,uid)&&!hasReview(id))rememberReview(rows.find(r=>r.request_id===id)||{request_id:id},v);};
+ reviewListeners5414.add(reviewListener);d.addEventListener('close',()=>reviewListeners5414.delete(reviewListener),{once:true});
+ function paintCard(r,p){
+  p.replaceChildren();p.className='jobCard543';p.dataset.historyId5414=r.request_id;
+  const role=r.requester===uid?'requester':'helper',j=direct.find(x=>x.id===r.request_id&&x.phase==='completed');
+  el('strong',j?.message||helpKinds[r.category]||r.category,p);
+  el('small',(role==='helper'?'Hulp gegeven':'Hulp gekregen')+' · '+new Date(r.completed_at).toLocaleString('nl-NL'),p);
+  if(j?.peer_name)el('small',j.peer_name,p);
+  const existing=reviews.find(v=>v.request_id===r.request_id&&v.author===uid);
+  if(existing){el('small','Jouw beoordeling',p);showReview544(p,existing);}else el('small','Je kunt nog een beoordeling achterlaten.',p);
+  if(j){btn(existing?'Bekijk afgeronde opdracht':'Bekijk opdracht & beoordeel',p,()=>openJob543(j,d,'archive',view)).className='primary';}
+  else{
+   if(r.source544==='direct')el('small','Opdrachtdetails niet beschikbaar.',p);
+   else{el('small','Eerder geregistreerde hulp',p);btn('Profiel bekijken',p,()=>b4Profile(role==='requester'?r.helper:r.requester));}
+   if(!existing){const b=btn('Beoordelen',p,()=>{b.remove();reviewForm544(p,{id:r.request_id,role,uid,active:()=>jobLive543(d,uid),legacy:r.source544!=='direct',onDirty:()=>dirty52.add(d),onSaved:v=>rememberReview(r,v)});});b.className='primary';}
   }
  }
+ function paint(){list.replaceChildren();paintSummary();for(const r of filtered(view))paintCard(r,el('section',null,list));}
+
  async function load(){
-  if(busy||!jobLive543(d,uid))return;busy=true;status.textContent='Geschiedenis ophalen…';
+  if(busy||!jobLive543(d,uid))return;busy=true;const startedRevision=localRevision;status.textContent='Geschiedenis ophalen…';
   try{
    await helperSession539(uid);
    const a=checkedResult(await cloud.from('ts_history').select('request_id,requester,helper,category,completed_at,source544').order('completed_at',{ascending:false}));
    const b=checkedResult(await cloud.from('ts_reviews').select('request_id,author,stars,comment,emotion544,choices544').eq('author',uid));
    const c=await inboxRows547(uid);if(!jobLive543(d,uid))return;
-   rows=(a||[]).filter(r=>r.requester===uid||r.helper===uid);reviews=b||[];direct=c;paint();
+   rows=(a||[]).filter(r=>r.requester===uid||r.helper===uid);reviews=(b||[]).filter(r=>r.author===uid);direct=c;
+   // A slow read that started before a confirmed save may not overwrite it.
+   for(const [id,entry] of recentReviews){if(entry.revision>startedRevision){reviews=reviews.filter(v=>v.request_id!==id);reviews.push(entry.record);}else recentReviews.delete(id);}
+   paint();paintAccountReviewReminder5414(uid,filtered('unreviewed').length);
   }catch(e){if(jobLive543(d,uid))status.textContent='Niet gelukt: '+jobError543(e);}
   finally{busy=false;}
  }
@@ -1379,14 +1427,14 @@ async function b4Inbox(view='auto'){
  await load();
 }
 
-async function openJob543(r,parent=null,returnView="active"){
+async function openJob543(r,parent=null,returnView="active",archiveView="all"){
  const uid=cloudUser?.id;if(!uid||r.status!=='accepted'||(uid!==r.sender&&uid!==r.recipient))return;
- if(parent)return replaceJobDialog548(parent,uid,()=>openJob543(r,null,returnView));
+ if(parent)return replaceJobDialog548(parent,uid,()=>openJob543(r,null,returnView,archiveView));
  const requester=r.sender===uid,d=ownJobDialog543(requester?'Mijn hulpvraag':'Mijn hulpopdracht',uid);
  const toolbar=el('div',null,d);toolbar.className='jobActions543';
  const back=btn('‹ Overzicht',toolbar,()=>leaveJob(()=>{
   const target=current?.phase==='completed'||returnView==='archive'?'archive':current?.phase==='helper_done'?'confirm':returnView;
-  return replaceJobDialog548(d,uid,()=>target==='archive'?b4History():b4Inbox(target));
+  return replaceJobDialog548(d,uid,()=>target==='archive'?b4History(archiveView):b4Inbox(target));
  }));
  const refresh=btn('Ververs',toolbar,()=>load(true));
  const status=el('p','Opdracht ophalen…',d);status.setAttribute('role','status');
@@ -2545,12 +2593,7 @@ async function refreshAccountHelp547(uid){
   const rows=direct.status==='fulfilled'?direct.value:[],publicRows=pub.status==='fulfilled'?pub.value:[];
   const count=k=>direct.status==='fulfilled'&&pub.status==='fulfilled'?String(rows.filter(r=>directBucket5413(r,uid)===k).length+publicRows.filter(r=>r.bucket===k).length):'—';
   act.textContent=count('active');newCount.textContent=count('new');confirmCount.textContent=direct.status==='fulfilled'?String(rows.filter(r=>directBucket5413(r,uid)==='confirm').length):'—';
-  const history=await Promise.allSettled([cloud.from('ts_history').select('request_id,requester,helper').or('requester.eq.'+uid+',helper.eq.'+uid),cloud.from('ts_reviews').select('request_id').eq('author',uid)]);
-  if(cloudUser?.id!==uid||!act.isConnected)return;
-  let reminder=$('reviewReminder547');let n=null;
-  if(history.every(x=>x.status==='fulfilled'&&!x.value.error&&Array.isArray(x.value.data))){const reviewed=new Set(history[1].value.data.map(r=>r.request_id));n=history[0].value.data.filter(r=>(r.requester===uid||r.helper===uid)&&!reviewed.has(r.request_id)).length;}
-  if(!reminder&&n){reminder=btn('Beoordeling achterlaten',cloudDialog,()=>b4History('unreviewed'));reminder.id='reviewReminder547';cloudDialog.insertBefore(reminder,act.parentElement.parentElement.nextSibling);}
-  if(reminder){reminder.hidden=n===0;reminder.textContent=n===null?'Beoordelingen bekijken':'Beoordeling achterlaten ('+n+')';}
+  await refreshAccountReviewCount5414(uid);
  }catch{if(cloudUser?.id===uid&&act.isConnected){act.textContent='—';confirmCount.textContent='—';newCount.textContent='—';}}
  finally{if(accountHelpFlight5413===flight)accountHelpFlight5413=null;}
 }
