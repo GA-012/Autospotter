@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d0f"><title>TrafficSpotter 1.0.20 Beta 5.4.22</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d0f"><title>TrafficSpotter 1.0.20 Beta 5.4.23</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
 :root{--bg:#0b0d0f;--surface:#14171a;--text:#f2f4f7;--muted:#98a2b3;--border:#30363d;--green:#22c55e}html.light{--bg:#f3f5f7;--surface:white;--text:#101828;--muted:#475467;--border:#d9e0e6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui}main{padding: max(8px,env(safe-area-inset-top)) 12px 90px;max-width:1100px;margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:21px;margin:4px 0}em{color:var(--green);font-style:normal}small,summary,p{color:var(--muted)}button,input,a{font:inherit}button,a.btn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;text-decoration:none;cursor:pointer}a{color:var(--green)}input{min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px;font-size:16px}input[type=range]{width:100%;accent-color:var(--green)}input[type=checkbox]{accent-color:var(--green)}#map{height:42dvh;min-height:210px;border-radius:12px;background:var(--surface);margin:8px 0}section,details{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px;margin:6px 0}summary{cursor:pointer;overflow-wrap:anywhere}summary strong{color:var(--text)}nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:6px 4px max(6px,env(safe-area-inset-bottom));background:var(--surface);z-index:1000}nav button{font-size:10px;min-width:0;padding:7px 1px}nav button span{display:block;font-size:18px}nav button.active{color:var(--green);border-color:var(--green)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.grid button{min-width:0;overflow-wrap:anywhere;min-height:60px}.grid span{display:block;font-size:22px}label{display:flex;justify-content:space-between;gap:8px;padding:8px 0}#search{flex:1;width:100%}.note{font-size:12px;color:var(--muted)}.warning{border-left:3px solid #f59e0b} [hidden]{display:none!important}@media(orientation:landscape) and (min-width:720px){.workspace{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}#map{height:65dvh;position:sticky;top:8px}} 
 .incident-icon{font-size:23px;background:#fff;border:2px solid #f59e0b;border-radius:50%;text-align:center;line-height:28px}
 #mapWrap{position:relative;isolation:isolate}#map{height:65dvh;min-height:300px;margin:6px 0}#map .leaflet-tile-pane{filter:brightness(.68) saturate(.65)}html.light #map .leaflet-tile-pane{filter:none}#navInstruction{font-size:clamp(22px,5vw,36px);color:var(--green)}#navStats{font-size:16px;color:var(--text);font-weight:600}#compassEdge{position:absolute;inset:0;pointer-events:none;z-index:500;overflow:hidden;border-radius:12px}#compassRay{position:absolute;inset:0;width:100%;height:100%}#compassInfo{position:absolute;bottom:25px;left:8px;max-width:85%;background:#101714e8;color:white;padding:8px;border-radius:8px;z-index:501;pointer-events:none}#mapTools{position:absolute;right:8px;top:8px;z-index:501;display:grid;gap:6px}#speedHud{position:absolute;left:8px;bottom:85px;z-index:501;background:#101714;color:white;border:2px solid #22c55e;border-radius:50%;width:65px;height:65px;display:grid;place-content:center;text-align:center;font-size:20px;font-weight:bold}#speedHud small{font-size:11px}dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;width:min(92vw,480px);max-height:80dvh;padding:18px}dialog::backdrop{background:#0009}dialog button{min-height:44px}dialog .row button{flex:1}.primary{background:#15803d!important;color:white!important}body[data-tab="Navigatie"] #map{height:60dvh} @media(orientation:landscape) and (min-width:720px){#map{height:70dvh} .workspace{grid-template-columns:1.6fr 1fr}} 
@@ -369,8 +369,43 @@ dialog.account19.jobDialog543.chatDialog5418[open]{display:flex;flex-direction:c
 <style>
 .network5421 .netHeader5422{position:sticky;top:0;z-index:3;background:var(--bg);padding:4px 0 8px;box-shadow:0 6px 10px var(--bg)}.netHeader5422 .row{margin:0}.netHeader5422 .muted{margin:4px 0;font-size:.88rem}.netHeader5422 .netTabs5421{gap:5px;margin:6px 0}.netHeader5422 .netTabs5421 button{padding:5px 3px;min-height:40px;font-size:.85rem}.netHeader5422 button.netNew5422{border-color:var(--green);font-weight:bold}.netFeedback5422:not(:empty){padding:8px;background:#22c55e14;border-radius:8px;overflow-wrap:anywhere}.network5421 .netCheck5421{justify-content:flex-start!important;text-align:left}.network5421 .netCheck5421 span{flex:1;text-align:left}.network5421 .jobField543{margin:3px 0;gap:6px}.network5421 .netMember5421{padding:10px;border:1px solid var(--border);border-radius:8px;margin:8px 0}button[data-net-count5422]{position:relative}button[data-net-count5422]::before{content:attr(data-net-count5422);position:absolute;bottom:2px;left:2px;padding:2px 5px;border-radius:10px;background:#0369a1;color:#fff;font-size:10px;font-weight:700;line-height:1.2;pointer-events:none;z-index:2}button[data-net-invite5422]{width:100%;margin:4px 0}
 </style>
+<style>
+/* Each SamenSterk screen has a single purpose. The app map and other dialogs are unchanged. */
+dialog.netFlow5423{box-sizing:border-box;width:min(96vw,540px);max-width:540px;max-height:90dvh;padding:0 18px 14px;overflow:auto;overscroll-behavior:contain}
+.netFlow5423 .netFlowHead5423{position:sticky;top:0;z-index:5;background:var(--surface);padding:14px 0 8px;border-bottom:1px solid var(--border)}
+.netFlowHead5423>.row{display:flex;flex-wrap:nowrap;gap:12px;margin:0 0 8px;align-items:center}
+.netFlowHead5423 h2{flex:1;margin:0;min-width:0;overflow-wrap:anywhere;font-size:1.35rem}
+.netFlowHead5423 h2:focus{outline:none}
+.netFlowHead5423>.row>button{flex:0 0 44px;width:44px;min-width:44px;min-height:44px;padding:0}
+.netFlowNav5423{display:flex;gap:8px;justify-content:space-between}
+.netFlowNav5423 button{min-height:44px;padding:8px 13px;width:auto;flex:0 1 auto}
+.netFlowNav5423 button[hidden]{display:none!important}
+.netFlow5423 .netStatus5423{font-size:.92rem;color:var(--muted);margin:8px 0 0;min-height:1.3em;overflow-wrap:anywhere}
+.netFlow5423 .netStatus5423.netError5423{color:var(--text);border-left:3px solid #f59e0b;padding:6px 9px;background:#f59e0b15}
+.netFlowBody5423{display:grid;gap:12px;padding:14px 0 4px;align-content:start}
+.netFlowSection5423{display:grid;gap:12px;min-width:0}
+.netFlow5423 .netFlowSection5423 h3,.netFlow5423 .netFlowSection5423 p,.netFlow5423 .netFlowBody5423>p{margin:0;overflow-wrap:anywhere}
+.netFlow5423 .netFlowBody5423 button{width:100%;min-height:48px;box-sizing:border-box;white-space:normal;margin:0}
+.netFlow5423 .netFlowMenu5423{display:block;text-align:left;position:relative;padding:14px 40px 14px 14px;min-height:60px;background:var(--bg);font-weight:600;overflow-wrap:anywhere}
+.netFlow5423 .netFlowMenu5423:after{content:'›';position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:1.4rem;color:var(--muted)}
+.netFlowMenu5423 small{display:block;color:var(--muted);font-weight:400;font-size:.86rem;margin-top:5px}
+.netFlow5423 .netNew5422{border-color:var(--green)}
+.netFlow5423 .netFlowStep5423{font-size:.9rem;color:var(--muted);display:grid;gap:7px}
+.netFlowStep5423 progress{width:100%;height:8px;accent-color:var(--green)}
+.netFlow5423 .jobField543{display:grid;gap:6px;font-size:1rem;margin:0;min-width:0}
+.netFlow5423 .jobField543 input,.netFlow5423 .jobField543 select{font-size:16px;box-sizing:border-box;width:100%;min-height:48px}
+.netFlow5423 .netCheck5421{gap:12px;min-height:44px;align-items:center;padding:8px 0;line-height:1.4}
+.netFlow5423 .netArea5421{margin:0}
+.netFlow5423 .netArea5421 summary{padding:9px 0}
+.netFlow5423 .netMember5421{overflow-wrap:anywhere;margin:0;padding:14px;display:grid;gap:9px;background:var(--bg)}
+.netFlowResults5423{display:grid;gap:10px}
+.netFlow5423 .netDanger5423{margin-top:12px!important;background:transparent;color:var(--muted)}
+.netFlow5423 .netNotice5421{border-top:1px solid var(--border);padding-top:12px;font-size:.8rem;margin:16px 0 0;line-height:1.45}
+.netFlow5423 [aria-busy=true],.netFlow5423 button:disabled{opacity:.65}
+@media(max-width:600px){dialog.netFlow5423{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;padding:0 14px max(16px,env(safe-area-inset-bottom));}.netFlow5423 .netFlowHead5423{padding-top:max(12px,env(safe-area-inset-top));}.netFlow5423 .netFlowBody5423{gap:14px}}
+</style>
 </head>
-<body><main><header><div><h1>Traffic<em>Spotter</em> <small>1.0.20 Beta 5.4.22</small></h1><small>Verkeer · Navigatie · Veiligheid · Nieuws · SamenHelpen</small></div><button id="settings16" aria-label="Instellingen">⚙</button><button id="theme">🌓</button></header><div class="row"><a href="./index.html">‹ AutoSpotter</a><button id="gps">◎ GPS starten</button></div><p class="note" id="gpsStatus">GPS nog niet actief</p><div class="row"><input id="search" placeholder="Adres of bestemming"><button id="find">Zoek</button></div><div id="results"></div><div class="workspace"><div><div id="mapWrap"><div id="map"></div><div id="vectorMap" hidden></div><div id="compassEdge" hidden><svg id="compassRay" viewBox="0 0 100 100" preserveAspectRatio="none"><line id="edgeGlow" x1="50" y1="1" x2="50" y2="1" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><circle id="edgeDot" cx="50" cy="2" r="2" fill="#22c55e"/></svg></div><div id="compassInfo" hidden></div><div id="trafficNotice" hidden></div><div id="mapTools"><button id="layersButton" aria-label="Kaartfilters">☷</button><button id="centerMap" aria-label="Centreer GPS">◎</button><button id="zoomPlus" aria-label="Inzoomen">+</button><button id="zoomMinus" aria-label="Uitzoomen">−</button><button id="view3d" aria-label="Wissel kaartperspectief">3D</button><button id="compassEnable" aria-label="Kompas instellen">🧭</button><button id="navNDW535" hidden type="button" aria-label="NDW-meldingsiconen tonen of verbergen; verkeerslijnen blijven zichtbaar" aria-pressed="true">NDW</button></div><div id="speedHud" hidden><span id="speedValue">—</span><small>km/u</small></div></div><div class="row"><small id="radiusText"></small><button id="refresh">↻ Ververs</button></div><section id="serviceCounts524" hidden><strong>Actuele meldingen</strong><div class="countGrid524" id="serviceGrid524"></div><small id="serviceStatus524"></small></section></div><div><section id="panel"></section><div id="helpAlerts"></div><div id="alerts"></div><details><summary>Verbindingsinformatie</summary><p id="pstatus">P2000: laden…</p><p id="mapstatus">Kaart: laden</p><p id="ndwStatus">NDW: nog niet geladen</p><p>HartslagNu: officiële koppeling ontbreekt</p><p>Gebruikersmeldingen: lokaal of expliciet online via Community</p><p>iOS: achtergrondmeldingen niet gegarandeerd</p></details></div></div></main><section id="navHud" hidden><strong id="navInstruction" aria-live="polite"></strong><p id="navStats"></p><small id="navGps535" hidden aria-live="polite"></small><div class="row"><button id="previewStart527" class="primary" hidden>Start navigatie</button><button id="navFollow" type="button" aria-pressed="true">Volgen aan</button><button id="navStop" type="button">Stop navigatie</button></div></section><dialog id="incidentDialog"><div id="incidentBody"></div><div class="row" id="incidentActions"></div></dialog><dialog id="layerDialog"></dialog><nav id="nav"></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<body><main><header><div><h1>Traffic<em>Spotter</em> <small>1.0.20 Beta 5.4.23</small></h1><small>Verkeer · Navigatie · Veiligheid · Nieuws · SamenHelpen</small></div><button id="settings16" aria-label="Instellingen">⚙</button><button id="theme">🌓</button></header><div class="row"><a href="./index.html">‹ AutoSpotter</a><button id="gps">◎ GPS starten</button></div><p class="note" id="gpsStatus">GPS nog niet actief</p><div class="row"><input id="search" placeholder="Adres of bestemming"><button id="find">Zoek</button></div><div id="results"></div><div class="workspace"><div><div id="mapWrap"><div id="map"></div><div id="vectorMap" hidden></div><div id="compassEdge" hidden><svg id="compassRay" viewBox="0 0 100 100" preserveAspectRatio="none"><line id="edgeGlow" x1="50" y1="1" x2="50" y2="1" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><circle id="edgeDot" cx="50" cy="2" r="2" fill="#22c55e"/></svg></div><div id="compassInfo" hidden></div><div id="trafficNotice" hidden></div><div id="mapTools"><button id="layersButton" aria-label="Kaartfilters">☷</button><button id="centerMap" aria-label="Centreer GPS">◎</button><button id="zoomPlus" aria-label="Inzoomen">+</button><button id="zoomMinus" aria-label="Uitzoomen">−</button><button id="view3d" aria-label="Wissel kaartperspectief">3D</button><button id="compassEnable" aria-label="Kompas instellen">🧭</button><button id="navNDW535" hidden type="button" aria-label="NDW-meldingsiconen tonen of verbergen; verkeerslijnen blijven zichtbaar" aria-pressed="true">NDW</button></div><div id="speedHud" hidden><span id="speedValue">—</span><small>km/u</small></div></div><div class="row"><small id="radiusText"></small><button id="refresh">↻ Ververs</button></div><section id="serviceCounts524" hidden><strong>Actuele meldingen</strong><div class="countGrid524" id="serviceGrid524"></div><small id="serviceStatus524"></small></section></div><div><section id="panel"></section><div id="helpAlerts"></div><div id="alerts"></div><details><summary>Verbindingsinformatie</summary><p id="pstatus">P2000: laden…</p><p id="mapstatus">Kaart: laden</p><p id="ndwStatus">NDW: nog niet geladen</p><p>HartslagNu: officiële koppeling ontbreekt</p><p>Gebruikersmeldingen: lokaal of expliciet online via Community</p><p>iOS: achtergrondmeldingen niet gegarandeerd</p></details></div></div></main><section id="navHud" hidden><strong id="navInstruction" aria-live="polite"></strong><p id="navStats"></p><small id="navGps535" hidden aria-live="polite"></small><div class="row"><button id="previewStart527" class="primary" hidden>Start navigatie</button><button id="navFollow" type="button" aria-pressed="true">Volgen aan</button><button id="navStop" type="button">Stop navigatie</button></div></section><dialog id="incidentDialog"><div id="incidentBody"></div><div class="row" id="incidentActions"></div></dialog><dialog id="layerDialog"></dialog><nav id="nav"></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 'use strict';const $=id=>document.getElementById(id),cats=['🚓 Controle','🚓 Politie','🚒 Brandweer','🚑 Ambulance','📸 Flitsers','⚠️ Ongevallen','🚗 Files','🚧 Wegwerkzaamheden','⛔ Afsluitingen','↪️ Omleidingen','🚨 Gevaar','🔧 Pech','❄️ Gladheid','📦 Voorwerp op weg','🌫️ Slecht zicht','🌊 Wateroverlast','🌉 Brugopening','🚦 Defect verkeerslicht','🕳️ Wegdek'];const key='trafficspotter.settings.v1';function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}}let s={helpAlarm:true,helpSound:true,helpSpeech:false,helpRadius:2,helpVolume:80,radius:2,sound:true,speech:false,theme:'dark',filters:cats.slice(),...load(key,{})};s.radius=Math.max(.5,Math.min(25,Number(s.radius)||2));if(!Array.isArray(s.filters))s.filters=cats.slice();if(!s.migration9){s.filters.push('🚓 Controle');s.migration9=true;store(key,s);}let reports=load('trafficspotter.reports.v1',[]),dismissed=new Set(load('trafficspotter.dismissed.v1',[])),heard=new Set(),feed=[],pos=null,fixTime=0,watch=null,busy=false,lastFetch=0,tab='Kaart',map,tiles,marker,circle,pins,audio,destination='',feedOk=false,scope='Landelijk',region='';const save=()=>store(key,s);function el(tag,text,parent){let x=document.createElement(tag);if(text!=null)x.textContent=text;if(parent)parent.append(x);return x}
 function btn(text,parent,fn){let b=el('button',text,parent);b.onclick=fn;return b}
@@ -3092,136 +3127,162 @@ async function refreshNetCount5422(){const uid=cloudUser?.id;if(!uid||!cloud||do
 }
 async function openSamenSterk5421(initial='overview'){
  if(!cloudUser){openCloud();return;}
- const uid=cloudUser.id,d=ownJobDialog543(initial==='profile'?'Mijn gegevens':'SamenSterk',uid);d.classList.add('network5421');
- const active=()=>jobLive543(d,uid)&&!document.hidden;
- const originalHeading=d.firstElementChild,head=el('div',null,d);head.className='netHeader5422';if(originalHeading)head.append(originalHeading);
- const status=el('p','Verbinding controleren…',head);status.className='muted';status.setAttribute('role','status');
- const toolbar=el('div',null,head);toolbar.className='netTabs5421';
- const tabs={overview:'Overzicht',profile:'Mijn gegevens',orgs:'Organisaties',groups:'Groepen',invites:'Uitnodigingen',people:'Netwerk'};
- const buttons={};let view=Object.hasOwn(tabs,initial)?initial:'overview',data=null,busy=false,epoch=0,chosenOrg='',editProfile=false;const drafts=netReadDraft5422(uid);let captureDraft=()=>{};
- function remember(key,value){if(cloudUser?.id!==uid)return;drafts[key]=value;netWriteDraft5422(uid,drafts);}function clearDraft(key){delete drafts[key];netWriteDraft5422(uid,drafts);}
- function bindDraft(fields,fn){const values=()=>JSON.stringify(fields.map(f=>f.type==='checkbox'?f.checked:f.value));let before=values();captureDraft=()=>{const v=values();if(v!==before){before=v;fn();}};for(const f of fields){const old=f.onchange;f.oninput=captureDraft;f.onchange=()=>{old?.();captureDraft();};}}
- for(const [k,label] of Object.entries(tabs)){buttons[k]=btn(label,toolbar,()=>{if(!busy&&data&&active()){captureDraft();view=k;paint();d.scrollTop=0;}});}
- const refresh=btn('↻ Ververs',head,()=>{captureDraft();void load();});const area=el('div',null,d);
- const note=el('small','Besloten testomgeving · uitsluitend fictieve gegevens. Geen documenten, patiëntgegevens, woonadressen of echte noodoproepen.',d);note.className='netNotice5421';
- function scrub(){captureDraft();captureDraft=()=>{};epoch++;area.replaceChildren();data=null;status.textContent='Netwerk gepauzeerd.';}
- const visibility=()=>{if(document.hidden)scrub();else if(jobLive543(d,uid)){busy=false;void load();}};
- document.addEventListener('visibilitychange',visibility);
- const newCount=n=>{if(!active()||!data||n===null)return;buttons.invites.textContent='Uitnodigingen ('+n+')';buttons.invites.classList.toggle('netNew5422',n>0);if(view==='invites'&&!busy&&data.groups.filter(g=>g.state==='pending').length!==n)void load();};netCountListeners5422.add(newCount);
- d.cleanup548=()=>{scrub();netCountListeners5422.delete(newCount);document.removeEventListener('visibilitychange',visibility);};d.addEventListener('close',d.cleanup548,{once:true});
+ const uid=cloudUser.id,d=ownJobDialog543('SamenSterk',uid);d.classList.add('network5421','netFlow5423');
+ const active=()=>jobLive543(d,uid)&&!document.hidden,alive=()=>jobLive543(d,uid);
+ const head=el('div',null,d);head.className='netFlowHead5423';
+ const heading=d.firstElementChild, h=heading.querySelector('h2'), close=heading.querySelector('button');head.append(heading);
+ const nav=el('div',null,head);nav.className='netFlowNav5423';
+ const back=btn('‹ Terug',nav,()=>goBack()),refresh=btn('↻ Ververs',nav,()=>void load());refresh.setAttribute('aria-label','Gegevens verversen');
+ const status=el('p','Gegevens ophalen…',head);status.className='netStatus5423';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ const area=el('div',null,d);area.className='netFlowBody5423';
+ const note=el('small','Testomgeving · uitsluitend fictieve gegevens. Geen documenten, patiëntgegevens, woonadressen of echte noodoproepen.',d);note.className='netNotice5421';
+ const drafts=netReadDraft5422(uid);
+ const titles={overview:'SamenSterk',profile:'Mijn gegevens',name:'Weergavenaam',skills:'Vaardigheden',privacy:'Privacy en beschikbaarheid',orgs:'Mijn organisaties',orgNew:'Organisatie toevoegen',orgDetail:'Organisatie',groups:'Mijn groepen',groupNew:'Groep maken',groupDetail:'Groep',roster:'Deelnemers',inviteSearch:'Deelnemer zoeken',inviteRole:'Uitnodiging versturen',invites:'Uitnodigingen',inviteDetail:'Groepsuitnodiging',people:'Netwerk',person:'Testprofiel',rescue:'Reanimatie & AED'};
+ let route={screen:Object.hasOwn(titles,initial)?initial:'overview'},trail=route.screen==='overview'?[]:[{screen:'overview'}],data=null,loading=false,mutating=false,epoch=0,capture=()=>{},count=null,results=null,person=null,searchBusy=false,needsReload=false,notice='',created=null;
+ const setStatus=(s,error=false)=>{status.textContent=s;status.classList.toggle('netError5423',error);};
+ function remember(key,value){if(cloudUser?.id!==uid)return;drafts[key]=value;netWriteDraft5422(uid,drafts);}
+ function forget(key){delete drafts[key];if(cloudUser?.id===uid){if(Object.keys(drafts).length)netWriteDraft5422(uid,drafts);else netClearDraft5422(uid);}}
+ function bind(fields,fn){const values=()=>JSON.stringify(fields.map(f=>f.type==='checkbox'?f.checked:f.value));let before=values();capture=()=>{const v=values();if(v!==before){before=v;fn();}};for(const f of fields){f.oninput=capture;f.onchange=capture;}}
+ function clearBody(){capture=()=>{};area.replaceChildren();}
+ function syncControls(){const busy=loading||mutating||searchBusy;back.disabled=busy;close.disabled=mutating;refresh.disabled=busy;area.querySelectorAll('button,input,select,textarea').forEach(n=>{n.disabled=busy;});d.setAttribute('aria-busy',String(busy));}
+ function top(){d.scrollTop=0;area.scrollTop=0;h.focus?.({preventScroll:true});}
+ h.tabIndex=-1;
+ function finishScreen(){h.textContent=titles[route.screen]||'SamenSterk';back.textContent=trail.length?'‹ Terug':'‹ Account';const isForm=['name','skills','privacy','orgNew','groupNew','inviteSearch','inviteRole','people','person'].includes(route.screen);refresh.hidden=isForm&&data!==null;syncControls();}
+ function move(next,{replace=false,message=''}={}){if(!active()||loading||mutating||searchBusy||!data)return;capture();if(!replace)trail.push(route);route=next;notice=message;results=null;if(next.screen!=='inviteRole'&&next.screen!=='person')person=null;paint();top();}
+ function goBack(){if(loading||mutating||searchBusy)return;if(!trail.length){void replaceJobDialog548(d,uid,openCloud);return;}capture();route=trail.pop();results=null;person=null;notice='';if(data){paint();top();}else void load();}
+ function goHome(screen,message=''){route={screen};trail=screen==='overview'?[]:[{screen:'overview'}];results=null;person=null;notice=message;}
  async function rpc(name,args){await helperSession539(uid);if(!active())throw Error('Sessie gewijzigd');return checkedResult(await cloud.rpc(name,args));}
- function lock(on){busy=on;refresh.disabled=on;for(const b of Object.values(buttons))b.disabled=on||!data;}
  async function load(message=''){
-  if(!active()||busy)return;
-  const ticket=++epoch;lock(true);status.textContent='Ophalen…';
+  if(!active()||loading||mutating||searchBusy)return;
+  capture();const ticket=++epoch;loading=true;clearBody();data=null;finishScreen();setStatus('Gegevens ophalen…');top();
   try{const x=await rpc('ts_network_snapshot5421');if(!active()||ticket!==epoch)return;
    if(!x||!Array.isArray(x.orgs)||!Array.isArray(x.groups))throw Error('Onvolledig overzicht');
-   data=x;publishNetCount5422(uid,data.groups.filter(g=>g.state==='pending').length);status.textContent=message||'Bijgewerkt '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});paint();
-  }catch(e){if(active()&&ticket===epoch){status.textContent=netError5421(e);area.replaceChildren();data=null;}}
-  finally{if(active()&&ticket===epoch)lock(false);}
+   data=x;
+   if(created){const {kind,previous}=created;const found=(kind==='group'?x.groups.filter(g=>g.owner&&g.state==='accepted'):x.orgs).filter(v=>!previous.includes(v.id));if(found.length===1){route={screen:kind==='group'?'groupDetail':'orgDetail',id:found[0].id};trail=[{screen:'overview'},{screen:kind==='group'?'groups':'orgs'}];}created=null;}
+   count=x.groups.filter(g=>g.state==='pending').length;publishNetCount5422(uid,count);notice=message||notice;
+  }catch(e){if(active()&&ticket===epoch){setStatus(netError5421(e),true);el('p','Het overzicht kon niet worden opgehaald.',area);btn('Opnieuw proberen',area,()=>void load()).className='primary';}}
+  finally{if(active()&&ticket===epoch){loading=false;if(data)paint();else finishScreen();}}
  }
- async function change(action,payload,button,message='Opgeslagen.'){
-  captureDraft();
-  if(busy||!active())return;const ticket=epoch;lock(true);button.disabled=true;status.textContent='Bezig…';
-  try{const result=await rpc('ts_network_action5421',{p_action:action,p_data:payload});if(!active()||ticket!==epoch)return;
-   if(result===true&&['profile','org','group'].includes(action)){clearDraft(action);captureDraft=()=>{};if(action==='group')chosenOrg='';if(action==='profile'){data.profile={...payload};editProfile=false;status.textContent='✓ Profiel opgeslagen in Mijn gegevens.';paint();d.scrollTop=0;lock(false);return;}}lock(false);await load(result===true?message:'Geen wijziging bevestigd. Overzicht vernieuwd.');
-  }catch(e){if(active()&&ticket===epoch){status.textContent=netError5421(e);lock(false);button.disabled=false;}}
- }
- function go(k){captureDraft();view=k;paint();d.scrollTop=0;}
- function card(parent,title,sub){const c=el('section',null,parent);c.className='jobCard543 netCard5421';el('h3',title,c);if(sub)el('p',sub,c);return c;}
- function action(c,label,name,payload,message,ask){const b=btn(label,c,()=>{if(!ask||confirm(ask))void change(name,payload,b,message);});return b;}
- function needProfile(){if(data.profile)return true;el('p','Maak eerst je fictieve SamenSterk-profiel.',area);btn('Maak mijn profiel',area,()=>go('profile')).className='primary';return false;}
- function paint(){if(!data||!active())return;captureDraft=()=>{};area.replaceChildren();
-  const waiting=data.groups.filter(g=>g.state==='pending'),joined=data.groups.filter(g=>g.state==='accepted');
-  for(const [k,b] of Object.entries(buttons)){b.classList.toggle('active',view===k);b.setAttribute('aria-pressed',String(view===k));b.textContent=tabs[k]+(k==='invites'?' ('+waiting.length+')':k==='groups'?' ('+joined.length+')':'');if(k==='invites')b.classList.toggle('netNew5422',waiting.length>0);}
-  if(view==='overview'){
-   const overview=card(area,'SamenSterk','Zorg, veiligheid, gemeente, buurtwerk en vrijwilligers onder één dak.');
-   for(const [title,values] of Object.entries(netAreas5421)){el('strong',title,overview);el('p',Object.values(values).slice(0,5).join(' · '),overview);}
-   const me=card(area,data.profile?'Mijn profiel · '+data.profile.alias:'Mijn hulpverlenersprofiel',data.profile?(data.profile.available?'Beschikbaar voor testcontact':'Niet beschikbaar')+' · niet geverifieerd':'Kies je ervaring en kwalificaties.');
-   btn('Mijn gegevens openen',me,()=>go('profile')).className='primary';
-   const groups=card(area,'Mijn netwerk',joined.length+' groepen · '+waiting.length+' uitnodigingen · '+data.orgs.length+' testorganisaties');
-   btn('Naar mijn groepen',groups,()=>go('groups'));if(waiting.length)btn('Bekijk uitnodigingen ('+waiting.length+')',groups,()=>go('invites')).className='primary';
-   const rescue=card(area,'Reanimatie & AED','Gebruik de officiële alarmering van HartslagNu. Er is nog geen koppeling of noodoproepfunctie in SamenSterk.');safetyLink(rescue,'Aanmelden als burgerhulpverlener','https://hartslagnu.nl/wat-doet-een-first-responder-hartslagnu/');
-   return;
+ function scrub(){capture();clearBody();data=null;results=null;person=null;epoch++;loading=false;searchBusy=false;needsReload=true;if(route.screen==='person'||route.screen==='inviteRole'){route=trail.pop()||{screen:'overview'};}setStatus('Gepauzeerd.');}
+ const visibility=()=>{if(document.hidden)scrub();else if(alive()&&!mutating){needsReload=false;void load();}};
+ document.addEventListener('visibilitychange',visibility);
+ const newCount=n=>{if(!active()||n===null||n===count)return;if(!data||loading||mutating)return; if(route.screen==='invites'&&!searchBusy){void load();return;}const b=area.querySelector('[data-flow-invites5423]');if(b)b.textContent='Uitnodigingen ('+n+')';};netCountListeners5422.add(newCount);
+ let cleaned=false;d.cleanup548=()=>{if(cleaned)return;cleaned=true;scrub();document.removeEventListener('visibilitychange',visibility);netCountListeners5422.delete(newCount);};d.addEventListener('close',d.cleanup548,{once:true});d.addEventListener('cancel',e=>{if(mutating)e.preventDefault();});
+ async function change(action,payload,onSuccess,message){
+  if(!active()||mutating||loading||searchBusy||!data)return;
+  capture();const before=data;mutating=true;syncControls();setStatus(action==='invite'?'Uitnodiging versturen…':'Opslaan…');let confirmed=false;
+  try{
+   const result=await rpc('ts_network_action5421',{p_action:action,p_data:payload});
+   if(!alive())return;
+   if(result===true){confirmed=true;if(['profile','org','group'].includes(action))forget(action);capture=()=>{};onSuccess(before);notice=message;}
+   else{notice=action==='invite'?'Er bestaat al een uitnodiging of deelname. Geen dubbele uitnodiging verzonden.':'Geen wijziging bevestigd. Controleer het overzicht.';if(action==='invite'){route={screen:'groupDetail',id:payload.group_id};trail=[{screen:'overview'},{screen:'groups'}];}}
+  }catch(e){if(alive()){notice=netError5421(e);if(active())setStatus(notice,true);}}
+  finally{
+   mutating=false;if(!alive())return;
+   if(active()){if(confirmed||needsReload||!data||action==='invite'&&route.screen==='groupDetail'){needsReload=false;await load(notice);}else{syncControls();}}
   }
-  if(view==='profile'){
-   if(data.profile&&!editProfile){const p=data.profile,c=card(area,'Mijn gegevens','Opgeslagen accountgegevens · jouw eigen overzicht');
-    el('strong','Weergavenaam',c);el('p',p.alias,c);el('strong','Mijn vaardigheden',c);el('p',(p.qualifications||[]).map(k=>netLabel5421(netQualLabels5421,k)).join(' · ')||'Nog geen vaardigheden geselecteerd.',c);
-    el('strong','Verificatie',c);el('p',p.review_requested?'Interesse geregistreerd · niet geverifieerd':'Niet geverifieerd',c);
-    el('p',(p.available?'Beschikbaar':'Niet beschikbaar')+' · '+(p.discoverable?'Vindbaar voor andere testers':'Niet vindbaar'),c);
-    btn(drafts.profile?'Concept verder bewerken':'Gegevens bewerken',c,()=>{editProfile=true;paint();d.scrollTop=0;}).className='primary';
-    const other=card(area,'Mijn overige gegevens','Open je bestaande gegevens zonder ze opnieuw in te vullen.');
-    btn('Mijn buurtprofiel',other,()=>void replaceJobDialog548(d,uid,()=>profileView11(uid,true)));btn('Identiteit en certificaten · test',other,()=>void replaceJobDialog548(d,uid,b4Verify));btn('Mijn organisaties',other,()=>go('orgs'));
-    el('small','Alleen je eigen overzicht. Als je vindbaarheid inschakelt, zien andere ingelogde testers uitsluitend je weergavenaam, opgegeven vaardigheden en beschikbaarheid. Geen nieuwe persoonsgegevens of documenten nodig.',c);return;
+ }
+ function block(title,sub){const c=el('section',null,area);c.className='netFlowSection5423';if(title)el('h3',title,c);if(sub)el('p',sub,c);return c;}
+ function button(p,label,fn,primary=false){const b=btn(label,p,fn);if(primary)b.className='primary';return b;}
+ function menu(p,title,sub,fn){const b=btn(title,p,fn);b.className='netFlowMenu5423';if(sub)el('small',sub,b);return b;}
+ function step(n,total){const p=el('div','Stap '+n+' van '+total,area);p.className='netFlowStep5423';const bar=el('progress',null,p);bar.max=total;bar.value=n;}
+ function empty(p,s){const e=el('p',s,p);e.className='muted';}
+ function issue(msg,field){setStatus(msg,true);field?.focus?.();}
+ function needProfile(){if(data.profile)return true;empty(area,'Maak eerst je SamenSterk-profiel aan.');button(area,'Profiel maken',()=>startProfile(),true);return false;}
+ function startProfile(){const p=drafts.profile||data.profile||{};remember('profile',{alias:p.alias||'',qualifications:p.qualifications||[],available:p.available===true,discoverable:p.discoverable===true,review_requested:p.review_requested===true});move({screen:'name'});}
+ function confirmAction(label,question,action,payload,onSuccess,message){const b=button(area,label,()=>{if(confirm(question))void change(action,payload,onSuccess,message);});b.classList.add('netDanger5423');}
+ function groupTo(id){return {screen:'groupDetail',id};}
+ function findGroup(id,state='accepted'){return data.groups.find(g=>g.id===id&&g.state===state);}
+ function paint(){
+  if(!data||!active())return;clearBody();const waiting=data.groups.filter(g=>g.state==='pending'),joined=data.groups.filter(g=>g.state==='accepted');finishScreen();setStatus(notice||'Bijgewerkt '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}));notice='';
+  switch(route.screen){
+   case 'overview':{
+    const c=block(null,'Zorg, veiligheid, gemeente, buurtwerk en vrijwilligers.');
+    const inv=menu(c,'Uitnodigingen ('+waiting.length+')',waiting.length?'Bekijk nieuwe uitnodigingen':'Geen nieuwe uitnodigingen',()=>move({screen:'invites'}));inv.setAttribute('data-flow-invites5423','1');if(waiting.length)inv.classList.add('netNew5422');
+    menu(c,'Mijn groepen ('+joined.length+')','Bekijk of maak een besloten groep',()=>move({screen:'groups'}));
+    menu(c,'Netwerk','Zoek vindbare testprofielen',()=>move({screen:'people'}));
+    menu(c,'Mijn organisaties ('+data.orgs.length+')','Bekijk of voeg een testorganisatie toe',()=>move({screen:'orgs'}));
+    menu(c,'Mijn gegevens',data.profile?data.profile.alias:'Maak je profiel aan',()=>move({screen:'profile'}));
+    menu(c,'Reanimatie & AED','Officiële burgerhulpverlening',()=>move({screen:'rescue'}));break;
    }
-   const p=drafts.profile||data.profile||{},c=card(area,'Mijn hulpverlenersprofiel','Ervaring en kwalificaties zijn zelf opgegeven, niet gecontroleerd.');
-   const alias=netInput5421(c,'Fictieve weergavenaam',p.alias,60),selected=new Set(p.qualifications||[]),checks=[];
-   for(const [title,values] of Object.entries(netAreas5421)){const section=el('details',null,c);section.className='netArea5421';el('summary',title,section);section.open=Object.keys(values).some(k=>selected.has(k));for(const [k,label] of Object.entries(values)){const n=netCheck5421(section,label,selected.has(k));checks.push([k,n]);n.onchange=()=>{if(n.checked)selected.add(k);else selected.delete(k);};}}
-   const review=netCheck5421(c,'Ik wil later mijn kwalificaties laten controleren (testaanvraag)',p.review_requested);
-   el('p',p.review_requested?'Verificatie-interesse geregistreerd · niet geverifieerd':'Verificatie nog niet ingericht · geen badge of beroepsbevoegdheid',c);
-   const available=netCheck5421(c,'Beschikbaar voor testcontact (geen noodoproepen)',p.available),discoverable=netCheck5421(c,'Vindbaar voor andere ingelogde testers',p.discoverable);
-   bindDraft([alias,review,available,discoverable,...checks.map(x=>x[1])],()=>{selected.clear();for(const [k,n] of checks)if(n.checked)selected.add(k);remember('profile',{alias:alias.value.slice(0,60),qualifications:[...selected],discoverable:discoverable.checked,available:available.checked,review_requested:review.checked});});
-   el('small','Als vindbaarheid aan staat, kunnen testers zoeken op deze naam en je zelf opgegeven vaardigheden zien. Geen GPS-locatie of contactgegevens worden gedeeld.',c);
-   const save=btn('Profiel opslaan',c,()=>{if(!netSafeName5421(alias.value)){status.textContent='Vul een fictieve naam van 2–60 tekens in.';return;}void change('profile',{alias:alias.value.trim(),qualifications:[...selected],discoverable:discoverable.checked,available:available.checked,review_requested:review.checked},save,'Testprofiel opgeslagen.');});save.className='primary';if(data.profile)btn('Terug naar opgeslagen gegevens',c,()=>{captureDraft();editProfile=false;paint();d.scrollTop=0;});return;
-  }
-  if(view==='orgs'){
-   if(!needProfile())return;
-   const c=card(area,'Organisatie toevoegen','Alleen fictieve organisaties. Aanmaken maakt je nog geen vertegenwoordiger van een gemeente of zorgorganisatie.');
-   const draft=drafts.org||{},name=netInput5421(c,'Fictieve organisatienaam',draft.name||'',80),kind=netSelected5421(c,'Soort organisatie',netOrgTypes5421,draft.kind),city=netInput5421(c,'Fictieve plaats (optioneel)',draft.city||'',60);
-   bindDraft([name,kind,city],()=>remember('org',{name:name.value.slice(0,80),kind:kind.value,city:city.value.slice(0,60)}));
-   const save=btn('Testorganisatie registreren',c,()=>{if(!netSafeName5421(name.value,80)){status.textContent='Vul een fictieve organisatienaam in.';return;}void change('org',{name:name.value.trim(),kind:kind.value,city:city.value.trim()},save,'Testorganisatie opgeslagen.');});save.className='primary';
-   for(const o of data.orgs){const x=card(area,o.name,netLabel5421(netOrgTypes5421,o.kind)+(o.city?' · '+o.city:'')+' · niet geverifieerd');btn('Groep aanmaken',x,()=>{chosenOrg=o.id;go('groups');}).className='primary';action(x,'Verwijderen','org_remove',{id:o.id},'Testorganisatie verwijderd.','Organisatie verwijderen? Groepen blijven bestaan zonder organisatiekoppeling.');}return;
-  }
-  if(view==='invites'){
-   if(!waiting.length)el('p','Geen nieuwe groepsuitnodigingen.',area);
-   for(const g of waiting){const c=card(area,g.title,netLabel5421(netGroupTypes5421,g.kind)+' · '+netRole5421(g.role));el('p','Je bent uitgenodigd voor een besloten testgroep. Accepteer alleen als je wilt deelnemen.',c);action(c,'Accepteren','accept',{group_id:g.id},'Uitnodiging geaccepteerd.').className='primary';action(c,'Weigeren','decline',{group_id:g.id},'Uitnodiging geweigerd.');}return;
-  }
-  if(view==='people'){
-   if(!needProfile())return;const c=card(area,'Testprofielen zoeken','Alleen profielen die zelf vindbaar zijn gemaakt. Kwalificaties zijn niet geverifieerd.');searchPeople(c,null);return;
-  }
-  if(view==='groups'){
-   if(!needProfile())return;
-   const c=card(area,'Nieuwe besloten groep','Voor overleg, ervaringen, wijkinitiatieven en maatschappelijke hulp.');
-   const draft=drafts.group||{},title=netInput5421(c,'Fictieve groepsnaam',draft.title||'',80),kind=netSelected5421(c,'Soort groep',netGroupTypes5421,draft.kind),org=netSelected5421(c,'Organisatie (optioneel)',Object.fromEntries([['','Geen organisatie'],...data.orgs.map(o=>[o.id,o.name])]),chosenOrg||draft.org_id||'');chosenOrg='';
-   bindDraft([title,kind,org],()=>remember('group',{title:title.value.slice(0,80),kind:kind.value,org_id:org.value}));
-   const save=btn('Groep maken',c,()=>{if(!netSafeName5421(title.value,80)){status.textContent='Vul een fictieve groepsnaam in.';return;}void change('group',{title:title.value.trim(),kind:kind.value,org_id:org.value},save,'Besloten testgroep gemaakt.');});save.className='primary';
-   for(const g of joined){const x=card(area,g.title,netLabel5421(netGroupTypes5421,g.kind)+' · '+netRole5421(g.role));
-    const roster=el('details',null,x);roster.className='netArea5421';const paintRoster=()=>{roster.replaceChildren();const pending=(g.members||[]).filter(m=>m.state==='pending').length;el('summary','Deelnemers ('+((g.members||[]).filter(m=>m.state==='accepted').length+1)+')'+(g.owner?' · uitstaand ('+pending+')':''),roster);el('p','Organisator · '+(g.owner?'jij':'testgroepeigenaar'),roster);
-    for(const m of g.members||[]){const r=el('section',null,roster);r.className='netMember5421';el('strong',m.alias+(m.self?' (jij)':''),r);el('small',netRole5421(m.role)+' · '+({pending:'Uitgenodigd',accepted:'Geaccepteerd',declined:'Geweigerd'}[m.state]||'Teststatus'),r);if(g.owner)action(r,m.state==='pending'?'Intrekken':'Verwijderen','remove',{group_id:g.id,target:m.id},'Deelnemer of uitnodiging verwijderd.','Testdeelnemer of uitnodiging verwijderen?');}};paintRoster();
-    if(g.owner){const invites=el('details',null,x);invites.className='netArea5421';el('summary','Nodig een deelnemer of begeleider uit',invites);searchPeople(invites,g,paintRoster);action(x,'Groep archiveren','archive',{group_id:g.id},'Groep gearchiveerd.','De groep sluiten voor alle deelnemers?');}
-    else action(x,'Groep verlaten','leave',{group_id:g.id},'Groep verlaten.','Wil je de testgroep verlaten?');
-    el('small','Groepschat en echte professionele begeleiding volgen in een volgende inrichting. Bestaande PrivéChat blijft apart.',x);
-   }return;
-  }
- }
- function searchPeople(c,group,onInvited=()=>{}){
-  const key=group?'search:'+group.id:'search:people',draft=drafts[key]||{};
-  const query=netInput5421(c,'Zoek op fictieve naam',draft.query||'',60);let seq=0,searching=false;
-  const role=group?netSelected5421(c,'Uitnodigen als',{deelnemer:'Deelnemer',begeleider:'Groepsbegeleider · testrol'},draft.role):null;
-  if(group&&draft.query)c.open=true;
-  const record=()=>remember(key,{query:query.value.slice(0,60),role:role?.value||''});query.oninput=record;query.onchange=record;if(role)role.onchange=record;
-  let results;
-  async function sendInvite(p,button,feedback){
-   if(!active()||busy){feedback.textContent='Even wachten, er wordt nog bijgewerkt.';return;}
-   const ticket=epoch,selectedRole=role.value;record();lock(true);button.disabled=true;button.textContent='Versturen…';feedback.textContent='Uitnodiging versturen…';status.textContent='Uitnodiging versturen…';
-   try{const result=await rpc('ts_network_action5421',{p_action:'invite',p_data:{group_id:group.id,target:p.id,role:selectedRole}});if(!active()||ticket!==epoch)return;
-    if(result===true){button.textContent='✓ Uitnodiging verstuurd';feedback.textContent='Verstuurd · wacht op acceptatie door '+p.alias+'.';status.textContent='Uitnodiging verstuurd.';group.members=group.members||[];if(!group.members.some(m=>m.id===p.id))group.members.push({id:p.id,alias:p.alias,role:selectedRole,state:'pending'});onInvited();}
-    else{button.textContent='Al uitgenodigd';feedback.textContent='Er bestaat al een uitnodiging of deelname. Controleer het overzicht met Ververs.';status.textContent='Geen dubbele uitnodiging verzonden.';}
-   }catch(e){if(active()&&ticket===epoch){feedback.textContent=netError5421(e);status.textContent=feedback.textContent;button.textContent='Opnieuw proberen';button.disabled=false;}}
-   finally{if(active()&&ticket===epoch)lock(false);}
-  }
-  const search=btn('Zoeken',c,async()=>{if(searching||busy||!active())return;if(!netSafeName5421(query.value)){results.textContent='Gebruik minimaal 2 tekens.';return;}
-   record();const ticket=++seq,oldEpoch=epoch;searching=true;search.disabled=true;results.textContent='Zoeken…';
-   try{const rows=await rpc('ts_network_search5421',{p_query:query.value.trim()});if(!active()||oldEpoch!==epoch||ticket!==seq||!c.isConnected)return;results.replaceChildren();if(!Array.isArray(rows)||!rows.length){el('p','Geen vindbare testprofielen.',results);return;}
-    for(const p of rows){const row=el('section',null,results);row.className='netMember5421';el('strong',p.alias,row);el('small',(p.available?'Beschikbaar':'Niet beschikbaar')+' · niet geverifieerd',row);el('p',(p.qualifications||[]).map(k=>netLabel5421(netQualLabels5421,k)).join(' · ')||'Geen opgegeven kwalificaties',row);
-     if(group){const member=(group.members||[]).find(m=>m.id===p.id);if(member)el('small','Al uitgenodigd of deelnemer.',row);else {const feedback=el('p','',row);feedback.className='netFeedback5422';feedback.setAttribute('role','status');const invite=btn('Uitnodigen',row,()=>void sendInvite(p,invite,feedback));invite.className='primary';}}
+   case 'profile':{
+    if(data.profile){const p=data.profile,c=block(p.alias,'Niet geverifieerd');el('p',(p.qualifications||[]).map(k=>netLabel5421(netQualLabels5421,k)).join(' · ')||'Geen vaardigheden opgegeven.',c);el('p',(p.available?'Beschikbaar':'Niet beschikbaar')+' · '+(p.discoverable?'Vindbaar':'Niet vindbaar'),c);if(p.review_requested)el('small','Verificatie-interesse geregistreerd.',c);button(c,drafts.profile?'Concept verder bewerken':'Gegevens bewerken',startProfile,true);}
+    else{empty(area,'Je hebt nog geen SamenSterk-profiel.');button(area,drafts.profile?'Concept verder bewerken':'Profiel maken',startProfile,true);}
+    const c=block('Overige accountgegevens');menu(c,'Mijn buurtprofiel',null,()=>void replaceJobDialog548(d,uid,()=>profileView11(uid,true)));menu(c,'Identiteit en certificaten · test',null,()=>void replaceJobDialog548(d,uid,b4Verify));break;
+   }
+   case 'name':{
+    step(1,3);const p=drafts.profile||data.profile||{},c=block(null,'Kies een fictieve naam. Gebruik geen volledige echte naam.');
+    const field=netInput5421(c,'Fictieve weergavenaam',p.alias,60);bind([field],()=>remember('profile',{...p,alias:field.value.slice(0,60)}));
+    button(c,'Verder',()=>{if(!netSafeName5421(field.value)){issue('Vul een fictieve naam van 2–60 tekens in.',field);return;}capture();remember('profile',{...(drafts.profile||p),alias:field.value.trim()});move({screen:'skills'});},true);break;
+   }
+   case 'skills':{
+    step(2,3);const p=drafts.profile||{},c=block(null,'Kies je vaardigheden. Deze zijn zelf opgegeven en niet gecontroleerd. Je mag dit ook overslaan.');const checks=[];
+    for(const [title,values] of Object.entries(netAreas5421)){const section=el('details',null,c);section.className='netArea5421';el('summary',title,section);section.open=Object.keys(values).some(k=>(p.qualifications||[]).includes(k));for(const [k,label] of Object.entries(values))checks.push([k,netCheck5421(section,label,(p.qualifications||[]).includes(k))]);}
+    bind(checks.map(x=>x[1]),()=>remember('profile',{...p,qualifications:checks.filter(x=>x[1].checked).map(x=>x[0])}));button(c,'Verder',()=>move({screen:'privacy'}),true);break;
+   }
+   case 'privacy':{
+    step(3,3);const p=drafts.profile||{},c=block(null,'Jij bepaalt of andere ingelogde testers je kunnen vinden.');
+    const available=netCheck5421(c,'Beschikbaar voor testcontact (geen noodoproepen)',p.available),discoverable=netCheck5421(c,'Vindbaar voor andere ingelogde testers',p.discoverable),review=netCheck5421(c,'Ik wil later mijn kwalificaties laten controleren (testaanvraag)',p.review_requested);
+    el('small','Vindbaarheid deelt je fictieve naam, vaardigheden en beschikbaarheid. Geen GPS-locatie of contactgegevens via dit profiel. Verificatie is nog niet ingericht.',c);
+    const payload=()=>({...p,available:available.checked,discoverable:discoverable.checked,review_requested:review.checked});bind([available,discoverable,review],()=>remember('profile',payload()));button(c,'Profiel opslaan',()=>{if(!netSafeName5421(p.alias)){issue('Ga terug en vul een naam in.');return;}void change('profile',payload(),()=>goHome('profile'),'✓ Profiel opgeslagen.');},true);break;
+   }
+   case 'orgs':{
+    if(!needProfile())break;button(area,drafts.org?'Concept organisatie voortzetten':'+ Organisatie toevoegen',()=>move({screen:'orgNew'}),true);if(!data.orgs.length)empty(area,'Je hebt nog geen organisaties.');for(const o of data.orgs)menu(area,o.name,netLabel5421(netOrgTypes5421,o.kind)+' · niet geverifieerd',()=>move({screen:'orgDetail',id:o.id}));break;
+   }
+   case 'orgNew':{
+    if(!needProfile())break;const p=drafts.org||{},c=block(null,'Registreer uitsluitend een fictieve organisatie. Dit geeft geen officiële bevoegdheden.');
+    const name=netInput5421(c,'Fictieve organisatienaam',p.name,80),kind=netSelected5421(c,'Soort organisatie',netOrgTypes5421,p.kind),city=netInput5421(c,'Fictieve plaats (optioneel)',p.city,60);
+    bind([name,kind,city],()=>remember('org',{name:name.value.slice(0,80),kind:kind.value,city:city.value.slice(0,60)}));
+    button(c,'Organisatie opslaan',()=>{if(!netSafeName5421(name.value,80)){issue('Vul een fictieve organisatienaam in.',name);return;}void change('org',{name:name.value.trim(),kind:kind.value,city:city.value.trim()},before=>{goHome('orgs');created={kind:'org',previous:before.orgs.map(o=>o.id)};},'✓ Organisatie opgeslagen.');},true);break;
+   }
+   case 'orgDetail':{
+    const o=data.orgs.find(x=>x.id===route.id);if(!o){empty(area,'Organisatie niet meer beschikbaar.');button(area,'Mijn organisaties',()=>move({screen:'orgs'},{replace:true}));break;}h.textContent=o.name;block(netLabel5421(netOrgTypes5421,o.kind),(o.city?o.city+' · ':'')+'Niet geverifieerd');
+    button(area,'Groep maken voor deze organisatie',()=>{remember('group',{...(drafts.group||{}),org_id:o.id});move({screen:'groupNew'});},true);confirmAction('Organisatie verwijderen','Organisatie verwijderen? Groepen blijven bestaan zonder organisatiekoppeling.','org_remove',{id:o.id},()=>goHome('orgs'),'✓ Organisatie verwijderd.');break;
+   }
+   case 'groups':{
+    if(!needProfile())break;button(area,drafts.group?'Concept groep voortzetten':'+ Groep maken',()=>move({screen:'groupNew'}),true);if(!joined.length)empty(area,'Je bent nog geen lid van een groep.');for(const g of joined)menu(area,g.title,netLabel5421(netGroupTypes5421,g.kind)+' · '+netRole5421(g.role),()=>move(groupTo(g.id)));break;
+   }
+   case 'groupNew':{
+    if(!needProfile())break;const p=drafts.group||{},c=block(null,'Maak een besloten testgroep.');
+    const title=netInput5421(c,'Fictieve groepsnaam',p.title,80),kind=netSelected5421(c,'Soort groep',netGroupTypes5421,p.kind),org=netSelected5421(c,'Organisatie (optioneel)',Object.fromEntries([['','Geen organisatie'],...data.orgs.map(o=>[o.id,o.name])]),p.org_id||'');
+    bind([title,kind,org],()=>remember('group',{title:title.value.slice(0,80),kind:kind.value,org_id:org.value}));
+    button(c,'Groep maken',()=>{if(!netSafeName5421(title.value,80)){issue('Vul een fictieve groepsnaam in.',title);return;}void change('group',{title:title.value.trim(),kind:kind.value,org_id:org.value},before=>{goHome('groups');created={kind:'group',previous:before.groups.map(g=>g.id)};},'✓ Groep gemaakt. Nodig deelnemers uit vanuit je groep.');},true);break;
+   }
+   case 'groupDetail':case 'roster':{
+    const g=findGroup(route.id);if(!g){empty(area,'Groep niet meer beschikbaar.');button(area,'Mijn groepen',()=>move({screen:'groups'},{replace:true}));break;}
+    if(route.screen==='groupDetail'){h.textContent=g.title;block(null,netLabel5421(netGroupTypes5421,g.kind)+' · '+netRole5421(g.role));const pending=(g.members||[]).filter(m=>m.state==='pending').length;menu(area,'Deelnemers ('+((g.members||[]).filter(m=>m.state==='accepted').length+1)+')'+(g.owner?' · uitstaand ('+pending+')':''),null,()=>move({screen:'roster',id:g.id}));if(g.owner)button(area,'+ Deelnemer uitnodigen',()=>move({screen:'inviteSearch',id:g.id}),true);empty(area,'Groepschat is nog niet beschikbaar.');confirmAction(g.owner?'Groep archiveren':'Groep verlaten',g.owner?'De groep sluiten voor alle deelnemers?':'Wil je de testgroep verlaten?',g.owner?'archive':'leave',{group_id:g.id},()=>goHome('groups'),g.owner?'✓ Groep gearchiveerd.':'✓ Groep verlaten.');}
+    else{const c=block(g.title);el('p','Organisator · '+(g.owner?'jij':'testgroepeigenaar'),c);for(const m of g.members||[]){const r=el('section',null,c);r.className='netMember5421';el('strong',m.alias+(m.self?' (jij)':''),r);el('small',netRole5421(m.role)+' · '+({pending:'Uitgenodigd',accepted:'Geaccepteerd',declined:'Geweigerd'}[m.state]||'Teststatus'),r);if(g.owner)button(r,m.state==='pending'?'Intrekken':'Verwijderen',()=>{if(confirm('Testdeelnemer of uitnodiging verwijderen?'))void change('remove',{group_id:g.id,target:m.id},()=>{},'✓ Deelnemer of uitnodiging verwijderd.');});}}break;
+   }
+   case 'invites':{
+    if(!waiting.length)empty(area,'Geen nieuwe groepsuitnodigingen.');for(const g of waiting)menu(area,g.title,netLabel5421(netGroupTypes5421,g.kind)+' · '+netRole5421(g.role),()=>move({screen:'inviteDetail',id:g.id}));break;
+   }
+   case 'inviteDetail':{
+    const g=findGroup(route.id,'pending');if(!g){empty(area,'Deze uitnodiging is niet meer beschikbaar.');button(area,'Uitnodigingen',()=>move({screen:'invites'},{replace:true}));break;}block(g.title,netLabel5421(netGroupTypes5421,g.kind)+' · '+netRole5421(g.role));empty(area,'Wil je deelnemen aan deze besloten testgroep?');button(area,'Accepteren',()=>void change('accept',{group_id:g.id},()=>{goHome('groups');route=groupTo(g.id);trail.push({screen:'groups'});},'✓ Uitnodiging geaccepteerd. Je bent nu deelnemer.'),true);button(area,'Weigeren',()=>void change('decline',{group_id:g.id},()=>goHome('invites'),'✓ Uitnodiging geweigerd.'));break;
+   }
+   case 'people':case 'inviteSearch':{
+    if(!needProfile())break;const g=route.screen==='inviteSearch'?findGroup(route.id):null;if(route.screen==='inviteSearch'&&(!g||!g.owner)){empty(area,'Groep niet beschikbaar of geen toegang.');break;}if(g)step(1,2);
+    const key=g?'search:'+g.id:'search:people',p=drafts[key]||{},c=block(null,'Zoek een fictieve naam van minimaal twee tekens. Alleen vindbare testprofielen worden getoond.');
+    const q=netInput5421(c,'Zoek op fictieve naam',p.query,60);q.type='search';bind([q],()=>remember(key,{...p,query:q.value.slice(0,60)}));const search=button(c,'Zoeken',()=>void searchNow(),true);const list=el('div',null,area);list.className='netFlowResults5423';
+    async function searchNow(){if(!active()||searchBusy||loading||mutating)return;if(!netSafeName5421(q.value)){issue('Gebruik minimaal twee tekens.',q);return;}capture();remember(key,{...p,query:q.value.trim()});const ticket=++epoch;searchBusy=true;list.replaceChildren();syncControls();setStatus('Profielen ophalen…');
+     try{const rows=await rpc('ts_network_search5421',{p_query:q.value.trim()});if(!active()||ticket!==epoch)return;results=Array.isArray(rows)?rows:[];setStatus(results.length+' profiel(en) gevonden.');if(!results.length)empty(list,'Geen vindbare testprofielen.');for(const p of results){const member=g&&(g.members||[]).find(m=>m.id===p.id);const r=el('section',null,list);r.className='netMember5421';el('strong',p.alias,r);el('small',(p.available?'Beschikbaar':'Niet beschikbaar')+' · niet geverifieerd',r);el('small',(p.qualifications||[]).map(k=>netLabel5421(netQualLabels5421,k)).join(' · ')||'Geen opgegeven kwalificaties',r);if(member)el('small','Al uitgenodigd of deelnemer.',r);else button(r,g?'Selecteren':'Bekijk profiel',()=>{person=p;move({screen:g?'inviteRole':'person',id:g?.id});},true);}}
+     catch(e){if(active()&&ticket===epoch)setStatus(netError5421(e),true);}
+     finally{if(active()&&ticket===epoch){searchBusy=false;syncControls();}}
     }
-   }catch(e){if(active()&&oldEpoch===epoch&&c.isConnected)results.textContent=netError5421(e);}finally{searching=false;if(active()&&c.isConnected)search.disabled=false;}
-  });
-  results=el('div',null,c);
+    q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();void searchNow();}});break;
+   }
+   case 'person':case 'inviteRole':{
+    const g=route.screen==='inviteRole'?findGroup(route.id):null;if(!person||(route.screen==='inviteRole'&&(!g||!g.owner))){empty(area,'Zoek het profiel opnieuw.');button(area,'Terug naar zoeken',goBack);break;}
+    const p=person;if(g)step(2,2);const c=block(p.alias,(p.available?'Beschikbaar':'Niet beschikbaar')+' · niet geverifieerd');el('p',(p.qualifications||[]).map(k=>netLabel5421(netQualLabels5421,k)).join(' · ')||'Geen opgegeven kwalificaties',c);if(!g)break;
+    el('p','Groep: '+g.title,c);const key='search:'+g.id,role=netSelected5421(c,'Uitnodigen als',{deelnemer:'Deelnemer',begeleider:'Groepsbegeleider · testrol'},drafts[key]?.role);
+    bind([role],()=>remember(key,{...drafts[key],role:role.value}));button(c,'Uitnodiging versturen',()=>void change('invite',{group_id:g.id,target:p.id,role:role.value},()=>{forget(key);route=groupTo(g.id);trail=[{screen:'overview'},{screen:'groups'}];person=null;},'✓ Uitnodiging verstuurd. Wacht op acceptatie.'),true);break;
+   }
+   case 'rescue':{const c=block(null,'Gebruik de officiële alarmering van HartslagNu. Er is nog geen koppeling of noodoproepfunctie in SamenSterk.');safetyLink(c,'Aanmelden als burgerhulpverlener','https://hartslagnu.nl/wat-doet-een-first-responder-hartslagnu/');break;}
+  }
+  syncControls();
  }
  await load();
 }
+
 // Central access without modifying chat, GPS, public help jobs or emergency alerts.
 const netCloudPanel5421=cloudPanel;cloudPanel=function(){netCloudPanel5421();if(!cloudUser)return;const b=menu19(cloudDialog,'heart','SamenSterk · zorg, wijk & groepen',()=>{cloudDialog.close();void openSamenSterk5421();});b.classList.add('netEntry5421');const chat=cloudDialog.querySelector('.chatAccount5419');if(chat)chat.after(b);const own=menu19(cloudDialog,'user','Mijn gegevens',()=>{cloudDialog.close();void openSamenSterk5421('profile');});b.before(own);const invites=btn('SamenSterk · uitnodigingen',cloudDialog,()=>{cloudDialog.close();void openSamenSterk5421('invites');});invites.setAttribute('data-net-invite5422','1');b.after(invites);paintNetCount5422();void refreshNetCount5422();};
 const netShow5421=show;show=function(t){netShow5421(t);if(t==='Veiligheid'){const p=$('panel');if(!p.querySelector('.netSafetyEntry5421')){const b=btn('🤝 SamenSterk · netwerk en groepen',p,()=>void openSamenSterk5421());b.className='netSafetyEntry5421';const g=p.querySelector('.helpTop8');if(g)g.after(b);else p.prepend(b);}}};
