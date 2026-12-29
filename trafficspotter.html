@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d0f"><title>TrafficSpotter 1.0.20 Beta 5.4.30</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d0f"><title>TrafficSpotter 1.0.20 Beta 5.4.31</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
 :root{--bg:#0b0d0f;--surface:#14171a;--text:#f2f4f7;--muted:#98a2b3;--border:#30363d;--green:#22c55e}html.light{--bg:#f3f5f7;--surface:white;--text:#101828;--muted:#475467;--border:#d9e0e6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui}main{padding: max(8px,env(safe-area-inset-top)) 12px 90px;max-width:1100px;margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:21px;margin:4px 0}em{color:var(--green);font-style:normal}small,summary,p{color:var(--muted)}button,input,a{font:inherit}button,a.btn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;text-decoration:none;cursor:pointer}a{color:var(--green)}input{min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px;font-size:16px}input[type=range]{width:100%;accent-color:var(--green)}input[type=checkbox]{accent-color:var(--green)}#map{height:42dvh;min-height:210px;border-radius:12px;background:var(--surface);margin:8px 0}section,details{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px;margin:6px 0}summary{cursor:pointer;overflow-wrap:anywhere}summary strong{color:var(--text)}nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:6px 4px max(6px,env(safe-area-inset-bottom));background:var(--surface);z-index:1000}nav button{font-size:10px;min-width:0;padding:7px 1px}nav button span{display:block;font-size:18px}nav button.active{color:var(--green);border-color:var(--green)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.grid button{min-width:0;overflow-wrap:anywhere;min-height:60px}.grid span{display:block;font-size:22px}label{display:flex;justify-content:space-between;gap:8px;padding:8px 0}#search{flex:1;width:100%}.note{font-size:12px;color:var(--muted)}.warning{border-left:3px solid #f59e0b} [hidden]{display:none!important}@media(orientation:landscape) and (min-width:720px){.workspace{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}#map{height:65dvh;position:sticky;top:8px}} 
 .incident-icon{font-size:23px;background:#fff;border:2px solid #f59e0b;border-radius:50%;text-align:center;line-height:28px}
 #mapWrap{position:relative;isolation:isolate}#map{height:65dvh;min-height:300px;margin:6px 0}#map .leaflet-tile-pane{filter:brightness(.68) saturate(.65)}html.light #map .leaflet-tile-pane{filter:none}#navInstruction{font-size:clamp(22px,5vw,36px);color:var(--green)}#navStats{font-size:16px;color:var(--text);font-weight:600}#compassEdge{position:absolute;inset:0;pointer-events:none;z-index:500;overflow:hidden;border-radius:12px}#compassRay{position:absolute;inset:0;width:100%;height:100%}#compassInfo{position:absolute;bottom:25px;left:8px;max-width:85%;background:#101714e8;color:white;padding:8px;border-radius:8px;z-index:501;pointer-events:none}#mapTools{position:absolute;right:8px;top:8px;z-index:501;display:grid;gap:6px}#speedHud{position:absolute;left:8px;bottom:85px;z-index:501;background:#101714;color:white;border:2px solid #22c55e;border-radius:50%;width:65px;height:65px;display:grid;place-content:center;text-align:center;font-size:20px;font-weight:bold}#speedHud small{font-size:11px}dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;width:min(92vw,480px);max-height:80dvh;padding:18px}dialog::backdrop{background:#0009}dialog button{min-height:44px}dialog .row button{flex:1}.primary{background:#15803d!important;color:white!important}body[data-tab="Navigatie"] #map{height:60dvh} @media(orientation:landscape) and (min-width:720px){#map{height:70dvh} .workspace{grid-template-columns:1.6fr 1fr}} 
@@ -127,7 +127,7 @@ body[data-nav-focus535="on"] #navHud button{min-height:44px;flex:1;pointer-event
 #compassEdge,#compassEdge *{pointer-events:none!important}
 #navFollow[aria-pressed="true"]{border-color:var(--green)}
 #navHud[data-off-tab537="true"]{display:none!important}
-#navStop{border-color:#f87171}
+#navStop,.helpStop5431{border-color:#f87171}#helpPause5431[hidden]{display:none!important}
 body[data-nav-focus535="on"] #navInstruction{font-size:clamp(17px,4vw,25px)}
 body[data-nav-focus535="on"] #navStats{font-size:14px;margin:6px 0}
 #navGps535{color:#c3d0c8;margin:2px 0 7px}
@@ -491,7 +491,7 @@ button[data-inbox-badge5426][data-inbox-count5426]::after{content:attr(data-inbo
 </style>
 <style>.jobDialog543 .routeCards546{display:grid!important;grid-template-columns:1fr!important;overflow:visible!important;gap:8px}.jobDialog543 .routeCard546{width:100%!important;min-width:0!important;white-space:normal!important;text-align:left}.roadChoices5428{display:grid;gap:8px}.roadChoices5428 .jobCard543{overflow-wrap:anywhere}.roadChoices5428 ol{padding-left:1.6em}.roadChoices5428 li{padding:5px 0}.roadChoices5428 .picked544{border-color:var(--green)!important}</style>
 </head>
-<body><main><header><div><h1>Traffic<em>Spotter</em> <small>1.0.20 Beta 5.4.30</small></h1><small>Verkeer · Navigatie · Veiligheid · Nieuws · SamenHelpen</small></div><button id="settings16" aria-label="Instellingen">⚙</button><button id="theme">🌓</button></header><div class="row"><a href="./index.html">‹ AutoSpotter</a><button id="gps">◎ GPS starten</button></div><p class="note" id="gpsStatus">GPS nog niet actief</p><div class="row"><input id="search" placeholder="Adres of bestemming"><button id="find">Zoek</button></div><div id="results"></div><div class="workspace"><div><div id="mapWrap"><div id="map"></div><div id="vectorMap" hidden></div><div id="compassEdge" hidden><svg id="compassRay" viewBox="0 0 100 100" preserveAspectRatio="none"><line id="edgeGlow" x1="50" y1="1" x2="50" y2="1" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><circle id="edgeDot" cx="50" cy="2" r="2" fill="#22c55e"/></svg></div><div id="compassInfo" hidden></div><div id="trafficNotice" hidden></div><div id="mapTools"><button id="layersButton" aria-label="Kaartfilters">☷</button><button id="centerMap" aria-label="Centreer GPS">◎</button><button id="zoomPlus" aria-label="Inzoomen">+</button><button id="zoomMinus" aria-label="Uitzoomen">−</button><button id="view3d" aria-label="Wissel kaartperspectief">3D</button><button id="compassEnable" aria-label="Kompas instellen">🧭</button><button id="navNDW535" hidden type="button" aria-label="NDW-meldingsiconen tonen of verbergen; verkeerslijnen blijven zichtbaar" aria-pressed="true">NDW</button></div><div id="speedHud" hidden><span id="speedValue">—</span><small>km/u</small></div></div><div class="row"><small id="radiusText"></small><button id="refresh">↻ Ververs</button></div><section id="serviceCounts524" hidden><strong>Actuele meldingen</strong><div class="countGrid524" id="serviceGrid524"></div><small id="serviceStatus524"></small></section></div><div><section id="panel"></section><div id="helpAlerts"></div><div id="alerts"></div><details><summary>Verbindingsinformatie</summary><p id="pstatus">P2000: laden…</p><p id="mapstatus">Kaart: laden</p><p id="ndwStatus">NDW: nog niet geladen</p><p>HartslagNu: officiële koppeling ontbreekt</p><p>Gebruikersmeldingen: lokaal of expliciet online via Community</p><p>iOS: achtergrondmeldingen niet gegarandeerd</p></details></div></div></main><section id="navHud" hidden><strong id="navInstruction" aria-live="polite"></strong><p id="navStats"></p><small id="navGps535" hidden aria-live="polite"></small><div class="row"><button id="previewStart527" class="primary" hidden>Start navigatie</button><button id="navFollow" type="button" aria-pressed="true">Volgen aan</button><button id="navStop" type="button">Stop navigatie</button></div></section><dialog id="incidentDialog"><div id="incidentBody"></div><div class="row" id="incidentActions"></div></dialog><dialog id="layerDialog"></dialog><nav id="nav"></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<body><main><header><div><h1>Traffic<em>Spotter</em> <small>1.0.20 Beta 5.4.31</small></h1><small>Verkeer · Navigatie · Veiligheid · Nieuws · SamenHelpen</small></div><button id="settings16" aria-label="Instellingen">⚙</button><button id="theme">🌓</button></header><div class="row"><a href="./index.html">‹ AutoSpotter</a><button id="gps">◎ GPS starten</button></div><p class="note" id="gpsStatus">GPS nog niet actief</p><div class="row"><input id="search" placeholder="Adres of bestemming"><button id="find">Zoek</button></div><div id="results"></div><div class="workspace"><div><div id="mapWrap"><div id="map"></div><div id="vectorMap" hidden></div><div id="compassEdge" hidden><svg id="compassRay" viewBox="0 0 100 100" preserveAspectRatio="none"><line id="edgeGlow" x1="50" y1="1" x2="50" y2="1" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><circle id="edgeDot" cx="50" cy="2" r="2" fill="#22c55e"/></svg></div><div id="compassInfo" hidden></div><div id="trafficNotice" hidden></div><div id="mapTools"><button id="layersButton" aria-label="Kaartfilters">☷</button><button id="centerMap" aria-label="Centreer GPS">◎</button><button id="zoomPlus" aria-label="Inzoomen">+</button><button id="zoomMinus" aria-label="Uitzoomen">−</button><button id="view3d" aria-label="Wissel kaartperspectief">3D</button><button id="compassEnable" aria-label="Kompas instellen">🧭</button><button id="navNDW535" hidden type="button" aria-label="NDW-meldingsiconen tonen of verbergen; verkeerslijnen blijven zichtbaar" aria-pressed="true">NDW</button></div><div id="speedHud" hidden><span id="speedValue">—</span><small>km/u</small></div></div><div class="row"><small id="radiusText"></small><button id="refresh">↻ Ververs</button></div><section id="serviceCounts524" hidden><strong>Actuele meldingen</strong><div class="countGrid524" id="serviceGrid524"></div><small id="serviceStatus524"></small></section></div><div><section id="panel"></section><div id="helpAlerts"></div><div id="alerts"></div><details><summary>Verbindingsinformatie</summary><p id="pstatus">P2000: laden…</p><p id="mapstatus">Kaart: laden</p><p id="ndwStatus">NDW: nog niet geladen</p><p>HartslagNu: officiële koppeling ontbreekt</p><p>Gebruikersmeldingen: lokaal of expliciet online via Community</p><p>iOS: achtergrondmeldingen niet gegarandeerd</p></details></div></div></main><section id="navHud" hidden><strong id="navInstruction" aria-live="polite"></strong><p id="navStats"></p><small id="navGps535" hidden aria-live="polite"></small><div class="row"><button id="previewStart527" class="primary" hidden>Start navigatie</button><button id="navFollow" type="button" aria-pressed="true">Volgen aan</button><button id="navStop" type="button">Stop navigatie</button></div></section><dialog id="incidentDialog"><div id="incidentBody"></div><div class="row" id="incidentActions"></div></dialog><dialog id="layerDialog"></dialog><nav id="nav"></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 'use strict';const $=id=>document.getElementById(id),cats=['🚓 Controle','🚓 Politie','🚒 Brandweer','🚑 Ambulance','📸 Flitsers','⚠️ Ongevallen','🚗 Files','🚧 Wegwerkzaamheden','⛔ Afsluitingen','↪️ Omleidingen','🚨 Gevaar','🔧 Pech','❄️ Gladheid','📦 Voorwerp op weg','🌫️ Slecht zicht','🌊 Wateroverlast','🌉 Brugopening','🚦 Defect verkeerslicht','🕳️ Wegdek'];const key='trafficspotter.settings.v1';function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}}let s={helpAlarm:true,helpSound:true,helpSpeech:false,helpRadius:2,helpVolume:80,radius:2,sound:true,speech:false,theme:'dark',filters:cats.slice(),...load(key,{})};s.radius=Math.max(.5,Math.min(25,Number(s.radius)||2));if(!Array.isArray(s.filters))s.filters=cats.slice();if(!s.migration9){s.filters.push('🚓 Controle');s.migration9=true;store(key,s);}let reports=load('trafficspotter.reports.v1',[]),dismissed=new Set(load('trafficspotter.dismissed.v1',[])),heard=new Set(),feed=[],pos=null,fixTime=0,watch=null,busy=false,lastFetch=0,tab='Kaart',map,tiles,marker,circle,pins,audio,destination='',feedOk=false,scope='Landelijk',region='';const save=()=>store(key,s);function el(tag,text,parent){let x=document.createElement(tag);if(text!=null)x.textContent=text;if(parent)parent.append(x);return x}
 function btn(text,parent,fn){let b=el('button',text,parent);b.onclick=fn;return b}
@@ -710,7 +710,7 @@ function updateRoute(deferVector=false){if(preview527)return;if(!routeTarget||!f
  if(activeMode==='E-bike')duration=remaining/(20/3.6);$('navStats').textContent=activeMode+' · '+(remaining/1000).toFixed(1)+' km · circa '+Math.ceil(duration/60)+' min · aankomst '+new Date(Date.now()+duration*1000).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
  trimRoute4();if(routeFollow&&['Navigatie','Kaart'].includes(tab)&&!activeVector534())map.panTo(pos,{animate:false});if(!deferVector){syncVector();syncNavUi535();}
 }
-$('previewStart527').onclick=()=>{if(!routeTarget||!preview527)return;unlock();preview527=false;$('previewStart527').hidden=true;routeFollow=true;followLabel4();cameraKey4='';routeLast=Date.now();syncNavUi535();render();updateRoute();};$('navStop').onclick=()=>{if(typeof helpNav545!=='undefined'&&helpNav545){if(helpNav545.paused)returnToHelp547(helpNav545);else pauseHelp547('Hulproute gepauzeerd · je opdracht blijft actief.');}else stopRoute();};$('navFollow').onclick=()=>setRouteFollow537(!routeFollow);
+$('previewStart527').onclick=()=>{if(!routeTarget||!preview527)return;unlock();preview527=false;$('previewStart527').hidden=true;routeFollow=true;followLabel4();cameraKey4='';routeLast=Date.now();syncNavUi535();render();updateRoute();};$('navStop').onclick=()=>{if(typeof helpNav545!=='undefined'&&helpNav545)stopHelpRoute5431(helpNav545);else stopRoute();};$('navFollow').onclick=()=>setRouteFollow537(!routeFollow);
 $('find').onclick=async()=>{let q=$('search').value.trim(),out=$('results');out.replaceChildren();if(!q)return;try{let r=await fetch('https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=5&countrycodes=nl&q='+encodeURIComponent(q));if(!r.ok)throw Error('HTTP '+r.status);for(let x of await r.json()){btn(compactAddress4(x),out,()=>{destination=compactAddress4(x);$('search').value=destination;chosenDestination={name:destination,point:[+x.lat,+x.lon]};if(map)map.setView([+x.lat,+x.lon],15);out.replaceChildren();if(tab==='Kaart'){if(vectorReady)vector.jumpTo({center:[+x.lon,+x.lat],zoom:15});}else show('Navigatie')})}if(!out.children.length)el('p','Geen resultaten',out)}catch(e){el('p','Zoeken mislukt: '+e.message,out)}};let reportPoint=null,reportPointKind5410=''; if(map)map.on('click',e=>{if(tab==='Melden'){reportPoint=[e.latlng.lat,e.latlng.lng];reportPointKind5410='map';$('panel').classList.remove('picking19');reportMapPicked538(reportPoint);}});function show(t){$('panel').hidden=false;tab=t;requestAnimationFrame(()=>map?.invalidateSize());document.body.dataset.tab=t;let p=$('panel');p.replaceChildren();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));el('strong',t,p);if(['Navigatie','Melden'].includes(t)){let close=btn('✕',p,()=>{p.hidden=true});close.className='panelClose';close.setAttribute('aria-label','Venster sluiten')}if(t==='Kaart')el('p','Meldingen op de kaart, ook zonder GPS. Tik op een hulpdiensticoon voor details.',p);if(t==='P2000'){el('p','P2000, verkeer en gebruikersmeldingen · GPS niet vereist voor landelijk overzicht.',p);let row=el('div',null,p);row.className='row';for(let mode of ['Landelijk','Regio','In de buurt']){let b=btn(mode,row,()=>{scope=mode;show('P2000');refresh()});if(scope===mode)b.style.borderColor='var(--green)'}if(scope==='Regio'){let i=el('input',null,p);i.placeholder='Plaats of regio zoeken';i.value=region;btn('Zoek regio',p,()=>{region=i.value.trim();refresh()})}btn('Ververs meldingen',p,()=>{refresh();cloudRefresh();refreshNDW(true)})}if(t==='Navigatie'){let i=el('input',null,p);i.placeholder='Bestemming';i.value=destination;let modes=el('div',null,p);modes.className='grid';for(let mode of Object.keys(travelProfiles)){let b=btn(mode,modes,()=>{travelMode=mode;s.travelMode=mode;save();for(let x of modes.children)x.style.borderColor=x.textContent===mode?'var(--green)':''});if(mode===travelMode)b.style.borderColor='var(--green)'}let vl=el('label','Gesproken afslagen',p),vc=el('input',null,vl);vc.type='checkbox';vc.checked=s.navSpeech!==false;vc.onchange=()=>{s.navSpeech=vc.checked;save()};let start=btn('Start navigatie',p,()=>{unlock();destination=i.value.trim();selectedIncident=null;route(chosenDestination?.name===destination?chosenDestination.point:destination,travelMode)});start.className='primary';el('p','Interne navigatie (proefversie). E-bike gebruikt fietsroutes met geschatte snelheid 20 km/u. Actuele verkeersomleidingen, scooter en OV nog niet aangesloten.',p)}if(t==='Veiligheid'){el('p','Volg officiële instructies. Hulp bieden is pas beschikbaar na een officiële burgerhulpverleningskoppeling. P2000 is geen oproep aan burgers.',p);let a=el('a','HartslagNu',p);a.href='https://hartslagnu.nl/'}if(t==='Melden'){reportPoint=fresh()?pos.slice():null;reportPointKind5410=reportPoint?'gps':'';let loc=el('p',reportPoint?'Huidige GPS-locatie geselecteerd. Tik op kaart om te wijzigen.':'Tik op de kaart om een locatie te kiezen.',p);loc.id='reportLoc';let note=el('input',null,p);note.placeholder='Toelichting (optioneel)';let g=el('div',null,p);g.className='grid';for(let c of cats)btn(c,g,()=>{if(!reportPoint){alert('Kies eerst een locatie op de kaart');return}try{saveLocalReport540({id:'usr-'+Date.now(),category:c,title:c,description:note.value||'Lokale melding',lat:reportPoint[0],lng:reportPoint[1],ts:Date.now(),source:'Gebruiker',time:new Date().toISOString()});show('Kaart')}catch(e){alert(e.message)}});el('p','Alleen lokaal opgeslagen; niet gedeeld.',p)}if(t==='Nieuws')newsPanel(p);if(t==='Filters'){modulePanel(p);let cl=el('label','Kompaslicht',p),cc=el('input',null,cl);cc.type='checkbox';cc.checked=s.compass!==false;cc.onchange=()=>{s.compass=cc.checked;save();updateCompass()};el('h3','Hulpverleningsalarm',p);for(const [name,k] of [['Hulpverleningsalarm','helpAlarm'],['Alarmgeluid','helpSound'],['Gesproken hulpwaarschuwing','helpSpeech']]){let l=el('label',name,p),c=el('input',null,l);c.type='checkbox';c.checked=s[k];c.onchange=()=>{s[k]=c.checked;unlock();save();if(!s.helpAlarm)$('helpAlerts').replaceChildren();render()}}for(const [name,k,min,max,step] of [['Hulpstraal (km)','helpRadius',.5,25,.5],['Alarmvolume (%)','helpVolume',0,100,5]]){let l=el('p',name+': '+s[k],p),r=el('input',null,p);r.type='range';r.min=min;r.max=max;r.step=step;r.value=s[k];r.oninput=()=>{s[k]=+r.value;l.textContent=name+': '+s[k];save()}}let label=el('p','Straal: '+s.radius+' km',p),r=el('input',null,p);r.type='range';r.min=.5;r.max=10;r.step=.5;r.value=s.radius;r.oninput=()=>{s.radius=+r.value;label.textContent='Straal: '+s.radius+' km';save();draw();render()};r.onchange=refresh;for(let [name,k] of [['Geluid','sound'],['Gesproken waarschuwingen','speech']]){let l=el('label',name,p),c=el('input',null,l);c.type='checkbox';c.checked=s[k];c.onchange=()=>{s[k]=c.checked;unlock();save()}}for(let name of cats){let l=el('label',name,p),c=el('input',null,l);c.type='checkbox';c.checked=s.filters.includes(name);c.onchange=()=>{s.filters=c.checked?[...new Set([...s.filters,name])]:s.filters.filter(x=>x!==name);save();render()}}btn('Herstel Gezien',p,()=>{dismissed.clear();store('trafficspotter.dismissed.v1',[]);render()})}render()}for(let [t,i] of [['Kaart','🗺'],['P2000','📡'],['Navigatie','🧭'],['Melden','➕'],['Hulp','🤝'],['Veiligheid','🛡'],['Nieuws','📰']]){let b=btn('', $('nav'),()=>show(t));b.dataset.tab=t;el('span',i,b);b.append(t)}
 let vector=null,vectorReady=false,vectorMarkers=[],vectorPosition=null,driveHeading=0,view3d=null;
 function initVector(){if(!window.maplibregl||!map)return;try{
@@ -1313,7 +1313,7 @@ async function b4Profile(id,activeJob=false,view='combined',reviewsLink=false){
   if(id===uid)return;
   const relations=checkedResult(await cloud.from('ts_relationships').select('kind').eq('target',id));if(!jobLive543(d,uid))return;
   for(const [kind,label] of [['follow','Volgen'],['block','Blokkeren']]){const exists=relations.some(r=>r.kind===kind);btn(exists?label+' opheffen':label,d,()=>b4Run(d,async()=>{if(!jobLive543(d,uid))return;checkedResult(await (exists?cloud.from('ts_relationships').delete().eq('target',id).eq('kind',kind):cloud.from('ts_relationships').insert({target:id,kind})));if(jobLive543(d,uid)){d.close();b4Profile(id,activeJob,view,reviewsLink);}}));}
-  if(!activeJob){const msg=el('textarea',null,d);msg.placeholder='Fictieve hulpvraag, geen persoonsgegevens';msg.maxLength=500;btn('Rechtstreeks hulp vragen (test)',d,()=>b4Run(d,async()=>{if(!jobLive543(d,uid))return;checkedResult(await cloud.from('ts_direct').insert({recipient:id,message:msg.value.trim()}));if(jobLive543(d,uid))el('p','Verzoek verstuurd.',d);}));}
+  if(!activeJob){const msg=el('textarea',null,d);msg.placeholder='Fictieve hulpvraag, geen persoonsgegevens';msg.maxLength=500;btn('Rechtstreeks hulp vragen (test)',d,()=>b4Run(d,async()=>{if(!jobLive543(d,uid))return;await createDirectChat5431(d,uid,id,msg.value.trim());if(jobLive543(d,uid))el('p','Verzoek verstuurd.',d);}));}
   const reason=el('textarea',null,d);reason.placeholder='Reden van rapportage';reason.maxLength=500;btn('Profiel rapporteren',d,()=>b4Run(d,async()=>{if(!jobLive543(d,uid))return;checkedResult(await cloud.from('ts_reports').insert({target:id,reason:reason.value.trim()}));if(jobLive543(d,uid))el('p','Rapport opgeslagen voor beheer.',d);}));
  });
 }
@@ -1700,7 +1700,7 @@ async function b4Inbox(view='auto'){
     if(busy||editing||!jobLive543(d,uid))return;if(value!=='accepted'&&!jobConfirm543(label+'?'))return;
     busy=true;b.disabled=true;refreshButton.disabled=true;
     try{await helperSession539(uid);if(!jobLive543(d,uid))return;
-     if(!checkedResult(await cloud.rpc('ts_direct_reply',{p_id:r.id,p_status:value})))throw Error('Verzoek niet beschikbaar.');
+     if(value==='accepted')await acceptDirectChat5431(r,uid);else if(!checkedResult(await cloud.rpc('ts_direct_reply',{p_id:r.id,p_status:value})))throw Error('Verzoek niet beschikbaar.');
      if(!jobLive543(d,uid))return;busy=false;
      if(value==='accepted'){openJob543({...r,status:'accepted'},d,'active');return;}
      await load();
@@ -1713,7 +1713,7 @@ async function b4Inbox(view='auto'){
  async function load(){
   if(busy||editing||d.cancelPrompt548||!jobLive543(d,uid)||document.hidden)return;
   busy=true;refreshButton.disabled=true;
-  try{const [direct,pub]=await Promise.allSettled([inboxRows547(uid),publicInbox5413(uid)]);if(!jobLive543(d,uid))return;const data=direct.status==='fulfilled'?direct.value:[],other=pub.status==='fulfilled'?pub.value:[];const errors=[];if(direct.status==='rejected')errors.push('Rechtstreekse verzoeken: '+jobError543(direct.reason));if(pub.status==='rejected')errors.push('Openbare hulpvragen: '+jobError543(pub.reason));notice.textContent=errors.join(' · ');const changed=JSON.stringify(data)!==JSON.stringify(rows)||JSON.stringify(other)!==JSON.stringify(publicRows);if(view==='requests'&&((direct.status==='fulfilled'&&rows.some(r=>directBucket5413(r,uid)==='requests'&&data.some(n=>n.id===r.id&&directBucket5413(n,uid)==='active')))||(pub.status==='fulfilled'&&publicRows.some(r=>r.bucket==='requests'&&other.some(n=>n.r.id===r.r.id&&n.bucket==='active'))))){view='active';notice.textContent='Hulpaanbod geaccepteerd.';}rows=data;publicRows=other;if(changed||!list.children.length||view==='auto')paint();else if(status.textContent.startsWith('Niet gelukt'))paint();}
+  try{const [direct,pub]=await Promise.allSettled([inboxRows547(uid),publicInbox5413(uid)]);if(!jobLive543(d,uid))return;const data=direct.status==='fulfilled'?direct.value:[],other=pub.status==='fulfilled'?pub.value:[];const errors=[];if(direct.status==='rejected')errors.push('Rechtstreekse verzoeken: '+jobError543(direct.reason));if(pub.status==='rejected')errors.push('Openbare hulpvragen: '+jobError543(pub.reason));notice.textContent=errors.join(' · ');const changed=JSON.stringify(data)!==JSON.stringify(rows)||JSON.stringify(other)!==JSON.stringify(publicRows);if(view==='requests'&&((direct.status==='fulfilled'&&rows.some(r=>directBucket5413(r,uid)==='requests'&&data.some(n=>n.id===r.id&&directBucket5413(n,uid)==='active')))||(pub.status==='fulfilled'&&publicRows.some(r=>r.bucket==='requests'&&other.some(n=>n.r.id===r.r.id&&n.bucket==='active'))))){view='active';notice.textContent='Hulpaanbod geaccepteerd.';}rows=data;publicRows=other;void preparePendingDirect5431(uid,data);void prepareChatKeys5430(uid);if(changed||!list.children.length||view==='auto')paint();else if(status.textContent.startsWith('Niet gelukt'))paint();}
   catch(e){if(jobLive543(d,uid))status.textContent='Niet gelukt: '+jobError543(e);}
   finally{busy=false;refreshButton.disabled=false;}
  }
@@ -1730,6 +1730,7 @@ async function openJob543(r,parent=null,returnView="active",archiveView="all"){
  const uid=cloudUser?.id;if(!uid||r.status!=='accepted'||(uid!==r.sender&&uid!==r.recipient))return;
  if(parent)return replaceJobDialog548(parent,uid,()=>openJob543(r,null,returnView,archiveView));
  const requester=r.sender===uid,d=ownJobDialog543(requester?'Mijn hulpvraag':'Mijn hulpopdracht',uid);
+ void prepareChatKeys5430(uid);
  const toolbar=el('div',null,d);toolbar.className='jobActions543';
  const back=btn('‹ Overzicht',toolbar,()=>leaveJob(()=>{
   const target=current?.phase==='completed'||returnView==='archive'?'archive':current?.phase==='helper_done'?'confirm':returnView;
@@ -1760,16 +1761,16 @@ async function openJob543(r,parent=null,returnView="active",archiveView="all"){
  async function load(manual=false,discard=false){
   if(busy||!active()||document.hidden||d.cancelPrompt548||(!manual&&(dirty||document.querySelectorAll('dialog[open]').length&&[...document.querySelectorAll('dialog[open]')].at(-1)!==d)))return;
   if(manual&&dirty&&!discard)return jobPrompt548(d,uid,'Niet-opgeslagen wijzigingen vervangen door de opgeslagen gegevens?',()=>load(true,true),'Verversen','Verder bewerken');
-  busy=true;if(manual)status.textContent='Opdracht ophalen…';controls(true);
+  busy=true;if(manual)status.textContent='Opdracht ophalen…';if(!current||manual)controls(true);else refresh.disabled=true;
   try{
-   await helperSession539(uid);if(!active())return;
-   const data=validateJob543(checkedResult(await cloud.rpc('ts_job543_get',{p_direct_id:r.id})),r,uid);
+   await readDeadline5431(helperSession539(uid));if(!active())return;
+   const data=validateJob543(checkedResult(await readDeadline5431(cloud.rpc('ts_job543_get',{p_direct_id:r.id}))),r,uid);
    if(!active())return;
    let dest=null;
-   if(['planning','ready','in_progress'].includes(data.phase))try{dest=await routeContext545(r.id,uid);}catch(e){if(!active())return;}
+   if(['planning','ready','in_progress'].includes(data.phase))try{dest=await readDeadline5431(routeContext545(r.id,uid));}catch(e){if(!active())return;}
    if(!active())return;
    const changed=!current||current.revision!==data.revision||blocked||destination546?.consent_id!==dest?.consent_id;
-   destination546=dest;current=data;blocked=false;status.textContent='Bijgewerkt · '+new Date(data.updated_at).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+   if(dirty&&!manual)return;destination546=dest;current=data;blocked=false;status.textContent='Bijgewerkt · '+new Date(data.updated_at).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
    if(changed||manual){clearDirty();paint();}
   }catch(e){
    if(active()){if(e?.code==='42501'||e?.code==='PGRST301'||/Opdracht niet beschikbaar|Log in om je opdracht/i.test(jobError543(e)))unavailable();
@@ -2395,7 +2396,7 @@ function helpNavHud545(message=''){
  const hud=$('navHud');if(!hud)return;
  let wrap=$('helpNav545');if(!wrap){wrap=el('section',null,hud);wrap.id='helpNav545';wrap.className='helpNav545';}
  wrap.replaceChildren();
- const h=helpNav545;const stopButton=$('navStop');if(stopButton)stopButton.textContent=h?(h.paused?'Hervat hulproute':'Pauzeer hulproute'):'Stop navigatie';wrap.hidden=!h&&!message;if(!h){if(message)el('p',message,wrap);return;}
+ const h=helpNav545;const stopButton=$('navStop');if(stopButton){stopButton.textContent='Stop navigatie';let pause=$('helpPause5431');if(!pause){pause=btn('Pauzeer hulproute',stopButton.parentElement,()=>{const current=helpNav545;if(current){if(current.paused)returnToHelp547(current);else pauseHelp547();}});pause.id='helpPause5431';}pause.hidden=!h;pause.textContent=h?.paused?'Hervat hulproute':'Pauzeer hulproute';}wrap.hidden=!h&&!message;if(!h){if(message)el('p',message,wrap);return;}
  const t=h.stops[h.index],last=h.index===h.stops.length-1;
  el('strong',(last?'Afleverpunt':t.parkReturn?'Terug naar de auto':'Winkel '+(h.stops.slice(0,h.index+1).filter(s=>!s.parkReturn).length)+'/'+(h.stops.slice(0,-1).filter(s=>!s.parkReturn).length))+' · '+t.label,wrap);if(t.mode)el('small','Vervoer: '+t.mode,wrap);
  if(Number.isFinite(h.totalSeconds))el('small','Oorspronkelijke totale planning: ca. '+Math.ceil(h.totalSeconds/60)+' min incl. winkels',wrap);
@@ -2407,7 +2408,7 @@ function helpNavHud545(message=''){
  if(!h.paused&&!h.arrived&&!h.busy){btn('Andere weg / routebeschrijving',wrap,()=>openRoadChoice5428(h));if(!routeTarget)btn('Route opnieuw proberen',wrap,()=>launchLeg545(h));}
 }
 function clearHelpNav545(){
- helpNavSerial545++;helpNav545=null;const stopButton=$('navStop');if(stopButton)stopButton.textContent='Stop navigatie';if(helpNavTimer545!==null){clearInterval(helpNavTimer545);helpNavTimer545=null;}const wrap=$('helpNav545');if(wrap){wrap.replaceChildren();wrap.hidden=true;}paintHelpShortcut547();
+ helpNavSerial545++;helpNav545=null;const pause=$('helpPause5431');if(pause)pause.hidden=true;const stopButton=$('navStop');if(stopButton)stopButton.textContent='Stop navigatie';if(helpNavTimer545!==null){clearInterval(helpNavTimer545);helpNavTimer545=null;}const wrap=$('helpNav545');if(wrap){wrap.replaceChildren();wrap.hidden=true;}paintHelpShortcut547();
 }
 function endHelpNav545(message){
  stopRoute();$('navHud').hidden=false;navText(message||'Hulpnavigatie gestopt');
@@ -2465,7 +2466,18 @@ function paintHelpShortcut547(){
  bar.replaceChildren();bar.hidden=!h||cloudUser?.id!==h.uid||(!h.paused&&['Kaart','Navigatie'].includes(tab));
  if(!h||bar.hidden)return;
  btn(h.paused?'Hervat slimme navigatie':'Terug naar navigatie',bar,()=>returnToHelp547(h)).className='primary';
+ btn('Stop navigatie',bar,()=>stopHelpRoute5431(h)).className='helpStop5431';
  btn('Hulpopdracht',bar,()=>{if(!h.busy&&cloudUser?.id===h.uid)openRouteJob5430(h);});
+}
+// Stop means stop guidance, never complete/cancel the help assignment.
+function stopHelpRoute5431(h){
+ if(!h||helpNav545!==h)return;
+ stopRoute();
+ if(watch!==null){navigator.geolocation?.clearWatch(watch);watch=null;}
+ resumeGps19=false;fixTime=0;
+ $('gps').textContent='◎ GPS starten';$('gpsStatus').textContent='GPS gestopt';
+ show('Hulp');
+ const p=$('panel');if(p)el('p','Navigatie gestopt. Je hulpopdracht blijft actief. Open Mijn hulpopdrachten om opnieuw te plannen.',p);
 }
 function pauseHelp547(reason='Hulproute bewaard · hervat als je verder wilt.'){
  const h=helpNav545;if(!h)return;
@@ -2508,25 +2520,73 @@ function helpRow5430(parent,module,title,description,state,action){
  const b=btn('',parent,action);b.className='helpRow5430';el('span',helpIcon5430(module),b).className='helpRowIcon5430';const content=el('span',null,b);content.className='helpRowText5430';
  el('strong',String(title||module||'Hulpvraag'),content);if(description)el('small',String(description),content).className='helpQuestion5430';if(state)el('small',state,content);el('span','›',b);return b;
 }
+function readDeadline5431(promise,ms=12000){
+ let timer;return Promise.race([Promise.resolve(promise),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Verbinding duurt te lang. Probeer opnieuw.')),ms);})]).finally(()=>clearTimeout(timer));
+}
+// Only public ECDH keys reach the backend. Store the non-exportable private key
+// before the atomic request; preserve that key when a network response is lost.
+const directDraft5431=new WeakMap(), pendingPrep5431=new Map();
+async function createDirectChat5431(dialog,uid,recipient,message){
+ if(cloudUser?.id!==uid||!chatUUID5416(recipient)||!message||message.length>500)throw Error('Vul een geldige hulpvraag in.');
+ let draft=directDraft5431.get(dialog);
+ if(draft&&(draft.uid!==uid||draft.recipient!==recipient||draft.message!==message))throw Error('Probeer eerst dezelfde hulpvraag opnieuw; de vorige verzending is nog niet bevestigd.');
+ if(!draft){
+  draft={uid,recipient,message,promise:chatCreateKey5416()};directDraft5431.set(dialog,draft);
+ }
+ const record=await draft.promise;
+ if(cloudUser?.id!==uid)throw Error('Account gewijzigd.');
+ await chatKeyStore5416(JSON.stringify(['direct-draft5431',uid,record.publicKey]),old=>old||record);
+ if(cloudUser?.id!==uid)throw Error('Account gewijzigd.');
+ const result=checkedResult(await readDeadline5431(cloud.rpc('ts_direct_create_chat5431',{p_recipient:recipient,p_message:message,p_key:record.publicKey})));
+ if(!result?.stored||!chatUUID5416(result.id))throw Error('Verzending niet bevestigd. Probeer dezelfde hulpvraag opnieuw.');
+ const scope=JSON.stringify([uid,chatContext5416('direct',result.id,uid,recipient)]);
+ try{await chatLocalKey5416(scope,record.publicKey);}catch{/* staged key can be recovered when opening this chat */}
+ directDraft5431.delete(dialog);return result.id;
+}
+async function acceptDirectChat5431(r,uid){
+ if(cloudUser?.id!==uid||r.recipient!==uid||r.status!=='pending')throw Error('Verzoek niet beschikbaar.');
+ const context=chatContext5416('direct',r.id,r.sender,r.recipient),scope=JSON.stringify([uid,context]);
+ const local=await chatLocalKey5416(scope,null);
+ if(cloudUser?.id!==uid)throw Error('Account gewijzigd.');
+ const result=checkedResult(await readDeadline5431(cloud.rpc('ts_direct_accept_chat5431',{p_id:r.id,p_key:local.publicKey})));
+ if(result!==true)throw Error('Acceptatie niet bevestigd. Ververs en probeer opnieuw.');
+}
+async function preparePendingDirect5431(uid,rows){
+ if(cloudUser?.id!==uid||document.hidden)return;
+ for(const r of rows.filter(r=>r.status==='pending'&&r.sender===uid).slice(0,6)){
+  if(cloudUser?.id!==uid||document.hidden)return;
+  const scope=JSON.stringify([uid,chatContext5416('direct',r.id,r.sender,r.recipient)]);
+  if(pendingPrep5431.has(scope)&&Date.now()-pendingPrep5431.get(scope)<60000)continue;
+  pendingPrep5431.set(scope,Date.now());
+  try{
+   const existing=checkedResult(await readDeadline5431(cloud.rpc('ts_direct_my_key5431',{p_id:r.id})));
+   if(cloudUser?.id!==uid||document.hidden)return;
+   if(existing)continue;
+   const local=await chatLocalKey5416(scope,null);
+   if(cloudUser?.id!==uid||document.hidden)return;
+   checkedResult(await readDeadline5431(cloud.rpc('ts_chat_bind_direct5431',{p_id:r.id,p_key:local.publicKey})));
+  }catch{pendingPrep5431.delete(scope);}
+ }
+}
 var chatPrep5430={uid:null,running:false,at:0,seen:new Map()};
 async function prepareChatKeys5430(uid){
  if(!uid||cloudUser?.id!==uid||document.hidden||typeof chatPrep5430==='undefined'||!chatPrep5430)return;
  if(chatPrep5430.uid!==uid)chatPrep5430={uid,running:false,at:0,seen:new Map()};
- const session=chatPrep5430;if(session.running||Date.now()-session.at<20000)return;
+ const session=chatPrep5430;if(session.running||Date.now()-session.at<12000)return;
  session.running=true;session.at=Date.now();const live=()=>chatPrep5430===session&&cloudUser?.id===uid&&!document.hidden;
  try{
-  await helperSession539(uid);if(!live())return;
-  const rows=chatListRows5419(checkedResult(await cloud.rpc('ts_chat_list5419')),uid);
+  await readDeadline5431(helperSession539(uid));if(!live())return;
+  const rows=chatListRows5419(checkedResult(await readDeadline5431(cloud.rpc('ts_chat_list5419'))),uid);
   let count=0;
   for(const row of rows){
    if(!live()||count>=6)break;
    const args={p_kind:row.kind,p_request:row.request_id},scope=JSON.stringify([uid,chatContext5416(row.kind,row.request_id,row.requester,row.helper)]);
    if(session.seen.has(scope)&&Date.now()-session.seen.get(scope)<300000)continue;
-   session.seen.set(scope,Date.now());count++;
+   count++;
    try{
-    const data=chatState5416(checkedResult(await cloud.rpc('ts_chat_state5416',args)),uid,[row.requester,row.helper]);if(!live())return;
-    if(data.my_key)continue;const local=await chatLocalKey5416(scope,null);if(!live())return;
-    const confirmed=chatState5416(checkedResult(await cloud.rpc('ts_chat_register5416',{...args,p_key:local.publicKey})),uid,[row.requester,row.helper]);if(confirmed.my_key!==local.publicKey)throw Error('Sleutel niet bevestigd.');
+    const data=chatState5416(checkedResult(await readDeadline5431(cloud.rpc('ts_chat_state5416',args))),uid,[row.requester,row.helper]);if(!live())return;
+    if(data.my_key){session.seen.set(scope,Date.now());continue;}const local=await chatLocalKey5416(scope,null);if(!live())return;
+    const confirmed=chatState5416(checkedResult(await readDeadline5431(cloud.rpc('ts_chat_register5416',{...args,p_key:local.publicKey}))),uid,[row.requester,row.helper]);if(confirmed.my_key!==local.publicKey)throw Error('Sleutel niet bevestigd.');session.seen.set(scope,Date.now());
    }catch{/* retry on later foreground sync; never replace existing keys */}
   }
  }catch{/* no unencrypted fallback */}
@@ -3096,7 +3156,7 @@ async function openAvailableHelper539(id){
    if(busy||send.disabled)return;const text=field.value.trim();if(!text){msg.textContent='Vul eerst je hulpvraag in.';return;}
    busy=true;send.disabled=true;msg.textContent='Versturen…';
    try{await helperSession539(uid);if((await ownBlocks539()).has(id))throw Error('Dit profiel is geblokkeerd.');const latest=await availableProfile539(id);if(!latest||latest.availability!==true||latest.visible!==true)throw Error('Deze helper is niet meer beschikbaar.');if(!d.open||cloudUser?.id!==uid)throw Error('De hulpvraag is gesloten of het account is gewijzigd.');
-    checkedResult(await cloud.from('ts_direct').insert({recipient:id,message:(module+' · '+text).slice(0,500)}));
+    await createDirectChat5431(d,uid,id,(module+' · '+text).slice(0,500));
     field.hidden=true;send.hidden=true;msg.textContent='✓ Verzoek verstuurd. De helper kan het accepteren of weigeren.';btn('Mijn hulpopdrachten',d,()=>{d.close();b4Inbox('requests');}).className='primary';
    }catch(e){msg.textContent='Niet gelukt: '+helpMessage539(e);send.disabled=false;}
    finally{busy=false;}
@@ -3237,7 +3297,7 @@ async function chatCreateKey5416(){const pair=await crypto.subtle.generateKey({n
 function chatKeyDB5416(){return new Promise((resolve,reject)=>{if(!globalThis.isSecureContext||!globalThis.crypto?.subtle||!globalThis.indexedDB){reject(Error('Deze browser kan geen veilige apparaatsleutel opslaan. Open TrafficSpotter via HTTPS.'));return;}const r=indexedDB.open('trafficspotter-private-chat-v1',1);r.onupgradeneeded=()=>{r.result.createObjectStore('keys');};r.onerror=()=>reject(Error('Veilige sleutelopslag niet beschikbaar.'));r.onblocked=()=>reject(Error('Sleutelopslag is geblokkeerd. Sluit andere TrafficSpotter-tabbladen.'));r.onsuccess=()=>resolve(r.result);});}
 // readwrite transaction is atomic across tabs; never replace an established key.
 async function chatKeyStore5416(scope,change){const db=await chatKeyDB5416();return new Promise((resolve,reject)=>{let value,error;const tx=db.transaction('keys',change?'readwrite':'readonly'),store=tx.objectStore('keys'),req=store.get(scope);req.onsuccess=()=>{try{value=req.result;if(change){const next=change(value);if(next!==value){value=next;store.put(next,scope);}}}catch(e){error=e;tx.abort();}};tx.oncomplete=()=>{db.close();resolve(value)};tx.onabort=tx.onerror=()=>{db.close();reject(error||Error('Sleutelopslag niet gelukt. Er wordt niets onversleuteld verzonden.'));};});}
-async function chatLocalKey5416(scope,serverKey){let record=await chatKeyStore5416(scope);if(!record){if(serverKey)throw Error('De sleutel voor deze opdracht staat op een ander toestel of is gewist. Open het oorspronkelijke toestel.');const fresh=await chatCreateKey5416();record=await chatKeyStore5416(scope,old=>old||fresh);}if(!record?.privateKey||typeof record.publicKey!=='string'||serverKey&&serverKey!==record.publicKey)throw Error('De apparaatsleutel komt niet overeen. Geen berichten versturen.');return record;}
+async function chatLocalKey5416(scope,serverKey){let record=await chatKeyStore5416(scope);if(!record&&serverKey){const [uid,ctx]=JSON.parse(scope),parts=JSON.parse(ctx);if(parts[0]===CHAT_VERSION5416&&parts[1]==='direct'&&parts[3]===uid){const staged=await chatKeyStore5416(JSON.stringify(['direct-draft5431',uid,serverKey]));if(staged?.privateKey&&staged.publicKey===serverKey)record=await chatKeyStore5416(scope,old=>old||staged);}}if(!record){if(serverKey)throw Error('De sleutel voor deze opdracht staat op een ander toestel of is gewist. Open het oorspronkelijke toestel.');const fresh=await chatCreateKey5416();record=await chatKeyStore5416(scope,old=>old||fresh);}if(!record?.privateKey||typeof record.publicKey!=='string'||serverKey&&serverKey!==record.publicKey)throw Error('De apparaatsleutel komt niet overeen. Geen berichten versturen.');return record;}
 async function chatPinPeer5416(scope,peerKey,verify=false){return chatKeyStore5416(scope,old=>{if(!old?.privateKey)throw Error('Geen lokale sleutel.');if(old.publicKey===peerKey||old.peerKey&&old.peerKey!==peerKey)throw Error('Sleutel van de ander is gewijzigd. Gesprek gestopt.');if(verify&&old.peerKey!==peerKey)throw Error('Vergelijk eerst de actuele code.');return {...old,peerKey,verified:verify||old.verified===true};});}
 async function chatCrypto5416(record,peerKey,context,uid,peer){
  if(!record?.privateKey||chatUnB645416(peerKey).length!==65||peerKey===record.publicKey)throw Error('Ongeldige gesprekssleutel.');
@@ -3302,7 +3362,7 @@ async function openEncryptedChat5416(kind,id,mode='chat',expected=null,origin='j
  function renderMessages(rows){const sig=JSON.stringify(rows.map(x=>[x.id,x.sender,x.iv,x.ciphertext,x.read_by_peer===true]));if(sig===digest)return;const latest=rows.at(-1),keepBottom=!digest||!Number.isFinite(messages.clientHeight)||messages.scrollHeight-messages.scrollTop-messages.clientHeight<100||(latest?.sender===uid&&latest?.id!==lastMessageId);const oldScroll=messages.scrollTop;lastMessageId=latest?.id||null;digest=sig;messages.replaceChildren();if(!rows.length)el('p','Nog geen berichten. Maak samen een afspraak.',messages).className='chatEmpty5418';const valid=new Map(rows.filter(x=>x.payload?.type==='appointment').map(x=>[x.id,x]));const accepted=new Set(rows.filter(x=>x.payload?.type==='accept'&&valid.get(x.payload.proposal)&&valid.get(x.payload.proposal).sender!==x.sender).map(x=>x.payload.proposal));let lastDay='';for(const m of rows){const when=new Date(m.created_at),day=when.toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});if(day!==lastDay){el('div',day,messages).className='chatDay5418';lastDay=day;}const bubble=el('article',null,messages);bubble.className='chatBubble5416'+(m.sender===uid?' mine':'');const stamp=()=>{const line=el('small',when.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}),bubble);line.className='chatStamp5418';if(m.sender===uid){const read=m.read_by_peer===true,tick=el('span',read?' · ✓✓':' · ✓',line);tick.className=read?'chatReceipt5419 read':'chatReceipt5419';tick.setAttribute('aria-label',read?'Gelezen (chat geopend)':'Verzonden');tick.title=read?'Gelezen (chat geopend)':'Verzonden';}};const p=m.payload;if(!p){el('p','Bericht niet te ontsleutelen of niet authentiek.',bubble);stamp();continue;}if(p.type==='message')el('p',p.text,bubble);else if(p.type==='appointment'){bubble.classList.add('chatProposal5418');el('strong','📅 Afspraakvoorstel',bubble);el('p',formatDate(p.date)+' · '+p.time,bubble);el('p',p.place,bubble);if(p.note)el('p',p.note,bubble);if(accepted.has(m.id))el('strong','✓ Afspraak bevestigd',bubble).className='jobStatus543';else if(m.sender!==uid)btn('Bevestig deze afspraak',bubble,()=>{if(!pending)sendMessage({type:'accept',proposal:m.id})}).className='primary';else el('small','Wacht op bevestiging',bubble);}else{const proposal=valid.get(p.proposal);el('p',proposal&&proposal.sender!==m.sender?'✓ Afspraak bevestigd: '+formatDate(proposal.payload.date)+' · '+proposal.payload.time+' · '+proposal.payload.place:'Ongeldig afspraakantwoord',bubble);}stamp();}
   messages.scrollTop=keepBottom?messages.scrollHeight:oldScroll;
  }
- async function rpc(name,p){await helperSession539(uid);if(!active()||document.hidden)throw Error('Scherm of account gewijzigd.');const data=checkedResult(await cloud.rpc(name,p));if(!active()||document.hidden)throw Error('Scherm of account gewijzigd.');return data;}
+ async function rpc(name,p){await readDeadline5431(helperSession539(uid));if(!active()||document.hidden)throw Error('Scherm of account gewijzigd.');const data=checkedResult(await readDeadline5431(cloud.rpc(name,p)));if(!active()||document.hidden)throw Error('Scherm of account gewijzigd.');return data;}
  async function load(manual=false){if(working||blocked||!active()||document.hidden)return;working=true;controls();if(manual)status.textContent='Gesprek ophalen…';try{
   let data=chatState5416(await rpc('ts_chat_state5416',args),uid,expected);if(!active())return;
   const currentContext=chatContext5416(kind,id,data.requester,data.helper);if(context&&context!==currentContext)throw Error('De gesprekspartners zijn gewijzigd.');context=currentContext;peer=data.requester===uid?data.helper:data.requester;scope=JSON.stringify([uid,context]);personView(data.peer_name);sendBlocked=data.send_blocked===true;
@@ -4148,6 +4208,9 @@ function openPublicShopping5427(r,uid,options={}){
 
 const show5430=show;
 show=function(t){show5430(t);if(t==='Hulp'){const p=$('panel');const h=p.querySelector('strong');if(h)h.textContent='Hulp';helpTop8(p);decorate53(p);if(!cloudUser)btn('Inloggen voor hulpvragen',p,openCloud).className='primary';else paintHelpHighlights5415();}};
+
+// Independent foreground key repair; no conversation opening or read receipt.
+setInterval(()=>{if(!document.hidden&&cloudUser?.id)void prepareChatKeys5430(cloudUser.id);},15000);
 </script>
 </body>
 </html>
