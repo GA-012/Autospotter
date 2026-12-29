@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d0f"><title>TrafficSpotter 1.0.20 Beta 5.4.24</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d0f"><title>TrafficSpotter 1.0.20 Beta 5.4.25</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
 :root{--bg:#0b0d0f;--surface:#14171a;--text:#f2f4f7;--muted:#98a2b3;--border:#30363d;--green:#22c55e}html.light{--bg:#f3f5f7;--surface:white;--text:#101828;--muted:#475467;--border:#d9e0e6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui}main{padding: max(8px,env(safe-area-inset-top)) 12px 90px;max-width:1100px;margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:21px;margin:4px 0}em{color:var(--green);font-style:normal}small,summary,p{color:var(--muted)}button,input,a{font:inherit}button,a.btn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;text-decoration:none;cursor:pointer}a{color:var(--green)}input{min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px;font-size:16px}input[type=range]{width:100%;accent-color:var(--green)}input[type=checkbox]{accent-color:var(--green)}#map{height:42dvh;min-height:210px;border-radius:12px;background:var(--surface);margin:8px 0}section,details{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px;margin:6px 0}summary{cursor:pointer;overflow-wrap:anywhere}summary strong{color:var(--text)}nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:6px 4px max(6px,env(safe-area-inset-bottom));background:var(--surface);z-index:1000}nav button{font-size:10px;min-width:0;padding:7px 1px}nav button span{display:block;font-size:18px}nav button.active{color:var(--green);border-color:var(--green)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.grid button{min-width:0;overflow-wrap:anywhere;min-height:60px}.grid span{display:block;font-size:22px}label{display:flex;justify-content:space-between;gap:8px;padding:8px 0}#search{flex:1;width:100%}.note{font-size:12px;color:var(--muted)}.warning{border-left:3px solid #f59e0b} [hidden]{display:none!important}@media(orientation:landscape) and (min-width:720px){.workspace{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}#map{height:65dvh;position:sticky;top:8px}} 
 .incident-icon{font-size:23px;background:#fff;border:2px solid #f59e0b;border-radius:50%;text-align:center;line-height:28px}
 #mapWrap{position:relative;isolation:isolate}#map{height:65dvh;min-height:300px;margin:6px 0}#map .leaflet-tile-pane{filter:brightness(.68) saturate(.65)}html.light #map .leaflet-tile-pane{filter:none}#navInstruction{font-size:clamp(22px,5vw,36px);color:var(--green)}#navStats{font-size:16px;color:var(--text);font-weight:600}#compassEdge{position:absolute;inset:0;pointer-events:none;z-index:500;overflow:hidden;border-radius:12px}#compassRay{position:absolute;inset:0;width:100%;height:100%}#compassInfo{position:absolute;bottom:25px;left:8px;max-width:85%;background:#101714e8;color:white;padding:8px;border-radius:8px;z-index:501;pointer-events:none}#mapTools{position:absolute;right:8px;top:8px;z-index:501;display:grid;gap:6px}#speedHud{position:absolute;left:8px;bottom:85px;z-index:501;background:#101714;color:white;border:2px solid #22c55e;border-radius:50%;width:65px;height:65px;display:grid;place-content:center;text-align:center;font-size:20px;font-weight:bold}#speedHud small{font-size:11px}dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;width:min(92vw,480px);max-height:80dvh;padding:18px}dialog::backdrop{background:#0009}dialog button{min-height:44px}dialog .row button{flex:1}.primary{background:#15803d!important;color:white!important}body[data-tab="Navigatie"] #map{height:60dvh} @media(orientation:landscape) and (min-width:720px){#map{height:70dvh} .workspace{grid-template-columns:1.6fr 1fr}} 
@@ -416,8 +416,43 @@ button[data-groupchat-count5424]{width:100%;margin:4px 0}
 button[data-groupchat-badge5424]{position:relative}
 button[data-groupchat-badge5424]::after{content:attr(data-groupchat-badge5424);position:absolute;top:2px;right:2px;padding:2px 5px;border-radius:12px;background:#15803d;color:white;font-size:10px;font-weight:700;line-height:1.2;pointer-events:none;z-index:3}
 </style>
+<style>
+/* One purpose per account screen, using the existing authenticated buttons and counters. */
+.accountFlow5425{box-sizing:border-box;width:min(94vw,520px);max-width:520px;overscroll-behavior:contain}
+.accountFlow5425>.row:first-child{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.accountFlow5425>.row:first-child h2{flex:1;min-width:0;margin:0;font-size:1.28rem}
+.accountFlow5425 .accountBack5425{order:-1;min-height:44px;background:transparent;color:var(--green);font-size:.87rem}
+.accountFlow5425 [hidden]{display:none!important}
+.accountFlow5425 .accountPage5425{display:grid;gap:9px}
+.accountFlow5425 .accountPage5425>button{width:100%;margin:0;min-height:48px;box-sizing:border-box;overflow-wrap:anywhere;white-space:normal;text-align:left}
+.accountFlow5425 .accountPage5425>button.chatAccount5419{margin:0;min-height:60px}
+.accountFlow5425 .profile19{margin:0 0 4px;overflow-wrap:anywhere}
+.accountFlow5425 .accountLinks5425{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.accountFlow5425 .accountNav5425{min-height:56px;white-space:normal;overflow-wrap:anywhere;text-align:left;padding:10px;font-weight:600;position:relative;padding-right:24px}
+.accountFlow5425 .accountNav5425:after{content:'›';position:absolute;right:9px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.accountFlow5425 .stats19{margin:0;gap:8px}
+.accountFlow5425 .stats19 button{min-height:60px}
+@media(max-width:600px){.accountFlow5425[open]{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:100dvh;border:0;border-radius:0;margin:0;padding:max(14px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}}
+/* Group chat identity and participant detail, inside the same dialog (no second modal). */
+.groupChat5424>[hidden],.groupChat5424 .chatToolbar5418 button[hidden]{display:none!important}
+.groupChat5424 .groupMembersLink5425{margin:0 12px 6px;min-height:44px;flex:0 0 auto;align-self:stretch;text-align:left;font-size:.9rem;color:var(--green);background:var(--surface);padding:9px 13px;border-radius:12px}
+.groupChat5424 .groupMembersPanel5425{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 14px;display:grid;align-content:start;gap:10px}
+.groupChat5424 .groupMembersPanel5425 h3,.groupChat5424 .groupMembersPanel5425 p{margin:0;overflow-wrap:anywhere}
+.groupChat5424 .groupMemberRow5425{width:100%;min-height:62px;display:flex;align-items:center;gap:10px;text-align:left;border-radius:14px;padding:10px;background:var(--surface)}
+.groupChat5424 .groupMemberRow5425>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere;display:grid;gap:3px}
+.groupChat5424 .groupMemberRow5425 small{color:var(--muted);font-size:.8rem}
+.groupChat5424 .groupAvatar5425,.groupChat5424 .groupMessageAvatar5425{display:inline-grid;place-items:center;flex:none;border-radius:50%;background:var(--surface);color:var(--text);border:1px solid var(--green);font-weight:700;width:38px;height:38px;font-size:13px}
+.groupChat5424 .groupMessageAvatar5425{width:27px;height:27px;font-size:10px}
+.groupChat5424 .groupSenderButton5425{display:flex;align-items:center;gap:6px;max-width:100%;min-height:29px;padding:0 0 3px;border:0;border-radius:5px;background:transparent;color:var(--green);font-size:.85rem;text-align:left;overflow-wrap:anywhere}
+.groupChat5424 .groupSenderButton5425 strong{min-width:0;white-space:normal}
+.groupChat5424 .groupSenderButton5425:focus-visible{outline:2px solid var(--green)}
+.groupChat5424 .chatBubble5416.mine .groupSenderButton5425{color:var(--text)}
+.groupChat5424 .groupPersonCard5425{border:1px solid var(--border);border-radius:16px;padding:16px;background:var(--surface);display:grid;gap:10px;justify-items:start}
+.groupChat5424 .groupPersonCard5425 .groupAvatar5425{width:64px;height:64px;font-size:21px}
+.groupChat5424 .groupPersonCard5425 small,.groupChat5424 .groupMembersPanel5425>small{color:var(--muted)}
+</style>
 </head>
-<body><main><header><div><h1>Traffic<em>Spotter</em> <small>1.0.20 Beta 5.4.24</small></h1><small>Verkeer · Navigatie · Veiligheid · Nieuws · SamenHelpen</small></div><button id="settings16" aria-label="Instellingen">⚙</button><button id="theme">🌓</button></header><div class="row"><a href="./index.html">‹ AutoSpotter</a><button id="gps">◎ GPS starten</button></div><p class="note" id="gpsStatus">GPS nog niet actief</p><div class="row"><input id="search" placeholder="Adres of bestemming"><button id="find">Zoek</button></div><div id="results"></div><div class="workspace"><div><div id="mapWrap"><div id="map"></div><div id="vectorMap" hidden></div><div id="compassEdge" hidden><svg id="compassRay" viewBox="0 0 100 100" preserveAspectRatio="none"><line id="edgeGlow" x1="50" y1="1" x2="50" y2="1" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><circle id="edgeDot" cx="50" cy="2" r="2" fill="#22c55e"/></svg></div><div id="compassInfo" hidden></div><div id="trafficNotice" hidden></div><div id="mapTools"><button id="layersButton" aria-label="Kaartfilters">☷</button><button id="centerMap" aria-label="Centreer GPS">◎</button><button id="zoomPlus" aria-label="Inzoomen">+</button><button id="zoomMinus" aria-label="Uitzoomen">−</button><button id="view3d" aria-label="Wissel kaartperspectief">3D</button><button id="compassEnable" aria-label="Kompas instellen">🧭</button><button id="navNDW535" hidden type="button" aria-label="NDW-meldingsiconen tonen of verbergen; verkeerslijnen blijven zichtbaar" aria-pressed="true">NDW</button></div><div id="speedHud" hidden><span id="speedValue">—</span><small>km/u</small></div></div><div class="row"><small id="radiusText"></small><button id="refresh">↻ Ververs</button></div><section id="serviceCounts524" hidden><strong>Actuele meldingen</strong><div class="countGrid524" id="serviceGrid524"></div><small id="serviceStatus524"></small></section></div><div><section id="panel"></section><div id="helpAlerts"></div><div id="alerts"></div><details><summary>Verbindingsinformatie</summary><p id="pstatus">P2000: laden…</p><p id="mapstatus">Kaart: laden</p><p id="ndwStatus">NDW: nog niet geladen</p><p>HartslagNu: officiële koppeling ontbreekt</p><p>Gebruikersmeldingen: lokaal of expliciet online via Community</p><p>iOS: achtergrondmeldingen niet gegarandeerd</p></details></div></div></main><section id="navHud" hidden><strong id="navInstruction" aria-live="polite"></strong><p id="navStats"></p><small id="navGps535" hidden aria-live="polite"></small><div class="row"><button id="previewStart527" class="primary" hidden>Start navigatie</button><button id="navFollow" type="button" aria-pressed="true">Volgen aan</button><button id="navStop" type="button">Stop navigatie</button></div></section><dialog id="incidentDialog"><div id="incidentBody"></div><div class="row" id="incidentActions"></div></dialog><dialog id="layerDialog"></dialog><nav id="nav"></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<body><main><header><div><h1>Traffic<em>Spotter</em> <small>1.0.20 Beta 5.4.25</small></h1><small>Verkeer · Navigatie · Veiligheid · Nieuws · SamenHelpen</small></div><button id="settings16" aria-label="Instellingen">⚙</button><button id="theme">🌓</button></header><div class="row"><a href="./index.html">‹ AutoSpotter</a><button id="gps">◎ GPS starten</button></div><p class="note" id="gpsStatus">GPS nog niet actief</p><div class="row"><input id="search" placeholder="Adres of bestemming"><button id="find">Zoek</button></div><div id="results"></div><div class="workspace"><div><div id="mapWrap"><div id="map"></div><div id="vectorMap" hidden></div><div id="compassEdge" hidden><svg id="compassRay" viewBox="0 0 100 100" preserveAspectRatio="none"><line id="edgeGlow" x1="50" y1="1" x2="50" y2="1" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><circle id="edgeDot" cx="50" cy="2" r="2" fill="#22c55e"/></svg></div><div id="compassInfo" hidden></div><div id="trafficNotice" hidden></div><div id="mapTools"><button id="layersButton" aria-label="Kaartfilters">☷</button><button id="centerMap" aria-label="Centreer GPS">◎</button><button id="zoomPlus" aria-label="Inzoomen">+</button><button id="zoomMinus" aria-label="Uitzoomen">−</button><button id="view3d" aria-label="Wissel kaartperspectief">3D</button><button id="compassEnable" aria-label="Kompas instellen">🧭</button><button id="navNDW535" hidden type="button" aria-label="NDW-meldingsiconen tonen of verbergen; verkeerslijnen blijven zichtbaar" aria-pressed="true">NDW</button></div><div id="speedHud" hidden><span id="speedValue">—</span><small>km/u</small></div></div><div class="row"><small id="radiusText"></small><button id="refresh">↻ Ververs</button></div><section id="serviceCounts524" hidden><strong>Actuele meldingen</strong><div class="countGrid524" id="serviceGrid524"></div><small id="serviceStatus524"></small></section></div><div><section id="panel"></section><div id="helpAlerts"></div><div id="alerts"></div><details><summary>Verbindingsinformatie</summary><p id="pstatus">P2000: laden…</p><p id="mapstatus">Kaart: laden</p><p id="ndwStatus">NDW: nog niet geladen</p><p>HartslagNu: officiële koppeling ontbreekt</p><p>Gebruikersmeldingen: lokaal of expliciet online via Community</p><p>iOS: achtergrondmeldingen niet gegarandeerd</p></details></div></div></main><section id="navHud" hidden><strong id="navInstruction" aria-live="polite"></strong><p id="navStats"></p><small id="navGps535" hidden aria-live="polite"></small><div class="row"><button id="previewStart527" class="primary" hidden>Start navigatie</button><button id="navFollow" type="button" aria-pressed="true">Volgen aan</button><button id="navStop" type="button">Stop navigatie</button></div></section><dialog id="incidentDialog"><div id="incidentBody"></div><div class="row" id="incidentActions"></div></dialog><dialog id="layerDialog"></dialog><nav id="nav"></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 'use strict';const $=id=>document.getElementById(id),cats=['🚓 Controle','🚓 Politie','🚒 Brandweer','🚑 Ambulance','📸 Flitsers','⚠️ Ongevallen','🚗 Files','🚧 Wegwerkzaamheden','⛔ Afsluitingen','↪️ Omleidingen','🚨 Gevaar','🔧 Pech','❄️ Gladheid','📦 Voorwerp op weg','🌫️ Slecht zicht','🌊 Wateroverlast','🌉 Brugopening','🚦 Defect verkeerslicht','🕳️ Wegdek'];const key='trafficspotter.settings.v1';function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}}let s={helpAlarm:true,helpSound:true,helpSpeech:false,helpRadius:2,helpVolume:80,radius:2,sound:true,speech:false,theme:'dark',filters:cats.slice(),...load(key,{})};s.radius=Math.max(.5,Math.min(25,Number(s.radius)||2));if(!Array.isArray(s.filters))s.filters=cats.slice();if(!s.migration9){s.filters.push('🚓 Controle');s.migration9=true;store(key,s);}let reports=load('trafficspotter.reports.v1',[]),dismissed=new Set(load('trafficspotter.dismissed.v1',[])),heard=new Set(),feed=[],pos=null,fixTime=0,watch=null,busy=false,lastFetch=0,tab='Kaart',map,tiles,marker,circle,pins,audio,destination='',feedOk=false,scope='Landelijk',region='';const save=()=>store(key,s);function el(tag,text,parent){let x=document.createElement(tag);if(text!=null)x.textContent=text;if(parent)parent.append(x);return x}
 function btn(text,parent,fn){let b=el('button',text,parent);b.onclick=fn;return b}
@@ -1212,7 +1247,7 @@ function paintAccountReviewReminder5414(uid,n){
  if(typeof cloudDialog==='undefined'||cloudUser?.id!==uid)return;
  const act=$('activeCount547');if(!act?.isConnected)return;
  let reminder=$('reviewReminder547');
- if(!reminder&&Number.isInteger(n)&&n>0){reminder=btn('Beoordeling achterlaten',cloudDialog,()=>b4History('unreviewed'));reminder.id='reviewReminder547';cloudDialog.insertBefore(reminder,act.parentElement.parentElement.nextSibling);}
+ if(!reminder&&Number.isInteger(n)&&n>0){const stats=act.parentElement.parentElement, parent=stats.parentElement;reminder=btn('Beoordeling achterlaten',parent,()=>b4History('unreviewed'));reminder.id='reviewReminder547';parent.insertBefore(reminder,stats.nextSibling);}
  if(reminder){reminder.hidden=n===0;reminder.textContent=n===null?'Beoordelingen bekijken':'Beoordeling achterlaten ('+n+')';}
 }
 async function refreshAccountReviewCount5414(uid){
@@ -3137,7 +3172,7 @@ async function refreshNetCount5422(){const uid=cloudUser?.id;if(!uid||!cloud||do
  catch{if(netCountFlight5422===flight&&uid===cloudUser?.id)publishNetCount5422(uid,null);}
  finally{if(netCountFlight5422===flight)netCountFlight5422=null;}
 }
-async function openSamenSterk5421(initial='overview',startId=null){
+async function openSamenSterk5421(initial='overview',startId=null,returnChat=null){
  if(!cloudUser){openCloud();return;}
  const uid=cloudUser.id,d=ownJobDialog543('SamenSterk',uid);d.classList.add('network5421','netFlow5423');
  const active=()=>jobLive543(d,uid)&&!document.hidden,alive=()=>jobLive543(d,uid);
@@ -3151,6 +3186,7 @@ async function openSamenSterk5421(initial='overview',startId=null){
  const drafts=netReadDraft5422(uid);
  const titles={overview:'SamenSterk',profile:'Mijn gegevens',name:'Weergavenaam',skills:'Vaardigheden',privacy:'Privacy en beschikbaarheid',orgs:'Mijn organisaties',orgNew:'Organisatie toevoegen',orgDetail:'Organisatie',groups:'Mijn groepen',groupNew:'Groep maken',groupDetail:'Groep',roster:'Deelnemers',inviteSearch:'Deelnemer zoeken',inviteRole:'Uitnodiging versturen',invites:'Uitnodigingen',inviteDetail:'Groepsuitnodiging',people:'Netwerk',person:'Testprofiel',rescue:'Reanimatie & AED'};
  let route={screen:Object.hasOwn(titles,initial)?initial:'overview',id:startId},trail=route.screen==='overview'?[]:['groupDetail','inviteSearch'].includes(initial)?[{screen:'overview'},{screen:'groups'},...(initial==='inviteSearch'?[{screen:'groupDetail',id:startId}]:[])]:[{screen:'overview'}],data=null,loading=false,mutating=false,epoch=0,capture=()=>{},count=null,results=null,person=null,searchBusy=false,needsReload=false,notice='',created=null;
+ if(typeof returnChat==='function'&&initial==='inviteSearch')trail=[];
  const setStatus=(s,error=false)=>{status.textContent=s;status.classList.toggle('netError5423',error);};
  function remember(key,value){if(cloudUser?.id!==uid)return;drafts[key]=value;netWriteDraft5422(uid,drafts);}
  function forget(key){delete drafts[key];if(cloudUser?.id===uid){if(Object.keys(drafts).length)netWriteDraft5422(uid,drafts);else netClearDraft5422(uid);}}
@@ -3159,9 +3195,9 @@ async function openSamenSterk5421(initial='overview',startId=null){
  function syncControls(){const busy=loading||mutating||searchBusy;back.disabled=busy;close.disabled=mutating;refresh.disabled=busy;area.querySelectorAll('button,input,select,textarea').forEach(n=>{n.disabled=busy;});d.setAttribute('aria-busy',String(busy));}
  function top(){d.scrollTop=0;area.scrollTop=0;h.focus?.({preventScroll:true});}
  h.tabIndex=-1;
- function finishScreen(){h.textContent=titles[route.screen]||'SamenSterk';back.textContent=trail.length?'‹ Terug':'‹ Account';const isForm=['name','skills','privacy','orgNew','groupNew','inviteSearch','inviteRole','people','person'].includes(route.screen);refresh.hidden=isForm&&data!==null;syncControls();}
+ function finishScreen(){h.textContent=titles[route.screen]||'SamenSterk';back.textContent=trail.length?'‹ Terug':typeof returnChat==='function'?'‹ Gesprek':'‹ Account';const isForm=['name','skills','privacy','orgNew','groupNew','inviteSearch','inviteRole','people','person'].includes(route.screen);refresh.hidden=isForm&&data!==null;syncControls();}
  function move(next,{replace=false,message=''}={}){if(!active()||loading||mutating||searchBusy||!data)return;capture();if(!replace)trail.push(route);route=next;notice=message;results=null;if(next.screen!=='inviteRole'&&next.screen!=='person')person=null;paint();top();}
- function goBack(){if(loading||mutating||searchBusy)return;if(!trail.length){void replaceJobDialog548(d,uid,openCloud);return;}capture();route=trail.pop();results=null;person=null;notice='';if(data){paint();top();}else void load();}
+ function goBack(){if(loading||mutating||searchBusy)return;if(!trail.length){void replaceJobDialog548(d,uid,typeof returnChat==='function'?returnChat:openCloud);return;}capture();route=trail.pop();results=null;person=null;notice='';if(data){paint();top();}else void load();}
  function goHome(screen,message=''){route={screen};trail=screen==='overview'?[]:[{screen:'overview'}];results=null;person=null;notice=message;}
  async function rpc(name,args){await helperSession539(uid);if(!active())throw Error('Sessie gewijzigd');return checkedResult(await cloud.rpc(name,args));}
  async function load(message=''){
@@ -3262,7 +3298,7 @@ async function openSamenSterk5421(initial='overview',startId=null){
    }
    case 'groupDetail':case 'roster':{
     const g=findGroup(route.id);if(!g){empty(area,'Groep niet meer beschikbaar.');button(area,'Mijn groepen',()=>move({screen:'groups'},{replace:true}));break;}
-    if(route.screen==='groupDetail'){h.textContent=g.title;block(null,netLabel5421(netGroupTypes5421,g.kind)+' · '+netRole5421(g.role));button(area,'Groepsgesprek openen',()=>void replaceJobDialog548(d,uid,()=>openGroupChat5424(g.id)),true);const pending=(g.members||[]).filter(m=>m.state==='pending').length;menu(area,'Deelnemers ('+((g.members||[]).filter(m=>m.state==='accepted').length+1)+')'+(g.owner?' · uitstaand ('+pending+')':''),null,()=>move({screen:'roster',id:g.id}));if(g.owner)button(area,'+ Deelnemer uitnodigen',()=>move({screen:'inviteSearch',id:g.id}),true);confirmAction(g.owner?'Groep archiveren':'Groep verlaten',g.owner?'De groep sluiten voor alle deelnemers?':'Wil je de testgroep verlaten?',g.owner?'archive':'leave',{group_id:g.id},()=>goHome('groups'),g.owner?'✓ Groep gearchiveerd.':'✓ Groep verlaten.');}
+    if(route.screen==='groupDetail'){h.textContent=g.title;block(null,netLabel5421(netGroupTypes5421,g.kind)+' · '+netRole5421(g.role));button(area,typeof returnChat==='function'&&g.id===startId?'Terug naar groepschat':'Groepsgesprek openen',()=>void replaceJobDialog548(d,uid,typeof returnChat==='function'&&g.id===startId?returnChat:()=>openGroupChat5424(g.id)),true);const pending=(g.members||[]).filter(m=>m.state==='pending').length;menu(area,'Deelnemers ('+((g.members||[]).filter(m=>m.state==='accepted').length+1)+')'+(g.owner?' · uitstaand ('+pending+')':''),null,()=>move({screen:'roster',id:g.id}));if(g.owner)button(area,'+ Deelnemer uitnodigen',()=>move({screen:'inviteSearch',id:g.id}),true);confirmAction(g.owner?'Groep archiveren':'Groep verlaten',g.owner?'De groep sluiten voor alle deelnemers?':'Wil je de testgroep verlaten?',g.owner?'archive':'leave',{group_id:g.id},()=>goHome('groups'),g.owner?'✓ Groep gearchiveerd.':'✓ Groep verlaten.');}
     else{button(area,'Groepsgesprek openen',()=>void replaceJobDialog548(d,uid,()=>openGroupChat5424(g.id)),true);const c=block(g.title);el('p','Organisator · '+(g.owner?'jij':'testgroepeigenaar'),c);for(const m of g.members||[]){const r=el('section',null,c);r.className='netMember5421';el('strong',m.alias+(m.self?' (jij)':''),r);el('small',netRole5421(m.role)+' · '+({pending:'Uitgenodigd',accepted:'Geaccepteerd',declined:'Geweigerd'}[m.state]||'Teststatus'),r);if(g.owner)button(r,m.state==='pending'?'Intrekken':'Verwijderen',()=>{if(confirm('Testdeelnemer of uitnodiging verwijderen?'))void change('remove',{group_id:g.id,target:m.id},()=>{},'✓ Deelnemer of uitnodiging verwijderd.');});}}break;
    }
    case 'invites':{
@@ -3296,7 +3332,7 @@ async function openSamenSterk5421(initial='overview',startId=null){
 }
 
 // Central access without modifying chat, GPS, public help jobs or emergency alerts.
-const netCloudPanel5421=cloudPanel;cloudPanel=function(){netCloudPanel5421();if(!cloudUser)return;const b=menu19(cloudDialog,'heart','SamenSterk · zorg, wijk & groepen',()=>{cloudDialog.close();void openSamenSterk5421();});b.classList.add('netEntry5421');const chat=cloudDialog.querySelector('.chatAccount5419');if(chat)chat.after(b);const own=menu19(cloudDialog,'user','Mijn gegevens',()=>{cloudDialog.close();void openSamenSterk5421('profile');});b.before(own);const invites=btn('SamenSterk · uitnodigingen',cloudDialog,()=>{cloudDialog.close();void openSamenSterk5421('invites');});invites.setAttribute('data-net-invite5422','1');b.after(invites);paintNetCount5422();void refreshNetCount5422();};
+const netCloudPanel5421=cloudPanel;cloudPanel=function(){netCloudPanel5421();if(!cloudUser)return;const b=menu19(cloudDialog,'heart','SamenSterk · zorg, wijk & groepen',()=>{cloudDialog.close();void openSamenSterk5421();});b.classList.add('netEntry5421');const chat=cloudDialog.querySelector('.chatAccount5419');if(chat)chat.after(b);const own=menu19(cloudDialog,'user','Mijn SamenSterk-profiel',()=>{cloudDialog.close();void openSamenSterk5421('profile');});b.before(own);const invites=btn('SamenSterk · uitnodigingen',cloudDialog,()=>{cloudDialog.close();void openSamenSterk5421('invites');});invites.setAttribute('data-net-invite5422','1');b.after(invites);paintNetCount5422();void refreshNetCount5422();};
 const netShow5421=show;show=function(t){netShow5421(t);if(t==='Veiligheid'){const p=$('panel');if(!p.querySelector('.netSafetyEntry5421')){const b=btn('🤝 SamenSterk · netwerk en groepen',p,()=>void openSamenSterk5421());b.className='netSafetyEntry5421';const g=p.querySelector('.helpTop8');if(g)g.after(b);else p.prepend(b);}}};
 
 const netOldHighlights5422=paintHelpHighlights5415;paintHelpHighlights5415=function(){netOldHighlights5422();const p=$('helpHighlights5415');if(p&&cloudUser&&!p.querySelector('[data-net-invite5422]')){const b=btn('SamenSterk · uitnodigingen',p,()=>void openSamenSterk5421('invites'));b.setAttribute('data-net-invite5422','1');}paintNetCount5422();};
@@ -3398,26 +3434,69 @@ async function openGroupChatList5424(){
  document.addEventListener('visibilitychange',visibility);const cleanup=()=>document.removeEventListener('visibilitychange',visibility);d.cleanup548=cleanup;d.addEventListener('close',cleanup,{once:true});await load();
 }
 
-async function openGroupChat5424(gid,origin='group'){
+// 5.4.25 — readable group identity; only server-authorized roster display data.
+function groupAlias5425(m){return typeof m?.alias==='string'&&m.alias.trim()?m.alias.trim().slice(0,60):'Testdeelnemer';}
+function groupMemberLabel5425(m,roster){const alias=groupAlias5425(m);const same=roster.filter(x=>groupAlias5425(x).toLocaleLowerCase('nl-NL')===alias.toLocaleLowerCase('nl-NL')).sort((a,b)=>a.id.localeCompare(b.id));return alias+(same.length>1?' · '+(same.findIndex(x=>x.id===m.id)+1):'');}
+function groupInitials5425(m){const words=groupAlias5425(m).split(/\s+/).filter(Boolean);return (words.length>1?[...words[0]][0]+[...words.at(-1)][0]:[...words[0]].slice(0,2).join('')).toLocaleUpperCase('nl-NL');}
+function groupRoles5425(snapshot,gid,roster){const roles=new Map();const g=Array.isArray(snapshot?.groups)?snapshot.groups.find(r=>r.id===gid&&r.state==='accepted'):null;if(!g||!Array.isArray(g.members))return roles;for(const m of roster){if(m.owner)roles.set(m.id,'Organisator');else{const found=g.members.find(x=>x.id===m.id&&x.state==='accepted');if(found?.role==='begeleider')roles.set(m.id,'Groepsbegeleider · testrol');else if(found?.role==='deelnemer')roles.set(m.id,'Deelnemer');}}return roles;}
+
+async function openGroupChat5424(gid,origin='group',initialDraft=''){
  const uid=cloudUser?.id;if(!uid||!chatUUID5416(gid))return;
  const d=ownJobDialog543('Groepsgesprek',uid);d.classList.add('chatDialog5418','groupChat5424');const heading=d.querySelector('h2');
- const bar=el('div',null,d);bar.className='chatToolbar5418';const goBack=btn('‹ Groepen',bar,()=>exit(origin==='list'?openGroupChatList5424:()=>openSamenSterk5421('groupDetail',gid)));const trustBtn=btn('🔒 Code',bar,()=>{trust.hidden=!trust.hidden;trustBtn.setAttribute('aria-expanded',String(!trust.hidden));});trustBtn.setAttribute('aria-expanded','false');
- const plus=btn('＋',bar,()=>exit(()=>openSamenSterk5421('inviteSearch',gid)));plus.hidden=true;plus.setAttribute('aria-label','Deelnemer uitnodigen');plus.title='Deelnemer uitnodigen';const refresh=btn('↻ Ververs',bar,()=>void load(true));
+ const bar=el('div',null,d);bar.className='chatToolbar5418';const goBack=btn('‹ Groepen',bar,()=>{if(mode==='person'){openMembers();return;}if(mode==='members'){openChatView();return;}exit(origin==='list'?openGroupChatList5424:()=>openSamenSterk5421('groupDetail',gid));});const trustBtn=btn('🔒 Code',bar,()=>{trust.hidden=!trust.hidden;trustBtn.setAttribute('aria-expanded',String(!trust.hidden));});trustBtn.setAttribute('aria-expanded','false');
+ const plus=btn('＋',bar,()=>{if(!active()||!mine?.owner||pending||working||sending)return;const saved=field.value;exit(()=>openSamenSterk5421('inviteSearch',gid,()=>openGroupChat5424(gid,origin,saved)));});plus.hidden=true;plus.setAttribute('aria-label','Deelnemer uitnodigen');plus.title='Deelnemer uitnodigen';const refresh=btn('↻ Ververs',bar,()=>void load(true));
  const status=el('p','Groepsgesprek ophalen…',d);status.className='chatStatus5418';status.setAttribute('role','status');const trust=el('section',null,d);trust.className='chatTrust5418';trust.hidden=true;
+ const memberButton=btn('Deelnemers',d,()=>openMembers());memberButton.className='groupMembersLink5425';memberButton.hidden=true;
+ const memberPanel=el('section',null,d);memberPanel.className='groupMembersPanel5425';memberPanel.hidden=true;
  const log=el('section',null,d);log.className='chatMessages5416';log.setAttribute('role','log');log.setAttribute('aria-label','Groepsgesprek');log.setAttribute('aria-live','polite');
  const composer=el('section',null,d);composer.className='chatComposer5418';
- const composeBar=el('div',null,composer);composeBar.className='chatBar5418';const input=el('div',null,composeBar);input.className='chatInput5418';const field=el('textarea',null,input);field.rows=2;field.maxLength=900;field.placeholder='Schrijf een bericht…';field.setAttribute('aria-label','Bericht');
+ const composeBar=el('div',null,composer);composeBar.className='chatBar5418';const input=el('div',null,composeBar);input.className='chatInput5418';const field=el('textarea',null,input);field.rows=2;field.maxLength=900;field.placeholder='Schrijf een bericht…';field.setAttribute('aria-label','Bericht');field.value=typeof initialDraft==='string'?initialDraft.slice(0,900):'';
  const send=btn('Verstuur',composeBar,()=>void sendMessage());send.className='primary chatSend5417 chatArrow5418';send.setAttribute('aria-label','Verstuur versleuteld');
  const feedback=el('p','',composer);feedback.className='chatFeedback5417';feedback.setAttribute('role','status');feedback.hidden=true;
  el('small','Testomgeving · uitsluitend fictieve gegevens. Geen telefoonnummers, adressen, medische gegevens of betalingen.',composer).className='chatTest5418';
 
- let data=null,mine=null,record=null,scope=null,code=null,working=false,sending=false,ready=false,blocked=false,seq=0,pending=null,draft='',removed=false,lastSignature='',lastCode=null,rerun=false;
+ let data=null,mine=null,record=null,scope=null,code=null,working=false,sending=false,ready=false,blocked=false,seq=0,pending=null,draft=field.value,removed=false,lastSignature='',lastCode=null,rerun=false;
+ let mode='chat',selected=null,roleMap=new Map(),roleStamp='',rolesFailed=false;
  const live=()=>jobLive543(d,uid),active=()=>live()&&!document.hidden;
  function exit(next){if(!sending&&!working)void replaceJobDialog548(d,uid,next);}
  function feedbackText(t,error=false){feedback.textContent=t;feedback.hidden=!t;feedback.dataset.kind=error?'error':'success';}
- function controls(){send.disabled=!ready||blocked||sending||working;field.disabled=sending||!!pending;refresh.disabled=working||sending;goBack.disabled=working||sending;plus.disabled=working||sending;trustBtn.disabled=working||sending;d.setAttribute('aria-busy',String(working||sending));if(pending)send.setAttribute('aria-label','Verzending opnieuw proberen');else send.setAttribute('aria-label','Verstuur versleuteld');}
+ function controls(){send.disabled=!ready||blocked||sending||working;field.disabled=sending||!!pending;refresh.disabled=working||sending;goBack.disabled=working||sending;plus.disabled=working||sending||!!pending;trustBtn.disabled=working||sending;memberButton.disabled=working||sending||!data;d.setAttribute('aria-busy',String(working||sending));if(pending)send.setAttribute('aria-label','Verzending opnieuw proberen');else send.setAttribute('aria-label','Verstuur versleuteld');}
  async function rpc(name,args){await helperSession539(uid);if(!active())throw Error('Sessie gewijzigd');return checkedResult(await cloud.rpc(name,args));}
- function lockChat(t){data=null;mine=null;record=null;scope=null;code=null;ready=false;blocked=true;pending=null;draft='';field.value='';log.replaceChildren();trust.replaceChildren();lastSignature='';plus.hidden=true;trust.hidden=true;status.textContent=t;}
+ function lockChat(t){roleMap.clear();roleStamp='';selected=null;memberPanel.replaceChildren();mode='chat';data=null;mine=null;record=null;scope=null;code=null;ready=false;blocked=true;pending=null;draft='';field.value='';log.replaceChildren();trust.replaceChildren();lastSignature='';applyGroupMode();plus.hidden=true;memberButton.hidden=true;trust.hidden=true;status.textContent=t;}
+ function currentMember(id,epoch){return data?.roster.find(m=>m.id===id&&(!epoch||m.epoch===epoch));}
+ function displayName(m){return groupMemberLabel5425(m,data?.roster||[]) +(m.id===uid?' (Jij)':'');}
+ function roleName(m){return m.owner?'Organisator':roleMap.get(m.id)||'Groepslid · rol nog niet opgehaald';}
+ function applyGroupMode(){
+  const chatting=mode==='chat';memberPanel.hidden=chatting;log.hidden=!chatting;composer.hidden=!chatting;
+  trustBtn.hidden=!chatting;memberButton.hidden=!chatting||!data;
+  if(!chatting){trust.hidden=true;trustBtn.setAttribute('aria-expanded','false');}else if(data&&code&&record?.verified!==code){trust.hidden=false;trustBtn.setAttribute('aria-expanded','true');}
+  goBack.textContent=chatting?'‹ Groepen':mode==='person'?'‹ Deelnemers':'‹ Gesprek';
+  plus.hidden=!mine?.owner||mode==='person';if(heading)heading.textContent=chatting?(data?.title||'Groepsgesprek')+' · Groepschat':mode==='person'?'Deelnemersprofiel':'Deelnemers';
+ }
+ function renderMemberView(){
+  if(mode==='chat')return;memberPanel.replaceChildren();if(!data){el('p','Deelnemers ophalen…',memberPanel);return;}
+  if(mode==='person'){
+   const m=selected&&currentMember(selected.id,selected.epoch);
+   if(!m){selected=null;mode='members';applyGroupMode();renderMemberView();return;}
+   const card=el('section',null,memberPanel);card.className='groupPersonCard5425';const avatar=el('span',groupInitials5425(m),card);avatar.className='groupAvatar5425';el('h3',displayName(m),card);el('p',roleName(m),card);el('p','Geaccepteerd groepslid',card);el('small','Weergavenaam en groepsrol zijn geen bewijs van identiteit, diploma of bevoegdheid. Geen privécontactgegevens beschikbaar.',card);
+   return;
+  }
+  el('h3',data.title,memberPanel);el('p',data.roster.length+' geaccepteerde deelnemers',memberPanel);
+  const ordered=[...data.roster].sort((a,b)=>Number(b.owner)-Number(a.owner)||groupAlias5425(a).localeCompare(groupAlias5425(b),'nl-NL')||a.id.localeCompare(b.id));
+  for(const m of ordered){const b=btn('',memberPanel,()=>openMemberProfile(m.id,m.epoch));b.className='groupMemberRow5425';el('span',groupInitials5425(m),b).className='groupAvatar5425';const labels=el('span',null,b);el('strong',displayName(m),labels);el('small',roleName(m),labels);el('span','›',b);b.setAttribute('aria-label','Bekijk profiel '+displayName(m));}
+  if(rolesFailed)el('small','Groepsrollen konden niet worden opgehaald. Druk op Ververs.',memberPanel);
+  el('small','Alleen geaccepteerde leden staan hier. Een testrol is geen geverifieerde kwalificatie.',memberPanel);
+ }
+ function openMembers(){if(!active()||working||sending||!data)return;mode='members';selected=null;applyGroupMode();renderMemberView();void loadRolesNow();}
+ function openMemberProfile(id,epoch){if(!active()||working||sending||!currentMember(id,epoch))return;mode='person';selected={id,epoch};applyGroupMode();renderMemberView();void loadRolesNow();}
+ function openChatView(){if(!active()||working||sending)return;mode='chat';selected=null;memberPanel.replaceChildren();applyGroupMode();controls();}
+ async function updateRoles(ticket,force=false){
+  if(mode==='chat'||!data)return;const stamp=JSON.stringify(data.roster.map(m=>[m.id,m.epoch]).sort());if(!force&&roleStamp===stamp)return;
+  roleMap=new Map();roleStamp='';rolesFailed=false;
+  try{const x=await rpc('ts_network_snapshot5421');if(!active()||ticket!==seq||!data)return;roleMap=groupRoles5425(x,gid,data.roster);roleStamp=stamp;}
+  catch{if(active()&&ticket===seq)rolesFailed=true;}
+ }
+ async function loadRolesNow(){if(!active()||working||sending||mode==='chat')return;const ticket=seq;working=true;controls();try{await updateRoles(ticket);if(active()&&ticket===seq)renderMemberView();}finally{working=false;if(active()){controls();if(rerun){rerun=false;void load(true);}}}}
  function renderTrust(){
   trust.replaceChildren();if(!data)return;const waiting=data.roster.filter(m=>!m.key).length;
   el('strong','Groepsbeveiliging',trust);el('p',waiting?'Wacht tot alle geaccepteerde deelnemers de groepschat één keer hebben geopend.':'Vergelijk de groepscode op beide toestellen of via een vertrouwd kanaal. Na toevoeging of verwijdering van een deelnemer moet je de nieuwe code controleren.',trust);
@@ -3433,8 +3512,8 @@ async function openGroupChat5424(gid,origin='group'){
   else if(!verified)status.textContent='Vergelijk eerst de groepscode via 🔒 Code.';
   else status.textContent='Versleutelde testchat · '+data.roster.length+' deelnemers · '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
  }
- function renderMessages(rows){const sign=JSON.stringify(rows.map(r=>[r.id,r.text,r.alias]));if(sign===lastSignature)return;lastSignature=sign;const nearBottom=log.scrollHeight-log.scrollTop-log.clientHeight<80;log.replaceChildren();if(!rows.length){el('p','Nog geen berichten. Begin het groepsgesprek.',log).className='chatEmpty5418';return;}
-  let day='';for(const m of rows){const date=new Date(m.created_at);const dt=Number.isFinite(date.getTime())?date.toLocaleDateString('nl-NL',{day:'numeric',month:'long'}):'Datum onbekend';if(dt!==day){day=dt;el('div',dt,log).className='chatDay5418';}const mineMessage=m.sender===uid;const box=el('div',null,log);box.className='chatBubble5416'+(mineMessage?' mine':'');box.style.alignSelf=mineMessage?'flex-end':'flex-start';if(!mineMessage)el('strong',String(m.alias||'Testdeelnemer').slice(0,60),box).className='groupSender5424';el('p',m.text===null?'Bericht niet te ontsleutelen':m.text,box);el('div',(Number.isFinite(date.getTime())?date.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}):'')+(mineMessage?' · ✓':''),box).className='chatStamp5418';}
+ function renderMessages(rows){const sign=JSON.stringify([rows.map(r=>[r.id,r.text,r.alias]),data?.roster.map(m=>[m.id,m.epoch,m.alias])]);if(sign===lastSignature)return;lastSignature=sign;const nearBottom=log.scrollHeight-log.scrollTop-log.clientHeight<80;log.replaceChildren();if(!rows.length){el('p','Nog geen berichten. Begin het groepsgesprek.',log).className='chatEmpty5418';return;}
+  let day='';for(const m of rows){const date=new Date(m.created_at);const dt=Number.isFinite(date.getTime())?date.toLocaleDateString('nl-NL',{day:'numeric',month:'long'}):'Datum onbekend';if(dt!==day){day=dt;el('div',dt,log).className='chatDay5418';}const mineMessage=m.sender===uid;const box=el('div',null,log);box.className='chatBubble5416'+(mineMessage?' mine':'');box.style.alignSelf=mineMessage?'flex-end':'flex-start';const member=currentMember(m.sender,m.sender_epoch);const senderName=mineMessage?'Jij':member?groupMemberLabel5425(member,data.roster):groupAlias5425(m)+' · voormalig lid';if(member){const senderBtn=btn('',box,()=>openMemberProfile(member.id,member.epoch));senderBtn.className='groupSenderButton5425';el('span',groupInitials5425(member),senderBtn).className='groupMessageAvatar5425';el('strong',senderName,senderBtn);senderBtn.setAttribute('aria-label','Bekijk profiel '+senderName);}else el('strong',senderName,box).className='groupSender5424';el('p',m.text===null?'Bericht niet te ontsleutelen':m.text,box);el('div',(Number.isFinite(date.getTime())?date.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}):'')+(mineMessage?' · ✓':''),box).className='chatStamp5418';}
   if(nearBottom)log.scrollTop=log.scrollHeight;
  }
  async function load(manual=false){
@@ -3446,12 +3525,12 @@ async function openGroupChat5424(gid,origin='group'){
    if(!own.key){status.textContent='Apparaatsleutel registreren…';if(await rpc('ts_group_chat_register5424',{p_group:gid,p_epoch:own.epoch,p_key:rec.publicKey})!==true)throw Error('Groepssleutel niet bevestigd.');if(!active()||ticket!==seq)return;next=groupState5424(await rpc('ts_group_chat_state5424',{p_group:gid}),uid);own=next.roster.find(m=>m.id===uid);if(own.key!==rec.publicKey||sc!==groupKeyScope5424(gid,uid,own.epoch))throw Error('Groepssleutel niet bevestigd.');}
    const newCode=await groupFingerprint5424(gid,next.roster);rec=await groupPin5424(sc,next.roster,newCode);if(!active()||ticket!==seq)return;
    const rows=await Promise.all(next.messages.map(async m=>{let text=null;try{text=await groupDecrypt5424(rec,gid,m,own);}catch{}return {...m,text};}));if(!active()||ticket!==seq)return;
-   removed=false;data=next;mine=own;scope=sc;record=rec;code=newCode;blocked=next.send_blocked===true;ready=!!code&&record.verified===code&&next.roster.length>=2;plus.hidden=own.owner!==true;
-   if(heading)heading.textContent=next.title+' · Groepschat';if(pending&&rows.some(r=>r.id===pending.p_id&&r.sender===uid&&r.text!==null)){pending=null;draft='';field.value='';feedbackText('✓ Bericht versleuteld verzonden.');}
-   const changed=lastCode!==newCode;if(changed||manual){lastCode=newCode;renderTrust();}if(!ready&&code&&(manual||changed)){trust.hidden=false;trustBtn.setAttribute('aria-expanded','true');}
-   setStatus();renderMessages(rows);
-   const ids=rows.filter(m=>m.unread&&m.text!==null).map(m=>m.id);if(ids.length&&active()&&[...document.querySelectorAll('dialog[open]')].at(-1)===d){try{await rpc('ts_group_chat_read5424',{p_group:gid,p_epoch:own.epoch,p_ids:ids});void groupRefreshCount5424();}catch{}}
-  }catch(e){if(active()&&ticket===seq){const msg=groupError5424(e);if(e?.code==='42501'||/sleutel|deelnemers onjuist/i.test(String(e?.message||''))){lockChat(msg);removed=true;}else{ready=false;status.textContent=msg;plus.hidden=true;trust.replaceChildren();trust.hidden=true;lastCode=null;log.replaceChildren();lastSignature='';}}}
+   removed=false;data=next;mine=own;scope=sc;record=rec;code=newCode;blocked=next.send_blocked===true;ready=!!code&&record.verified===code&&next.roster.length>=2;memberButton.textContent='Deelnemers ('+next.roster.length+')  ›';applyGroupMode();
+   if(pending&&rows.some(r=>r.id===pending.p_id&&r.sender===uid&&r.text!==null)){pending=null;draft='';field.value='';feedbackText('✓ Bericht versleuteld verzonden.');}
+   const changed=lastCode!==newCode;if(changed||manual){lastCode=newCode;renderTrust();}if(mode==='chat'&&!ready&&code&&(manual||changed)){trust.hidden=false;trustBtn.setAttribute('aria-expanded','true');}
+   setStatus();renderMessages(rows);if(mode!=='chat'){await updateRoles(ticket,manual);if(!active()||ticket!==seq)return;renderMemberView();}
+   const ids=rows.filter(m=>m.unread&&m.text!==null).map(m=>m.id);if(mode==='chat'&&ids.length&&active()&&[...document.querySelectorAll('dialog[open]')].at(-1)===d){try{await rpc('ts_group_chat_read5424',{p_group:gid,p_epoch:own.epoch,p_ids:ids});void groupRefreshCount5424();}catch{}}
+  }catch(e){if(active()&&ticket===seq){const msg=groupError5424(e);if(e?.code==='42501'||/sleutel|deelnemers onjuist/i.test(String(e?.message||''))){lockChat(msg);removed=true;}else{ready=false;data=null;mine=null;roleMap.clear();roleStamp='';memberPanel.replaceChildren();memberButton.hidden=true;status.textContent=msg;plus.hidden=true;trust.replaceChildren();trust.hidden=true;lastCode=null;log.replaceChildren();lastSignature='';}}}
   finally{working=false;if(active()){controls();if(rerun&&!sending){rerun=false;void load(true);}}}
  }
  async function sendMessage(){
@@ -3466,7 +3545,7 @@ async function openGroupChat5424(gid,origin='group'){
   }catch(e){if(live()){if(['PT409','42501','PT423','PT429','22023'].includes(e?.code))pending=null;if(active()){feedbackText(groupError5424(e),true);if(e?.code==='42501'||e?.code==='PT409')ready=false;if(pending)feedbackText('Verzending niet bevestigd. Ververs of druk opnieuw op de verzendknop.',true);}}}
   finally{sending=false;if(active()){controls();rerun=false;void load();}}
  }
- function scrub(){draft=field.value||draft;field.value='';ready=false;data=null;mine=null;record=null;scope=null;code=null;seq++;lastSignature='';lastCode=null;log.replaceChildren();trust.replaceChildren();trust.hidden=true;trustBtn.setAttribute('aria-expanded','false');plus.hidden=true;status.textContent='Gesprek gepauzeerd.';controls();}
+ function scrub(){roleMap.clear();roleStamp='';memberPanel.replaceChildren();selected=null;mode='chat';memberButton.hidden=true;draft=field.value||draft;field.value='';ready=false;data=null;mine=null;record=null;scope=null;code=null;seq++;lastSignature='';lastCode=null;log.replaceChildren();trust.replaceChildren();trust.hidden=true;trustBtn.setAttribute('aria-expanded','false');plus.hidden=true;applyGroupMode();status.textContent='Gesprek gepauzeerd.';controls();}
  const visibility=()=>{if(document.hidden)scrub();else if(live()){field.value=draft;if(working||sending)rerun=true;else void load(true);}};
  document.addEventListener('visibilitychange',visibility);
  const timer=setInterval(()=>{if(active()&&!removed)void load();},4000);
@@ -3481,6 +3560,49 @@ setInterval(()=>{if(!document.hidden)void groupRefreshCount5424();},15000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)groupListFlight5424=null;else void groupRefreshCount5424();});
 window.addEventListener('online',()=>void groupRefreshCount5424());
 if(cloudUser&&!document.hidden)void groupRefreshCount5424();
+
+// Beta 5.4.25 — Account navigation only. Rehome the existing live controls, not their data or callbacks.
+// The original auth and all account functions still render once, then the signed-in menu is arranged.
+let accountPage5425='home',accountUid5425=null,accountObserver5425=null,accountCloseBound5425=false;
+function accountSection5425(node){
+ const label=(node.textContent||'').trim();
+ if(node.classList.contains('profile19')||node.classList.contains('chatAccount5419')||node.classList.contains('netEntry5421')||node.hasAttribute('data-groupchat-count5424')||node.hasAttribute('data-net-invite5422'))return 'home';
+ if(node.classList.contains('stats19')||node.id==='reviewReminder547'||label.startsWith('Mijn hulpopdrachten'))return 'help';
+ if(label.startsWith('Mijn meldingen')||label.startsWith('Mijn nieuwsartikelen')||label==='Mijn beoordelingen')return 'activity';
+ if(label.startsWith('Mijn gegevens')||label.startsWith('Mijn SamenSterk-profiel')||label.startsWith('Mijn buurtprofiel')||label.startsWith('Identiteit en certificaten')||label.startsWith('Volgen en blokkeren')||label.startsWith('Privacy en veiligheid'))return 'profile';
+ return 'settings';
+}
+function arrangeAccount5425(p,uid){
+ if(!uid)return;
+ if(accountUid5425!==uid){accountUid5425=uid;accountPage5425='home';}
+ const original=[...p.children],head=original.find(n=>n.classList.contains('row')&&n.querySelector('h2')),title=head?.querySelector('h2'),status=original.find(n=>n.id==='cloudStatus18');
+ if(!head||!title)return;
+ p.classList.add('accountFlow5425');
+ const pages={};for(const key of ['home','help','activity','profile','settings']){const c=el('section',null,p);c.className='accountPage5425';pages[key]=c;}
+ const back=btn('‹ Account',head,()=>showPage('home'));back.className='accountBack5425';back.hidden=true;
+ const names={home:'Mijn TrafficSpotter',help:'Mijn hulp',activity:'Mijn activiteiten',profile:'Mijn gegevens',settings:'Instellingen en beheer'};
+ function showPage(key){if(cloudUser?.id!==uid)return;accountPage5425=Object.hasOwn(pages,key)?key:'home';for(const [k,v] of Object.entries(pages))v.hidden=k!==accountPage5425;title.textContent=names[accountPage5425];back.hidden=accountPage5425==='home';p.scrollTop=0;title.tabIndex=-1;title.focus?.({preventScroll:true});}
+ // The existing status and profile remain visible, and every previous button keeps its own handler.
+ for(const node of original){if(node===head||node===status)continue;const label=(node.textContent||'').trim();if(node.tagName==='SMALL'&&['MIJN ACTIVITEITEN','ACCOUNT & INSTELLINGEN','Profielbewerking en vrijwilligersprofielen volgen later.'].includes(label)){node.remove();continue;}pages[accountSection5425(node)].append(node);}
+ const stats=pages.help.querySelector('.stats19');
+ if(stats){const trafficStats=el('div',null,pages.activity);trafficStats.className='stats19';for(const item of [...stats.children]){const label=item.querySelector('small')?.textContent;if(label==='Actieve meldingen'||label==='Bevestigingen')trafficStats.append(item);}pages.activity.prepend(trafficStats);}
+ const profile=pages.home.querySelector('.profile19');if(profile)pages.home.prepend(profile);
+ const nav=el('div',null,pages.home);nav.className='accountLinks5425';
+ function link(key,label){const b=btn(label,nav,()=>showPage(key));b.className='accountNav5425';return b;}
+ const helpLink=link('help','Mijn hulp');link('activity','Mijn activiteiten');link('profile','Mijn gegevens');link('settings','Instellingen en beheer');
+ // Count only actual outstanding actions, sourced from the existing account counters.
+ function paintHelpLink(){if(!p.isConnected||cloudUser?.id!==uid)return;const vals=['newCount5413','confirmCount547'].map(id=>p.querySelector('#'+id)?.textContent?.trim());const count=vals.every(v=>/^\d+$/.test(v||''))?vals.reduce((n,v)=>n+Number(v),0):null;const label='Mijn hulp'+(count>0?' ('+count+' open)':'');if(helpLink.textContent!==label)helpLink.textContent=label;}
+ paintHelpLink();
+ if(typeof MutationObserver!=='undefined'){accountObserver5425=new MutationObserver(paintHelpLink);if(stats)accountObserver5425.observe(stats,{subtree:true,characterData:true,childList:true});}
+ const onClose=()=>{accountObserver5425?.disconnect();accountObserver5425=null;accountPage5425='home';};
+ // Observer lifecycle is owned by the account render, not by a child screen.
+ if(!accountCloseBound5425){accountCloseBound5425=true;p.addEventListener('close',onClose);}
+ showPage(accountPage5425);
+}
+const accountPrevious5425=cloudPanel;cloudPanel=function(){
+ accountObserver5425?.disconnect();accountObserver5425=null;cloudDialog.classList.remove('accountFlow5425');
+ accountPrevious5425();if(cloudUser)arrangeAccount5425(cloudDialog,cloudUser.id);else{accountUid5425=null;accountPage5425='home';}
+};
 </script>
 </body>
 </html>
