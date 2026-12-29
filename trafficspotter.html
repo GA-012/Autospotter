@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d0f"><title>TrafficSpotter 1.0.20 Beta 5.4.31</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d0f"><title>TrafficSpotter 1.0.20 Beta 5.4.32</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
 :root{--bg:#0b0d0f;--surface:#14171a;--text:#f2f4f7;--muted:#98a2b3;--border:#30363d;--green:#22c55e}html.light{--bg:#f3f5f7;--surface:white;--text:#101828;--muted:#475467;--border:#d9e0e6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui}main{padding: max(8px,env(safe-area-inset-top)) 12px 90px;max-width:1100px;margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:21px;margin:4px 0}em{color:var(--green);font-style:normal}small,summary,p{color:var(--muted)}button,input,a{font:inherit}button,a.btn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;text-decoration:none;cursor:pointer}a{color:var(--green)}input{min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px;font-size:16px}input[type=range]{width:100%;accent-color:var(--green)}input[type=checkbox]{accent-color:var(--green)}#map{height:42dvh;min-height:210px;border-radius:12px;background:var(--surface);margin:8px 0}section,details{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px;margin:6px 0}summary{cursor:pointer;overflow-wrap:anywhere}summary strong{color:var(--text)}nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:6px 4px max(6px,env(safe-area-inset-bottom));background:var(--surface);z-index:1000}nav button{font-size:10px;min-width:0;padding:7px 1px}nav button span{display:block;font-size:18px}nav button.active{color:var(--green);border-color:var(--green)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.grid button{min-width:0;overflow-wrap:anywhere;min-height:60px}.grid span{display:block;font-size:22px}label{display:flex;justify-content:space-between;gap:8px;padding:8px 0}#search{flex:1;width:100%}.note{font-size:12px;color:var(--muted)}.warning{border-left:3px solid #f59e0b} [hidden]{display:none!important}@media(orientation:landscape) and (min-width:720px){.workspace{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}#map{height:65dvh;position:sticky;top:8px}} 
 .incident-icon{font-size:23px;background:#fff;border:2px solid #f59e0b;border-radius:50%;text-align:center;line-height:28px}
 #mapWrap{position:relative;isolation:isolate}#map{height:65dvh;min-height:300px;margin:6px 0}#map .leaflet-tile-pane{filter:brightness(.68) saturate(.65)}html.light #map .leaflet-tile-pane{filter:none}#navInstruction{font-size:clamp(22px,5vw,36px);color:var(--green)}#navStats{font-size:16px;color:var(--text);font-weight:600}#compassEdge{position:absolute;inset:0;pointer-events:none;z-index:500;overflow:hidden;border-radius:12px}#compassRay{position:absolute;inset:0;width:100%;height:100%}#compassInfo{position:absolute;bottom:25px;left:8px;max-width:85%;background:#101714e8;color:white;padding:8px;border-radius:8px;z-index:501;pointer-events:none}#mapTools{position:absolute;right:8px;top:8px;z-index:501;display:grid;gap:6px}#speedHud{position:absolute;left:8px;bottom:85px;z-index:501;background:#101714;color:white;border:2px solid #22c55e;border-radius:50%;width:65px;height:65px;display:grid;place-content:center;text-align:center;font-size:20px;font-weight:bold}#speedHud small{font-size:11px}dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;width:min(92vw,480px);max-height:80dvh;padding:18px}dialog::backdrop{background:#0009}dialog button{min-height:44px}dialog .row button{flex:1}.primary{background:#15803d!important;color:white!important}body[data-tab="Navigatie"] #map{height:60dvh} @media(orientation:landscape) and (min-width:720px){#map{height:70dvh} .workspace{grid-template-columns:1.6fr 1fr}} 
@@ -491,7 +491,7 @@ button[data-inbox-badge5426][data-inbox-count5426]::after{content:attr(data-inbo
 </style>
 <style>.jobDialog543 .routeCards546{display:grid!important;grid-template-columns:1fr!important;overflow:visible!important;gap:8px}.jobDialog543 .routeCard546{width:100%!important;min-width:0!important;white-space:normal!important;text-align:left}.roadChoices5428{display:grid;gap:8px}.roadChoices5428 .jobCard543{overflow-wrap:anywhere}.roadChoices5428 ol{padding-left:1.6em}.roadChoices5428 li{padding:5px 0}.roadChoices5428 .picked544{border-color:var(--green)!important}</style>
 </head>
-<body><main><header><div><h1>Traffic<em>Spotter</em> <small>1.0.20 Beta 5.4.31</small></h1><small>Verkeer · Navigatie · Veiligheid · Nieuws · SamenHelpen</small></div><button id="settings16" aria-label="Instellingen">⚙</button><button id="theme">🌓</button></header><div class="row"><a href="./index.html">‹ AutoSpotter</a><button id="gps">◎ GPS starten</button></div><p class="note" id="gpsStatus">GPS nog niet actief</p><div class="row"><input id="search" placeholder="Adres of bestemming"><button id="find">Zoek</button></div><div id="results"></div><div class="workspace"><div><div id="mapWrap"><div id="map"></div><div id="vectorMap" hidden></div><div id="compassEdge" hidden><svg id="compassRay" viewBox="0 0 100 100" preserveAspectRatio="none"><line id="edgeGlow" x1="50" y1="1" x2="50" y2="1" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><circle id="edgeDot" cx="50" cy="2" r="2" fill="#22c55e"/></svg></div><div id="compassInfo" hidden></div><div id="trafficNotice" hidden></div><div id="mapTools"><button id="layersButton" aria-label="Kaartfilters">☷</button><button id="centerMap" aria-label="Centreer GPS">◎</button><button id="zoomPlus" aria-label="Inzoomen">+</button><button id="zoomMinus" aria-label="Uitzoomen">−</button><button id="view3d" aria-label="Wissel kaartperspectief">3D</button><button id="compassEnable" aria-label="Kompas instellen">🧭</button><button id="navNDW535" hidden type="button" aria-label="NDW-meldingsiconen tonen of verbergen; verkeerslijnen blijven zichtbaar" aria-pressed="true">NDW</button></div><div id="speedHud" hidden><span id="speedValue">—</span><small>km/u</small></div></div><div class="row"><small id="radiusText"></small><button id="refresh">↻ Ververs</button></div><section id="serviceCounts524" hidden><strong>Actuele meldingen</strong><div class="countGrid524" id="serviceGrid524"></div><small id="serviceStatus524"></small></section></div><div><section id="panel"></section><div id="helpAlerts"></div><div id="alerts"></div><details><summary>Verbindingsinformatie</summary><p id="pstatus">P2000: laden…</p><p id="mapstatus">Kaart: laden</p><p id="ndwStatus">NDW: nog niet geladen</p><p>HartslagNu: officiële koppeling ontbreekt</p><p>Gebruikersmeldingen: lokaal of expliciet online via Community</p><p>iOS: achtergrondmeldingen niet gegarandeerd</p></details></div></div></main><section id="navHud" hidden><strong id="navInstruction" aria-live="polite"></strong><p id="navStats"></p><small id="navGps535" hidden aria-live="polite"></small><div class="row"><button id="previewStart527" class="primary" hidden>Start navigatie</button><button id="navFollow" type="button" aria-pressed="true">Volgen aan</button><button id="navStop" type="button">Stop navigatie</button></div></section><dialog id="incidentDialog"><div id="incidentBody"></div><div class="row" id="incidentActions"></div></dialog><dialog id="layerDialog"></dialog><nav id="nav"></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<body><main><header><div><h1>Traffic<em>Spotter</em> <small>1.0.20 Beta 5.4.32</small></h1><small>Verkeer · Navigatie · Veiligheid · Nieuws · SamenHelpen</small></div><button id="settings16" aria-label="Instellingen">⚙</button><button id="theme">🌓</button></header><div class="row"><a href="./index.html">‹ AutoSpotter</a><button id="gps">◎ GPS starten</button></div><p class="note" id="gpsStatus">GPS nog niet actief</p><div class="row"><input id="search" placeholder="Adres of bestemming"><button id="find">Zoek</button></div><div id="results"></div><div class="workspace"><div><div id="mapWrap"><div id="map"></div><div id="vectorMap" hidden></div><div id="compassEdge" hidden><svg id="compassRay" viewBox="0 0 100 100" preserveAspectRatio="none"><line id="edgeGlow" x1="50" y1="1" x2="50" y2="1" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><circle id="edgeDot" cx="50" cy="2" r="2" fill="#22c55e"/></svg></div><div id="compassInfo" hidden></div><div id="trafficNotice" hidden></div><div id="mapTools"><button id="layersButton" aria-label="Kaartfilters">☷</button><button id="centerMap" aria-label="Centreer GPS">◎</button><button id="zoomPlus" aria-label="Inzoomen">+</button><button id="zoomMinus" aria-label="Uitzoomen">−</button><button id="view3d" aria-label="Wissel kaartperspectief">3D</button><button id="compassEnable" aria-label="Kompas instellen">🧭</button><button id="navNDW535" hidden type="button" aria-label="NDW-meldingsiconen tonen of verbergen; verkeerslijnen blijven zichtbaar" aria-pressed="true">NDW</button></div><div id="speedHud" hidden><span id="speedValue">—</span><small>km/u</small></div></div><div class="row"><small id="radiusText"></small><button id="refresh">↻ Ververs</button></div><section id="serviceCounts524" hidden><strong>Actuele meldingen</strong><div class="countGrid524" id="serviceGrid524"></div><small id="serviceStatus524"></small></section></div><div><section id="panel"></section><div id="helpAlerts"></div><div id="alerts"></div><details><summary>Verbindingsinformatie</summary><p id="pstatus">P2000: laden…</p><p id="mapstatus">Kaart: laden</p><p id="ndwStatus">NDW: nog niet geladen</p><p>HartslagNu: officiële koppeling ontbreekt</p><p>Gebruikersmeldingen: lokaal of expliciet online via Community</p><p>iOS: achtergrondmeldingen niet gegarandeerd</p></details></div></div></main><section id="navHud" hidden><strong id="navInstruction" aria-live="polite"></strong><p id="navStats"></p><small id="navGps535" hidden aria-live="polite"></small><div class="row"><button id="previewStart527" class="primary" hidden>Start navigatie</button><button id="navFollow" type="button" aria-pressed="true">Volgen aan</button><button id="navStop" type="button">Stop navigatie</button></div></section><dialog id="incidentDialog"><div id="incidentBody"></div><div class="row" id="incidentActions"></div></dialog><dialog id="layerDialog"></dialog><nav id="nav"></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 'use strict';const $=id=>document.getElementById(id),cats=['🚓 Controle','🚓 Politie','🚒 Brandweer','🚑 Ambulance','📸 Flitsers','⚠️ Ongevallen','🚗 Files','🚧 Wegwerkzaamheden','⛔ Afsluitingen','↪️ Omleidingen','🚨 Gevaar','🔧 Pech','❄️ Gladheid','📦 Voorwerp op weg','🌫️ Slecht zicht','🌊 Wateroverlast','🌉 Brugopening','🚦 Defect verkeerslicht','🕳️ Wegdek'];const key='trafficspotter.settings.v1';function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}}let s={helpAlarm:true,helpSound:true,helpSpeech:false,helpRadius:2,helpVolume:80,radius:2,sound:true,speech:false,theme:'dark',filters:cats.slice(),...load(key,{})};s.radius=Math.max(.5,Math.min(25,Number(s.radius)||2));if(!Array.isArray(s.filters))s.filters=cats.slice();if(!s.migration9){s.filters.push('🚓 Controle');s.migration9=true;store(key,s);}let reports=load('trafficspotter.reports.v1',[]),dismissed=new Set(load('trafficspotter.dismissed.v1',[])),heard=new Set(),feed=[],pos=null,fixTime=0,watch=null,busy=false,lastFetch=0,tab='Kaart',map,tiles,marker,circle,pins,audio,destination='',feedOk=false,scope='Landelijk',region='';const save=()=>store(key,s);function el(tag,text,parent){let x=document.createElement(tag);if(text!=null)x.textContent=text;if(parent)parent.append(x);return x}
 function btn(text,parent,fn){let b=el('button',text,parent);b.onclick=fn;return b}
@@ -1003,6 +1003,7 @@ function cloudError(e){sessionValid531=false;cloudStatus('Niet gelukt: '+(e.mess
 async function cloudRun(fn){try{await ensureSession531();await fn();}catch(e){cloudError(e);}}
 function checkedResult(r){if(r.error)throw r.error;return r.data;}
 let cloudFlight540=null,cloudPending540=false,cloudLastAttempt540=0,cloudEventTimer540=null;
+let publicHelpRead5432=0,publicHelpApplied5432=0,publicHelpFlight5432=null;
 let trafficFlight5411=null,trafficAttempt5411=0,trafficRead5411=0,trafficError5411='',trafficResult5411=null;
 function trafficMapOpen5411(){return ['Kaart','Melden','P2000'].includes(tab)&&!cloudDialog.open&&!helpDialog19.open;}
 async function readReports5411(force=false){
@@ -1041,7 +1042,7 @@ async function readReports5411(force=false){
 function cloudPollDelay540(){return helpDialog19.open||cloudDialog.open?30000:60000;}
 function scheduleCloudRefresh540(){if(document.hidden||!cloudUser)return;if(cloudEventTimer540!==null)return;cloudEventTimer540=setTimeout(()=>{cloudEventTimer540=null;cloudRefresh(true);},900);}
 async function readCloudSnapshot540(){
- const epoch=cloudEpoch,uid=cloudUser?.id;cloudLastAttempt540=Date.now();if(!uid||document.hidden)return;
+ const epoch=cloudEpoch,uid=cloudUser?.id;cloudLastAttempt540=Date.now();if(!uid||document.hidden)return;const helpSeq=++publicHelpRead5432;
  try{
   await ensureSession531();if(epoch!==cloudEpoch||uid!==cloudUser?.id||document.hidden)return;
   const now=new Date().toISOString(),read531=()=>Promise.all([readReports5411(false),cloud.from('report_confirmations').select('*'),cloud.rpc('report_vote_counts'),cloud.from('help_requests').select('*').gt('expires_at',now).limit(200),cloud.from('help_offers').select('*').limit(500)]);
@@ -1049,8 +1050,8 @@ async function readCloudSnapshot540(){
   if(epoch!==cloudEpoch||uid!==cloudUser?.id||document.hidden)return;
   const [rows,votes,counts,help,offers]=results;const errors=results.filter(r=>r.error).map(r=>r.error.message||String(r.error));
   if(!votes.error&&Array.isArray(votes.data))cloudVotes=votes.data;if(!counts.error&&Array.isArray(counts.data))cloudCounts=counts.data;
-  if(!help.error&&Array.isArray(help.data))cloudHelp=help.data;if(!offers.error&&Array.isArray(offers.data))cloudOffers=offers.data;
-  queueMicrotask(syncHelpPanel53);if(typeof afterHelpSnapshot5415==='function')queueMicrotask(()=>afterHelpSnapshot5415(uid,epoch,!help.error&&!offers.error&&Array.isArray(help.data)&&Array.isArray(offers.data)));sessionValid531=errors.length===0;cloudStatus(errors.length?'Gedeeltelijk bijgewerkt · '+errors[0]:'Online · '+cloudRows.length+' verkeersmeldingen');render();
+  if(helpSeq>=publicHelpApplied5432){publicHelpApplied5432=helpSeq;if(!help.error&&Array.isArray(help.data))cloudHelp=help.data;if(!offers.error&&Array.isArray(offers.data))cloudOffers=offers.data;
+  queueMicrotask(syncHelpPanel53);if(typeof afterHelpSnapshot5415==='function')queueMicrotask(()=>afterHelpSnapshot5415(uid,epoch,!help.error&&!offers.error&&Array.isArray(help.data)&&Array.isArray(offers.data)));}sessionValid531=errors.length===0;cloudStatus(errors.length?'Gedeeltelijk bijgewerkt · '+errors[0]:'Online · '+cloudRows.length+' verkeersmeldingen');render();
  }catch(e){if(epoch===cloudEpoch&&uid===cloudUser?.id&&!document.hidden)cloudError(e);}
 }
 async function cloudRefresh(force=true){
@@ -1619,12 +1620,13 @@ async function b4Inbox(view='auto'){
  const uid=cloudUser?.id,d=ownJobDialog543('Mijn hulpopdrachten',uid);if(!uid)return;
  const toolbar=el('div',null,d);toolbar.className='jobActions543';
  const status=el('p','Verzoeken ophalen…',d);status.setAttribute('role','status');
- const notice=el('p','',d);notice.setAttribute('role','status');const list=el('div',null,d);let busy=false,rows=[],publicRows=[],editing=false,selected5430=null;
+ const notice=el('p','',d);notice.setAttribute('role','status');const list=el('div',null,d);let busy=false,rows=[],publicRows=[],editing=false,selected5430=null,flight5432=null,auto5432=view==='auto',directLoaded5432=false,publicLoaded5432=false;
+ function invalidate5432(){flight5432=null;refreshButton.disabled=false;}
  if(typeof openAvailableHelp5415==='function'){const available=btn('Beschikbare hulpvragen',toolbar,()=>{if(!busy&&!editing)return replaceJobDialog548(d,uid,()=>openAvailableHelp5415())});available.dataset.helpAvailable5415='true';}
  const refreshButton=btn('Ververs',toolbar,()=>load());
  const filters=el('div',null,d);filters.className='jobActions543';d.insertBefore(filters,list);
  const tabs={};
- const tabNames={all:'Alle lopende',new:'Nieuwe verzoeken',requests:'Mijn hulpvragen',active:'Actief',confirm:'Bevestigingen',closed:'Geannuleerd / geweigerd'};for(const [key,label] of Object.entries(tabNames))tabs[key]=btn(label,filters,()=>{if(editing||busy)return;view=key;selected5430=null;paint()});
+ const tabNames={all:'Alle lopende',new:'Nieuwe verzoeken',requests:'Mijn hulpvragen',active:'Actief',confirm:'Bevestigingen',closed:'Geannuleerd / geweigerd'};for(const [key,label] of Object.entries(tabNames))tabs[key]=btn(label,filters,()=>{if(editing||busy)return;auto5432=false;view=key;selected5430=null;paint()});
  btn('Nog te beoordelen',filters,()=>{if(editing||busy)return;return replaceJobDialog548(d,uid,()=>b4History('unreviewed'))});btn('Afgeronde hulp',filters,()=>{if(editing||busy)return;return replaceJobDialog548(d,uid,()=>b4History())});
  function paint(){
   list.replaceChildren();
@@ -1638,7 +1640,7 @@ async function b4Inbox(view='auto'){
   filters.hidden=!!selected;toolbar.hidden=!!selected;status.hidden=!!selected;
   if(selected){const bar=el('div',null,list);bar.className='jobActions543';btn('‹ Terug naar overzicht',bar,()=>{if(!busy&&!editing){selected5430=null;paint();d.scrollTop=0;}});btn('Ververs',bar,()=>load());selected.open();return;}
   selected5430=null;
-  for(const e of entries)helpRow5430(list,e.module,e.title,e.description,e.state,()=>{if(!busy&&!editing){selected5430=e.key;paint();d.scrollTop=0;}});
+  for(const e of entries)helpRow5430(list,e.module,e.title,e.description,e.state,()=>{if(!busy&&!editing){auto5432=false;selected5430=e.key;paint();d.scrollTop=0;}});
  }
  function publicCard(entry,parent){
   const {r,owner,offers}=entry,p=el('section',null,parent);p.className='jobCard543';const structuredShopping=typeof shoppingCategory5427==='function'&&shoppingCategory5427(r.category);
@@ -1650,7 +1652,7 @@ async function b4Inbox(view='auto'){
   if(structuredShopping)shopPublicButton5427(r,actions,{onClosed:load});
   function publicAction(label,message,name,args,nextView){
    const b=btn(label,actions,()=>{if(busy||editing||!jobLive543(d,uid)||d.cancelPrompt548)return;const perform=async()=>{
-    if(busy||!jobLive543(d,uid))return;busy=true;b.disabled=true;refreshButton.disabled=true;
+    if(busy||!jobLive543(d,uid))return;invalidate5432();auto5432=false;busy=true;b.disabled=true;refreshButton.disabled=true;
     try{await helperSession539(uid);if(!jobLive543(d,uid))return;if(!checkedResult(await cloud.rpc(name,args)))throw Error('Hulpvraag niet meer beschikbaar.');if(!jobLive543(d,uid))return;view=nextView;busy=false;await load();void cloudRefresh();}
     catch(e){if(jobLive543(d,uid))notice.textContent='Niet gelukt: '+jobError543(e);}
     finally{busy=false;b.disabled=false;refreshButton.disabled=false;}
@@ -1682,7 +1684,7 @@ async function b4Inbox(view='auto'){
   if(r.status!=='pending')return;
   if(r.sender===uid&&['Seniorenhulp','SamenHelpen','BurgerPechhulp'].includes(String(r.message).split(' · ')[0])){
    btn('Hulpvraag wijzigen',actions,()=>{
-    if(editing||busy)return;editing=true;refreshButton.disabled=true;actions.hidden=true;
+    if(editing||busy)return;invalidate5432();auto5432=false;editing=true;refreshButton.disabled=true;actions.hidden=true;
     const input=el('textarea',null,p);input.maxLength=450;input.value=String(r.message).split(' · ').slice(1).join(' · ');
     const editActions=el('div',null,p);editActions.className='jobActions543';
     const finish=()=>{editing=false;refreshButton.disabled=false;editActions.remove();input.remove();actions.hidden=false;};
@@ -1698,7 +1700,7 @@ async function b4Inbox(view='auto'){
   for(const [value,label] of (r.recipient===uid?[['accepted','Accepteren'],['declined','Weigeren']]:[['cancelled','Intrekken']])){
    const b=btn(label,actions,async()=>{
     if(busy||editing||!jobLive543(d,uid))return;if(value!=='accepted'&&!jobConfirm543(label+'?'))return;
-    busy=true;b.disabled=true;refreshButton.disabled=true;
+    invalidate5432();auto5432=false;busy=true;b.disabled=true;refreshButton.disabled=true;
     try{await helperSession539(uid);if(!jobLive543(d,uid))return;
      if(value==='accepted')await acceptDirectChat5431(r,uid);else if(!checkedResult(await cloud.rpc('ts_direct_reply',{p_id:r.id,p_status:value})))throw Error('Verzoek niet beschikbaar.');
      if(!jobLive543(d,uid))return;busy=false;
@@ -1712,16 +1714,44 @@ async function b4Inbox(view='auto'){
  }
  async function load(){
   if(busy||editing||d.cancelPrompt548||!jobLive543(d,uid)||document.hidden)return;
-  busy=true;refreshButton.disabled=true;
-  try{const [direct,pub]=await Promise.allSettled([inboxRows547(uid),publicInbox5413(uid)]);if(!jobLive543(d,uid))return;const data=direct.status==='fulfilled'?direct.value:[],other=pub.status==='fulfilled'?pub.value:[];const errors=[];if(direct.status==='rejected')errors.push('Rechtstreekse verzoeken: '+jobError543(direct.reason));if(pub.status==='rejected')errors.push('Openbare hulpvragen: '+jobError543(pub.reason));notice.textContent=errors.join(' · ');const changed=JSON.stringify(data)!==JSON.stringify(rows)||JSON.stringify(other)!==JSON.stringify(publicRows);if(view==='requests'&&((direct.status==='fulfilled'&&rows.some(r=>directBucket5413(r,uid)==='requests'&&data.some(n=>n.id===r.id&&directBucket5413(n,uid)==='active')))||(pub.status==='fulfilled'&&publicRows.some(r=>r.bucket==='requests'&&other.some(n=>n.r.id===r.r.id&&n.bucket==='active'))))){view='active';notice.textContent='Hulpaanbod geaccepteerd.';}rows=data;publicRows=other;void preparePendingDirect5431(uid,data);void prepareChatKeys5430(uid);if(changed||!list.children.length||view==='auto')paint();else if(status.textContent.startsWith('Niet gelukt'))paint();}
-  catch(e){if(jobLive543(d,uid))status.textContent='Niet gelukt: '+jobError543(e);}
-  finally{busy=false;refreshButton.disabled=false;}
+  if(flight5432)return flight5432.promise;
+  const f={};flight5432=f;refreshButton.disabled=true;
+  const live=()=>flight5432===f&&!busy&&!editing&&!d.cancelPrompt548&&jobLive543(d,uid)&&!document.hidden;
+  const errors={};
+  let accepted=false;
+  function apply(source,data,error){
+   if(!live())return;
+   const direct=source==='direct';
+   if(error){
+    errors[source]=(direct?'Rechtstreekse verzoeken: ':'Openbare hulpvragen: ')+jobError543(error);
+    // Keep a previous authorized snapshot on transient errors, never on an explicit denial.
+    if(error?.code==='42501'||error?.code==='PGRST301'||/Account gewijzigd|Log in/i.test(jobError543(error)))data=[];
+   }
+   if(data){
+    const previous=direct?rows:publicRows;
+    if(view==='requests'&&(direct?previous.some(r=>directBucket5413(r,uid)==='requests'&&data.some(n=>n.id===r.id&&directBucket5413(n,uid)==='active')):previous.some(r=>r.bucket==='requests'&&data.some(n=>n.r.id===r.r.id&&n.bucket==='active')))){view='active';auto5432=false;accepted=true;}
+    const changed=JSON.stringify(previous)!==JSON.stringify(data);
+    if(direct){rows=data;directLoaded5432=true;if(!error){void preparePendingDirect5431(uid,data);void prepareChatKeys5430(uid);if(typeof publishDirectHighlights5432==='function'){if(helpHighlightFlight5415?.uid===uid)helpHighlightFlight5415=null;publishDirectHighlights5432(uid,data);}}}
+    else{publicRows=data;publicLoaded5432=true;}
+    if(auto5432){view='auto';if(directLoaded5432&&publicLoaded5432)auto5432=false;}
+    if(changed||!list.children.length||view==='auto'||accepted||status.textContent.startsWith('Niet gelukt'))paint();
+   }
+   const waiting=[!directLoaded5432&&!errors.direct?'Rechtstreekse verzoeken ophalen…':'',!publicLoaded5432&&!errors.public?'Openbare hulpvragen ophalen…':''].filter(Boolean);
+   if(!directLoaded5432&&!publicLoaded5432&&errors.direct&&errors.public)status.textContent='Opdrachten niet geladen. Probeer Ververs.';
+   notice.textContent=[accepted?'Hulpaanbod geaccepteerd.':'',...Object.values(errors),...waiting].filter(Boolean).join(' · ');
+  }
+  f.promise=Promise.allSettled([
+   readDeadline5431(inboxRows547(uid)).then(data=>apply('direct',data),e=>apply('direct',null,e)),
+   readDeadline5431(publicInbox5413(uid)).then(data=>apply('public',data),e=>apply('public',null,e))
+  ]).finally(()=>{if(flight5432===f){flight5432=null;refreshButton.disabled=false;}});
+  return f.promise;
  }
  const onVisible=()=>{if(!document.hidden)load()};
  document.addEventListener('visibilitychange',onVisible);
- const timer=setInterval(()=>{if(!document.hidden&&[...document.querySelectorAll('dialog[open]')].at(-1)===d)load()},30000);
+ const timer=setInterval(()=>{if(!document.hidden&&[...document.querySelectorAll('dialog[open]')].at(-1)===d)load()},5000);
+ d.helpFastInbox5432=true;
  d.helpRefresh5415=()=>{if(!document.hidden&&[...document.querySelectorAll('dialog[open]')].at(-1)===d)return load();};
- d.cleanup548=()=>{clearInterval(timer);document.removeEventListener('visibilitychange',onVisible);delete d.helpRefresh5415};
+ d.cleanup548=()=>{invalidate5432();clearInterval(timer);document.removeEventListener('visibilitychange',onVisible);delete d.helpRefresh5415;delete d.helpFastInbox5432};
  d.addEventListener('close',d.cleanup548,{once:true});
  await load();
 }
@@ -1739,7 +1769,7 @@ async function openJob543(r,parent=null,returnView="active",archiveView="all"){
  const refresh=btn('Ververs',toolbar,()=>load(true));
  const status=el('p','Opdracht ophalen…',d);status.setAttribute('role','status');
  const body=el('div',null,d);body.className='jobBody543';
- let current=null,busy=false,saving=false,dirty=false,blocked=false,destination546=null;
+ let current=null,busy=false,saving=false,dirty=false,blocked=false,destination546=null,readFlight5432=null;
  const active=()=>jobLive543(d,uid);
  function setDirty(){dirty=true;dirty52.add(d);if(current?.phase==='completed')back.textContent='‹ Overzicht · review later';}
  function clearDirty(){dirty=false;dirty52.delete(d);back.textContent='‹ Overzicht';}
@@ -1759,27 +1789,29 @@ async function openJob543(r,parent=null,returnView="active",archiveView="all"){
   status.textContent='Opdracht niet beschikbaar. Controleer je sessie of neem contact op via de app.';
  }
  async function load(manual=false,discard=false){
-  if(busy||!active()||document.hidden||d.cancelPrompt548||(!manual&&(dirty||document.querySelectorAll('dialog[open]').length&&[...document.querySelectorAll('dialog[open]')].at(-1)!==d)))return;
+  if(busy||readFlight5432||!active()||document.hidden||d.cancelPrompt548||(!manual&&(dirty||document.querySelectorAll('dialog[open]').length&&[...document.querySelectorAll('dialog[open]')].at(-1)!==d)))return;
   if(manual&&dirty&&!discard)return jobPrompt548(d,uid,'Niet-opgeslagen wijzigingen vervangen door de opgeslagen gegevens?',()=>load(true,true),'Verversen','Verder bewerken');
-  busy=true;if(manual)status.textContent='Opdracht ophalen…';if(!current||manual)controls(true);else refresh.disabled=true;
+  const flight={};readFlight5432=flight;busy=manual||!current;const readLive=()=>active()&&readFlight5432===flight&&!document.hidden;if(manual)status.textContent='Opdracht ophalen…';if(!current||manual)controls(true);else refresh.disabled=true;
   try{
-   await readDeadline5431(helperSession539(uid));if(!active())return;
-   const data=validateJob543(checkedResult(await readDeadline5431(cloud.rpc('ts_job543_get',{p_direct_id:r.id}))),r,uid);
-   if(!active())return;
-   let dest=null;
-   if(['planning','ready','in_progress'].includes(data.phase))try{dest=await readDeadline5431(routeContext545(r.id,uid));}catch(e){if(!active())return;}
-   if(!active())return;
-   const changed=!current||current.revision!==data.revision||blocked||destination546?.consent_id!==dest?.consent_id;
+   await readDeadline5431(helperSession539(uid));if(!readLive())return;
+   const jobRead=readDeadline5431(cloud.rpc('ts_job543_get',{p_direct_id:r.id}));
+   const routeRead=readDeadline5431(routeContext545(r.id,uid),4000).catch(()=>null);
+   const data=validateJob543(checkedResult(await jobRead),r,uid);
+   if(!readLive())return;
+   let dest=['planning','ready','in_progress'].includes(data.phase)?await routeRead:null;
+   if(dest&&dest.revision!==data.revision)dest=null;
+   if(!readLive()||(!manual&&[...document.querySelectorAll('dialog[open]')].at(-1)!==d))return;
+   const changed=!current||current.revision!==data.revision||blocked||JSON.stringify(destination546)!==JSON.stringify(dest);
    if(dirty&&!manual)return;destination546=dest;current=data;blocked=false;status.textContent='Bijgewerkt · '+new Date(data.updated_at).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
    if(changed||manual){clearDirty();paint();}
   }catch(e){
-   if(active()){if(e?.code==='42501'||e?.code==='PGRST301'||/Opdracht niet beschikbaar|Log in om je opdracht/i.test(jobError543(e)))unavailable();
+   if(readLive()){if(e?.code==='42501'||e?.code==='PGRST301'||/Opdracht niet beschikbaar|Log in om je opdracht/i.test(jobError543(e)))unavailable();
    else status.textContent='Niet gelukt: '+jobError543(e)+(current?' · Laatst ontvangen gegevens.':'');}
-  }finally{busy=false;if(active())controls(false);}
+  }finally{if(readFlight5432===flight){readFlight5432=null;busy=false;if(active())controls(false);}}
  }
  async function edit(action,payload={}){
   if(busy||blocked||!active()||!current||d.cancelPrompt548)return;
-  busy=true;saving=true;controls(true);status.textContent='Opslaan…';
+  readFlight5432=null;busy=true;saving=true;controls(true);status.textContent='Opslaan…';
   try{
    await helperSession539(uid);if(!active())return;
    const before=current.revision;
@@ -1847,6 +1879,7 @@ async function openJob543(r,parent=null,returnView="active",archiveView="all"){
   });
  }
  function paint(){
+  const planWasOpen=body.querySelector('.jobEditPlan5432')?.open===true;
   body.replaceChildren();if(!current)return;
   const phase=current.phase,role=current.role;
   const info=el('section',null,body);info.className='jobCard543';
@@ -1861,13 +1894,7 @@ async function openJob543(r,parent=null,returnView="active",archiveView="all"){
    reviewForm544(body,{id:r.id,role,uid,active,onDirty:setDirty,onSaved:clearDirty});
   }
   const done=current.items.filter(x=>x.done).length,total=current.items.length;if(typeof shopPreferenceSummary5427==='function'&&role==='helper')shopPreferenceSummary5427(body,current.items);
-  if(role==='requester'&&['planning','ready'].includes(phase)){
-   if(phase==='planning')planEditor();
-   else{el('p',destination546?.shared?'Plan en afleverpunt gedeeld · wacht op helper.':'Plan gedeeld · volgende stap: kies een openbaar afleverpunt. Dit ontgrendelt de slimme route van de helper.',body);
-    const plan=el('details',null,body);plan.className='jobMore543';el('summary','Bekijk / wijzig plan',plan);
-    const oldChildren=new Set([...body.children]);planEditor();for(const n of [...body.children])if(!oldChildren.has(n))plan.append(n);
-   }
-  }
+  if(role==='requester'&&phase==='planning')planEditor();
   else{
    let listArea=body;if(phase==='completed'){listArea=el('details',null,body);listArea.className='jobMore543';el('summary','Afgeronde lijst en afspraken',listArea);}else el('h3','Lijst en afspraken',listArea);
    if(total){const progress=el('p',done+' van '+total+' afgevinkt',listArea);progress.className='jobStatus543';const bar=el('progress',null,listArea);bar.max=total;bar.value=done;bar.setAttribute('aria-label','Voortgang');}
@@ -1882,6 +1909,11 @@ async function openJob543(r,parent=null,returnView="active",archiveView="all"){
    }
    el('p','Budget: '+jobMoney543(current.budget_cents),listArea);
    if(current.agreements)el('p',current.agreements,listArea);
+  }
+  if(role==='requester'&&phase==='ready'){
+   el('p',destination546?.shared?'Plan en afleverpunt gedeeld · wacht op helper.':destination546?'Plan gedeeld · kies een openbaar afleverpunt.':'Plan gedeeld · afleverpunt nog niet geladen.',body);
+   const plan=el('details',null,body);plan.className='jobMore543 jobEditPlan5432';plan.open=planWasOpen;el('summary','Bekijk / wijzig plan',plan);
+   const oldChildren=new Set([...body.children]);planEditor();for(const n of [...body.children])if(!oldChildren.has(n))plan.append(n);
   }
   if(role==='requester'&&['ready','in_progress'].includes(phase)){
    if(destination546?.shared)el('p','Afleverpunt: '+destination546.label,body);
@@ -1924,15 +1956,15 @@ async function openJob543(r,parent=null,returnView="active",archiveView="all"){
  d.requestClose548=()=>leaveJob(()=>d.close());
  if(closeButton)closeButton.onclick=d.requestClose548;
  d.addEventListener('cancel',e=>{e.preventDefault();d.requestClose548();});
- let lastPoll544=Date.now();
- const timer=setInterval(()=>{
+ const refreshLive5432=()=>{
   if(!active()||document.hidden||dirty||busy||blocked||d.cancelPrompt548||['completed','cancelled'].includes(current?.phase))return;
-  const interval=current?.phase==='helper_done'&&current?.role==='helper'?5000:30000;
-  if(Date.now()-lastPoll544>=interval){lastPoll544=Date.now();load(false);}
- },5000);
+  return load(false);
+ };
+ const timer=setInterval(refreshLive5432,5000);
+ d.helpRefresh5415=refreshLive5432;
  const onVisible=()=>{if(!document.hidden&&!dirty&&!busy)load(false);};
  document.addEventListener('visibilitychange',onVisible);
- d.cleanup548=()=>{clearInterval(timer);document.removeEventListener('visibilitychange',onVisible);current=null;body.replaceChildren();delete d.cancelPrompt548;};
+ d.cleanup548=()=>{clearInterval(timer);document.removeEventListener('visibilitychange',onVisible);current=null;body.replaceChildren();delete d.cancelPrompt548;delete d.helpRefresh5415;};
  d.addEventListener('close',d.cleanup548,{once:true});
  await load(false);
 }
@@ -3227,10 +3259,20 @@ async function afterHelpSnapshot5415(uid,epoch,ok){
  helpHighlights5415={uid,publicOK:ok,updated:Date.now(),directOK:previous?.directOK||false,direct:previous?.direct||[]};
  paintHelpHighlights5415();
  const d=[...document.querySelectorAll('dialog[open]')].at(-1);if(d?.helpRefresh5415)void d.helpRefresh5415();
- if(helpHighlightFlight5415?.uid===uid)return;
+ return refreshDirectHighlights5432(uid,epoch);
+}
+function publishDirectHighlights5432(uid,direct){
+ if(uid!==cloudUser?.id||document.hidden)return;
+ if(helpHighlights5415?.uid!==uid)helpHighlights5415={uid,publicOK:false,updated:Date.now(),directOK:false,direct:[]};
+ const h=helpHighlights5415,changed=!h.directOK||JSON.stringify(h.direct)!==JSON.stringify(direct);
+ h.direct=direct;h.directOK=true;if(changed)paintHelpHighlights5415();
+}
+async function refreshDirectHighlights5432(uid,epoch=cloudEpoch){
+ if(uid!==cloudUser?.id||epoch!==cloudEpoch||document.hidden||helpHighlightFlight5415?.uid===uid)return;
+ if([...document.querySelectorAll('dialog[open]')].at(-1)?.helpFastInbox5432)return;
  const flight={uid};helpHighlightFlight5415=flight;
- try{const direct=await inboxRows547(uid);if(helpHighlightFlight5415===flight&&uid===cloudUser?.id&&epoch===cloudEpoch&&helpHighlights5415?.uid===uid){helpHighlights5415.direct=direct;helpHighlights5415.directOK=true;paintHelpHighlights5415();}}
- catch{if(helpHighlightFlight5415===flight&&helpHighlights5415?.uid===uid){helpHighlights5415.directOK=false;paintHelpHighlights5415();}}
+ try{const direct=await readDeadline5431(inboxRows547(uid));if(helpHighlightFlight5415===flight&&uid===cloudUser?.id&&epoch===cloudEpoch){publishDirectHighlights5432(uid,direct);void preparePendingDirect5431(uid,direct);}}
+ catch(e){if(helpHighlightFlight5415===flight&&helpHighlights5415?.uid===uid&&helpHighlights5415.directOK){helpHighlights5415.directOK=false;paintHelpHighlights5415();}}
  finally{if(helpHighlightFlight5415===flight)helpHighlightFlight5415=null;}
 }
 function paintHelpHighlights5415(){
@@ -3265,6 +3307,28 @@ function paintHelpHighlights5415(){
  if(available.length){const preview=el('details',null,discovery);preview.className='inboxPreview5426';preview.open=wasOpen;el('summary','Bekijk enkele hulpvragen',preview);for(const r of available.slice(0,5))btn(publicModule5413(r.category)+' · '+(helpKinds[r.category]||r.category),preview,()=>openAvailableHelp5415(r.id));}
 
 }
+async function refreshPublicHighlights5432(uid,epoch=cloudEpoch){
+ if(uid!==cloudUser?.id||epoch!==cloudEpoch||document.hidden)return;
+ if(publicHelpFlight5432?.uid===uid&&publicHelpFlight5432.epoch===epoch)return publicHelpFlight5432.promise;
+ const f={uid,epoch};publicHelpFlight5432=f;const seq=++publicHelpRead5432;
+ const live=()=>uid===cloudUser?.id&&epoch===cloudEpoch&&!document.hidden&&publicHelpFlight5432===f&&seq>=publicHelpApplied5432;
+ f.promise=(async()=>{
+  try{
+   await readDeadline5431(helperSession539(uid));if(!live())return;
+   const now=new Date().toISOString();
+   const [requests,offers]=await readDeadline5431(Promise.all([cloud.from('help_requests').select('*').gt('expires_at',now).limit(200),cloud.from('help_offers').select('*').limit(500)]));
+   const a=checkedResult(requests),b=checkedResult(offers);if(!Array.isArray(a)||!Array.isArray(b))throw Error('Hulpvragen niet betrouwbaar geladen.');
+   if(!live())return;publicHelpApplied5432=seq;
+   const changed=helpHighlights5415?.uid!==uid||!helpHighlights5415?.publicOK||JSON.stringify(cloudHelp)!==JSON.stringify(a)||JSON.stringify(cloudOffers)!==JSON.stringify(b);
+   cloudHelp=a;cloudOffers=b;
+   const old=helpHighlights5415?.uid===uid?helpHighlights5415:null;
+   helpHighlights5415={uid,updated:Date.now(),publicOK:true,directOK:old?.directOK||false,direct:old?.direct||[]};
+   for(const [id,ts] of helpRecent5415)if(cloudOffers.some(o=>o.helper_id===uid&&o.request_id===id)||Date.now()-ts>120000)helpRecent5415.delete(id);
+   if(changed){syncHelpPanel53();paintHelpHighlights5415();const d=[...document.querySelectorAll('dialog[open]')].at(-1);if(d?.helpAvailableFast5432)void d.helpRefresh5415?.();}
+  }catch(e){if(live()&&(e?.code==='42501'||e?.code==='PGRST301')){publicHelpApplied5432=seq;cloudHelp=[];cloudOffers=[];if(helpHighlights5415?.uid===uid)helpHighlights5415.publicOK=false;paintHelpHighlights5415();const d=[...document.querySelectorAll('dialog[open]')].at(-1);if(d?.helpAvailableFast5432)void d.helpRefresh5415?.();}}
+  finally{if(publicHelpFlight5432===f)publicHelpFlight5432=null;}
+ })();return f.promise;
+}
 async function openAvailableHelp5415(targetId=null){
  const uid=cloudUser?.id;if(!uid)return openCloud();
  const d=ownJobDialog543('Beschikbare hulpvragen',uid);const tool=el('div',null,d);tool.className='jobActions543';
@@ -3279,8 +3343,8 @@ async function openAvailableHelp5415(targetId=null){
   for(const c of cards){const r=cloudHelp.find(x=>x.id===c.dataset.requestId);if(r)helpRow5430(overview,publicModule5413(r.category),helpKinds[r.category]||r.category,r.description,'Beschikbaar',()=>select(r.id));}
   if(!cards.length)el('p','Geen beschikbare hulpvragen.',overview);select(targetId);
  }
- async function load(){if(busy||!jobLive543(d,uid)||document.hidden)return;if(holder.querySelector('[data-busy539="true"]')||[...holder.querySelectorAll('textarea,input[type="checkbox"]')].some(n=>n.type==='checkbox'?n.checked:!!n.value.trim())){state.textContent='Rond je aanbod eerst af voordat je ververst.';return;}busy=true;refresh.disabled=true;state.textContent='Hulpvragen ophalen…';try{await cloudRefresh();if(jobLive543(d,uid))paint();}catch{if(jobLive543(d,uid))state.textContent='Verversen niet gelukt. Probeer opnieuw.';}finally{busy=false;refresh.disabled=false;}}
- d.helpRefresh5415=()=>{if(!busy&&jobLive543(d,uid)&&!holder.querySelector('[data-busy539="true"]')&&![...holder.querySelectorAll('textarea,input[type="checkbox"]')].some(n=>n.type==='checkbox'?n.checked:!!n.value.trim())&&!holder.contains(document.activeElement))paint();};
+ async function load(){if(busy||!jobLive543(d,uid)||document.hidden)return;if(holder.querySelector('[data-busy539="true"]')||[...holder.querySelectorAll('textarea,input[type="checkbox"]')].some(n=>n.type==='checkbox'?n.checked:!!n.value.trim())){state.textContent='Rond je aanbod eerst af voordat je ververst.';return;}busy=true;refresh.disabled=true;state.textContent='Hulpvragen ophalen…';try{await refreshPublicHighlights5432(uid);if(jobLive543(d,uid))paint();}catch{if(jobLive543(d,uid))state.textContent='Verversen niet gelukt. Probeer opnieuw.';}finally{busy=false;refresh.disabled=false;}}
+ d.helpAvailableFast5432=true;d.helpRefresh5415=()=>{if(!busy&&jobLive543(d,uid)&&!holder.querySelector('[data-busy539="true"]')&&![...holder.querySelectorAll('textarea,input[type="checkbox"]')].some(n=>n.type==='checkbox'?n.checked:!!n.value.trim())&&!holder.contains(document.activeElement))paint();};
  await load();
 }
 
@@ -4146,32 +4210,40 @@ async function openShoppingPreview5427(r,uid){
 function openPublicShopping5427(r,uid,options={}){
  const d=ownJobDialog543('Boodschappenopdracht',uid),toolbar=el('div',null,d);toolbar.className='jobActions543';
  const status=el('p','Lijst ophalen…',d);status.setAttribute('role','status');const body=el('div',null,d);body.className='jobBody543';
- let current=null,busy=false,dirty=false,editor=null,dest5430=null;
+ let current=null,busy=false,dirty=false,editor=null,dest5430=null,readFlight5432=null,saving5432=false;
  const live=()=>jobLive543(d,uid),mark=()=>{dirty=true;dirty52.add(d);},clear=()=>{dirty=false;dirty52.delete(d);};
- function leave(){if(busy)return;if(dirty)return jobPrompt548(d,uid,'Niet-opgeslagen wijzigingen verlaten?',()=>{clear();d.close();},'Verlaten','Verder bewerken');d.close();}
+ function leave(){if(saving5432)return;if(dirty)return jobPrompt548(d,uid,'Niet-opgeslagen wijzigingen verlaten?',()=>{clear();d.close();},'Verlaten','Verder bewerken');d.close();}
  const back=btn('‹ Terug',toolbar,leave),refresh=btn('↻ Ververs',toolbar,()=>{if(dirty)return jobPrompt548(d,uid,'Niet-opgeslagen wijzigingen vervangen?',()=>load(true),'Verversen','Verder bewerken');return load(true);});
  function blocked(on){back.disabled=refresh.disabled=on;for(const x of body.querySelectorAll('button,input,textarea,select'))x.disabled=on||x.dataset.keepDisabled==='true';}
  async function rpc(action,payload={}){await helperSession539(uid);if(!live())throw Error('Scherm gesloten.');return validateShoppingPlan5427(checkedResult(await cloud.rpc('ts_public_shop_action5427',{p_id:r.id,p_revision:current?.revision??0,p_action:action,p_payload:payload})),r,uid);}
  async function load(manual=false){
-  if(busy||!live()||document.hidden||(!manual&&dirty)||current?.phase==='completed')return;busy=true;if(manual)blocked(true);
-  try{const next=await rpc('get');let dest=null;if(next.request_status==='accepted'&&['planning','ready','in_progress'].includes(next.phase))try{dest=await routeContext545(r.id,uid,'public');}catch{}if(!live()||(!manual&&dirty))return;if(manual||!current||next.revision!==current.revision||next.request_status!==current.request_status||dest5430?.consent_id!==dest?.consent_id){current=next;dest5430=dest;clear();paint();}status.textContent='Bijgewerkt '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});}
-  catch(e){if(live()){if(e?.code==='42501'){current=null;body.replaceChildren();clear();}status.textContent=e?.code==='PGRST202'||/schema cache/i.test(jobError543(e))?'Boodschappenfunctie ontbreekt. Installeer de SQL van Beta 5.4.30, wacht op de schema-update en druk Ververs. Je bestaande hulpvraag blijft behouden.':'Niet gelukt: '+jobError543(e);}}
-  finally{busy=false;if(live())blocked(false);}
+  if(busy||readFlight5432||!live()||document.hidden||(!manual&&dirty)||current?.phase==='completed')return;const flight={};readFlight5432=flight;busy=manual||!current;const readLive=()=>live()&&readFlight5432===flight&&!document.hidden;if(manual)blocked(true);else refresh.disabled=true;
+  try{const next=await readDeadline5431(rpc('get'));let dest=null;if(next.request_status==='accepted'&&['planning','ready','in_progress'].includes(next.phase))try{dest=await readDeadline5431(routeContext545(r.id,uid,'public'),4000);}catch{}if(dest&&dest.revision!==next.revision)dest=null;if(!readLive()||(!manual&&(dirty||[...document.querySelectorAll('dialog[open]')].at(-1)!==d)))return;if(manual||!current||next.revision!==current.revision||next.request_status!==current.request_status||JSON.stringify(dest5430)!==JSON.stringify(dest)){current=next;dest5430=dest;clear();paint();}status.textContent='Bijgewerkt '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});}
+  catch(e){if(readLive()){if(e?.code==='42501'){current=null;body.replaceChildren();clear();}status.textContent=e?.code==='PGRST202'||/schema cache/i.test(jobError543(e))?'Boodschappenfunctie ontbreekt. Installeer de SQL van Beta 5.4.30, wacht op de schema-update en druk Ververs. Je bestaande hulpvraag blijft behouden.':'Niet gelukt: '+jobError543(e);}}
+  finally{if(readFlight5432===flight){readFlight5432=null;busy=false;if(live())blocked(false);}}
  }
  async function change(action,payload={}){
-  if(busy||!live()||!current)return;busy=true;blocked(true);status.textContent='Opslaan…';
+  if(busy||!live()||!current)return;readFlight5432=null;saving5432=true;busy=true;blocked(true);status.textContent='Opslaan…';
   try{current=await rpc(action,payload);if(!live())return;clear();if(['helper_done','completed'].includes(current.phase)||action==='reopen')dest5430=null;if(['helper_done','completed'].includes(current.phase)&&helpNav545?.kind==='public'&&helpNav545.id===r.id)endHelpNav545('Hulproute afgesloten.');paint();status.textContent='✓ Opgeslagen';if(current.phase==='completed'){void cloudRefresh();void options.onClosed?.();}}
   catch(e){if(live()){if(e?.code==='42501'){current=null;body.replaceChildren();clear();}status.textContent='Niet gelukt: '+jobError543(e)+' · Probeer Ververs.';}}
-  finally{busy=false;if(live())blocked(false);}
+  finally{busy=false;saving5432=false;if(live())blocked(false);}
  }
  const primary=(label,fn)=>{const b=btn(label,body,fn);b.className='primary jobPrimary543';return b;};
  function paint(){
+  const planWasOpen=body.querySelector('.jobEditPlan5432')?.open===true;
   body.replaceChildren();editor=null;if(!current)return;
   const owner=current.role==='requester',accepted=current.request_status==='accepted',phase=current.phase;
   el('strong','Boodschappen',body);el('p',({planning:'Nog geen lijst',ready:accepted?'Lijst gedeeld':'Lijst klaar · wacht op helper',in_progress:'Helper is bezig',helper_done:'Boodschappen uitgevoerd · wacht op ontvangst',completed:'✓ Afgerond'})[phase],body).className='jobStatus543';
   if(owner&&['planning','ready'].includes(phase)){
-   editor=shoppingEditor5427(body,current,mark);
-   primary('Boodschappenlijst opslaan',()=>{try{const data=editor.read();return change('save',data);}catch(e){status.textContent=e.message;}});
+   let editArea=body;
+   if(phase==='ready'&&current.items.length){
+    el('h3','Lijst en afspraken',body);el('p',current.items.filter(i=>i.done).length+' van '+current.items.length+' afgevinkt',body).className='jobStatus543';
+    for(const i of current.items){const row=el('section',null,body);row.className='jobCheck543';const c=el('input',null,row);c.type='checkbox';c.checked=i.done;c.disabled=true;c.dataset.keepDisabled='true';c.setAttribute('aria-label',i.name);el('span',shoppingItemText5427(i),row);}
+    el('p','Budget: '+jobMoney543(current.budget_cents),body);if(current.agreements)el('p',current.agreements,body);
+    editArea=el('details',null,body);editArea.className='jobMore543 jobEditPlan5432';editArea.open=planWasOpen;el('summary','Bekijk / wijzig plan',editArea);
+   }
+   editor=shoppingEditor5427(editArea,current,mark);
+   btn('Boodschappenlijst opslaan',editArea,()=>{try{const data=editor.read();return change('save',data);}catch(e){status.textContent=e.message;}}).className='primary jobPrimary543';
    if(phase==='planning'&&accepted)btn('Hulp afronden zonder lijst',body,()=>jobPrompt548(d,uid,'Alleen bevestigen als de hulp echt is ontvangen.',()=>change('finish_without_list'),'Afronden','Terug'));
   }else{
    if(!current.items.length&&phase!=='completed'){el('p','Nog geen lijst toegevoegd.',body);if(!owner&&accepted&&phase==='planning')primary('Zelf afgesproken boodschappenlijst maken',()=>openHelperPlan5430(r,uid,current,'public',()=>load(true)));}
@@ -4201,16 +4273,22 @@ function openPublicShopping5427(r,uid,options={}){
   if(phase==='completed')primary('Terug naar hulpopdrachten',leave);
   el('small','Testomgeving · gewone boodschappen. Geen betalingen of cliëntgegevens. Openbare afleverpunten; geen live locatie delen.',body);
  }
- const poll=setInterval(()=>{if(live()&&!document.hidden&&!dirty&&current?.phase!=='completed'&&[...document.querySelectorAll('dialog[open]')].at(-1)===d)void load();},10000);
- d.addEventListener('close',()=>{clearInterval(poll);clear();},{once:true});void load(true);return d;
+ const refreshLive5432=()=>{if(live()&&!document.hidden&&!dirty&&!d.cancelPrompt548&&current?.phase!=='completed'&&[...document.querySelectorAll('dialog[open]')].at(-1)===d)return load();};
+ const poll=setInterval(refreshLive5432,5000);
+ document.addEventListener('visibilitychange',refreshLive5432);d.helpRefresh5415=refreshLive5432;
+ d.addEventListener('close',()=>{clearInterval(poll);document.removeEventListener('visibilitychange',refreshLive5432);delete d.helpRefresh5415;clear();},{once:true});void load(true);return d;
 }
 
 
 const show5430=show;
-show=function(t){show5430(t);if(t==='Hulp'){const p=$('panel');const h=p.querySelector('strong');if(h)h.textContent='Hulp';helpTop8(p);decorate53(p);if(!cloudUser)btn('Inloggen voor hulpvragen',p,openCloud).className='primary';else paintHelpHighlights5415();}};
+show=function(t){show5430(t);if(t==='Hulp'){const p=$('panel');const h=p.querySelector('strong');if(h)h.textContent='Hulp';helpTop8(p);decorate53(p);if(!cloudUser)btn('Inloggen voor hulpvragen',p,openCloud).className='primary';else{paintHelpHighlights5415();void refreshPublicHighlights5432(cloudUser.id);void refreshDirectHighlights5432(cloudUser.id);}}};
 
 // Independent foreground key repair; no conversation opening or read receipt.
 setInterval(()=>{if(!document.hidden&&cloudUser?.id)void prepareChatKeys5430(cloudUser.id);},15000);
+
+// 5.4.32: refresh direct help indicators independently of traffic/map reads.
+// No new publication or database permissions. Background tabs do not poll.
+setInterval(()=>{if(document.hidden||!cloudUser?.id)return;void refreshDirectHighlights5432(cloudUser.id,cloudEpoch);const top=[...document.querySelectorAll('dialog[open]')].at(-1);if(top?.helpAvailableFast5432||(!top&&document.body.dataset.tab==='Hulp'))void refreshPublicHighlights5432(cloudUser.id,cloudEpoch);},5000);
 </script>
 </body>
 </html>
