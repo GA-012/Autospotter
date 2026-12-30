@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d0f"><title>TrafficSpotter 1.0.20 Beta 5.4.35</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d0f"><title>TrafficSpotter 1.0.20 Beta 5.4.36</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
 :root{--bg:#0b0d0f;--surface:#14171a;--text:#f2f4f7;--muted:#98a2b3;--border:#30363d;--green:#22c55e}html.light{--bg:#f3f5f7;--surface:white;--text:#101828;--muted:#475467;--border:#d9e0e6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui}main{padding: max(8px,env(safe-area-inset-top)) 12px 90px;max-width:1100px;margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:21px;margin:4px 0}em{color:var(--green);font-style:normal}small,summary,p{color:var(--muted)}button,input,a{font:inherit}button,a.btn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;text-decoration:none;cursor:pointer}a{color:var(--green)}input{min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px;font-size:16px}input[type=range]{width:100%;accent-color:var(--green)}input[type=checkbox]{accent-color:var(--green)}#map{height:42dvh;min-height:210px;border-radius:12px;background:var(--surface);margin:8px 0}section,details{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px;margin:6px 0}summary{cursor:pointer;overflow-wrap:anywhere}summary strong{color:var(--text)}nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:6px 4px max(6px,env(safe-area-inset-bottom));background:var(--surface);z-index:1000}nav button{font-size:10px;min-width:0;padding:7px 1px}nav button span{display:block;font-size:18px}nav button.active{color:var(--green);border-color:var(--green)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.grid button{min-width:0;overflow-wrap:anywhere;min-height:60px}.grid span{display:block;font-size:22px}label{display:flex;justify-content:space-between;gap:8px;padding:8px 0}#search{flex:1;width:100%}.note{font-size:12px;color:var(--muted)}.warning{border-left:3px solid #f59e0b} [hidden]{display:none!important}@media(orientation:landscape) and (min-width:720px){.workspace{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}#map{height:65dvh;position:sticky;top:8px}} 
 .incident-icon{font-size:23px;background:#fff;border:2px solid #f59e0b;border-radius:50%;text-align:center;line-height:28px}
 #mapWrap{position:relative;isolation:isolate}#map{height:65dvh;min-height:300px;margin:6px 0}#map .leaflet-tile-pane{filter:brightness(.68) saturate(.65)}html.light #map .leaflet-tile-pane{filter:none}#navInstruction{font-size:clamp(22px,5vw,36px);color:var(--green)}#navStats{font-size:16px;color:var(--text);font-weight:600}#compassEdge{position:absolute;inset:0;pointer-events:none;z-index:500;overflow:hidden;border-radius:12px}#compassRay{position:absolute;inset:0;width:100%;height:100%}#compassInfo{position:absolute;bottom:25px;left:8px;max-width:85%;background:#101714e8;color:white;padding:8px;border-radius:8px;z-index:501;pointer-events:none}#mapTools{position:absolute;right:8px;top:8px;z-index:501;display:grid;gap:6px}#speedHud{position:absolute;left:8px;bottom:85px;z-index:501;background:#101714;color:white;border:2px solid #22c55e;border-radius:50%;width:65px;height:65px;display:grid;place-content:center;text-align:center;font-size:20px;font-weight:bold}#speedHud small{font-size:11px}dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;width:min(92vw,480px);max-height:80dvh;padding:18px}dialog::backdrop{background:#0009}dialog button{min-height:44px}dialog .row button{flex:1}.primary{background:#15803d!important;color:white!important}body[data-tab="Navigatie"] #map{height:60dvh} @media(orientation:landscape) and (min-width:720px){#map{height:70dvh} .workspace{grid-template-columns:1.6fr 1fr}} 
@@ -497,8 +497,21 @@ body:is([data-tab="Navigatie"],[data-nav-focus535="on"]) #mapWrap>#centerMap svg
 body[data-nav-focus535="on"] #mapTools{max-height:calc(100% - 112px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;}
 body[data-tab="Navigatie"]:not([data-nav-focus535="on"]) #mapTools{max-height:calc(100% - 245px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;}
 body[data-nav-focus535="on"] #trafficNotice{right:76px;}
+</style><style>
+/* 5.4.36 — compact source panel, full-width tap target and unchanged source buttons. */
+#serviceCounts524 #serviceToggle5436{display:flex;align-items:center;gap:8px;justify-content:space-between;width:100%;min-height:44px;padding:4px 3px;border:0;background:transparent;color:var(--text);text-align:left;touch-action:manipulation;}
+#serviceToggle5436 strong{flex:1;min-width:0;font-size:16px;}
+#serviceSummary5436{color:var(--muted);font-size:12px;white-space:nowrap;}
+#serviceToggle5436 svg{width:20px;height:20px;flex-shrink:0;}
+#serviceToggle5436[aria-expanded="true"] svg{transform:rotate(180deg);}
+#serviceToggle5436:focus-visible{outline:2px solid var(--green);outline-offset:1px;}
+#serviceContent5436[hidden]{display:none!important;}
+body[data-tab="Kaart"] #serviceCounts524:not([hidden]){padding:1px 8px;}
+body[data-tab="Kaart"] #serviceContent5436:not([hidden]){padding:0 0 6px;max-height:max(72px,min(35dvh,calc(100dvh - 265px - env(safe-area-inset-top) - env(safe-area-inset-bottom))));overflow-y:auto;overscroll-behavior:contain;}
+body[data-tab="Kaart"]:not([data-nav-focus535="on"]) :is(#mapTools,#helpAlerts,#navHud){top:max(calc(190px + env(safe-area-inset-top)),var(--sourcePanelBottom533,0px));}
+body[data-tab="Kaart"]:not([data-nav-focus535="on"]) #mapTools{max-height:calc(100% - max(calc(190px + env(safe-area-inset-top)),var(--sourcePanelBottom533,0px)) - 8px);}
 </style></head>
-<body><main><header><div><h1>Traffic<em>Spotter</em> <small>1.0.20 Beta 5.4.35</small></h1><small>Verkeer · Navigatie · Veiligheid · Nieuws · SamenHelpen</small></div><button id="settings16" aria-label="Instellingen">⚙</button><button id="theme">🌓</button></header><div class="row"><a href="./index.html">‹ AutoSpotter</a><button id="gps">◎ GPS starten</button></div><p class="note" id="gpsStatus">GPS nog niet actief</p><div class="row"><input id="search" placeholder="Adres of bestemming"><button id="find">Zoek</button></div><div id="results"></div><div class="workspace"><div><div id="mapWrap"><div id="map"></div><div id="vectorMap" hidden></div><div id="compassEdge" hidden><svg id="compassRay" viewBox="0 0 100 100" preserveAspectRatio="none"><line id="edgeGlow" x1="50" y1="1" x2="50" y2="1" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><circle id="edgeDot" cx="50" cy="2" r="2" fill="#22c55e"/></svg></div><div id="compassInfo" hidden></div><div id="trafficNotice" hidden></div><div id="mapTools"><button id="layersButton" aria-label="Kaartfilters">☷</button><button id="centerMap" aria-label="Centreer GPS">◎</button><button id="zoomPlus" aria-label="Inzoomen">+</button><button id="zoomMinus" aria-label="Uitzoomen">−</button><button id="view3d" aria-label="Wissel kaartperspectief">3D</button><button id="compassEnable" aria-label="Kompas instellen">🧭</button><button id="navNDW535" hidden type="button" aria-label="NDW-meldingsiconen tonen of verbergen; verkeerslijnen blijven zichtbaar" aria-pressed="true">NDW</button></div><div id="speedHud" hidden><span id="speedValue">—</span><small>km/u</small></div></div><div class="row"><small id="radiusText"></small><button id="refresh">↻ Ververs</button></div><section id="serviceCounts524" hidden><strong>Actuele meldingen</strong><div class="countGrid524" id="serviceGrid524"></div><small id="serviceStatus524"></small></section></div><div><section id="panel"></section><div id="helpAlerts"></div><div id="alerts"></div><details><summary>Verbindingsinformatie</summary><p id="pstatus">P2000: laden…</p><p id="mapstatus">Kaart: laden</p><p id="ndwStatus">NDW: nog niet geladen</p><p>HartslagNu: officiële koppeling ontbreekt</p><p>Gebruikersmeldingen: lokaal of expliciet online via Community</p><p>iOS: achtergrondmeldingen niet gegarandeerd</p></details></div></div></main><section id="navHud" hidden><strong id="navInstruction" aria-live="polite"></strong><p id="navStats"></p><small id="navGps535" hidden aria-live="polite"></small><div class="row"><button id="previewStart527" class="primary" hidden>Start navigatie</button><button id="navFollow" type="button" aria-pressed="true">Volgen aan</button><button id="navStop" type="button">Stop navigatie</button></div></section><dialog id="incidentDialog"><div id="incidentBody"></div><div class="row" id="incidentActions"></div></dialog><dialog id="layerDialog"></dialog><nav id="nav"></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<body><main><header><div><h1>Traffic<em>Spotter</em> <small>1.0.20 Beta 5.4.36</small></h1><small>Verkeer · Navigatie · Veiligheid · Nieuws · SamenHelpen</small></div><button id="settings16" aria-label="Instellingen">⚙</button><button id="theme">🌓</button></header><div class="row"><a href="./index.html">‹ AutoSpotter</a><button id="gps">◎ GPS starten</button></div><p class="note" id="gpsStatus">GPS nog niet actief</p><div class="row"><input id="search" placeholder="Adres of bestemming"><button id="find">Zoek</button></div><div id="results"></div><div class="workspace"><div><div id="mapWrap"><div id="map"></div><div id="vectorMap" hidden></div><div id="compassEdge" hidden><svg id="compassRay" viewBox="0 0 100 100" preserveAspectRatio="none"><line id="edgeGlow" x1="50" y1="1" x2="50" y2="1" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><circle id="edgeDot" cx="50" cy="2" r="2" fill="#22c55e"/></svg></div><div id="compassInfo" hidden></div><div id="trafficNotice" hidden></div><div id="mapTools"><button id="layersButton" aria-label="Kaartfilters">☷</button><button id="centerMap" aria-label="Centreer GPS">◎</button><button id="zoomPlus" aria-label="Inzoomen">+</button><button id="zoomMinus" aria-label="Uitzoomen">−</button><button id="view3d" aria-label="Wissel kaartperspectief">3D</button><button id="compassEnable" aria-label="Kompas instellen">🧭</button><button id="navNDW535" hidden type="button" aria-label="NDW-meldingsiconen tonen of verbergen; verkeerslijnen blijven zichtbaar" aria-pressed="true">NDW</button></div><div id="speedHud" hidden><span id="speedValue">—</span><small>km/u</small></div></div><div class="row"><small id="radiusText"></small><button id="refresh">↻ Ververs</button></div><section id="serviceCounts524" hidden><button type="button" id="serviceToggle5436" aria-expanded="false" aria-controls="serviceContent5436"><strong>Actuele meldingen</strong><span id="serviceSummary5436"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="serviceContent5436" hidden><div class="countGrid524" id="serviceGrid524"></div><small id="serviceStatus524"></small></div></section></div><div><section id="panel"></section><div id="helpAlerts"></div><div id="alerts"></div><details><summary>Verbindingsinformatie</summary><p id="pstatus">P2000: laden…</p><p id="mapstatus">Kaart: laden</p><p id="ndwStatus">NDW: nog niet geladen</p><p>HartslagNu: officiële koppeling ontbreekt</p><p>Gebruikersmeldingen: lokaal of expliciet online via Community</p><p>iOS: achtergrondmeldingen niet gegarandeerd</p></details></div></div></main><section id="navHud" hidden><strong id="navInstruction" aria-live="polite"></strong><p id="navStats"></p><small id="navGps535" hidden aria-live="polite"></small><div class="row"><button id="previewStart527" class="primary" hidden>Start navigatie</button><button id="navFollow" type="button" aria-pressed="true">Volgen aan</button><button id="navStop" type="button">Stop navigatie</button></div></section><dialog id="incidentDialog"><div id="incidentBody"></div><div class="row" id="incidentActions"></div></dialog><dialog id="layerDialog"></dialog><nav id="nav"></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 'use strict';const $=id=>document.getElementById(id),cats=['🚓 Controle','🚓 Politie','🚒 Brandweer','🚑 Ambulance','📸 Flitsers','⚠️ Ongevallen','🚗 Files','🚧 Wegwerkzaamheden','⛔ Afsluitingen','↪️ Omleidingen','🚨 Gevaar','🔧 Pech','❄️ Gladheid','📦 Voorwerp op weg','🌫️ Slecht zicht','🌊 Wateroverlast','🌉 Brugopening','🚦 Defect verkeerslicht','🕳️ Wegdek'];const key='trafficspotter.settings.v1';function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}}let s={helpAlarm:true,helpSound:true,helpSpeech:false,helpRadius:2,helpVolume:80,radius:2,sound:true,speech:false,theme:'dark',filters:cats.slice(),...load(key,{})};s.radius=Math.max(.5,Math.min(25,Number(s.radius)||2));if(!Array.isArray(s.filters))s.filters=cats.slice();if(!s.migration9){s.filters.push('🚓 Controle');s.migration9=true;store(key,s);}let reports=load('trafficspotter.reports.v1',[]),dismissed=new Set(load('trafficspotter.dismissed.v1',[])),heard=new Set(),feed=[],pos=null,fixTime=0,watch=null,busy=false,lastFetch=0,tab='Kaart',map,tiles,marker,circle,pins,audio,destination='',feedOk=false,scope='Landelijk',region='';const save=()=>store(key,s);function el(tag,text,parent){let x=document.createElement(tag);if(text!=null)x.textContent=text;if(parent)parent.append(x);return x}
 function btn(text,parent,fn){let b=el('button',text,parent);b.onclick=fn;return b}
@@ -2037,7 +2050,7 @@ async function publicSearch545(q,kind,near=null){
   searchCache545.set(key,found);return found;
  }finally{searchBusy545=false;}
 }
-// Beta 5.4.35: exact Dutch test addresses via PDOK BAG; no address history or automatic search.
+// Beta 5.4.34: exact Dutch test addresses via PDOK BAG; no address history or automatic search.
 function isAddress5434(q){return /\b(?:[1-9]\d{3}\s?[a-z]{2}|\d{1,5}[a-z]?)\b/i.test(q);}
 async function addressSearch5434(q,consent){
  q=String(q||'').trim();if(!consent)throw Error('Geef eerst toestemming voor het opzoeken van dit testadres.');
@@ -2774,10 +2787,22 @@ const center523=$('centerMap');
 center523.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg>';
 center523.title='Naar mijn GPS-locatie';
 function requestRecenter535(){
+ if(tab==='Kaart'&&typeof setServicePanelOpen5436==='function')setServicePanelOpen5436(false);
  compassOffset525=0;compassAngle5=null;centerPending523=true;
  routeFollow=true;followLabel4();
  if(fresh())recenter523();else if(watch===null)startGps();
  updateCompass();syncNavUi535();
+}
+// Measure the free vertical area of the normal map instead of the covered full-screen midpoint.
+function mapRecenterOffset5436(container){
+ const bounds=container?.getBoundingClientRect?.();if(!bounds||bounds.height<=0)return 0;
+ const midX=bounds.left+bounds.width/2;let top=bounds.top;
+ for(const n of [$('serviceCounts524'),$('helpAlerts'),$('results'),...Array.from(document.querySelectorAll('main>header,main>.row'))]){
+  if(!n||n.hidden||!n.getBoundingClientRect)continue;
+  const r=n.getBoundingClientRect();if(r.height>0&&r.width>0&&r.right>=midX&&r.left<=midX&&r.bottom>bounds.top&&r.top<bounds.bottom)top=Math.max(top,r.bottom+12);
+ }
+ // Centre the point in the remaining map, keeping some space above the bottom bar.
+ return Math.max(0,Math.min(bounds.height/2-24,(top-bounds.top)/2));
 }
 function recenter523(){
  if(!fresh())return;
@@ -2786,8 +2811,19 @@ function recenter523(){
  if(activeVector534()){
   vector.stop();
   if(nav){syncVector(true);}
-  else vector.jumpTo({center:[pos[1],pos[0]],zoom:navTab?18:manualZoom5??vector.getZoom(),padding:{top:0,bottom:0,left:0,right:0}});
- }else if(map){if(nav&&typeof followGps5435==='function')followGps5435(true);else map.setView(pos,navTab?18:map.getZoom(),{animate:false});}
+  else if(tab==='Kaart'){
+   const offset=mapRecenterOffset5436(vector.getContainer());
+   manualZoom5=Math.min(vector.getMaxZoom(),Math.max(18,vector.getZoom()));
+   // Offset on easeTo places the point below overlays without persistent camera padding.
+   vector.easeTo({center:[pos[1],pos[0]],zoom:manualZoom5,padding:{top:0,bottom:0,left:0,right:0},offset:[0,offset],duration:0});
+  }else vector.jumpTo({center:[pos[1],pos[0]],zoom:navTab?18:manualZoom5??vector.getZoom(),padding:{top:0,bottom:0,left:0,right:0}});
+ }else if(map){
+  if(nav&&typeof followGps5435==='function')followGps5435(true);
+  else if(tab==='Kaart'){
+   const z=Math.min(map.getMaxZoom(),Math.max(18,map.getZoom())),offset=mapRecenterOffset5436(map.getContainer());
+   const p=map.project(pos,z);map.setView(map.unproject([p.x,p.y-offset],z),z,{animate:false});
+  }else map.setView(pos,navTab?18:map.getZoom(),{animate:false});
+ }
 }
 function zoomNavigation535(delta){
  if(activeVector534()){
@@ -2828,6 +2864,13 @@ function quickCounts533(){
   totals[k]++;
  }
  return {context,totals};
+}
+// 5.4.36: collapsible live counts. Repaint never changes the chosen disclosure state.
+function setServicePanelOpen5436(open){
+ const button=$('serviceToggle5436'),content=$('serviceContent5436');
+ if(!button||!content)return;
+ button.setAttribute('aria-expanded',String(!!open));content.hidden=!open;
+ positionSourcePanel533();
 }
 function serviceCounts524(){
  const root=$('serviceCounts524');
@@ -2875,6 +2918,7 @@ function serviceCounts524(){
  const n=names.filter(([name])=>quickSourceEnabled533(name)).length;
  status.push(n+'/5 bronnen aan');
  $('serviceStatus524').textContent=status.join(' · ');
+ const summary=$('serviceSummary5436');if(summary)summary.textContent=n+'/5 aan';
 }
 serviceCounts524();
 
@@ -2893,7 +2937,7 @@ function syncHelpPanel53(){
 
 // GPS draw, navigation update and render now share one scheduled vector repaint.
 $('refresh').addEventListener('click',()=>cloudRefresh());
-const refresh53=btn('↻ Ververs',$('serviceCounts524'),()=>{void cloudRefresh();serviceCounts524();refresh();refreshNDW(true);});refresh53.style.cssText='font-size:12px;padding:5px 10px;margin-top:4px';
+const refresh53=btn('↻ Ververs',$('serviceContent5436'),()=>{void cloudRefresh();serviceCounts524();refresh();refreshNDW(true);});refresh53.style.cssText='font-size:12px;padding:5px 10px;margin-top:4px';
 
 
 // Beta 5.3: inline vector icons, no external icon dependency.
@@ -2957,7 +3001,7 @@ const helpInfo532=helpInfo;helpInfo=function(a){
 // Keep existing map controls below the measured count-panel height on small screens.
 function positionSourcePanel533(){
  const root=$('serviceCounts524');
- if(!root||root.hidden||!['Kaart','Navigatie'].includes(tab))return;
+ if(!root||root.hidden||tab!=='Kaart'){document.documentElement.style.removeProperty('--sourcePanelBottom533');return;}
  const y=Math.ceil(root.getBoundingClientRect().bottom+8);
  document.documentElement.style.setProperty('--sourcePanelBottom533',y+'px');
 }
@@ -2971,6 +3015,9 @@ if(typeof ResizeObserver==='function'){
 window.addEventListener('resize',positionSourcePanel533);
 window.addEventListener('orientationchange',()=>requestAnimationFrame(positionSourcePanel533));
 requestAnimationFrame(positionSourcePanel533);
+const serviceToggle5436=$('serviceToggle5436');
+serviceToggle5436.onclick=()=>setServicePanelOpen5436(serviceToggle5436.getAttribute('aria-expanded')!=='true');
+setServicePanelOpen5436(false);
 
 // Beta 5.3.4: coalesce bursts of GPS/feed redraws and only calculate the visible dataset once per repaint.
 const render534=render;let renderTimer534=null,lastRender534=0;
