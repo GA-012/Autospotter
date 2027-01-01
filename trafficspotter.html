@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d0f"><title>TrafficSpotter 1.0.20 Beta 5.4.43a</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d0f"><title>TrafficSpotter 1.0.20 Beta 5.4.44</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
 :root{--bg:#0b0d0f;--surface:#14171a;--text:#f2f4f7;--muted:#98a2b3;--border:#30363d;--green:#22c55e}html.light{--bg:#f3f5f7;--surface:white;--text:#101828;--muted:#475467;--border:#d9e0e6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui}main{padding: max(8px,env(safe-area-inset-top)) 12px 90px;max-width:1100px;margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:21px;margin:4px 0}em{color:var(--green);font-style:normal}small,summary,p{color:var(--muted)}button,input,a{font:inherit}button,a.btn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;text-decoration:none;cursor:pointer}a{color:var(--green)}input{min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px;font-size:16px}input[type=range]{width:100%;accent-color:var(--green)}input[type=checkbox]{accent-color:var(--green)}#map{height:42dvh;min-height:210px;border-radius:12px;background:var(--surface);margin:8px 0}section,details{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px;margin:6px 0}summary{cursor:pointer;overflow-wrap:anywhere}summary strong{color:var(--text)}nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:6px 4px max(6px,env(safe-area-inset-bottom));background:var(--surface);z-index:1000}nav button{font-size:10px;min-width:0;padding:7px 1px}nav button span{display:block;font-size:18px}nav button.active{color:var(--green);border-color:var(--green)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.grid button{min-width:0;overflow-wrap:anywhere;min-height:60px}.grid span{display:block;font-size:22px}label{display:flex;justify-content:space-between;gap:8px;padding:8px 0}#search{flex:1;width:100%}.note{font-size:12px;color:var(--muted)}.warning{border-left:3px solid #f59e0b} [hidden]{display:none!important}@media(orientation:landscape) and (min-width:720px){.workspace{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}#map{height:65dvh;position:sticky;top:8px}} 
 .incident-icon{font-size:23px;background:#fff;border:2px solid #f59e0b;border-radius:50%;text-align:center;line-height:28px}
 #mapWrap{position:relative;isolation:isolate}#map{height:65dvh;min-height:300px;margin:6px 0}#map .leaflet-tile-pane{filter:brightness(.68) saturate(.65)}html.light #map .leaflet-tile-pane{filter:none}#navInstruction{font-size:clamp(22px,5vw,36px);color:var(--green)}#navStats{font-size:16px;color:var(--text);font-weight:600}#compassEdge{position:absolute;inset:0;pointer-events:none;z-index:500;overflow:hidden;border-radius:12px}#compassRay{position:absolute;inset:0;width:100%;height:100%}#compassInfo{position:absolute;bottom:25px;left:8px;max-width:85%;background:#101714e8;color:white;padding:8px;border-radius:8px;z-index:501;pointer-events:none}#mapTools{position:absolute;right:8px;top:8px;z-index:501;display:grid;gap:6px}#speedHud{position:absolute;left:8px;bottom:85px;z-index:501;background:#101714;color:white;border:2px solid #22c55e;border-radius:50%;width:65px;height:65px;display:grid;place-content:center;text-align:center;font-size:20px;font-weight:bold}#speedHud small{font-size:11px}dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;width:min(92vw,480px);max-height:80dvh;padding:18px}dialog::backdrop{background:#0009}dialog button{min-height:44px}dialog .row button{flex:1}.primary{background:#15803d!important;color:white!important}body[data-tab="Navigatie"] #map{height:60dvh} @media(orientation:landscape) and (min-width:720px){#map{height:70dvh} .workspace{grid-template-columns:1.6fr 1fr}} 
@@ -660,8 +660,25 @@ header button[data-chat-notice5442]::before{content:'✉ ' attr(data-chat-notice
 .helpSheetBody5440>small{display:block;}
 .helpSheetBody5440 .helpMore5439{margin-top:8px;}
 @media(max-height:500px){.helpSheet5440[open]{height:75%;}}
+</style><style>/* 5.4.44: map-anchored, compact card; no lower-panel scroll required. */
+.helpMap5439 .helpMapPopup5444 .leaflet-popup-content-wrapper,.helpMap5439 .helpMapPopup5444 .leaflet-popup-tip{background:var(--bg);color:var(--text);border:1px solid var(--border);}
+.helpMap5439 .helpMapPopup5444 .leaflet-popup-content{margin:12px 12px 9px;line-height:1.35;}
+.helpMap5439 .helpMapPopup5444 .leaflet-popup-close-button{color:var(--text);font-size:23px;width:32px;height:32px;line-height:32px;}
+.helpMap5439 .helpMapPopup5444 .leaflet-popup-scrolled{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;border:0;}
+.helpPopupCard5444{display:grid;gap:7px;min-width:0;font:14px/1.35 system-ui;color:var(--text);}
+.helpPopupTitle5444{font-size:15px;padding-right:24px;overflow-wrap:break-word;}
+.helpPopupRow5444{width:100%;display:flex;align-items:center;text-align:left;gap:8px;min-height:44px;padding:8px;box-sizing:border-box;border:1px solid var(--border);border-left:3px solid var(--help-color);border-radius:8px;background:var(--surface);color:var(--text);white-space:normal;overflow-wrap:break-word;}
+button.helpPopupRow5444{margin:0!important;position:static!important;}
+.helpPopupRow5444 .helpModuleIcon5439{width:23px;height:23px;flex:none;}
+.helpPopupText5444{display:grid;gap:3px;flex:1;min-width:0;}
+.helpPopupText5444 strong{font-size:14px;}
+.helpPopupText5444 small,.helpPopupCard5444>small,.helpPopupHelpers5444>small{font-size:12px;color:var(--muted);}
+.helpPopupDescription5444{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.helpPopupArrow5444{flex:none;font-size:20px;color:var(--green);}
+.helpPopupPrivacy5444{border-top:1px solid var(--border);padding-top:5px;}
+.helpPopupHelpers5444{display:grid;gap:6px;min-width:0;}
 </style></head>
-<body><main><header><div><h1>Traffic<em>Spotter</em> <small>1.0.20 Beta 5.4.43a</small></h1><small>Verkeer · Navigatie · Veiligheid · Nieuws · SamenHelpen</small></div><button id="settings16" aria-label="Instellingen">⚙</button><button id="theme">🌓</button></header><div class="row"><a href="./index.html">‹ AutoSpotter</a><button id="gps">◎ GPS starten</button></div><p class="note" id="gpsStatus">GPS nog niet actief</p><div class="row"><input id="search" placeholder="Adres of bestemming"><button id="find">Zoek</button></div><div id="results"></div><div class="workspace"><div><div id="mapWrap"><div id="map"></div><div id="vectorMap" hidden></div><div id="compassEdge" hidden><svg id="compassRay" viewBox="0 0 100 100" preserveAspectRatio="none"><line id="edgeGlow" x1="50" y1="1" x2="50" y2="1" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><circle id="edgeDot" cx="50" cy="2" r="2" fill="#22c55e"/></svg></div><div id="compassInfo" hidden></div><div id="trafficNotice" hidden></div><div id="mapTools"><button id="layersButton" aria-label="Kaartfilters">☷</button><button id="centerMap" aria-label="Centreer GPS">◎</button><button id="zoomPlus" aria-label="Inzoomen">+</button><button id="zoomMinus" aria-label="Uitzoomen">−</button><button id="view3d" aria-label="Wissel kaartperspectief">3D</button><button id="compassEnable" aria-label="Kompas instellen">🧭</button><button id="navNDW535" hidden type="button" aria-label="NDW-meldingsiconen tonen of verbergen; verkeerslijnen blijven zichtbaar" aria-pressed="true">NDW</button></div><div id="speedHud" hidden><span id="speedValue">—</span><small>km/u</small></div></div><div class="row"><small id="radiusText"></small><button id="refresh">↻ Ververs</button></div><section id="serviceCounts524" hidden><button type="button" id="serviceToggle5436" aria-expanded="false" aria-controls="serviceContent5436"><strong>Actuele meldingen</strong><span id="serviceSummary5436"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="serviceContent5436" hidden><div class="countGrid524" id="serviceGrid524"></div><small id="serviceStatus524"></small></div></section></div><div><section id="panel"></section><div id="helpAlerts"></div><div id="alerts"></div><details><summary>Verbindingsinformatie</summary><p id="pstatus">P2000: laden…</p><p id="mapstatus">Kaart: laden</p><p id="ndwStatus">NDW: nog niet geladen</p><p>HartslagNu: officiële koppeling ontbreekt</p><p>Gebruikersmeldingen: lokaal of expliciet online via Community</p><p>iOS: achtergrondmeldingen niet gegarandeerd</p></details></div></div></main><section id="navHud" hidden><strong id="navInstruction" aria-live="polite"></strong><p id="navStats"></p><small id="navGps535" hidden aria-live="polite"></small><div class="row"><button id="previewStart527" class="primary" hidden>Start navigatie</button><button id="navFollow" type="button" aria-pressed="true">Volgen aan</button><button id="navStop" type="button">Stop navigatie</button></div></section><dialog id="incidentDialog"><div id="incidentBody"></div><div class="row" id="incidentActions"></div></dialog><dialog id="layerDialog"></dialog><nav id="nav"></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<body><main><header><div><h1>Traffic<em>Spotter</em> <small>1.0.20 Beta 5.4.44</small></h1><small>Verkeer · Navigatie · Veiligheid · Nieuws · SamenHelpen</small></div><button id="settings16" aria-label="Instellingen">⚙</button><button id="theme">🌓</button></header><div class="row"><a href="./index.html">‹ AutoSpotter</a><button id="gps">◎ GPS starten</button></div><p class="note" id="gpsStatus">GPS nog niet actief</p><div class="row"><input id="search" placeholder="Adres of bestemming"><button id="find">Zoek</button></div><div id="results"></div><div class="workspace"><div><div id="mapWrap"><div id="map"></div><div id="vectorMap" hidden></div><div id="compassEdge" hidden><svg id="compassRay" viewBox="0 0 100 100" preserveAspectRatio="none"><line id="edgeGlow" x1="50" y1="1" x2="50" y2="1" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><circle id="edgeDot" cx="50" cy="2" r="2" fill="#22c55e"/></svg></div><div id="compassInfo" hidden></div><div id="trafficNotice" hidden></div><div id="mapTools"><button id="layersButton" aria-label="Kaartfilters">☷</button><button id="centerMap" aria-label="Centreer GPS">◎</button><button id="zoomPlus" aria-label="Inzoomen">+</button><button id="zoomMinus" aria-label="Uitzoomen">−</button><button id="view3d" aria-label="Wissel kaartperspectief">3D</button><button id="compassEnable" aria-label="Kompas instellen">🧭</button><button id="navNDW535" hidden type="button" aria-label="NDW-meldingsiconen tonen of verbergen; verkeerslijnen blijven zichtbaar" aria-pressed="true">NDW</button></div><div id="speedHud" hidden><span id="speedValue">—</span><small>km/u</small></div></div><div class="row"><small id="radiusText"></small><button id="refresh">↻ Ververs</button></div><section id="serviceCounts524" hidden><button type="button" id="serviceToggle5436" aria-expanded="false" aria-controls="serviceContent5436"><strong>Actuele meldingen</strong><span id="serviceSummary5436"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="serviceContent5436" hidden><div class="countGrid524" id="serviceGrid524"></div><small id="serviceStatus524"></small></div></section></div><div><section id="panel"></section><div id="helpAlerts"></div><div id="alerts"></div><details><summary>Verbindingsinformatie</summary><p id="pstatus">P2000: laden…</p><p id="mapstatus">Kaart: laden</p><p id="ndwStatus">NDW: nog niet geladen</p><p>HartslagNu: officiële koppeling ontbreekt</p><p>Gebruikersmeldingen: lokaal of expliciet online via Community</p><p>iOS: achtergrondmeldingen niet gegarandeerd</p></details></div></div></main><section id="navHud" hidden><strong id="navInstruction" aria-live="polite"></strong><p id="navStats"></p><small id="navGps535" hidden aria-live="polite"></small><div class="row"><button id="previewStart527" class="primary" hidden>Start navigatie</button><button id="navFollow" type="button" aria-pressed="true">Volgen aan</button><button id="navStop" type="button">Stop navigatie</button></div></section><dialog id="incidentDialog"><div id="incidentBody"></div><div class="row" id="incidentActions"></div></dialog><dialog id="layerDialog"></dialog><nav id="nav"></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 'use strict';const $=id=>document.getElementById(id),cats=['🚓 Controle','🚓 Politie','🚒 Brandweer','🚑 Ambulance','📸 Flitsers','⚠️ Ongevallen','🚗 Files','🚧 Wegwerkzaamheden','⛔ Afsluitingen','↪️ Omleidingen','🚨 Gevaar','🔧 Pech','❄️ Gladheid','📦 Voorwerp op weg','🌫️ Slecht zicht','🌊 Wateroverlast','🌉 Brugopening','🚦 Defect verkeerslicht','🕳️ Wegdek'];const key='trafficspotter.settings.v1';function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}}let s={helpAlarm:true,helpSound:true,helpSpeech:false,helpRadius:2,helpVolume:80,radius:2,sound:true,speech:false,theme:'dark',filters:cats.slice(),...load(key,{})};s.radius=Math.max(.5,Math.min(25,Number(s.radius)||2));if(!Array.isArray(s.filters))s.filters=cats.slice();if(!s.migration9){s.filters.push('🚓 Controle');s.migration9=true;store(key,s);}let reports=load('trafficspotter.reports.v1',[]),dismissed=new Set(load('trafficspotter.dismissed.v1',[])),heard=new Set(),feed=[],pos=null,fixTime=0,watch=null,busy=false,lastFetch=0,tab='Kaart',map,tiles,marker,circle,pins,audio,destination='',feedOk=false,scope='Landelijk',region='';const save=()=>store(key,s);function el(tag,text,parent){let x=document.createElement(tag);if(text!=null)x.textContent=text;if(parent)parent.append(x);return x}
 function btn(text,parent,fn){let b=el('button',text,parent);b.onclick=fn;return b}
@@ -3630,20 +3647,23 @@ async function loadHelperDirectory539(root){
  }catch(e){if(root.isConnected)status.textContent='Helpers niet beschikbaar: '+helpMessage539(e);}
  finally{delete root.dataset.loading539;}
 }
-async function openAvailableHelper539(id){
- const d=ownJobDialog543('Beschikbare helper',cloudUser?.id);const status=el('p','Profiel ophalen…',d);status.setAttribute('role','status');const uid=cloudUser?.id,module=helpModuleName539();
+async function openAvailableHelper539(id,mapCell=null){
+ const d=ownJobDialog543('Beschikbare helper',cloudUser?.id);const status=el('p','Profiel ophalen…',d);status.setAttribute('role','status');const uid=cloudUser?.id;let module=helpModuleName539();
  try{
   await helperSession539(uid);if(id===uid)throw Error('Je kunt jezelf geen hulpvraag sturen.');if((await ownBlocks539()).has(id))throw Error('Dit profiel is geblokkeerd.');
+  if(mapCell)await verifyMapHelper5444(uid,mapCell,id);
   const row=await availableProfile539(id);if(!d.open||cloudUser?.id!==uid)return;if(!row||row.availability!==true||row.visible!==true){status.textContent='Deze helper is niet meer beschikbaar.';return;}
   status.textContent='Beschikbaar · testprofiel, identiteit niet geverifieerd';el('h3',row.display_name||'Testhelper',d);
   if(row.bio)el('p',row.bio,d);if(row.skills){el('strong','Vaardigheden',d);el('p',row.skills,d);}btn('Reviews en vertrouwen',d,()=>b4Profile(id));
-  el('h3','Stel een rechtstreekse hulpvraag',d);const field=el('textarea',null,d);field.placeholder='Beschrijf je fictieve hulpvraag, zonder adres of persoonsgegevens';field.maxLength=450;
+  el('h3','Stel een rechtstreekse hulpvraag',d);
+  if(mapCell){const label=el('label','Soort hulp',d);const select=el('select',null,label);select.setAttribute('aria-label','Soort hulp');for(const name of ['SamenHelpen','Seniorenhulp','BurgerPechhulp']){const o=el('option',name,select);o.value=name;}select.value='SamenHelpen';module=select.value;select.onchange=()=>{module=select.value;};}
+  const field=el('textarea',null,d);field.placeholder='Beschrijf je fictieve hulpvraag, zonder adres of persoonsgegevens';field.maxLength=450;
   const msg=el('p','',d);msg.setAttribute('role','status');let busy=false;
   const send=btn('Hulpvraag versturen',d,async()=>{
    if(busy||send.disabled)return;const text=field.value.trim();if(!text){msg.textContent='Vul eerst je hulpvraag in.';return;}
-   busy=true;send.disabled=true;msg.textContent='Versturen…';
-   try{await helperSession539(uid);if((await ownBlocks539()).has(id))throw Error('Dit profiel is geblokkeerd.');const latest=await availableProfile539(id);if(!latest||latest.availability!==true||latest.visible!==true)throw Error('Deze helper is niet meer beschikbaar.');if(!d.open||cloudUser?.id!==uid)throw Error('De hulpvraag is gesloten of het account is gewijzigd.');
-    await createDirectChat5431(d,uid,id,(module+' · '+text).slice(0,500));
+   const chosenModule=module;busy=true;send.disabled=true;msg.textContent='Versturen…';
+   try{await helperSession539(uid);if((await ownBlocks539()).has(id))throw Error('Dit profiel is geblokkeerd.');if(mapCell)await verifyMapHelper5444(uid,mapCell,id);const latest=await availableProfile539(id);if(!latest||latest.availability!==true||latest.visible!==true)throw Error('Deze helper is niet meer beschikbaar.');if(!d.open||cloudUser?.id!==uid)throw Error('De hulpvraag is gesloten of het account is gewijzigd.');
+    await createDirectChat5431(d,uid,id,(chosenModule+' · '+text).slice(0,500));
     field.hidden=true;send.hidden=true;msg.textContent='✓ Verzoek verstuurd. De helper kan het accepteren of weigeren.';btn('Mijn hulpopdrachten',d,()=>{d.close();b4Inbox('requests');}).className='primary';
    }catch(e){msg.textContent='Niet gelukt: '+helpMessage539(e);send.disabled=false;}
    finally{busy=false;}
@@ -4797,7 +4817,7 @@ function validHelpCell5439(c){return !!c&&Number.isInteger(c.y)&&Number.isIntege
 function helpPoint5439(c){return [(c.y+.5)/50,(c.x+.5)/50];}
 function helpModule5439(r){return isSenior20(r.category)?'senior':pech20.includes(r.category)||r.category==='other'?'pech':'community';}
 function helpSymbol5439(k){return k==='heitje'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+reportSymbols538.Heitje[1]+'</svg>':svg53(helpModules5439[k].icon);}
-function helpBadge5439(k,count=0,busy=false){const m=helpModules5439[k];return '<span class="helpPin5439'+(busy?' helpBusyPin5441':'')+'" style="--help-color:'+m.color+'">'+helpSymbol5439(k)+(busy?'<i aria-label="In behandeling">◷</i>':'')+(count>1?'<b>'+Math.min(999,count)+'</b>':'')+'</span>';}
+function helpBadge5439(k,count=0,busy=false){const m=helpModules5439[k];return '<span class="helpPin5439'+(busy?' helpBusyPin5441':'')+'" style="--help-color:'+m.color+'" data-help-module="'+k+'" data-help-busy="'+(busy?'1':'0')+'">'+helpSymbol5439(k)+(busy?'<i aria-label="In behandeling">◷</i>':'')+(count>1?'<b>'+Math.min(999,count)+'</b>':'')+'</span>';}
 function helpButtonIcon5439(b,k){const m=helpModules5439[k];b.style.setProperty('--help-color',m.color);const icon=el('span');icon.className='helpModuleIcon5439';icon.innerHTML=helpSymbol5439(k);b.prepend(icon);return b;}
 // Separate Leaflet instance, using the same OpenFreeMap vector style as TrafficSpotter.
 const helpBasemaps5440=new Set();
@@ -4821,7 +4841,7 @@ function newHelpMap5439(root,center,zoom){
 const oldHelpTheme5440=theme;
 theme=function(){oldHelpTheme5440();for(const b of helpBasemaps5440)b.refresh();};
 let helpMap5439=null,helpMapCenter5439=[52.1,5.3],helpMapZoom5439=7,helpSnapshot5439=null,helpMapFlight5439=null,helpFilter5439='all',helpSelectedCell5439=null,helpMapLastUid5439=null;
-function disposeHelpMap5439(){if(helpMap5439){helpMap5439.sizeObserver?.disconnect();try{const p=helpMap5439.map.getCenter();const c=helpCell5439(p.lat,p.lng);if(c)helpMapCenter5439=helpPoint5439(c);helpMapZoom5439=helpMap5439.map.getZoom();helpMap5439.map.remove();}catch{}helpMap5439=null;}helpMapFlight5439=null;}
+function disposeHelpMap5439(){if(helpMap5439){closeHelpPopup5444(helpMap5439);helpMap5439.sizeObserver?.disconnect();try{const p=helpMap5439.map.getCenter();const c=helpCell5439(p.lat,p.lng);if(c)helpMapCenter5439=helpPoint5439(c);helpMapZoom5439=helpMap5439.map.getZoom();helpMap5439.map.remove();}catch{}helpMap5439=null;}helpMapFlight5439=null;}
 function areaPicker5439(parent,dialog,initial=null,module='helper'){
  let cell=validHelpCell5439(initial)?initial:null,m=null,marker=null,busy=false,closed=false;
  const box=el('section',null,parent);box.className='helpArea5439';el('strong','Wijk / omgeving',box);
@@ -4855,7 +4875,7 @@ function validMapRows5439(rows,helpers,requests,uid,now,busyResult=null){
 function helpMapCellKey5439(c){return c?c.y+':'+c.x:null;}
 function openMapRequest5439(r){
  const uid=cloudUser?.id;if(!uid)return openCloud();
- if(r.user_id===uid||cloudOffers.some(o=>o.request_id===r.id&&o.helper_id===uid)||helpRecent5415.has(r.id))return b4Inbox('all');
+ if(r.user_id===uid||cloudOffers.some(o=>o.request_id===r.id&&o.helper_id===uid)||helpRecent5415.has(r.id))return b4Inbox('all','p:'+r.id);
  return openAvailableHelp5415(r.id);
 }
 function helpMapGroups5439(snapshot,filter){
@@ -4867,19 +4887,115 @@ function helpMapGroups5439(snapshot,filter){
  if(filter==='all'||filter==='helper')for(const c of snapshot.cells.values())get(c).counts.helper=c.n;
  return groups;
 }
+// 5.4.44: on-map selection; this uses only existing coarse cells, public help
+// metadata, own accepted jobs, and deliberately opted-in helper profiles.
+function helpPopupSize5444(map){
+ const size=map.getSize(),width=Math.max(140,Math.min(310,size.x-66));
+ return {minWidth:Math.min(210,width),maxWidth:width,maxHeight:Math.max(72,Math.min(330,size.y-138))};
+}
+function closeHelpPopup5444(h){
+ const p=h?.popup5444;if(!p)return;h.popup5444=null;
+ try{h.map?.closePopup(p.popup);}catch{}
+}
+function popupLive5444(h,p){
+ return !!p&&h===helpMap5439&&h.popup5444===p&&h.root.isConnected&&tab==='Hulp'&&cloudUser?.id===p.uid;
+}
+function selectedHelpPopup5444(snap,group,module,busy){
+ const allowed=k=>!module||module===k,key=helpMapCellKey5439(group);
+ const requests=busy?[]:group.requests.filter(r=>allowed(snap.areas.get(r.id)?.module));
+ const mine=module&&!busy?[]:(snap.mine||[]).filter(r=>helpMapCellKey5439(r.cell)===key&&allowed(r.module)&&!!group.busyCounts[r.module]);
+ const other=new Map();
+ if(!module||busy)for(const r of snap.busy||[]){if(helpMapCellKey5439(r)===key&&allowed(r.module)&&group.busyCounts[r.module])other.set(r.module,(other.get(r.module)||0)+r.n);}
+ const helpers=!busy&&allowed('helper')?(group.counts.helper||0):0;
+ return {requests,mine,other:[...other],helpers};
+}
+function popupHasItems5444(items){return !!(items.requests.length||items.mine.length||items.other.length||items.helpers);}
+function popupRow5444(root,module,title,description,status,action=null){
+ const row=action?btn('',root,action):el('div',null,root);row.className='helpPopupRow5444';helpButtonIcon5439(row,module);
+ const text=el('span',null,row);text.className='helpPopupText5444';el('strong',title,text);
+ if(description)el('small',description,text).className='helpPopupDescription5444';
+ if(status)el('small',status,text).className='helpPopupStatus5444';
+ if(action)el('span','›',row).className='helpPopupArrow5444';return row;
+}
+async function mapHelperCards5444(uid,cell,target=null){
+ if(!uid||!validHelpCell5439(cell)||target!==null&&!chatUUID5416(target))throw Error('Ongeldige selectie.');
+ await helperSession539(uid);
+ const data=checkedResult(await readDeadline5431(cloud.rpc('ts_helper_cards5444',{p_y:cell.y,p_x:cell.x,p_target:target})));
+ if(cloudUser?.id!==uid)throw Error('Account gewijzigd.');
+ if(!Array.isArray(data))throw Error('Helpers niet betrouwbaar geladen.');
+ return data.filter(r=>chatUUID5416(r?.id)&&r.id!==uid&&(!target||target===r.id)).slice(0,30).map(r=>({id:r.id,display_name:String(r.display_name||'Testhelper').slice(0,50)}));
+}
+async function verifyMapHelper5444(uid,cell,id){
+ const rows=await mapHelperCards5444(uid,cell,id);
+ if(!rows.some(r=>r.id===id))throw Error('Deze helper is niet meer beschikbaar in dit wijkvak.');
+}
+async function refreshMapPopupHelpers5444(h,p){
+ if(!popupLive5444(h,p)||!p.helperHolder||document.hidden)return;
+ const holder=p.helperHolder;if(p.loadingHolder===holder)return;p.loadingHolder=holder;
+ try{
+  const rows=await mapHelperCards5444(p.uid,p.cell);
+  if(!popupLive5444(h,p)||p.helperHolder!==holder||!holder.isConnected)return;
+  const signature=JSON.stringify(rows);if(p.helperSignature===signature)return;p.helperSignature=signature;
+  holder.replaceChildren();
+  if(!rows.length)el('small','Geen andere aanklikbare helpers. Namen worden alleen getoond met toestemming.',holder);
+  for(const r of rows)popupRow5444(holder,'helper',r.display_name,'','Beschikbaar · profiel / hulp vragen',()=>{if(!popupLive5444(h,p))return;closeHelpPopup5444(h);void openAvailableHelper539(r.id,p.cell);});
+  if(rows.length===30)el('small','Maximaal 30 zichtbare helpers in dit wijkvak.',holder);
+  p.popup.update();
+ }catch(e){
+  if(popupLive5444(h,p)&&p.helperHolder===holder&&holder.isConnected){p.helperSignature=null;holder.replaceChildren();el('small','Helperprofielen niet beschikbaar. Controleer SQL 5.4.44 of probeer opnieuw.',holder);btn('Opnieuw',holder,()=>void refreshMapPopupHelpers5444(h,p));p.popup.update();}
+ }finally{if(p.loadingHolder===holder)p.loadingHolder=null;}
+}
+function syncHelpPopup5444(h,snap,groups){
+ const p=h.popup5444;if(!p)return;
+ if(!popupLive5444(h,p)||snap.uid!==p.uid){closeHelpPopup5444(h);return;}
+ const g=groups.get(p.key);if(!g){closeHelpPopup5444(h);return;}
+ const items=selectedHelpPopup5444(snap,g,p.module,p.busy);if(!popupHasItems5444(items)){closeHelpPopup5444(h);return;}
+ const signature=JSON.stringify(items);if(p.signature===signature)return;
+ p.signature=signature;p.helperHolder=null;p.helperSignature=null;p.node.replaceChildren();
+ el('strong',p.module?helpModules5439[p.module].label:'Hulp in dit wijkvak',p.node).className='helpPopupTitle5444';
+ for(const r of items.requests){
+  const k=snap.areas.get(r.id)?.module||helpModule5439(r);
+  popupRow5444(p.node,k,helpKinds[r.category]||r.category,r.description,r.user_id===p.uid?'Jouw hulpvraag · Open':'Open · Bekijk hulpvraag',()=>{if(!popupLive5444(h,p))return;closeHelpPopup5444(h);openMapRequest5439(r);});
+ }
+ for(const r of items.mine)popupRow5444(p.node,r.module,helpKinds[r.category]||r.category,'',(r.role==='requester'?'Jouw hulpvraag':'Jij helpt')+' · '+(r.waiting?'Wacht op bevestiging':'In behandeling'),()=>{if(!popupLive5444(h,p))return;closeHelpPopup5444(h);b4Inbox(r.waiting?'confirm':'active','p:'+r.id);});
+ for(const [module,count] of items.other)popupRow5444(p.node,module,helpModules5439[module].label,count+' in behandeling','Al een helper');
+ if(items.helpers){
+  el('small',items.helpers+' beschikbaar in dit wijkvak',p.node);
+  p.helperHolder=el('div',null,p.node);p.helperHolder.className='helpPopupHelpers5444';el('small','Helperprofielen ophalen…',p.helperHolder);
+ }
+ el('small','Globale wijk · geen exacte locatie',p.node).className='helpPopupPrivacy5444';
+ if(p.popup.isOpen()){p.popup.update();if(p.helperHolder)void refreshMapPopupHelpers5444(h,p);}
+}
+function openHelpPopup5444(h,key,module=null,busy=false){
+ if(h!==helpMap5439||!h.map||!cloudUser?.id||tab!=='Hulp')return;
+ const snap=helpSnapshot5439;if(snap?.uid!==cloudUser.id)return;
+ const groups=helpMapGroups5439(snap,helpFilter5439),g=groups.get(key);if(!g)return;
+ if(module&&(!Object.hasOwn(helpModules5439,module)||!(busy?g.busyCounts:g.counts)[module])){module=null;busy=false;}
+ const items=selectedHelpPopup5444(snap,g,module,busy);if(!popupHasItems5444(items))return;
+ closeHelpPopup5444(h);setHelpSheetOpen5443a(h.sheet,h.toggle,h.body,false);
+ const node=el('div');node.className='helpPopupCard5444';
+ const popup=L.popup({className:'helpMapPopup5444',...helpPopupSize5444(h.map),offset:[0,-17],autoPan:true,autoPanPaddingTopLeft:[10,10],autoPanPaddingBottomRight:[12,76],closeButton:true,closeOnClick:true});
+ const p={popup,node,uid:cloudUser.id,key,module,busy,cell:{y:g.y,x:g.x},signature:null,helperHolder:null,helperSignature:null};
+ h.popup5444=p;syncHelpPopup5444(h,snap,groups);
+ if(h.popup5444!==p)return;
+ popup.setLatLng(helpPoint5439(g)).setContent(node).openOn(h.map);
+ if(p.helperHolder)void refreshMapPopupHelpers5444(h,p);
+}
+
 function paintHelpMap5439(){
  const h=helpMap5439;if(!h||tab!=='Hulp'||!h.root.isConnected)return;
  const uid=cloudUser?.id,snap=helpSnapshot5439?.uid===uid?helpSnapshot5439:null;
- h.layer?.clearLayers();h.list.replaceChildren();h.detail.textContent='Alleen globale wijkvakken.';if(!uid){h.status.textContent='Log in om hulpvragen en helpers te zien.';return;}
- if(!snap){h.status.textContent='Hulpkaart ophalen…';return;}
+ h.layer?.clearLayers();h.list.replaceChildren();h.detail.textContent='Alleen globale wijkvakken.';if(!uid){closeHelpPopup5444(h);h.status.textContent='Log in om hulpvragen en helpers te zien.';return;}
+ if(!snap){closeHelpPopup5444(h);h.status.textContent='Hulpkaart ophalen…';return;}
  const groups=helpMapGroups5439(snap,helpFilter5439);
  if(h.map&&h.layer)for(const [key,g] of groups){
   const kinds=Object.keys(g.counts),busyKinds=Object.keys(g.busyCounts),width=(kinds.length+busyKinds.length)*36;
   const html='<div class="helpPins5439">'+kinds.map(k=>helpBadge5439(k,g.counts[k])).concat(busyKinds.map(k=>helpBadge5439(k,g.busyCounts[k],true))).join('')+'</div>';
   const title=kinds.map(k=>helpModules5439[k].label+': '+g.counts[k]).concat(busyKinds.map(k=>helpModules5439[k].label+': '+g.busyCounts[k]+' in behandeling')).join(' · ');
   const marker=L.marker(helpPoint5439(g),{icon:L.divIcon({className:'helpMarker5439',html,iconSize:[width,40],iconAnchor:[width/2,20]}),keyboard:true,title});
-  marker.on('click',()=>{helpSelectedCell5439=key;setHelpSheetOpen5443a(h.sheet,h.toggle,h.body,true);paintHelpMap5439();h.body.scrollTop=0;});marker.addTo(h.layer);
+  marker.on('click',e=>{const badge=e?.originalEvent?.target?.closest?.('[data-help-module]');const module=badge?.dataset.helpModule||null;openHelpPopup5444(h,key,module,badge?.dataset.helpBusy==='1');});marker.addTo(h.layer);
  }
+ syncHelpPopup5444(h,snap,groups);
  const rows=snap.requests.filter(r=>{const a=snap.areas.get(r.id),k=a?.module||helpModule5439(r);return helpFilter5439!=='helper'&&(helpFilter5439==='all'||helpFilter5439===k)&&(!helpSelectedCell5439||helpMapCellKey5439(a)===helpSelectedCell5439);});
  const n=[...groups.values()].reduce((v,g)=>v+(g.counts.helper||0),0),mapped=snap.areas.size;
  const busyTotal=(snap.busy||[]).reduce((v,a)=>v+a.n,0)+(snap.mine||[]).length;
@@ -4905,7 +5021,7 @@ async function refreshHelpMap5439(){
   const err=a.status==='rejected'||b.status==='rejected'||a.value?.error||b.value?.error||c.status==='rejected'||c.value?.error;
   if(!helpHighlights5415?.publicOK||helpHighlights5415.uid!==uid)throw Error('Hulpvragen niet beschikbaar');
   const next=validMapRows5439(a.status==='fulfilled'&&!a.value.error?a.value.data:[],b.status==='fulfilled'&&!b.value.error?b.value.data:[],cloudHelp,uid,Date.now(),c.status==='fulfilled'&&!c.value.error?c.value.data:null);
-  const signature=JSON.stringify([next.uid,[...next.areas],[...next.cells],next.requests,next.busy,next.mine]);const changed=h.signature!==signature||!helpSnapshot5439;helpSnapshot5439=next;h.signature=signature;if(changed||h.hadError)paintHelpMap5439();h.hadError=!!err;if(err)h.status.textContent='Hulpvragen beschikbaar; wijkkaart nog niet volledig geladen. Controleer SQL 5.4.39 en 5.4.41.';
+  const signature=JSON.stringify([next.uid,[...next.areas],[...next.cells],next.requests,next.busy,next.mine]);const changed=h.signature!==signature||!helpSnapshot5439;helpSnapshot5439=next;h.signature=signature;if(changed||h.hadError)paintHelpMap5439();h.hadError=!!err;if(h.popup5444?.helperHolder&&!err)void refreshMapPopupHelpers5444(h,h.popup5444);if(err){closeHelpPopup5444(h);}if(err)h.status.textContent='Hulpvragen beschikbaar; wijkkaart nog niet volledig geladen. Controleer SQL 5.4.39 en 5.4.41.';
  }catch(e){if(live()){helpSnapshot5439=null;paintHelpMap5439();h.status.textContent='Hulpkaart niet beschikbaar. Ververs om opnieuw te proberen.';}}
  finally{if(helpMapFlight5439===seq)helpMapFlight5439=null;}
 }
@@ -4914,15 +5030,15 @@ let helpPresence5439=null,helpPresenceFlight5439=null;
 function stopPresenceWatch5439(){const h=helpPresence5439;helpPresence5439=null;if(h){if(h.watch!==null)navigator.geolocation?.clearWatch(h.watch);clearInterval(h.timer);} }
 async function writePresence5439(uid,mode,cell){
  // Serialize writes so a stop cannot be overtaken by an earlier heartbeat.
- const previous=helpPresenceFlight5439;const task=(async()=>{if(previous)try{await previous;}catch{}await helperSession539(uid);if(cloudUser?.id!==uid)throw Error('Account gewijzigd.');const ok=checkedResult(await cloud.rpc('ts_helper_set5439',{p_mode:mode,p_y:cell?.y??null,p_x:cell?.x??null}));if(ok!==true)throw Error('Beschikbaarheid niet actief. Zet deze opnieuw aan.');})();
+ const previous=helpPresenceFlight5439;const task=(async()=>{if(previous)try{await previous;}catch{}await helperSession539(uid);if(cloudUser?.id!==uid)throw Error('Account gewijzigd.');const ok=checkedResult(await cloud.rpc('ts_helper_set5444',{p_mode:mode,p_y:cell?.y??null,p_x:cell?.x??null}));if(ok!==true)throw Error('Beschikbaarheid niet actief. Zet deze opnieuw aan.');})();
  helpPresenceFlight5439=task;try{return await task;}finally{if(helpPresenceFlight5439===task)helpPresenceFlight5439=null;}
 }
 function openPresence5439(){
  const uid=cloudUser?.id;if(!uid)return openCloud();const d=ownJobDialog543('Beschikbaarheid op hulpkaart',uid);
  const state=el('p','Beschikbaarheid ophalen…',d);state.setAttribute('role','status');let saving=false,changed=false;
- el('small','Je bent alleen zichtbaar als groene handen in een globaal wijkvak. GPS wordt lokaal afgerond, nooit exact gedeeld. Thuis geldt maximaal 12 uur; GPS vervalt na 3 minuten zonder updates.',d);
+ el('small','Je verschijnt met groene handen in een globaal wijkvak. Ingelogde testers kunnen je zichtbare testvoornaam aanklikken en een profiel of hulpvraag openen. GPS wordt lokaal afgerond, nooit exact gedeeld. Thuis geldt maximaal 12 uur; GPS vervalt na 3 minuten zonder updates.',d);
  const choices=el('div',null,d);choices.className='jobActions543';const picker=areaPicker5439(d,d);picker.box.hidden=true;
- const agree=helperCheck539(d,'Ik wil als beschikbare helper zichtbaar zijn in mijn globale wijk.',false);
+ const agree=helperCheck539(d,'Ik wil als beschikbare helper met mijn testprofiel zichtbaar en aanklikbaar zijn in mijn globale wijk.',false);
  const gps=btn('Beschikbaar via GPS',choices,()=>{if(saving)return;changed=true;if(!agree.checked){state.textContent='Geef eerst toestemming.';return;}if(!navigator.geolocation){state.textContent='GPS niet beschikbaar.';return;}stopPresenceWatch5439();picker.box.hidden=true;state.textContent='GPS zoeken…';
   const h={uid,watch:null,timer:null,cell:null,started:false,busy:false,last:0,fix:false};helpPresence5439=h;
   const pulse=async()=>{if(helpPresence5439!==h||cloudUser?.id!==uid||document.hidden||!h.cell||h.busy||Date.now()-h.last<50000)return;h.busy=true;try{await writePresence5439(uid,h.started?'gps_update':'gps',h.cell);if(helpPresence5439!==h)return;h.started=true;h.last=Date.now();if(d.open)state.textContent='✓ Beschikbaar via GPS · globaal wijkvak.';void refreshHelpMap5439();}catch(e){if(helpPresence5439===h){stopPresenceWatch5439();if(d.open)state.textContent='Niet gelukt: '+helpMessage539(e);}}finally{h.busy=false;}};
@@ -4949,7 +5065,7 @@ function mountHelpMap5439(){
  const mapNode=el('div',null,stage);mapNode.className='helpMap5439';mapNode.setAttribute('aria-label','Globale hulpkaart, maximaal wijkniveau');
  const controls=el('div',null,stage);controls.className='helpControls5440';
  const sheet=el('section',null,stage);sheet.className='helpSheet5440';
- const summary=btn('',sheet,()=>setHelpSheetOpen5443a(sheet,summary,body,!sheet.hasAttribute('open')));summary.className='helpSheetToggle5443a';summary.type='button';summary.setAttribute('aria-controls','helpSheetContent5443a');el('strong','Hulp in de buurt',summary);const status=el('small','Hulpkaart ophalen…',summary);status.setAttribute('role','status');
+ const summary=btn('',sheet,()=>{const open=!sheet.hasAttribute('open');if(open)closeHelpPopup5444(helpMap5439);setHelpSheetOpen5443a(sheet,summary,body,open);});summary.className='helpSheetToggle5443a';summary.type='button';summary.setAttribute('aria-controls','helpSheetContent5443a');el('strong','Hulp in de buurt',summary);const status=el('small','Hulpkaart ophalen…',summary);status.setAttribute('role','status');
  const body=el('div',null,sheet);body.className='helpSheetBody5440';body.id='helpSheetContent5443a';body.tabIndex=0;body.setAttribute('role','region');body.setAttribute('aria-label','Hulp in de buurt, scrollbaar overzicht');
  setHelpSheetOpen5443a(sheet,summary,body,false);
  const filter=el('div',null,body);filter.className='helpFilters5439';
@@ -4961,12 +5077,13 @@ function mountHelpMap5439(){
  let hm=null,layer=null;if(window.L){try{const c=helpMapZoom5439===7&&fresh()?helpCell5439(pos[0],pos[1]):null;hm=newHelpMap5439(mapNode,c?helpPoint5439(c):helpMapCenter5439,c?helpMaxZoom5439:helpMapZoom5439);layer=L.layerGroup().addTo(hm);}catch(e){mapNode.textContent='Kaart tijdelijk niet beschikbaar.';}}else mapNode.textContent='Kaart tijdelijk niet beschikbaar.';
  helpMap5439={root,map:hm,layer,list,status,sheet,toggle:summary,body,detail};
  if(hm){
+  hm.on('popupclose',e=>{const h=helpMap5439;if(h?.map===hm&&h.popup5444?.popup===e.popup)h.popup5444=null;});
   const plus=btn('+',controls,()=>hm.zoomIn());plus.setAttribute('aria-label','Inzoomen');const minus=btn('−',controls,()=>hm.zoomOut());minus.setAttribute('aria-label','Uitzoomen');
   const center=btn('◎',stage,()=>{if(!navigator.geolocation){status.textContent='GPS niet beschikbaar.';return;}navigator.geolocation.getCurrentPosition(p=>{if(helpMap5439?.map!==hm||tab!=='Hulp')return;const c=helpCell5439(p.coords.latitude,p.coords.longitude);if(c)hm.setView(helpPoint5439(c),helpMaxZoom5439);},()=>{status.textContent='GPS niet beschikbaar.';},{enableHighAccuracy:false,maximumAge:60000,timeout:12000});});center.className='helpCenter5440';center.setAttribute('aria-label','Mijn wijk op kaart');
   center.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>';
  }
  // Measure the existing navigation bar; keep the map above it on every screen.
- const fit=()=>{if(helpMap5439?.root!==root)return;const nav=$('nav');if(nav?.offsetHeight)root.closest('main')?.style.setProperty('--helpNavH5440',nav.offsetHeight+'px');hm?.invalidateSize();};
+ const fit=()=>{if(helpMap5439?.root!==root)return;const nav=$('nav');if(nav?.offsetHeight)root.closest('main')?.style.setProperty('--helpNavH5440',nav.offsetHeight+'px');hm?.invalidateSize();const active=helpMap5439?.popup5444;if(active&&hm){Object.assign(active.popup.options,helpPopupSize5444(hm));active.popup.update();}};
  const watchSize=typeof ResizeObserver==='function'?new ResizeObserver(fit):null;if(watchSize){watchSize.observe($('nav'));watchSize.observe(stage);helpMap5439.sizeObserver=watchSize;}
  requestAnimationFrame(fit);paintHelpMap5439();if(cloudUser)void refreshHelpMap5439();
 }
@@ -4975,7 +5092,7 @@ show=function(t){disposeHelpMap5439();showBefore5439(t);if(t==='Hulp')mountHelpM
 const highlightBefore5439=paintHelpHighlights5415;
 paintHelpHighlights5415=function(){highlightBefore5439();if(tab==='Hulp'&&helpMap5439){const wrap=$('panel').querySelector('.helpMore5439'),hil=$('helpHighlights5415');if(wrap&&hil&&hil.parentElement!==wrap)wrap.append(hil);}};
 const cloudBefore5439=cloudSession;
-cloudSession=function(session){const prev=cloudUser?.id,next=session?.user?.id;if(prev!==next){stopPresenceWatch5439();helpSnapshot5439=null;helpMapFlight5439=null;helpSelectedCell5439=null;}cloudBefore5439(session);if(prev!==next&&tab==='Hulp'&&helpMap5439){paintHelpMap5439();void refreshHelpMap5439();}};
+cloudSession=function(session){const prev=cloudUser?.id,next=session?.user?.id;if(prev!==next){closeHelpPopup5444(helpMap5439);stopPresenceWatch5439();helpSnapshot5439=null;helpMapFlight5439=null;helpSelectedCell5439=null;}cloudBefore5439(session);if(prev!==next&&tab==='Hulp'&&helpMap5439){paintHelpMap5439();void refreshHelpMap5439();}};
 setInterval(()=>{if(tab==='Hulp'&&!document.hidden)void refreshHelpMap5439();},5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tab==='Hulp')void refreshHelpMap5439();});
 
