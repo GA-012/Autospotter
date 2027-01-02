@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d0f"><title>TrafficSpotter 1.0.20 Beta 5.4.44f</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d0f"><title>TrafficSpotter 1.0.20 Beta 5.4.45a</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
 :root{--bg:#0b0d0f;--surface:#14171a;--text:#f2f4f7;--muted:#98a2b3;--border:#30363d;--green:#22c55e}html.light{--bg:#f3f5f7;--surface:white;--text:#101828;--muted:#475467;--border:#d9e0e6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui}main{padding: max(8px,env(safe-area-inset-top)) 12px 90px;max-width:1100px;margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:21px;margin:4px 0}em{color:var(--green);font-style:normal}small,summary,p{color:var(--muted)}button,input,a{font:inherit}button,a.btn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;text-decoration:none;cursor:pointer}a{color:var(--green)}input{min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px;font-size:16px}input[type=range]{width:100%;accent-color:var(--green)}input[type=checkbox]{accent-color:var(--green)}#map{height:42dvh;min-height:210px;border-radius:12px;background:var(--surface);margin:8px 0}section,details{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px;margin:6px 0}summary{cursor:pointer;overflow-wrap:anywhere}summary strong{color:var(--text)}nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:6px 4px max(6px,env(safe-area-inset-bottom));background:var(--surface);z-index:1000}nav button{font-size:10px;min-width:0;padding:7px 1px}nav button span{display:block;font-size:18px}nav button.active{color:var(--green);border-color:var(--green)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.grid button{min-width:0;overflow-wrap:anywhere;min-height:60px}.grid span{display:block;font-size:22px}label{display:flex;justify-content:space-between;gap:8px;padding:8px 0}#search{flex:1;width:100%}.note{font-size:12px;color:var(--muted)}.warning{border-left:3px solid #f59e0b} [hidden]{display:none!important}@media(orientation:landscape) and (min-width:720px){.workspace{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}#map{height:65dvh;position:sticky;top:8px}} 
 .incident-icon{font-size:23px;background:#fff;border:2px solid #f59e0b;border-radius:50%;text-align:center;line-height:28px}
 #mapWrap{position:relative;isolation:isolate}#map{height:65dvh;min-height:300px;margin:6px 0}#map .leaflet-tile-pane{filter:brightness(.68) saturate(.65)}html.light #map .leaflet-tile-pane{filter:none}#navInstruction{font-size:clamp(22px,5vw,36px);color:var(--green)}#navStats{font-size:16px;color:var(--text);font-weight:600}#compassEdge{position:absolute;inset:0;pointer-events:none;z-index:500;overflow:hidden;border-radius:12px}#compassRay{position:absolute;inset:0;width:100%;height:100%}#compassInfo{position:absolute;bottom:25px;left:8px;max-width:85%;background:#101714e8;color:white;padding:8px;border-radius:8px;z-index:501;pointer-events:none}#mapTools{position:absolute;right:8px;top:8px;z-index:501;display:grid;gap:6px}#speedHud{position:absolute;left:8px;bottom:85px;z-index:501;background:#101714;color:white;border:2px solid #22c55e;border-radius:50%;width:65px;height:65px;display:grid;place-content:center;text-align:center;font-size:20px;font-weight:bold}#speedHud small{font-size:11px}dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;width:min(92vw,480px);max-height:80dvh;padding:18px}dialog::backdrop{background:#0009}dialog button{min-height:44px}dialog .row button{flex:1}.primary{background:#15803d!important;color:white!important}body[data-tab="Navigatie"] #map{height:60dvh} @media(orientation:landscape) and (min-width:720px){#map{height:70dvh} .workspace{grid-template-columns:1.6fr 1fr}} 
@@ -699,7 +699,7 @@ button.helpPopupRow5444{margin:0!important;position:static!important;}
 .helpAreaLegend5444b .helpAreaPublic5444b::before{border-top-style:dashed;}
 .helpArea5439 .helpAreaZoom5444b{width:100%;margin:0!important;min-height:44px;color:var(--green);border-color:var(--green);}
 </style></head>
-<body><main><header><div><h1>Traffic<em>Spotter</em> <small>1.0.20 Beta 5.4.44f</small></h1><small>Verkeer · Navigatie · Veiligheid · Nieuws · SamenHelpen</small></div><button id="settings16" aria-label="Instellingen">⚙</button><button id="theme">🌓</button></header><div class="row"><a href="./index.html">‹ AutoSpotter</a><button id="gps">◎ GPS starten</button></div><p class="note" id="gpsStatus">GPS nog niet actief</p><div class="row"><input id="search" placeholder="Adres of bestemming"><button id="find">Zoek</button></div><div id="results"></div><div class="workspace"><div><div id="mapWrap"><div id="map"></div><div id="vectorMap" hidden></div><div id="compassEdge" hidden><svg id="compassRay" viewBox="0 0 100 100" preserveAspectRatio="none"><line id="edgeGlow" x1="50" y1="1" x2="50" y2="1" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><circle id="edgeDot" cx="50" cy="2" r="2" fill="#22c55e"/></svg></div><div id="compassInfo" hidden></div><div id="trafficNotice" hidden></div><div id="mapTools"><button id="layersButton" aria-label="Kaartfilters">☷</button><button id="centerMap" aria-label="Centreer GPS">◎</button><button id="zoomPlus" aria-label="Inzoomen">+</button><button id="zoomMinus" aria-label="Uitzoomen">−</button><button id="view3d" aria-label="Wissel kaartperspectief">3D</button><button id="compassEnable" aria-label="Kompas instellen">🧭</button><button id="navNDW535" hidden type="button" aria-label="NDW-meldingsiconen tonen of verbergen; verkeerslijnen blijven zichtbaar" aria-pressed="true">NDW</button></div><div id="speedHud" hidden><span id="speedValue">—</span><small>km/u</small></div></div><div class="row"><small id="radiusText"></small><button id="refresh">↻ Ververs</button></div><section id="serviceCounts524" hidden><button type="button" id="serviceToggle5436" aria-expanded="false" aria-controls="serviceContent5436"><strong>Actuele meldingen</strong><span id="serviceSummary5436"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="serviceContent5436" hidden><div class="countGrid524" id="serviceGrid524"></div><small id="serviceStatus524"></small></div></section></div><div><section id="panel"></section><div id="helpAlerts"></div><div id="alerts"></div><details><summary>Verbindingsinformatie</summary><p id="pstatus">P2000: laden…</p><p id="mapstatus">Kaart: laden</p><p id="ndwStatus">NDW: nog niet geladen</p><p>HartslagNu: officiële koppeling ontbreekt</p><p>Gebruikersmeldingen: lokaal of expliciet online via Community</p><p>iOS: achtergrondmeldingen niet gegarandeerd</p></details></div></div></main><section id="navHud" hidden><strong id="navInstruction" aria-live="polite"></strong><p id="navStats"></p><small id="navGps535" hidden aria-live="polite"></small><div class="row"><button id="previewStart527" class="primary" hidden>Start navigatie</button><button id="navFollow" type="button" aria-pressed="true">Volgen aan</button><button id="navStop" type="button">Stop navigatie</button></div></section><dialog id="incidentDialog"><div id="incidentBody"></div><div class="row" id="incidentActions"></div></dialog><dialog id="layerDialog"></dialog><nav id="nav"></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<body><main><header><div><h1>Traffic<em>Spotter</em> <small>1.0.20 Beta 5.4.45a</small></h1><small>Verkeer · Navigatie · Veiligheid · Nieuws · SamenHelpen</small></div><button id="settings16" aria-label="Instellingen">⚙</button><button id="theme">🌓</button></header><div class="row"><a href="./index.html">‹ AutoSpotter</a><button id="gps">◎ GPS starten</button></div><p class="note" id="gpsStatus">GPS nog niet actief</p><div class="row"><input id="search" placeholder="Adres of bestemming"><button id="find">Zoek</button></div><div id="results"></div><div class="workspace"><div><div id="mapWrap"><div id="map"></div><div id="vectorMap" hidden></div><div id="compassEdge" hidden><svg id="compassRay" viewBox="0 0 100 100" preserveAspectRatio="none"><line id="edgeGlow" x1="50" y1="1" x2="50" y2="1" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><circle id="edgeDot" cx="50" cy="2" r="2" fill="#22c55e"/></svg></div><div id="compassInfo" hidden></div><div id="trafficNotice" hidden></div><div id="mapTools"><button id="layersButton" aria-label="Kaartfilters">☷</button><button id="centerMap" aria-label="Centreer GPS">◎</button><button id="zoomPlus" aria-label="Inzoomen">+</button><button id="zoomMinus" aria-label="Uitzoomen">−</button><button id="view3d" aria-label="Wissel kaartperspectief">3D</button><button id="compassEnable" aria-label="Kompas instellen">🧭</button><button id="navNDW535" hidden type="button" aria-label="NDW-meldingsiconen tonen of verbergen; verkeerslijnen blijven zichtbaar" aria-pressed="true">NDW</button></div><div id="speedHud" hidden><span id="speedValue">—</span><small>km/u</small></div></div><div class="row"><small id="radiusText"></small><button id="refresh">↻ Ververs</button></div><section id="serviceCounts524" hidden><button type="button" id="serviceToggle5436" aria-expanded="false" aria-controls="serviceContent5436"><strong>Actuele meldingen</strong><span id="serviceSummary5436"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="serviceContent5436" hidden><div class="countGrid524" id="serviceGrid524"></div><small id="serviceStatus524"></small></div></section></div><div><section id="panel"></section><div id="helpAlerts"></div><div id="alerts"></div><details><summary>Verbindingsinformatie</summary><p id="pstatus">P2000: laden…</p><p id="mapstatus">Kaart: laden</p><p id="ndwStatus">NDW: nog niet geladen</p><p>HartslagNu: officiële koppeling ontbreekt</p><p>Gebruikersmeldingen: lokaal of expliciet online via Community</p><p>iOS: achtergrondmeldingen niet gegarandeerd</p></details></div></div></main><section id="navHud" hidden><strong id="navInstruction" aria-live="polite"></strong><p id="navStats"></p><small id="navGps535" hidden aria-live="polite"></small><div class="row"><button id="previewStart527" class="primary" hidden>Start navigatie</button><button id="navFollow" type="button" aria-pressed="true">Volgen aan</button><button id="navStop" type="button">Stop navigatie</button></div></section><dialog id="incidentDialog"><div id="incidentBody"></div><div class="row" id="incidentActions"></div></dialog><dialog id="layerDialog"></dialog><nav id="nav"></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 'use strict';const $=id=>document.getElementById(id),cats=['🚓 Controle','🚓 Politie','🚒 Brandweer','🚑 Ambulance','📸 Flitsers','⚠️ Ongevallen','🚗 Files','🚧 Wegwerkzaamheden','⛔ Afsluitingen','↪️ Omleidingen','🚨 Gevaar','🔧 Pech','❄️ Gladheid','📦 Voorwerp op weg','🌫️ Slecht zicht','🌊 Wateroverlast','🌉 Brugopening','🚦 Defect verkeerslicht','🕳️ Wegdek'];const key='trafficspotter.settings.v1';function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}}let s={helpAlarm:true,helpSound:true,helpSpeech:false,helpRadius:2,helpVolume:80,radius:2,sound:true,speech:false,theme:'dark',filters:cats.slice(),...load(key,{})};s.radius=Math.max(.5,Math.min(25,Number(s.radius)||2));if(!Array.isArray(s.filters))s.filters=cats.slice();if(!s.migration9){s.filters.push('🚓 Controle');s.migration9=true;store(key,s);}let reports=load('trafficspotter.reports.v1',[]),dismissed=new Set(load('trafficspotter.dismissed.v1',[])),heard=new Set(),feed=[],pos=null,fixTime=0,watch=null,busy=false,lastFetch=0,tab='Kaart',map,tiles,marker,circle,pins,audio,destination='',feedOk=false,scope='Landelijk',region='';const save=()=>store(key,s);function el(tag,text,parent){let x=document.createElement(tag);if(text!=null)x.textContent=text;if(parent)parent.append(x);return x}
 function btn(text,parent,fn){let b=el('button',text,parent);b.onclick=fn;return b}
@@ -2065,11 +2065,52 @@ async function publicInbox5413(uid){
  }
  return result.sort((a,b)=>Date.parse(b.r.created_at)-Date.parse(a.r.created_at));
 }
+// 5.4.45: the next step is visible directly on the selected accepted grocery request.
+// Fetch only the selected assignment's authorized route context. Never use public map data,
+// never cache an exact address, and never write from this status display.
+function mountDelivery5445(r,uid,entry,parent,dialog,onChanged){
+ if(r.status!=='accepted'||!r.accepted_helper_id||![r.user_id,r.accepted_helper_id].includes(uid)||!shoppingCategory5427(r.category)||entry.phase==='helper_done'||entry.phase==='completed')return null;
+ const owner=r.user_id===uid,box=el('section',null,parent);box.className='jobCard543';
+ el('strong','Afleverpunt',box);
+ const info=el('p','Afleverpunt controleren…',box);info.setAttribute('role','status');
+ const action=btn(owner?'Afleverpunt kiezen':'Start slimme navigatie',box,()=>{
+  if(!active()||dialog.cancelPrompt548||action.disabled||!data)return;
+  if(owner){if(data.phase==='planning')return openPublicShopping5427(r,uid,{onClosed:onChanged});return openDestination545(r,uid,()=>!active(),()=>{void onChanged();void refresh();},'public');}
+  if(!data.shared||!['ready','in_progress'].includes(data.phase))return;
+  const h=helpNav545?.kind==='public'&&helpNav545.id===r.id?helpNav545:null;
+  return h?returnToHelp547(h):openAutoRoute546(r,uid,'public');
+ });action.className='primary jobPrimary543';action.disabled=true;
+ let data=null,flight=null;
+ const active=()=>jobLive543(dialog,uid)&&box.isConnected&&!document.hidden;
+ function paint(next,error=false){
+  if(!active())return;data=next;
+  const label=owner?'Afleverpunt kiezen':'Start slimme navigatie';
+  let message='Afleverpunt controleren…',name=label,enabled=false;
+  if(error)message='Afleverpunt niet geladen. Probeer Ververs.';
+  else if(next){
+   if(next.phase==='planning'){message=owner?'Maak eerst de boodschappenlijst klaar.':'Wacht op de boodschappenlijst.';if(owner){name='Boodschappenlijst invullen';enabled=true;}}
+   else if(['ready','in_progress'].includes(next.phase)){
+    message=next.shared?'✓ Afleverpunt gedeeld.':owner?'Nog niet ingevuld. Kies het afleverpunt zodat je helper kan starten.':'Wacht op het afleverpunt van de hulpvrager.';
+    if(owner){name=next.shared?'Afleverpunt wijzigen':'Afleverpunt kiezen';enabled=true;}
+    else if(next.shared){const h=helpNav545?.kind==='public'&&helpNav545.id===r.id?helpNav545:null;name=h?(h.paused?'Hervat navigatie':'Terug naar navigatie'):label;enabled=true;}
+   }else message='Het afleverpunt is niet meer beschikbaar voor deze fase.';
+  }
+  if(info.textContent!==message)info.textContent=message;
+  if(action.textContent!==name)action.textContent=name;
+  action.disabled=!enabled;
+ }
+ async function refresh(){
+  if(!active()||dialog.cancelPrompt548||[...document.querySelectorAll('dialog[open]')].at(-1)!==dialog||flight)return flight;
+  flight=readDeadline5431(routeContext545(r.id,uid,'public'),4000).then(v=>paint(v),()=>paint(null,true)).finally(()=>{flight=null;});
+  return flight;
+ }
+ void refresh();return refresh;
+}
 async function b4Inbox(view='auto',target5430=null){
  const uid=cloudUser?.id,d=ownJobDialog543('Mijn hulpopdrachten',uid);if(!uid)return;
  const toolbar=el('div',null,d);toolbar.className='jobActions543';
  const status=el('p','Verzoeken ophalen…',d);status.setAttribute('role','status');
- const notice=el('p','',d);notice.setAttribute('role','status');const list=el('div',null,d);let busy=false,rows=[],publicRows=[],editing=false,selected5430=target5430,flight5432=null,auto5432=view==='auto',directLoaded5432=false,publicLoaded5432=false;
+ const notice=el('p','',d);notice.setAttribute('role','status');const list=el('div',null,d);let busy=false,rows=[],publicRows=[],editing=false,selected5430=target5430,flight5432=null,auto5432=view==='auto',directLoaded5432=false,publicLoaded5432=false,deliveryRefresh5445=null;
  function invalidate5432(){flight5432=null;refreshButton.disabled=false;}
  if(typeof openAvailableHelp5415==='function'){const available=btn('Beschikbare hulpvragen',toolbar,()=>{if(!busy&&!editing)return replaceJobDialog548(d,uid,()=>openAvailableHelp5415())});available.dataset.helpAvailable5415='true';}
  const refreshButton=btn('Ververs',toolbar,()=>load());
@@ -2078,7 +2119,7 @@ async function b4Inbox(view='auto',target5430=null){
  const tabNames={all:'Alle lopende',new:'Nieuwe verzoeken',requests:'Mijn hulpvragen',active:'Actief',confirm:'Bevestigingen',closed:'Geannuleerd / geweigerd'};for(const [key,label] of Object.entries(tabNames))tabs[key]=btn(label,filters,()=>{if(editing||busy)return;auto5432=false;view=key;selected5430=null;paint()});
  btn('Nog te beoordelen',filters,()=>{if(editing||busy)return;return replaceJobDialog548(d,uid,()=>b4History('unreviewed'))});btn('Afgeronde hulp',filters,()=>{if(editing||busy)return;return replaceJobDialog548(d,uid,()=>b4History())});
  function paint(){
-  list.replaceChildren();
+  deliveryRefresh5445=null;list.replaceChildren();
   const inView=(bucket,k)=>k==='all'?['new','requests','active','confirm'].includes(bucket):bucket===k;const count=k=>rows.filter(r=>inView(directBucket5413(r,uid),k)).length+publicRows.filter(r=>inView(r.bucket,k)).length;
   if(view==='auto')view=count('new')?'new':count('active')?'active':count('requests')?'requests':'active';
   for(const [k,b] of Object.entries(tabs)){b.classList.toggle('picked544',k===view);b.setAttribute('aria-pressed',String(k===view));b.textContent=tabNames[k]+' ('+count(k)+')';}
@@ -2097,12 +2138,13 @@ async function b4Inbox(view='auto',target5430=null){
   el('strong',(typeof helpKinds!=='undefined'?helpKinds[r.category]:null)||r.category,p);
   el('p',r.status==='accepted'?(entry.phase==='helper_done'?'Wacht op ontvangstbevestiging':'In behandeling'):owner?(offers.length?'Nieuw hulpaanbod':'Wacht op hulpaanbod'):'Hulp aangeboden · wacht op acceptatie',p).className='jobStatus543';
   if(r.description)el('p',r.description,p);for(const n of Array.isArray(r.requirements)?r.requirements:[])el('p','✓ '+n,p);
+  if(structuredShopping&&r.status==='accepted')deliveryRefresh5445=mountDelivery5445(r,uid,entry,p,d,load);
   const actions=el('div',null,p);actions.className='jobActions543';
   if(structuredShopping)shopPublicButton5427(r,actions,{onClosed:load});
   function publicAction(label,message,name,args,nextView){
    const b=btn(label,actions,()=>{if(busy||editing||!jobLive543(d,uid)||d.cancelPrompt548)return;const perform=async()=>{
     if(busy||!jobLive543(d,uid))return;invalidate5432();auto5432=false;busy=true;b.disabled=true;refreshButton.disabled=true;
-    try{await helperSession539(uid);if(!jobLive543(d,uid))return;if(!checkedResult(await cloud.rpc(name,args)))throw Error('Hulpvraag niet meer beschikbaar.');if(!jobLive543(d,uid))return;if(name==='ts_help_cancel5441')publicCancelled5441(r.id);view=nextView;selected5430=null;busy=false;await load();void cloudRefresh();void refreshHelpMap5439();}
+    try{await helperSession539(uid);if(!jobLive543(d,uid))return;if(!checkedResult(await cloud.rpc(name,args)))throw Error('Hulpvraag niet meer beschikbaar.');if(!jobLive543(d,uid))return;if(name==='ts_help_cancel5441')publicCancelled5441(r.id);view=nextView;selected5430=null;busy=false;await load();if(name==='accept_help_offer'&&structuredShopping&&jobLive543(d,uid)&&publicRows.some(e=>e.r.id===r.id&&e.r.status==='accepted')){selected5430='p:'+r.id;paint();d.scrollTop=0;}void cloudRefresh();void refreshHelpMap5439();}
     catch(e){if(jobLive543(d,uid))notice.textContent='Niet gelukt: '+jobError543(e);}
     finally{busy=false;b.disabled=false;refreshButton.disabled=false;}
    };return name==='accept_help_offer'?perform():jobPrompt548(d,uid,message,perform,label,'Terug');});return b;
@@ -2116,7 +2158,7 @@ async function b4Inbox(view='auto',target5430=null){
    const peer=owner?r.accepted_helper_id:r.user_id;if(peer){btn(owner?'Bekijk profiel hulpverlener':'Bekijk profiel hulpvrager',actions,()=>b4Profile(peer,true,'profile'));btn('Bekijk beoordelingen',actions,()=>b4Profile(peer,true,'reviews'));}
    if(peer&&typeof openEncryptedChat5416==='function'){const go=mode=>replaceJobDialog548(d,uid,()=>openEncryptedChat5416('public',r.id,mode,[r.user_id,r.accepted_helper_id]));btn('Open privégesprek',actions,()=>go('chat')).className=structuredShopping?'':'primary';btn('Tijd en locatie afspreken',actions,()=>go('appointment'));}
    publicAction('Opdracht annuleren','De opdracht annuleren? De hulpvraag wordt opnieuw openbaar beschikbaar. Het opgeslagen lijstje blijft behouden; voortgang en het afleverpunt worden gewist.','ts_help_cancel5441',{p_id:r.id,p_helper:r.accepted_helper_id},owner?'requests':'all').classList.add('helpCancel5441');
-   if(structuredShopping)el('small','Open de boodschappenlijst voor de volgende stap. PrivéChat is niet verplicht.',p);
+   if(structuredShopping)el('small',entry.phase==='helper_done'?'Open de boodschappenlijst om de ontvangst te bevestigen of de voortgang te bekijken.':'De volgende stap staat hierboven. Privéchat is niet verplicht.',p);
    else if(owner)publicAction('Hulp afronden','Bevestig alleen als de afgesproken hulp daadwerkelijk is ontvangen.','close_help_request',{p_request_id:r.id},'active').className='primary';
    else el('p','De hulpvrager rondt deze openbare hulpvraag af.',p);
   }else if(!owner)btn('Bekijk profiel hulpvrager',actions,()=>b4Profile(r.user_id,false,'profile',true));
@@ -2193,7 +2235,7 @@ async function b4Inbox(view='auto',target5430=null){
   f.promise=Promise.allSettled([
    readDeadline5431(inboxRows547(uid)).then(data=>apply('direct',data),e=>apply('direct',null,e)),
    readDeadline5431(publicInbox5413(uid)).then(data=>apply('public',data),e=>apply('public',null,e))
-  ]).finally(()=>{if(flight5432===f){flight5432=null;refreshButton.disabled=false;}});
+  ]).finally(()=>{if(flight5432===f){flight5432=null;refreshButton.disabled=false;void deliveryRefresh5445?.();}});
   return f.promise;
  }
  const onVisible=()=>{if(!document.hidden)load()};
@@ -2525,24 +2567,33 @@ function openDestination545(r,uid,parentDirty,onRefresh,kind='direct'){
   body.replaceChildren();selected=null;
   if(!['planning','ready','in_progress'].includes(data.phase)){status.textContent=data.phase==='helper_done'?'De helper heeft de hulp als uitgevoerd gemarkeerd. Laat de helper zo nodig eerst de uitvoering ongedaan maken en ververs daarna.':'Deze opdracht is afgesloten. Je kunt geen afleverpunt meer delen.';return;}
   status.textContent=data.shared?'Gedeeld met de geaccepteerde helper: '+data.label:'Nog geen afleverpunt gedeeld.';
-  el('p','Zoek een openbaar punt of een echt Nederlands adres. Test alleen met je eigen adres of met toestemming van de bewoner. Geen echte cliëntgegevens.',body);
-  const input=el('input',null,body);input.placeholder='Straat + huisnummer + plaats, of postcode + huisnummer';input.maxLength=160;
-  const searchConsent=el('label',null,body);searchConsent.className='jobConsent546';const searchAgree=el('input',null,searchConsent);searchAgree.type='checkbox';el('span','Ik mag dit testadres gebruiken en geef toestemming om het bij PDOK op te zoeken. Deel hier geen namen of andere persoonsgegevens.',searchConsent);
-  const results=el('div',null,body);results.className='destinationResults546';
-  const choice=el('p','',body);
-  const l=el('label',null,body),agree=el('input',null,l);agree.type='checkbox';l.append(' Ik deel dit testadres of openbare punt met mijn geaccepteerde helper. De routeprovider ontvangt de coördinaten en kan deze loggen.');
-  const share=btn('Afleverpunt delen',body,()=>save(true));share.className='primary jobPrimary543';share.disabled=true;
-  const sync=()=>{searchConsent.hidden=!isAddress5434(input.value);l.hidden=!selected;share.hidden=!selected||!agree.checked;share.disabled=busy||!selected||!agree.checked;};sync();agree.onchange=input.oninput=()=>{if(input.value!==input.dataset.searched){selected=null;agree.checked=false;searchAgree.checked=false;choice.textContent='';results.replaceChildren();}sync();};searchAgree.onchange=()=>{if(!searchAgree.checked&&isAddress5434(input.value)){selected=null;agree.checked=false;results.replaceChildren();choice.textContent='';}sync();};
-  const search=btn('Zoek adres of openbaar punt',body,async()=>{
+  const lookup=el('div',null,body);lookup.className='destinationLookup5445a';
+  el('p','Zoek een openbaar punt of een echt Nederlands adres. Test alleen met je eigen adres of met toestemming van de bewoner. Geen echte cliëntgegevens.',lookup);
+  const input=el('input',null,lookup);input.placeholder='Straat + huisnummer + plaats, of postcode + huisnummer';input.maxLength=160;
+  const searchConsent=el('label',null,lookup);searchConsent.className='jobConsent546';const searchAgree=el('input',null,searchConsent);searchAgree.type='checkbox';el('span','Ik mag dit testadres gebruiken en geef toestemming om het bij PDOK op te zoeken. Deel hier geen namen of andere persoonsgegevens.',searchConsent);
+  const results=el('div',null,lookup);results.className='destinationResults546';
+  const choice=el('p','',lookup);
+  const review=el('section',null,body);review.className='jobCard543 destinationReview5445a';review.hidden=true;
+  el('small','Gekozen afleverpunt',review);const chosen=el('strong','',review);
+  const l=el('label',null,review);l.className='jobConsent546';const agree=el('input',null,l);agree.type='checkbox';el('span','Ik deel dit adres met mijn geaccepteerde helper. De routeprovider ontvangt de coördinaten en kan deze loggen.',l);
+  const share=btn('Afleverpunt delen',review,()=>save(true));share.className='primary jobPrimary543';share.disabled=true;
+  const change=btn('Ander adres kiezen',review,()=>{
+   if(busy||!active())return;selected=null;agree.checked=false;chosen.textContent='';status.textContent=data.shared?'Gedeeld met de geaccepteerde helper: '+data.label:'Nog geen afleverpunt gedeeld.';choice.textContent=results.children.length?'Kies de juiste locatie.':'';for(const x of results.children)x.classList.toggle('picked544',false);sync();d.scrollTop=0;
+  });
+  function sync(){lookup.hidden=!!selected;review.hidden=!selected;searchConsent.hidden=!isAddress5434(input.value);share.disabled=busy||!selected||!agree.checked;change.disabled=busy;}
+  sync();agree.onchange=sync;
+  input.oninput=()=>{if(input.value!==input.dataset.searched){selected=null;agree.checked=false;searchAgree.checked=false;chosen.textContent='';choice.textContent='';results.replaceChildren();}sync();};
+  searchAgree.onchange=()=>{if(!searchAgree.checked&&isAddress5434(input.value)){selected=null;agree.checked=false;chosen.textContent='';results.replaceChildren();choice.textContent='';}sync();};
+  const search=btn('Zoek adres of openbaar punt',lookup,async()=>{
    if(busy||!active())return;const q=input.value.trim(),exact=isAddress5434(q);if(exact&&!searchAgree.checked){choice.textContent='Geef eerst toestemming om het testadres bij PDOK op te zoeken.';return;}busy=true;search.disabled=true;sync();results.replaceChildren();selected=null;agree.checked=false;choice.textContent='Zoeken…';
    try{const rows=exact?await addressSearch5434(q,searchAgree.checked):await publicSearch545(q,'destination');if(!active()||input.value.trim()!==q||(exact&&!searchAgree.checked))return;input.dataset.searched=input.value;choice.textContent=rows.length?'Kies de juiste locatie.':'Geen resultaat. Controleer straat, huisnummer en plaats of postcode. Probeer voor openbare punten de naam en plaats.';
-    for(const v of rows.slice(0,6)){const b=btn(v.label,results,()=>{selected=v;agree.checked=false;choice.textContent='Gekozen: '+v.label;for(const x of results.children)x.classList.toggle('picked544',x===b);sync();});}
+    for(const v of rows.slice(0,6)){btn(v.label,results,()=>{if(busy||!active()||input.value!==input.dataset.searched||(exact&&!searchAgree.checked))return;selected=v;agree.checked=false;chosen.textContent=v.label;status.textContent='Controleer je afleverpunt.';sync();d.scrollTop=0;});}
    }catch(e){if(active())choice.textContent=jobError543(e);}
    finally{busy=false;search.disabled=false;sync();}
   });search.className='jobSecondary543';
-  body.insertBefore(search,results);
-  if(data.shared)btn('Delen intrekken',body,()=>save(false));
-  helpRouteSources545(body);const pdok=el('small',' · Adresgegevens: ',body),link=el('a','PDOK / BAG',pdok);link.href='https://www.pdok.nl/pdok-locatieserver';link.target='_blank';link.rel='noopener';
+  lookup.insertBefore(search,results);
+  if(data.shared)btn('Delen intrekken',lookup,()=>save(false));
+  helpRouteSources545(lookup);const pdok=el('small',' · Adresgegevens: ',lookup),link=el('a','PDOK / BAG',pdok);link.href='https://www.pdok.nl/pdok-locatieserver';link.target='_blank';link.rel='noopener';
   async function save(yes){
    if(busy||!active()||parentDirty()||(yes&&(!selected||!agree.checked)))return;
    if(!yes&&!confirm('Afleverpunt verwijderen? De helper kan deze route niet meer starten. De hulpopdracht blijft actief.'))return;
@@ -4938,7 +4989,6 @@ function openPublicShopping5427(r,uid,options={}){
      el('span',shoppingItemText5427(i),row);c.onchange=()=>{const value=c.checked;c.checked=i.done;return change('check',{index,done:value});};
     }
     el('p','Budget: '+jobMoney543(current.budget_cents),body);if(current.agreements)el('p',current.agreements,body);
-    if(!owner&&phase==='ready'&&accepted)btn('Start zonder navigatie',body,()=>jobPrompt548(d,uid,'Zonder slimme route starten?',()=>change('start'),'Start','Terug'));
     if(!owner&&phase==='in_progress'&&done===current.items.length&&(!(helpNav545?.kind==='public'&&helpNav545.id===r.id)||helpNav545.arrived&&helpNav545.index===helpNav545.stops.length-1))primary('Boodschappen uitgevoerd',()=>jobPrompt548(d,uid,'Bevestig alleen als je de afgesproken boodschappen hebt uitgevoerd.',()=>change('done'),'Bevestigen','Terug'));
     if(owner&&phase==='helper_done')primary('Ontvangst bevestigen',()=>jobPrompt548(d,uid,'Heb je de afgesproken boodschappen ontvangen?',()=>change('confirm'),'Ontvangst bevestigen','Terug'));
    }
@@ -4949,7 +4999,8 @@ function openPublicShopping5427(r,uid,options={}){
     const h=helpNav545?.kind==='public'&&helpNav545.id===r.id?helpNav545:null;
     if(h){primary(h.paused?'Hervat navigatie':'Terug naar navigatie',()=>returnToHelp547(h));if(!h.paused&&h.index<h.stops.length-1&&h.stops[h.index].indices.every(i=>current.items[i]?.done))primary(nextStopLabel5433(h),()=>{d.close();advanceHelp545(h);});}
     else if(dest5430?.shared)primary('Slimme hulproute',()=>openAutoRoute546(r,uid,'public'));
-    else el('small',dest5430?'Wacht op het afleverpunt.':'Afleverpunt niet geladen. Ververs.',body);
+    else {const waiting=primary('Slimme hulproute',()=>{});waiting.disabled=true;waiting.dataset.keepDisabled='true';el('small',dest5430?'Wacht op het afleverpunt van de hulpvrager.':'Afleverpunt niet geladen. Ververs.',body);}
+    if(phase==='ready')btn('Start zonder navigatie',body,()=>jobPrompt548(d,uid,'Zonder slimme route starten?',()=>change('start'),'Start','Terug'));
    }
   }
   if(!owner&&phase==='helper_done')btn('Nog niet klaar? Uitvoering ongedaan maken',body,()=>jobPrompt548(d,uid,'Opdracht weer actief maken? Het afleverpunt moet opnieuw worden gedeeld.',()=>change('reopen'),'Opdracht hervatten','Terug'));
